@@ -36,8 +36,8 @@ def test_v7_only_adds_educational_models_and_preserves_existing_orders():
 
 @pytest.mark.parametrize("index", INDEXES)
 def test_educational_models_have_matching_titles_and_distinct_square_references(index):
-    realistic = book_design.snapshot(f"catalog-realistic-{index}")
-    cartoon = book_design.snapshot(f"catalog-cartoon-{index}")
+    realistic = book_design.snapshot(f"catalog-realistic-{index}", version=7)
+    cartoon = book_design.snapshot(f"catalog-cartoon-{index}", version=7)
     assert realistic["title_templates"] == cartoon["title_templates"]
     assert realistic["typography"] == cartoon["typography"]
     assert realistic["example_name"] == cartoon["example_name"]

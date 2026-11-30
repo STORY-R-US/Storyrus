@@ -5124,5 +5124,123 @@
       "page": "catalog_models/cartoon-147-page-20261130.webp",
       "holding": "catalog_models/cartoon-147-holding-20261130.webp"
     }
+  },
+  "catalog-realistic-148": {
+    "id": "catalog-realistic-148",
+    "catalog_index": 148,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Cristobal e Seu Esporte Favorito",
+      "en": "Cristobal and His Favorite Sport",
+      "es": "Cristóbal y Su Deporte Favorito"
+    },
+    "example_name": "Cristobal",
+    "sources": {
+      "cover": "catalog_models/realistic-148-cover-20261130.webp",
+      "page": "catalog_models/realistic-148-page-20261130.webp",
+      "holding": "catalog_models/realistic-148-holding-20261130.webp"
+    },
+    "example_names": {
+      "pt": "Cristobal",
+      "en": "Cristobal",
+      "es": "Cristóbal"
+    }
+  },
+  "catalog-cartoon-148": {
+    "id": "catalog-cartoon-148",
+    "catalog_index": 148,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Cristobal e Seu Esporte Favorito",
+      "en": "Cristobal and His Favorite Sport",
+      "es": "Cristóbal y Su Deporte Favorito"
+    },
+    "example_name": "Cristobal",
+    "sources": {
+      "cover": "catalog_models/cartoon-148-cover-20261130.webp",
+      "page": "catalog_models/cartoon-148-page-20261130.webp",
+      "holding": "catalog_models/cartoon-148-holding-20261130.webp"
+    },
+    "example_names": {
+      "pt": "Cristobal",
+      "en": "Cristobal",
+      "es": "Cristóbal"
+    }
+  },
+  "catalog-realistic-149": {
+    "id": "catalog-realistic-149",
+    "catalog_index": 149,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Ana Clara, Pintar e Desenhar",
+      "en": "Ana Clara, Painting and Drawing",
+      "es": "Ana Clara, Pintar y Dibujar"
+    },
+    "example_name": "Ana Clara",
+    "sources": {
+      "cover": "catalog_models/realistic-149-cover-20261130.webp",
+      "page": "catalog_models/realistic-149-page-20261130.webp",
+      "holding": "catalog_models/realistic-149-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-149": {
+    "id": "catalog-cartoon-149",
+    "catalog_index": 149,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Ana Clara, Pintar e Desenhar",
+      "en": "Ana Clara, Painting and Drawing",
+      "es": "Ana Clara, Pintar y Dibujar"
+    },
+    "example_name": "Ana Clara",
+    "sources": {
+      "cover": "catalog_models/cartoon-149-cover-20261130.webp",
+      "page": "catalog_models/cartoon-149-page-20261130.webp",
+      "holding": "catalog_models/cartoon-149-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-150": {
+    "id": "catalog-realistic-150",
+    "catalog_index": 150,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Lado a lado, um time abençoado",
+      "en": "Side by Side, a Blessed Team",
+      "es": "Lado a lado, un equipo bendecido"
+    },
+    "example_name": "",
+    "sources": {
+      "cover": "catalog_models/realistic-150-cover-20261130.webp",
+      "page": "catalog_models/realistic-150-page-20261130.webp",
+      "holding": "catalog_models/realistic-150-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-150": {
+    "id": "catalog-cartoon-150",
+    "catalog_index": 150,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Lado a lado, um time abençoado",
+      "en": "Side by Side, a Blessed Team",
+      "es": "Lado a lado, un equipo bendecido"
+    },
+    "example_name": "",
+    "sources": {
+      "cover": "catalog_models/cartoon-150-cover-20261130.webp",
+      "page": "catalog_models/cartoon-150-page-20261130.webp",
+      "holding": "catalog_models/cartoon-150-holding-20261130.webp"
+    }
   }
 }

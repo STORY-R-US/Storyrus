@@ -1,0 +1,287 @@
+{
+  "date": "2026-11-30",
+  "books": 3,
+  "styles": [
+    "realistic",
+    "cartoon"
+  ],
+  "languages": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "assets": [
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/cover-pt.webp",
+      "png_sha256": "d0d6f76b6c43243c7c6ca410fdb63046cd2402708b2ac3ecccb8ed758e2aa0a4",
+      "webp_sha256": "3a9e6f5c520b91baf885b44067955056751255a56e3b357e6518b4a9790c569e"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/cover-en.webp",
+      "png_sha256": "95582521c6a200efc13ce4c87e524c7e12c4ab296b7f7ca826ebebfea91718fc",
+      "webp_sha256": "57fb4033aad16c113c602f12392843594c7dfffad811482f3b808ce84353b18e"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/cover-es.webp",
+      "png_sha256": "9a122aae45c8d558972cb1b4650779e255ad57f055c392879e52f9558284215e",
+      "webp_sha256": "10591d24f2aa8c5bd752ce9d13b346329e38c6717af8977686aa15978a45dd9f"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/page-pt.webp",
+      "png_sha256": "23f904ce17d7bc0f362b9456bc336cbef259b777bc628c0d5351563a20054cc3",
+      "webp_sha256": "696b9ce6657af177b6e38fb20a13df1dafc88dfc5c6995f6c89a318c260d1765"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/page-en.webp",
+      "png_sha256": "63c817864afcbdb74d587f4f09659d689732f2aa3fb467f45a5556b4b368ea52",
+      "webp_sha256": "2f0b9640ec4b8745123da9d8cbb5353aa00ca3054ab8bfc7d56396a2bf116cd3"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/page-es.webp",
+      "png_sha256": "5467dc96e5fec13ca7008e1c289f774bc05686fe01cd306cdea582a8e3c1a505",
+      "webp_sha256": "e0aec8f90fe57a83633c8f30327d9a955d1722ab224b0245bea49b9d0c5ff0b2"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/holding-pt.webp",
+      "png_sha256": "3e1d879333033a39c2b87a61a9e376ceec8aa9e7f02a3ece7e3123d3afd5f3b3",
+      "webp_sha256": "9a45b402c87432f267e862043fc684ab69cb9bf095ce78376588157425439e09"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/holding-en.webp",
+      "png_sha256": "632e8f9d6a20defe36db2d3091030653503a3441ab131c79f336707ff4bf0f86",
+      "webp_sha256": "a87ed6ee74476811b21f2d7f64c8329c17b2aafe06b9059f6c72e53a4723feb4"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/realistic/holding-es.webp",
+      "png_sha256": "ebf2ba7d1b6dcc964b04b944b4e283183b0433e884320276193d5050d6c3f524",
+      "webp_sha256": "a428313bdced7d6ec2b5593218f5f32f8ec4a24d690b5a568150c24f3ecd3898"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/cover-pt.webp",
+      "png_sha256": "d190bc997de8bbbcf33f23b24b9d1a7532004fca695db46f595e77e34f6e25cf",
+      "webp_sha256": "c4f69d0c622083b7919bef1aaba08e936e827bf0fe50a98a5feab53454dd3eef"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/cover-en.webp",
+      "png_sha256": "8eccd23d2e799e32c19c2d24dbcc7e3d1b5dc85a4b14de68bdfec77ae9e241e5",
+      "webp_sha256": "e172d0bedba3c50d1f759ecb19a51864c6fa59740c0e7ac9973cb577db342139"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/cover-es.webp",
+      "png_sha256": "494c1a3b619b4f7886e4795c9b22eaa53f3f6018d1f4112c620d53da5c363751",
+      "webp_sha256": "a58f069572e4f80be4d0c3835dc9ef9aaef18f033ed03a23fd0ceb622c27391d"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/page-pt.webp",
+      "png_sha256": "5eb46dbfab73c2bd5e5b791e77056b59af350b6fd0e3db6ac22218529c24e346",
+      "webp_sha256": "cf50d2a55014515b36582698d07084e9bd3db90e1faa872021071224217fc652"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/page-en.webp",
+      "png_sha256": "2115ffa1239816ff3cedddda76e0700a28f40fe53ca0c385788d5f5af01ae8a6",
+      "webp_sha256": "e5868e39d733c32a878f6d66a9b84e6d98832d27b73c6e1decf3d4123f394b28"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/page-es.webp",
+      "png_sha256": "1b15da29c686fe0621934a5b1b6f1db4de73b4e28ef0170a7ae3aabfc3978538",
+      "webp_sha256": "65255f8fb17f07c1996d339b648e1e12d933dcd22e9fd0f9b71272c8515bb9a1"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/holding-pt.webp",
+      "png_sha256": "4f5e6e611915fbdc599adc45f4e4a74e0c2f860942bfc24182d865f64e61c6e4",
+      "webp_sha256": "a21501664be106c65720b3c35fce1f862dab745186c0770902d64fe75a3484a6"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/holding-en.webp",
+      "png_sha256": "83d59719766c500ec1e9b77642dc37eeca62a2f232255d130b79771aa3cb8a27",
+      "webp_sha256": "cf6246fb8520f5a5ddb8857b5c3777d2ae7ee476929629d934b92c24ed40212c"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/148/cartoon/holding-es.webp",
+      "png_sha256": "7e9f869c2672a4dbb0b00a6b9fdd9be6ec31fc2fab30d7ee692587cce68b29ab",
+      "webp_sha256": "b0e683c41ab5030a87f0f2133291ff35ee077fd9f1da0e4f932bb3de1b7480a4"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/cover-pt.webp",
+      "png_sha256": "556f51f6a0c3b5669fda437b80a21c86775240b0d2b3508748402154aea47244",
+      "webp_sha256": "50fa3c6d95b592669d5e3765b3c2774040265706ff842581bab8d844f79b2b86"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/cover-en.webp",
+      "png_sha256": "e439e005609fcb823f840968233df82fcde0b5e65900d05bdb3eb9b1817f20c9",
+      "webp_sha256": "cfb2cc50387f35cd29b374420b294a55482b147cb6cc81441e1441de295d0ead"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/cover-es.webp",
+      "png_sha256": "054d9ebd61f18cd8efd0f058b547b5a989304ea1d7d6b3e1b82b6a64902c6df8",
+      "webp_sha256": "83d45c37eca005183a1fb481c95c4fae6623be55a06fa4c10e927a7b183f7451"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/page-pt.webp",
+      "png_sha256": "303a16cd6a42e2b93d459fccfe9c05c921dc72bffa29e834278d4e055ddaca34",
+      "webp_sha256": "f8b639ebad7446734ceb0172b4371561793bf97d87d1fdc65f79b8f843e46c2f"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/page-en.webp",
+      "png_sha256": "49037ac72383d425eb1287601e11c2ad0f2fb54a5f17677810d4f103908b69b3",
+      "webp_sha256": "277fe2b248a4991c1b80a3caada6da58a1bd9b1d5a9b996909b03a69f23ab6ce"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/page-es.webp",
+      "png_sha256": "39e73956cf01161319db7557d2610c93285536b2ab279c47d6885e72797281da",
+      "webp_sha256": "7d0e696c6887925b70ccd9232421f14c20e16484e453d7a3283ccad442d230bd"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/holding-pt.webp",
+      "png_sha256": "ef80340e5f75aa67feb42e9e51e366cc8485141f6142c9fa5c2237708e9da822",
+      "webp_sha256": "189fda65de264284049a30656bd916c771fddb6c6c59b62b73f90cea8ac414bf"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/holding-en.webp",
+      "png_sha256": "8a2670dfa01c61df794fda1fde5b45cca5c4c30c55a2587d231d6ece9e269a2a",
+      "webp_sha256": "4e06d2ab78bea0ea0ff648465daae90d35604325dc3d7452ac6d31fa5265c505"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/realistic/holding-es.webp",
+      "png_sha256": "694621b006cf498dc4f7dc303d3f509a578ef4526fa5a39c7e716757b9c78810",
+      "webp_sha256": "7f560bf80cfdc64e4bc5509d8409adf42368b27d21b129ac879f9fd349e88938"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/cover-pt.webp",
+      "png_sha256": "c161bc4938806d869c0489a0866e8580aa3001e4bc3d606920fb50845ef2bfb7",
+      "webp_sha256": "c5b5caa1964255081b9253e1a76d4e308c1d90c74e7fa36d5ce2dd3b1a52a690"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/cover-en.webp",
+      "png_sha256": "1452d9e9d3059d2f9459b619c7ef960a6b8568d2cbf346c466e90f3392d391d9",
+      "webp_sha256": "eda781d14fe1a79a0016332ffd96f7045ce83472e2791a73d1c098731051b676"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/cover-es.webp",
+      "png_sha256": "88ff5950f92b6308e7ccade6a1e291e6fa8dfe0054dd314c4c5778f4d8e938a0",
+      "webp_sha256": "3fade5c7bf18fea8c641c39167d594e8c32f253ff0ba1b4b106f66a1d54bb338"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/page-pt.webp",
+      "png_sha256": "721fcc14b858436cbfbe8a3103527290b750e56853d9a9b6af4e4e7e0565e78f",
+      "webp_sha256": "b4418fbdd464491e91f7edd530e599377f376676e5e8383b71e2a7be88a6ab70"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/page-en.webp",
+      "png_sha256": "42e22c84ec743f7cab71eff2c87db8b65361ea3f1545c359853834cb7878053d",
+      "webp_sha256": "2bcf90c49b8a8a7f5115c908d9200127a8aed17c2894f6edb8ea1b2d4b7ad143"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/page-es.webp",
+      "png_sha256": "3dd74a65369acd88d87fae120258cb1a8aaa18b947a5ed8eb4d050a8bcdd2ac5",
+      "webp_sha256": "7b57aa8e06d7f6d3506f6505433f1bd7cec2cc8cd84e69a5e1839113fefdb86b"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/holding-pt.webp",
+      "png_sha256": "ac514ef4b1abe21d143d0807c7ebc1a4ac39bc81ed7a05fcb3156e498ee4d7ba",
+      "webp_sha256": "8b3195ea100c9eefad616402e6ab81ae1dbb3644e8b773a0e5e66e1e115f3211"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/holding-en.webp",
+      "png_sha256": "93728b3c4327baf7727c901e74a64a3c3dabeb9e38c102f09abacb52a88143d6",
+      "webp_sha256": "ec1e82a5f382fe769d2645a87dfa47ce7e8289fd1e59731830614fe4a06b5e60"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/149/cartoon/holding-es.webp",
+      "png_sha256": "2c6f956058573d76b62f101cbae30eacad566c399e04acf81bffd75e9c7a7b64",
+      "webp_sha256": "9f122fb7b80a453e997d8dc6948185e715543446b956d4b20d4d4dab4851a6c1"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/cover-pt.webp",
+      "png_sha256": "ab03f81e883ac19fa8578672868c4aced0391f228496907b98377ac7b479e464",
+      "webp_sha256": "c8d408bb8f21a6fff3ba0cd604ed568dcfe4429b5c518f5d0e769ccc5e732c9b"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/cover-en.webp",
+      "png_sha256": "a5ba41051bdf89f9ffcba92e80d11a98fdd6011ea82795f95002a4e07b14c876",
+      "webp_sha256": "2951300982ff8f1d27948c63b2678956d4298ccfc3dad0b616dfdb62f6410d6b"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/cover-es.webp",
+      "png_sha256": "d17aa2abfc1679bd6527989c035d83ce61cec5ce00ea21ad6c3561543567930b",
+      "webp_sha256": "c07bd4c32100acd64bdea962cff23fb2ec7243e2ebc4ee943f0e259101070731"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/page-pt.webp",
+      "png_sha256": "20084a55b5236164f1c85ed5a5f39863652f89c7da5d5a915cbab4591bafb488",
+      "webp_sha256": "1e869bd06f1809c5a1ee1277eeecf7b02f223d83a6c11d968c7a07358a17e0bd"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/page-en.webp",
+      "png_sha256": "a090c4f02b6921a67c3e1e06d63a852a184caa27321c7e1b20b4c4f5b5c9a4c0",
+      "webp_sha256": "b6c51b6386c0c8c1ddd5db3f80d6206c3735f773e2cdc6cfa8467b8cba02ee15"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/page-es.webp",
+      "png_sha256": "874f2c85f784fa5df31849386b69026b36f6a004d90cd211530c806841c0f7a9",
+      "webp_sha256": "a17edec1a716361d12f747f993ee626c31d2ff64cb91836d78ea2ce7b7171891"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/holding-pt.webp",
+      "png_sha256": "ed7a896553d5fd687e6585200235d4d2306ecb4a48bc9185e4c9f25d3ec0ae6c",
+      "webp_sha256": "72982aa0b0a90d475ffd7ee8231d51aee2b2b19ce65b0a4250f396441eaefad8"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/holding-en.webp",
+      "png_sha256": "6751bf9d11b74475ee03c5131e18ddfcc6b8cc4e671c483965660b47d289f164",
+      "webp_sha256": "86f434389b7dc225aa376a7cb83eefccf3c02eedde33889877a9b657ef8f26ee"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/realistic/holding-es.webp",
+      "png_sha256": "946e3bb8e7fe401ca2d45c4a50641f380c8733d7f2517431cd7d447fb2ea5f09",
+      "webp_sha256": "935a1b78987173ce49aa80f042d9834e662b8ae09d1d86fa763caafaab1470e4"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/cover-pt.webp",
+      "png_sha256": "a311913e455aea9d8bd77a6940dd7bb175ed1efbbc1e3bc4c5775b058877f58a",
+      "webp_sha256": "cae1200c1f0c8c62f65e75220818057cdb47f02ffa1c627b7ea5cea9e82e0275"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/cover-en.webp",
+      "png_sha256": "9456aeae26d95f7a99d215969be433d67792c550760765e4e91a872bc7aadc7f",
+      "webp_sha256": "cdd5188f96f5a97640479230c79aaed7ca9074e3afb399bef65cdabe6923a19e"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/cover-es.webp",
+      "png_sha256": "14efebff0e756f259317eccbd712c833e71e049d45bcc95c91f537ec82bb8235",
+      "webp_sha256": "0a01b8c8a47fe5cd44885b6e0366bbdd201cf7f9a4ed71484c15343fa8c2801a"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/page-pt.webp",
+      "png_sha256": "8953da4b0a45c486fe6998ea204b657323e5e79198f6a85dbb4e3ae977668c0e",
+      "webp_sha256": "327cd07f4e01e7b96a831ea90c492ccd63833f0297d11735517d652322658ce4"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/page-en.webp",
+      "png_sha256": "31f55b86b77571f2471622b23e16c41632edb828e68dfd173bacdf747af4c9c1",
+      "webp_sha256": "7e50c5200ea7b6bb9678e4ed370f006ab52c9db5b3b2617921c4cc5971d68812"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/page-es.webp",
+      "png_sha256": "c664e6d3b79536871fc8b7a530dae0e9b889cfa565ee82d1b2dea43cc4f2e766",
+      "webp_sha256": "c75b02849f875039d34759a87e7294007efb7be19c41027448ffcf2507bd745b"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/holding-pt.webp",
+      "png_sha256": "c3dc76a72bba734cfe197eb510a23bbb3c149c2dfa19e4bbf0f0faea2a233015",
+      "webp_sha256": "6444aac0fd249929661a0a4f242a459f5117980a11fb7c03ac8ef749596005c8"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/holding-en.webp",
+      "png_sha256": "2db6da44d103526106784880ad2c4cb8387d259d59a5451cb6baa1037b494f44",
+      "webp_sha256": "64d50f73f3cbed9f6d6a0553cc73d1aad5af64bbbd5cb756fba87f5a4c9debca"
+    },
+    {
+      "file": "public/exemplos/recovered-20261130/150/cartoon/holding-es.webp",
+      "png_sha256": "22cc22b3a66b70825b33208670613850d42d25872b3f98c74e254672eaae392f",
+      "webp_sha256": "efd7c28d16b0e545dd77bad198b46cd47466b2fbdc703a2bd5bd62b859400ff7"
+    }
+  ],
+  "conversion": "Lossless WebP; decoded pixels verified against source PNGs.",
+  "existing_orders": "Frozen v1-v7 definitions and references unchanged."
+}

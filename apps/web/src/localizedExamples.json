@@ -8062,5 +8062,365 @@
     "pt": "educational-20261130/147/cartoon/holding-pt.webp",
     "en": "educational-20261130/147/cartoon/holding-en.webp",
     "es": "educational-20261130/147/cartoon/holding-es.webp"
+  },
+  "catalog_models/realistic-148-cover-20261130.webp": {
+    "pt": "recovered-20261130/148/realistic/cover-pt.webp",
+    "en": "recovered-20261130/148/realistic/cover-en.webp",
+    "es": "recovered-20261130/148/realistic/cover-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-pt.webp": {
+    "pt": "recovered-20261130/148/realistic/cover-pt.webp",
+    "en": "recovered-20261130/148/realistic/cover-en.webp",
+    "es": "recovered-20261130/148/realistic/cover-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-en.webp": {
+    "pt": "recovered-20261130/148/realistic/cover-pt.webp",
+    "en": "recovered-20261130/148/realistic/cover-en.webp",
+    "es": "recovered-20261130/148/realistic/cover-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-es.webp": {
+    "pt": "recovered-20261130/148/realistic/cover-pt.webp",
+    "en": "recovered-20261130/148/realistic/cover-en.webp",
+    "es": "recovered-20261130/148/realistic/cover-es.webp"
+  },
+  "catalog_models/realistic-148-page-20261130.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-pt.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-en.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-es.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "catalog_models/realistic-148-holding-20261130.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-pt.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-en.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-es.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "catalog_models/cartoon-148-cover-20261130.webp": {
+    "pt": "recovered-20261130/148/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/148/cartoon/cover-en.webp",
+    "es": "recovered-20261130/148/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-pt.webp": {
+    "pt": "recovered-20261130/148/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/148/cartoon/cover-en.webp",
+    "es": "recovered-20261130/148/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-en.webp": {
+    "pt": "recovered-20261130/148/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/148/cartoon/cover-en.webp",
+    "es": "recovered-20261130/148/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-es.webp": {
+    "pt": "recovered-20261130/148/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/148/cartoon/cover-en.webp",
+    "es": "recovered-20261130/148/cartoon/cover-es.webp"
+  },
+  "catalog_models/cartoon-148-page-20261130.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-pt.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-en.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-es.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "catalog_models/cartoon-148-holding-20261130.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-pt.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-en.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-es.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "catalog_models/realistic-149-cover-20261130.webp": {
+    "pt": "recovered-20261130/149/realistic/cover-pt.webp",
+    "en": "recovered-20261130/149/realistic/cover-en.webp",
+    "es": "recovered-20261130/149/realistic/cover-es.webp"
+  },
+  "recovered-20261130/149/realistic/cover-pt.webp": {
+    "pt": "recovered-20261130/149/realistic/cover-pt.webp",
+    "en": "recovered-20261130/149/realistic/cover-en.webp",
+    "es": "recovered-20261130/149/realistic/cover-es.webp"
+  },
+  "recovered-20261130/149/realistic/cover-en.webp": {
+    "pt": "recovered-20261130/149/realistic/cover-pt.webp",
+    "en": "recovered-20261130/149/realistic/cover-en.webp",
+    "es": "recovered-20261130/149/realistic/cover-es.webp"
+  },
+  "recovered-20261130/149/realistic/cover-es.webp": {
+    "pt": "recovered-20261130/149/realistic/cover-pt.webp",
+    "en": "recovered-20261130/149/realistic/cover-en.webp",
+    "es": "recovered-20261130/149/realistic/cover-es.webp"
+  },
+  "catalog_models/realistic-149-page-20261130.webp": {
+    "pt": "recovered-20261130/149/realistic/page-pt.webp",
+    "en": "recovered-20261130/149/realistic/page-en.webp",
+    "es": "recovered-20261130/149/realistic/page-es.webp"
+  },
+  "recovered-20261130/149/realistic/page-pt.webp": {
+    "pt": "recovered-20261130/149/realistic/page-pt.webp",
+    "en": "recovered-20261130/149/realistic/page-en.webp",
+    "es": "recovered-20261130/149/realistic/page-es.webp"
+  },
+  "recovered-20261130/149/realistic/page-en.webp": {
+    "pt": "recovered-20261130/149/realistic/page-pt.webp",
+    "en": "recovered-20261130/149/realistic/page-en.webp",
+    "es": "recovered-20261130/149/realistic/page-es.webp"
+  },
+  "recovered-20261130/149/realistic/page-es.webp": {
+    "pt": "recovered-20261130/149/realistic/page-pt.webp",
+    "en": "recovered-20261130/149/realistic/page-en.webp",
+    "es": "recovered-20261130/149/realistic/page-es.webp"
+  },
+  "catalog_models/realistic-149-holding-20261130.webp": {
+    "pt": "recovered-20261130/149/realistic/holding-pt.webp",
+    "en": "recovered-20261130/149/realistic/holding-en.webp",
+    "es": "recovered-20261130/149/realistic/holding-es.webp"
+  },
+  "recovered-20261130/149/realistic/holding-pt.webp": {
+    "pt": "recovered-20261130/149/realistic/holding-pt.webp",
+    "en": "recovered-20261130/149/realistic/holding-en.webp",
+    "es": "recovered-20261130/149/realistic/holding-es.webp"
+  },
+  "recovered-20261130/149/realistic/holding-en.webp": {
+    "pt": "recovered-20261130/149/realistic/holding-pt.webp",
+    "en": "recovered-20261130/149/realistic/holding-en.webp",
+    "es": "recovered-20261130/149/realistic/holding-es.webp"
+  },
+  "recovered-20261130/149/realistic/holding-es.webp": {
+    "pt": "recovered-20261130/149/realistic/holding-pt.webp",
+    "en": "recovered-20261130/149/realistic/holding-en.webp",
+    "es": "recovered-20261130/149/realistic/holding-es.webp"
+  },
+  "catalog_models/cartoon-149-cover-20261130.webp": {
+    "pt": "recovered-20261130/149/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/149/cartoon/cover-en.webp",
+    "es": "recovered-20261130/149/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/149/cartoon/cover-pt.webp": {
+    "pt": "recovered-20261130/149/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/149/cartoon/cover-en.webp",
+    "es": "recovered-20261130/149/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/149/cartoon/cover-en.webp": {
+    "pt": "recovered-20261130/149/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/149/cartoon/cover-en.webp",
+    "es": "recovered-20261130/149/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/149/cartoon/cover-es.webp": {
+    "pt": "recovered-20261130/149/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/149/cartoon/cover-en.webp",
+    "es": "recovered-20261130/149/cartoon/cover-es.webp"
+  },
+  "catalog_models/cartoon-149-page-20261130.webp": {
+    "pt": "recovered-20261130/149/cartoon/page-pt.webp",
+    "en": "recovered-20261130/149/cartoon/page-en.webp",
+    "es": "recovered-20261130/149/cartoon/page-es.webp"
+  },
+  "recovered-20261130/149/cartoon/page-pt.webp": {
+    "pt": "recovered-20261130/149/cartoon/page-pt.webp",
+    "en": "recovered-20261130/149/cartoon/page-en.webp",
+    "es": "recovered-20261130/149/cartoon/page-es.webp"
+  },
+  "recovered-20261130/149/cartoon/page-en.webp": {
+    "pt": "recovered-20261130/149/cartoon/page-pt.webp",
+    "en": "recovered-20261130/149/cartoon/page-en.webp",
+    "es": "recovered-20261130/149/cartoon/page-es.webp"
+  },
+  "recovered-20261130/149/cartoon/page-es.webp": {
+    "pt": "recovered-20261130/149/cartoon/page-pt.webp",
+    "en": "recovered-20261130/149/cartoon/page-en.webp",
+    "es": "recovered-20261130/149/cartoon/page-es.webp"
+  },
+  "catalog_models/cartoon-149-holding-20261130.webp": {
+    "pt": "recovered-20261130/149/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/149/cartoon/holding-en.webp",
+    "es": "recovered-20261130/149/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/149/cartoon/holding-pt.webp": {
+    "pt": "recovered-20261130/149/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/149/cartoon/holding-en.webp",
+    "es": "recovered-20261130/149/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/149/cartoon/holding-en.webp": {
+    "pt": "recovered-20261130/149/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/149/cartoon/holding-en.webp",
+    "es": "recovered-20261130/149/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/149/cartoon/holding-es.webp": {
+    "pt": "recovered-20261130/149/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/149/cartoon/holding-en.webp",
+    "es": "recovered-20261130/149/cartoon/holding-es.webp"
+  },
+  "catalog_models/realistic-150-cover-20261130.webp": {
+    "pt": "recovered-20261130/150/realistic/cover-pt.webp",
+    "en": "recovered-20261130/150/realistic/cover-en.webp",
+    "es": "recovered-20261130/150/realistic/cover-es.webp"
+  },
+  "recovered-20261130/150/realistic/cover-pt.webp": {
+    "pt": "recovered-20261130/150/realistic/cover-pt.webp",
+    "en": "recovered-20261130/150/realistic/cover-en.webp",
+    "es": "recovered-20261130/150/realistic/cover-es.webp"
+  },
+  "recovered-20261130/150/realistic/cover-en.webp": {
+    "pt": "recovered-20261130/150/realistic/cover-pt.webp",
+    "en": "recovered-20261130/150/realistic/cover-en.webp",
+    "es": "recovered-20261130/150/realistic/cover-es.webp"
+  },
+  "recovered-20261130/150/realistic/cover-es.webp": {
+    "pt": "recovered-20261130/150/realistic/cover-pt.webp",
+    "en": "recovered-20261130/150/realistic/cover-en.webp",
+    "es": "recovered-20261130/150/realistic/cover-es.webp"
+  },
+  "catalog_models/realistic-150-page-20261130.webp": {
+    "pt": "recovered-20261130/150/realistic/page-pt.webp",
+    "en": "recovered-20261130/150/realistic/page-en.webp",
+    "es": "recovered-20261130/150/realistic/page-es.webp"
+  },
+  "recovered-20261130/150/realistic/page-pt.webp": {
+    "pt": "recovered-20261130/150/realistic/page-pt.webp",
+    "en": "recovered-20261130/150/realistic/page-en.webp",
+    "es": "recovered-20261130/150/realistic/page-es.webp"
+  },
+  "recovered-20261130/150/realistic/page-en.webp": {
+    "pt": "recovered-20261130/150/realistic/page-pt.webp",
+    "en": "recovered-20261130/150/realistic/page-en.webp",
+    "es": "recovered-20261130/150/realistic/page-es.webp"
+  },
+  "recovered-20261130/150/realistic/page-es.webp": {
+    "pt": "recovered-20261130/150/realistic/page-pt.webp",
+    "en": "recovered-20261130/150/realistic/page-en.webp",
+    "es": "recovered-20261130/150/realistic/page-es.webp"
+  },
+  "catalog_models/realistic-150-holding-20261130.webp": {
+    "pt": "recovered-20261130/150/realistic/holding-pt.webp",
+    "en": "recovered-20261130/150/realistic/holding-en.webp",
+    "es": "recovered-20261130/150/realistic/holding-es.webp"
+  },
+  "recovered-20261130/150/realistic/holding-pt.webp": {
+    "pt": "recovered-20261130/150/realistic/holding-pt.webp",
+    "en": "recovered-20261130/150/realistic/holding-en.webp",
+    "es": "recovered-20261130/150/realistic/holding-es.webp"
+  },
+  "recovered-20261130/150/realistic/holding-en.webp": {
+    "pt": "recovered-20261130/150/realistic/holding-pt.webp",
+    "en": "recovered-20261130/150/realistic/holding-en.webp",
+    "es": "recovered-20261130/150/realistic/holding-es.webp"
+  },
+  "recovered-20261130/150/realistic/holding-es.webp": {
+    "pt": "recovered-20261130/150/realistic/holding-pt.webp",
+    "en": "recovered-20261130/150/realistic/holding-en.webp",
+    "es": "recovered-20261130/150/realistic/holding-es.webp"
+  },
+  "catalog_models/cartoon-150-cover-20261130.webp": {
+    "pt": "recovered-20261130/150/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/150/cartoon/cover-en.webp",
+    "es": "recovered-20261130/150/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/150/cartoon/cover-pt.webp": {
+    "pt": "recovered-20261130/150/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/150/cartoon/cover-en.webp",
+    "es": "recovered-20261130/150/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/150/cartoon/cover-en.webp": {
+    "pt": "recovered-20261130/150/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/150/cartoon/cover-en.webp",
+    "es": "recovered-20261130/150/cartoon/cover-es.webp"
+  },
+  "recovered-20261130/150/cartoon/cover-es.webp": {
+    "pt": "recovered-20261130/150/cartoon/cover-pt.webp",
+    "en": "recovered-20261130/150/cartoon/cover-en.webp",
+    "es": "recovered-20261130/150/cartoon/cover-es.webp"
+  },
+  "catalog_models/cartoon-150-page-20261130.webp": {
+    "pt": "recovered-20261130/150/cartoon/page-pt.webp",
+    "en": "recovered-20261130/150/cartoon/page-en.webp",
+    "es": "recovered-20261130/150/cartoon/page-es.webp"
+  },
+  "recovered-20261130/150/cartoon/page-pt.webp": {
+    "pt": "recovered-20261130/150/cartoon/page-pt.webp",
+    "en": "recovered-20261130/150/cartoon/page-en.webp",
+    "es": "recovered-20261130/150/cartoon/page-es.webp"
+  },
+  "recovered-20261130/150/cartoon/page-en.webp": {
+    "pt": "recovered-20261130/150/cartoon/page-pt.webp",
+    "en": "recovered-20261130/150/cartoon/page-en.webp",
+    "es": "recovered-20261130/150/cartoon/page-es.webp"
+  },
+  "recovered-20261130/150/cartoon/page-es.webp": {
+    "pt": "recovered-20261130/150/cartoon/page-pt.webp",
+    "en": "recovered-20261130/150/cartoon/page-en.webp",
+    "es": "recovered-20261130/150/cartoon/page-es.webp"
+  },
+  "catalog_models/cartoon-150-holding-20261130.webp": {
+    "pt": "recovered-20261130/150/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/150/cartoon/holding-en.webp",
+    "es": "recovered-20261130/150/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/150/cartoon/holding-pt.webp": {
+    "pt": "recovered-20261130/150/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/150/cartoon/holding-en.webp",
+    "es": "recovered-20261130/150/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/150/cartoon/holding-en.webp": {
+    "pt": "recovered-20261130/150/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/150/cartoon/holding-en.webp",
+    "es": "recovered-20261130/150/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/150/cartoon/holding-es.webp": {
+    "pt": "recovered-20261130/150/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/150/cartoon/holding-en.webp",
+    "es": "recovered-20261130/150/cartoon/holding-es.webp"
   }
 }
