@@ -37,7 +37,7 @@ def test_existing_v5_projects_keep_approved_design_and_calibration(model):
 def test_new_cartoon_preserves_book_identity_and_uses_its_own_three_references(index):
     design = book_design.snapshot(f"catalog-cartoon-{index}")
     realistic = book_design.snapshot(f"catalog-realistic-{index}")
-    assert design["version"] == 6
+    assert design["version"] == book_design.CURRENT_CATALOG_VERSION
     assert design["style"] == "cartoon"
     assert design["title_templates"] == realistic["title_templates"]
     assert design["example_name"] == realistic["example_name"]

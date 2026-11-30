@@ -1,0 +1,1046 @@
+[
+  {
+    "catalog_index": 119,
+    "stable_slug": "sr-edu-01-educativo",
+    "theme_id": "biblico",
+    "hero_name": "Gabriel",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Pequenos Passos com Jesus",
+        "p": "Gabriel descobre a amizade de Jesus em gestos de acolhimento e cuidado.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      },
+      "en": {
+        "t": "Little Steps with Jesus",
+        "p": "Gabriel discovers friendship with Jesus through kindness and care.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Biblical",
+        "quote": ""
+      },
+      "es": {
+        "t": "Pequeños Pasos con Jesús",
+        "p": "Gabriel descubre la amistad de Jesús en gestos de acogida y cuidado.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 120,
+    "stable_slug": "sr-edu-02-educativo",
+    "theme_id": "biblico",
+    "hero_name": "Sara",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Deus Criou Tudo e Criou a Mim",
+        "p": "Sara observa a natureza e agradece por fazer parte da criação de Deus.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      },
+      "en": {
+        "t": "God Made Everything and Made Me Too",
+        "p": "Sara explores nature and gives thanks for being part of God’s creation.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Biblical",
+        "quote": ""
+      },
+      "es": {
+        "t": "Dios Creó Todo y También Me Creó a Mí",
+        "p": "Sara observa la naturaleza y agradece ser parte de la creación de Dios.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 121,
+    "stable_slug": "sr-edu-03-educativo",
+    "theme_id": "biblico",
+    "hero_name": "Isaac",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Grandes Heróis para Pequenos Corações",
+        "p": "Isaac conhece histórias de Noé, Davi, Jonas e Daniel em uma descoberta cheia de carinho.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      },
+      "en": {
+        "t": "Great Heroes for Little Hearts",
+        "p": "Isaac discovers the stories of Noah, David, Jonah and Daniel with warmth and wonder.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Biblical",
+        "quote": ""
+      },
+      "es": {
+        "t": "Grandes Héroes para Pequeños Corazones",
+        "p": "Isaac conoce las historias de Noé, David, Jonás y Daniel con cariño y curiosidad.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 122,
+    "stable_slug": "sr-edu-04-educativo",
+    "theme_id": "biblico",
+    "hero_name": "Ester",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "O Amor de Deus é Bem Grandão",
+        "p": "Ester reconhece o amor e o cuidado de Deus nos pequenos momentos do dia.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      },
+      "en": {
+        "t": "God’s Love Is So Very Big",
+        "p": "Ester discovers God’s love and care in everyday moments.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Biblical",
+        "quote": ""
+      },
+      "es": {
+        "t": "El Amor de Dios Es Muy Grande",
+        "p": "Ester reconoce el amor y el cuidado de Dios en los pequeños momentos del día.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 123,
+    "stable_slug": "sr-edu-05-educativo",
+    "theme_id": "biblico",
+    "hero_name": "Josué",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Obedecer é Bom Demais",
+        "p": "Josué aprende a ouvir orientações e a praticar o cuidado com os outros.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      },
+      "en": {
+        "t": "Learning to Listen and Do What’s Right",
+        "p": "Josué learns to listen to guidance and show care for others.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Biblical",
+        "quote": ""
+      },
+      "es": {
+        "t": "Obedecer Es Algo Muy Bueno",
+        "p": "Josué aprende a escuchar orientaciones y a cuidar de los demás.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Bíblico",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 124,
+    "stable_slug": "sr-edu-06-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "Noemi",
+    "age_range": [
+      2,
+      4
+    ],
+    "locales": {
+      "pt": {
+        "t": "Eu, a Minha Família e os Meus Afetos",
+        "p": "Noemi descobre os afetos, o acolhimento e os vínculos que fazem uma família.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "Me, My Family and the People I Love",
+        "p": "Noemi explores the affection, care and bonds that make a family.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Yo, Mi Familia y Mis Afectos",
+        "p": "Noemi descubre el cariño, la acogida y los vínculos que forman una familia.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 125,
+    "stable_slug": "sr-edu-07-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "Alice",
+    "age_range": [
+      3,
+      6
+    ],
+    "locales": {
+      "pt": {
+        "t": "As Emoções: Aprender a Sentir",
+        "p": "Alice reconhece suas emoções e encontra palavras para contar como se sente.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "Emotions: Learning About Our Feelings",
+        "p": "Alice recognizes her emotions and finds words to describe how she feels.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Las Emociones: Aprender a Sentir",
+        "p": "Alice reconoce sus emociones y encuentra palabras para contar cómo se siente.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 126,
+    "stable_slug": "sr-edu-08-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "André",
+    "age_range": [
+      5,
+      8
+    ],
+    "locales": {
+      "pt": {
+        "t": "Pequenos Cidadãos, Grandes Valores",
+        "p": "André pratica a partilha, o respeito e a convivência em pequenos gestos cotidianos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "Little Citizens, Great Values",
+        "p": "André practices sharing, respect and kindness in everyday life.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Pequeños Ciudadanos, Grandes Valores",
+        "p": "André practica la solidaridad, el respeto y la convivencia en gestos cotidianos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 127,
+    "stable_slug": "sr-edu-09-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "Miriam",
+    "age_range": [
+      6,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Diferentes, mas Todos Iguais: Inclusão e Empatia",
+        "p": "Miriam descobre como a empatia e a inclusão tornam a brincadeira melhor para todos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "Different, Yet Equal: Inclusion and Empathy",
+        "p": "Miriam discovers how empathy and inclusion make play better for everyone.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Diferentes, pero Iguales: Inclusión y Empatía",
+        "p": "Miriam descubre cómo la empatía y la inclusión mejoran el juego para todos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 128,
+    "stable_slug": "sr-edu-10-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "Pedro",
+    "age_range": [
+      4,
+      9
+    ],
+    "locales": {
+      "pt": {
+        "t": "Segurança Aprender a Andar na Rua",
+        "p": "Pedro aprende a observar a rua e a caminhar com atenção ao lado de um adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "Safety: Learning to Walk on the Street",
+        "p": "Pedro learns to observe the street and walk carefully alongside an adult.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Seguridad: Aprender a Caminar por la Calle",
+        "p": "Pedro aprende a observar la calle y a caminar con atención junto a un adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 129,
+    "stable_slug": "sr-edu-11-educativo",
+    "theme_id": "identidade_emocoes_cidadania",
+    "hero_name": "Rafael",
+    "age_range": [
+      6,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Primeiros Socorros para Pequenos Heróis",
+        "p": "Rafael aprende a chamar um adulto e a abrir espaço para quem precisa de ajuda.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidade e Cidadania",
+        "quote": ""
+      },
+      "en": {
+        "t": "First Aid for Little Heroes",
+        "p": "Rafael learns to call an adult and make room for someone who needs help.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identity and Citizenship",
+        "quote": ""
+      },
+      "es": {
+        "t": "Primeros Auxilios para Pequeños Héroes",
+        "p": "Rafael aprende a llamar a un adulto y a dejar espacio para quien necesita ayuda.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Identidad y Ciudadanía",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 130,
+    "stable_slug": "sr-edu-12-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Inês",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "As Quatro Estações",
+        "p": "Inês observa as mudanças da natureza ao longo das quatro estações.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "The Four Seasons",
+        "p": "Inês observes how nature changes throughout the four seasons.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "Las Cuatro Estaciones",
+        "p": "Inês observa los cambios de la naturaleza durante las cuatro estaciones.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 131,
+    "stable_slug": "sr-edu-13-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Diogo",
+    "age_range": [
+      2,
+      6
+    ],
+    "locales": {
+      "pt": {
+        "t": "Animais e os Seus Habitats",
+        "p": "Diogo observa animais da floresta e do oceano e descobre seus habitats.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "Animals and Their Habitats",
+        "p": "Diogo observes forest and ocean animals and discovers their habitats.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "Los Animales y Sus Hábitats",
+        "p": "Diogo observa animales del bosque y del océano y descubre sus hábitats.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 132,
+    "stable_slug": "sr-edu-14-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Eva",
+    "age_range": [
+      3,
+      8
+    ],
+    "locales": {
+      "pt": {
+        "t": "Da Semente ao Prato: A Nossa Horta Pedagógica",
+        "p": "Eva acompanha o crescimento da alface, da semente à colheita, com ajuda de um adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "From Seed to Plate: Our Learning Garden",
+        "p": "Eva follows lettuce from seed to harvest with an adult’s help.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "De la Semilla al Plato: Nuestro Huerto Escolar",
+        "p": "Eva acompaña el crecimiento de la lechuga, de la semilla a la cosecha, con ayuda de un adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 133,
+    "stable_slug": "sr-edu-15-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Tiago",
+    "age_range": [
+      4,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Guardiões do Planeta: Reciclar, Reduzir e Reutilizar",
+        "p": "Tiago descobre pequenas escolhas para reduzir resíduos, reutilizar e separar materiais.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "Planet Guardians: Recycle, Reduce and Reuse",
+        "p": "Tiago discovers everyday ways to reduce waste, reuse and sort materials.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "Guardianes del Planeta: Reciclar, Reducir y Reutilizar",
+        "p": "Tiago descubre pequeñas decisiones para reducir residuos, reutilizar y separar materiales.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 134,
+    "stable_slug": "sr-edu-16-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Luna",
+    "age_range": [
+      5,
+      9
+    ],
+    "locales": {
+      "pt": {
+        "t": "A Viagem da Gota de Água",
+        "p": "Luna acompanha a viagem da água pela natureza e aprende a evitar desperdícios.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "The Journey of a Water Drop",
+        "p": "Luna follows water’s journey through nature and learns to avoid waste.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "El Viaje de una Gota de Agua",
+        "p": "Luna sigue el viaje del agua por la naturaleza y aprende a evitar el desperdicio.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 135,
+    "stable_slug": "sr-edu-17-educativo",
+    "theme_id": "natureza_sustentabilidade",
+    "hero_name": "Afonso",
+    "age_range": [
+      7,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Energias Limpas e o Futuro da Terra",
+        "p": "Afonso explora como a luz do sol e o vento podem produzir energia.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natureza e Sustentabilidade",
+        "quote": ""
+      },
+      "en": {
+        "t": "Clean Energy and Earth’s Future",
+        "p": "Afonso explores how sunlight and wind can produce energy.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Nature and Sustainability",
+        "quote": ""
+      },
+      "es": {
+        "t": "Energías Limpias y el Futuro de la Tierra",
+        "p": "Afonso explora cómo la luz del sol y el viento pueden producir energía.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Naturaleza y Sostenibilidad",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 136,
+    "stable_slug": "sr-edu-18-educativo",
+    "theme_id": "artes_expressao_literatura",
+    "hero_name": "Cora",
+    "age_range": [
+      2,
+      4
+    ],
+    "locales": {
+      "pt": {
+        "t": "As Cores, as Formas e as Texturas",
+        "p": "Cora explora cores, formas e texturas em uma brincadeira acompanhada.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes e Literatura",
+        "quote": ""
+      },
+      "en": {
+        "t": "Colors, Shapes and Textures",
+        "p": "Cora explores colors, shapes and textures through guided play.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Arts and Literature",
+        "quote": ""
+      },
+      "es": {
+        "t": "Los Colores, las Formas y las Texturas",
+        "p": "Cora explora colores, formas y texturas en un juego acompañado.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes y Literatura",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 137,
+    "stable_slug": "sr-edu-19-educativo",
+    "theme_id": "artes_expressao_literatura",
+    "hero_name": "Tomás",
+    "age_range": [
+      2,
+      7
+    ],
+    "locales": {
+      "pt": {
+        "t": "Sons, Ritmos e Instrumentos",
+        "p": "Tomás brinca com palmas, ritmos e instrumentos em uma roda de música.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes e Literatura",
+        "quote": ""
+      },
+      "en": {
+        "t": "Sounds, Rhythms and Instruments",
+        "p": "Tomás explores clapping, rhythms and instruments in a music circle.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Arts and Literature",
+        "quote": ""
+      },
+      "es": {
+        "t": "Sonidos, Ritmos e Instrumentos",
+        "p": "Tomás juega con palmas, ritmos e instrumentos en una ronda musical.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes y Literatura",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 138,
+    "stable_slug": "sr-edu-20-educativo",
+    "theme_id": "artes_expressao_literatura",
+    "hero_name": "Leonor",
+    "age_range": [
+      5,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Pintores Famosos e Pequenos Artistas",
+        "p": "Leonor observa uma pintura de Monet e cria sua própria obra com imaginação.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes e Literatura",
+        "quote": ""
+      },
+      "en": {
+        "t": "Famous Painters and Little Artists",
+        "p": "Leonor observes a painting by Monet and creates her own imaginative artwork.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Arts and Literature",
+        "quote": ""
+      },
+      "es": {
+        "t": "Pintores Famosos y Pequeños Artistas",
+        "p": "Leonor observa una pintura de Monet y crea su propia obra con imaginación.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes y Literatura",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 139,
+    "stable_slug": "sr-edu-21-educativo",
+    "theme_id": "artes_expressao_literatura",
+    "hero_name": "Simão",
+    "age_range": [
+      5,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "O Universo da Poesia e das Rimas",
+        "p": "Simão encontra inspiração no jardim e compartilha seus versos com os amigos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes e Literatura",
+        "quote": ""
+      },
+      "en": {
+        "t": "The World of Poetry and Rhymes",
+        "p": "Simão finds inspiration in the garden and shares his verses with friends.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Arts and Literature",
+        "quote": ""
+      },
+      "es": {
+        "t": "El Universo de la Poesía y las Rimas",
+        "p": "Simão encuentra inspiración en el jardín y comparte sus versos con sus amigos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes y Literatura",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 140,
+    "stable_slug": "sr-edu-22-educativo",
+    "theme_id": "saude_bem_estar",
+    "hero_name": "Madalena",
+    "age_range": [
+      2,
+      6
+    ],
+    "locales": {
+      "pt": {
+        "t": "Os Alimentos e o Poder das Frutas",
+        "p": "Madalena descobre as frutas e participa do preparo de um lanche com um adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Saúde e Bem-Estar",
+        "quote": ""
+      },
+      "en": {
+        "t": "Food and the Goodness of Fruit",
+        "p": "Madalena discovers fruit and helps an adult prepare a snack.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Health and Wellbeing",
+        "quote": ""
+      },
+      "es": {
+        "t": "Los Alimentos y el Poder de las Frutas",
+        "p": "Madalena descubre las frutas y ayuda a un adulto a preparar una merienda.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Salud y Bienestar",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 141,
+    "stable_slug": "sr-edu-23-educativo",
+    "theme_id": "saude_bem_estar",
+    "hero_name": "Benício",
+    "age_range": [
+      2,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Higiene Oral e Corporal: Cuidar de Mim",
+        "p": "Benício pratica lavar as mãos e escovar os dentes com a ajuda de um adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Saúde e Bem-Estar",
+        "quote": ""
+      },
+      "en": {
+        "t": "Healthy Teeth and Body: Caring for Myself",
+        "p": "Benício practices handwashing and toothbrushing with an adult’s help.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Health and Wellbeing",
+        "quote": ""
+      },
+      "es": {
+        "t": "Higiene Bucal y Corporal: Cuidar de Mí",
+        "p": "Benício practica lavarse las manos y cepillarse los dientes con ayuda de un adulto.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Salud y Bienestar",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 142,
+    "stable_slug": "sr-edu-24-educativo",
+    "theme_id": "saude_bem_estar",
+    "hero_name": "Teresa",
+    "age_range": [
+      5,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Mente Sã em Corpo São: Despertar, Sono e Brincadeira",
+        "p": "Teresa vive momentos de movimento, brincadeira e descanso em uma rotina acolhedora.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Saúde e Bem-Estar",
+        "quote": ""
+      },
+      "en": {
+        "t": "Healthy Mind, Healthy Body: Waking, Sleeping and Playing",
+        "p": "Teresa enjoys movement, play and rest as part of a caring daily routine.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Health and Wellbeing",
+        "quote": ""
+      },
+      "es": {
+        "t": "Mente Sana en Cuerpo Sano: Despertar, Dormir y Jugar",
+        "p": "Teresa disfruta del movimiento, el juego y el descanso en una rutina acogedora.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Salud y Bienestar",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 143,
+    "stable_slug": "sr-edu-25-educativo",
+    "theme_id": "saude_bem_estar",
+    "hero_name": "Vicente",
+    "age_range": [
+      6,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Mini-Chefs: Cozinha Saudável e Sem Desperdício",
+        "p": "Vicente prepara uma salada com um adulto e aprende a servir e guardar os alimentos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Saúde e Bem-Estar",
+        "quote": ""
+      },
+      "en": {
+        "t": "Mini Chefs: Healthy Cooking with Less Waste",
+        "p": "Vicente prepares a salad with an adult and learns to serve and store food.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Health and Wellbeing",
+        "quote": ""
+      },
+      "es": {
+        "t": "Mini-Chefs: Cocina Saludable y sin Desperdicio",
+        "p": "Vicente prepara una ensalada con un adulto y aprende a servir y guardar los alimentos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Salud y Bienestar",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 144,
+    "stable_slug": "sr-edu-26-educativo",
+    "theme_id": "matematica_vida_pratica",
+    "hero_name": "Mafalda",
+    "age_range": [
+      3,
+      5
+    ],
+    "locales": {
+      "pt": {
+        "t": "Contar",
+        "p": "Mafalda conta blocos coloridos e descobre o que muda quando acrescenta mais dois.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemática e Vida Prática",
+        "quote": ""
+      },
+      "en": {
+        "t": "Counting",
+        "p": "Mafalda counts colorful blocks and discovers what changes when she adds two more.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Math and Everyday Life",
+        "quote": ""
+      },
+      "es": {
+        "t": "Contar",
+        "p": "Mafalda cuenta bloques de colores y descubre qué cambia al añadir dos más.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemáticas y Vida Práctica",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 145,
+    "stable_slug": "sr-edu-27-educativo",
+    "theme_id": "matematica_vida_pratica",
+    "hero_name": "Gonçalo",
+    "age_range": [
+      4,
+      7
+    ],
+    "locales": {
+      "pt": {
+        "t": "O Relógio, os Dias da Semana e o Calendário",
+        "p": "Gonçalo observa o relógio, organiza os momentos do dia e acompanha a semana.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemática e Vida Prática",
+        "quote": ""
+      },
+      "en": {
+        "t": "Clocks, Days of the Week and Calendars",
+        "p": "Gonçalo explores clocks, daily routines and the days of the week.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Math and Everyday Life",
+        "quote": ""
+      },
+      "es": {
+        "t": "El Reloj, los Días de la Semana y el Calendario",
+        "p": "Gonçalo observa el reloj, organiza los momentos del día y sigue los días de la semana.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemáticas y Vida Práctica",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 146,
+    "stable_slug": "sr-edu-28-educativo",
+    "theme_id": "matematica_vida_pratica",
+    "hero_name": "Beatriz",
+    "age_range": [
+      6,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Educação Financeira para Crianças: Poupar e Gerar e Investir",
+        "p": "Beatriz planeja uma meta de economia com um adulto e conversa sobre escolhas e riscos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemática e Vida Prática",
+        "quote": ""
+      },
+      "en": {
+        "t": "Financial Education for Children: Saving, Earning and Investing",
+        "p": "Beatriz plans a savings goal with an adult and discusses choices and risks.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Math and Everyday Life",
+        "quote": ""
+      },
+      "es": {
+        "t": "Educación Financiera para Niños: Ahorrar, Generar e Invertir",
+        "p": "Beatriz planea una meta de ahorro con un adulto y conversa sobre decisiones y riesgos.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemáticas y Vida Práctica",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 147,
+    "stable_slug": "sr-edu-29-educativo",
+    "theme_id": "matematica_vida_pratica",
+    "hero_name": "Duarte",
+    "age_range": [
+      7,
+      10
+    ],
+    "locales": {
+      "pt": {
+        "t": "Geometria na Arquitetura e na Natureza",
+        "p": "Duarte encontra formas nas construções e observa a simetria aproximada de uma folha.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemática e Vida Prática",
+        "quote": ""
+      },
+      "en": {
+        "t": "Geometry in Architecture and Nature",
+        "p": "Duarte finds shapes in buildings and observes the approximate symmetry of a leaf.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Math and Everyday Life",
+        "quote": ""
+      },
+      "es": {
+        "t": "Geometría en la Arquitectura y la Naturaleza",
+        "p": "Duarte encuentra formas en los edificios y observa la simetría aproximada de una hoja.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Matemáticas y Vida Práctica",
+        "quote": ""
+      }
+    }
+  }
+]

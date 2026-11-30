@@ -9,10 +9,13 @@ import { CatalogBrowser } from "./CatalogBrowser";
 import { localizedExample } from "./localizedExamples";
 import coverBounds from "./coverBounds.json";
 import { catalogModel, catalogModelId, unavailableCatalogCopy } from "./catalogModel";
-import catalogPublication from "./catalogPublication20261124.json";
+import previousPublication from "./catalogPublication20261124.json";
+import educationalPublication from "./catalogEducational20261130.json";
 import logo from "./assets/logo.png";
 import "./landing.css";
 import "./landing-flip-fold.css";
+
+const catalogPublication = [...previousPublication, ...educationalPublication];
 
 type LandingSession =
   | { status: "out" }
@@ -30,7 +33,9 @@ export type Lang = SiteLang;
 
 /** Approved photographic previews; numeric indexes preserve existing book URLs. */
 const publicationImage = (index: number, role: "cover" | "page" | "holding") =>
-  `catalog-20261124/${index}/${role}-pt.webp`;
+  index >= 119
+    ? `educational-20261130/${index}/realistic/${role}-pt.webp`
+    : `catalog-20261124/${index}/${role}-pt.webp`;
 
 /* ---------------- ícones (SVG, sem emojis) ---------------- */
 type IconProps = { className?: string };
@@ -187,7 +192,9 @@ const CARTOON_HERO: Record<string, { cover?: string; page?: string; photo?: stri
 };
 const CARTOON_COVER: Record<number, string | Record<Lang, string>> = {
   ...Object.fromEntries(catalogPublication.map(({ catalog_index }) =>
-    [catalog_index, `cartoon-20261124/${catalog_index}/cover-pt.webp`])),
+    [catalog_index, catalog_index >= 119
+      ? `educational-20261130/${catalog_index}/cartoon/cover-pt.webp`
+      : `cartoon-20261124/${catalog_index}/cover-pt.webp`])),
   68: "covers/cartoon-capa-davi-brasil-v1-pt.webp",
   57: "covers/cartoon-capa-matteo-trator-v1-pt.webp",
   59: "covers/cartoon-capa-natal-familia-v1-pt.webp",
@@ -746,7 +753,7 @@ const CATALOG_SECTION_THEMES: Record<string, readonly string[]> = {
   aventuras: ["adventure", "princess", "sport", "dinosaurs", "underwater", "space", "superhero"],
   "voce-e-eu": ["mothers_day", "fathers_day", "grandparents_love", "grandfather_love", "family_love", "irmaos_primos", "recem_nascidos", "casamento", "pets", "tio_tia"],
   ocasioes: ["christmas", "birthday", "mothers_day", "fathers_day", "grandparents_love", "easter"],
-  educativo: ["animais_sons", "higiene_desfralde", "biblico", "economia", "cores", "literacia_emocional", "rotina_dormir", "compartilhar_revezar", "consciencia_corporal"],
+  educativo: ["animais_sons", "higiene_desfralde", "biblico", "economia", "cores", "literacia_emocional", "rotina_dormir", "compartilhar_revezar", "consciencia_corporal", "identidade_emocoes_cidadania", "natureza_sustentabilidade", "artes_expressao_literatura", "saude_bem_estar", "matematica_vida_pratica"],
 };
 /** Relações editoriais adicionais; o tema de personalização do livro permanece intacto. */
 const RELATED_CATALOG_THEMES: Record<number, readonly string[]> = {
@@ -855,6 +862,11 @@ const NAV_CAT_META = [
       { href: "/app?tema=compartilhar_revezar" },
       { href: "/app?tema=consciencia_corporal" },
       { href: "/app?tema=economia" },
+      { href: "/app?tema=identidade_emocoes_cidadania" },
+      { href: "/app?tema=natureza_sustentabilidade" },
+      { href: "/app?tema=artes_expressao_literatura" },
+      { href: "/app?tema=saude_bem_estar" },
+      { href: "/app?tema=matematica_vida_pratica" },
     ],
     feats: [
       { href: "/app?tema=animais_sons", catalogI: 23 },
@@ -1314,7 +1326,7 @@ const I18N = {
       },
       {
         name: "Educativo",
-        subs: ["Bíblico", "Cores", "Higiene", "Animais", "Sentimentos", "Hora de Dormir", "Compartilhar", "Corpo", "Economia"],
+        subs: ["Bíblico", "Cores", "Higiene", "Animais", "Sentimentos", "Hora de Dormir", "Compartilhar", "Corpo", "Economia", "Identidade e Cidadania", "Natureza e Sustentabilidade", "Artes e Literatura", "Saúde e Bem-Estar", "Matemática e Vida Prática"],
         feats: ["Animais", "Higiene", "Davi, O Menino Pastor"],
       },
     ],
@@ -1575,7 +1587,7 @@ const I18N = {
       },
       {
         name: "Educational",
-        subs: ["Biblical", "Colors", "Hygiene", "Animals", "Feelings", "Bedtime", "Sharing", "Body", "Savings"],
+        subs: ["Biblical", "Colors", "Hygiene", "Animals", "Feelings", "Bedtime", "Sharing", "Body", "Savings", "Identity and Citizenship", "Nature and Sustainability", "Arts and Literature", "Health and Wellbeing", "Math and Everyday Life"],
         feats: ["Animals", "Hygiene", "David, the Shepherd Boy"],
       },
     ],
@@ -1836,7 +1848,7 @@ const I18N = {
       },
       {
         name: "Educativo",
-        subs: ["Bíblico", "Colores", "Higiene", "Animales", "Sentimientos", "Hora de Dormir", "Compartir", "Cuerpo", "Economía"],
+        subs: ["Bíblico", "Colores", "Higiene", "Animales", "Sentimientos", "Hora de Dormir", "Compartir", "Cuerpo", "Economía", "Identidad y Ciudadanía", "Naturaleza y Sostenibilidad", "Artes y Literatura", "Salud y Bienestar", "Matemáticas y Vida Práctica"],
         feats: ["Animales", "Higiene", "David, el Niño Pastor"],
       },
     ],

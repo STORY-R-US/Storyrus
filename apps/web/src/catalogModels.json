@@ -4080,5 +4080,1049 @@
       "holding": "catalog_models/cartoon-118-holding-20261124.webp"
     },
     "stable_slug": "sr-demo-noah-primeiro-colo-cartoon"
+  },
+  "catalog-realistic-119": {
+    "id": "catalog-realistic-119",
+    "catalog_index": 119,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pequenos Passos com Jesus",
+      "en": "Little Steps with Jesus",
+      "es": "Pequeños Pasos con Jesús"
+    },
+    "example_name": "Gabriel",
+    "sources": {
+      "cover": "catalog_models/realistic-119-cover-20261130.webp",
+      "page": "catalog_models/realistic-119-page-20261130.webp",
+      "holding": "catalog_models/realistic-119-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-119": {
+    "id": "catalog-cartoon-119",
+    "catalog_index": 119,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pequenos Passos com Jesus",
+      "en": "Little Steps with Jesus",
+      "es": "Pequeños Pasos con Jesús"
+    },
+    "example_name": "Gabriel",
+    "sources": {
+      "cover": "catalog_models/cartoon-119-cover-20261130.webp",
+      "page": "catalog_models/cartoon-119-page-20261130.webp",
+      "holding": "catalog_models/cartoon-119-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-120": {
+    "id": "catalog-realistic-120",
+    "catalog_index": 120,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Deus Criou Tudo e Criou a Mim",
+      "en": "God Made Everything and Made Me Too",
+      "es": "Dios Creó Todo y También Me Creó a Mí"
+    },
+    "example_name": "Sara",
+    "sources": {
+      "cover": "catalog_models/realistic-120-cover-20261130.webp",
+      "page": "catalog_models/realistic-120-page-20261130.webp",
+      "holding": "catalog_models/realistic-120-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-120": {
+    "id": "catalog-cartoon-120",
+    "catalog_index": 120,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Deus Criou Tudo e Criou a Mim",
+      "en": "God Made Everything and Made Me Too",
+      "es": "Dios Creó Todo y También Me Creó a Mí"
+    },
+    "example_name": "Sara",
+    "sources": {
+      "cover": "catalog_models/cartoon-120-cover-20261130.webp",
+      "page": "catalog_models/cartoon-120-page-20261130.webp",
+      "holding": "catalog_models/cartoon-120-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-121": {
+    "id": "catalog-realistic-121",
+    "catalog_index": 121,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Grandes Heróis para Pequenos Corações",
+      "en": "Great Heroes for Little Hearts",
+      "es": "Grandes Héroes para Pequeños Corazones"
+    },
+    "example_name": "Isaac",
+    "sources": {
+      "cover": "catalog_models/realistic-121-cover-20261130.webp",
+      "page": "catalog_models/realistic-121-page-20261130.webp",
+      "holding": "catalog_models/realistic-121-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-121": {
+    "id": "catalog-cartoon-121",
+    "catalog_index": 121,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Grandes Heróis para Pequenos Corações",
+      "en": "Great Heroes for Little Hearts",
+      "es": "Grandes Héroes para Pequeños Corazones"
+    },
+    "example_name": "Isaac",
+    "sources": {
+      "cover": "catalog_models/cartoon-121-cover-20261130.webp",
+      "page": "catalog_models/cartoon-121-page-20261130.webp",
+      "holding": "catalog_models/cartoon-121-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-122": {
+    "id": "catalog-realistic-122",
+    "catalog_index": 122,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Amor de Deus é Bem Grandão",
+      "en": "God’s Love Is So Very Big",
+      "es": "El Amor de Dios Es Muy Grande"
+    },
+    "example_name": "Ester",
+    "sources": {
+      "cover": "catalog_models/realistic-122-cover-20261130.webp",
+      "page": "catalog_models/realistic-122-page-20261130.webp",
+      "holding": "catalog_models/realistic-122-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-122": {
+    "id": "catalog-cartoon-122",
+    "catalog_index": 122,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Amor de Deus é Bem Grandão",
+      "en": "God’s Love Is So Very Big",
+      "es": "El Amor de Dios Es Muy Grande"
+    },
+    "example_name": "Ester",
+    "sources": {
+      "cover": "catalog_models/cartoon-122-cover-20261130.webp",
+      "page": "catalog_models/cartoon-122-page-20261130.webp",
+      "holding": "catalog_models/cartoon-122-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-123": {
+    "id": "catalog-realistic-123",
+    "catalog_index": 123,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Obedecer é Bom Demais",
+      "en": "Learning to Listen and Do What’s Right",
+      "es": "Obedecer Es Algo Muy Bueno"
+    },
+    "example_name": "Josué",
+    "sources": {
+      "cover": "catalog_models/realistic-123-cover-20261130.webp",
+      "page": "catalog_models/realistic-123-page-20261130.webp",
+      "holding": "catalog_models/realistic-123-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-123": {
+    "id": "catalog-cartoon-123",
+    "catalog_index": 123,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Obedecer é Bom Demais",
+      "en": "Learning to Listen and Do What’s Right",
+      "es": "Obedecer Es Algo Muy Bueno"
+    },
+    "example_name": "Josué",
+    "sources": {
+      "cover": "catalog_models/cartoon-123-cover-20261130.webp",
+      "page": "catalog_models/cartoon-123-page-20261130.webp",
+      "holding": "catalog_models/cartoon-123-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-124": {
+    "id": "catalog-realistic-124",
+    "catalog_index": 124,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Eu, a Minha Família e os Meus Afetos",
+      "en": "Me, My Family and the People I Love",
+      "es": "Yo, Mi Familia y Mis Afectos"
+    },
+    "example_name": "Noemi",
+    "sources": {
+      "cover": "catalog_models/realistic-124-cover-20261130.webp",
+      "page": "catalog_models/realistic-124-page-20261130.webp",
+      "holding": "catalog_models/realistic-124-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-124": {
+    "id": "catalog-cartoon-124",
+    "catalog_index": 124,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Eu, a Minha Família e os Meus Afetos",
+      "en": "Me, My Family and the People I Love",
+      "es": "Yo, Mi Familia y Mis Afectos"
+    },
+    "example_name": "Noemi",
+    "sources": {
+      "cover": "catalog_models/cartoon-124-cover-20261130.webp",
+      "page": "catalog_models/cartoon-124-page-20261130.webp",
+      "holding": "catalog_models/cartoon-124-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-125": {
+    "id": "catalog-realistic-125",
+    "catalog_index": 125,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Emoções: Aprender a Sentir",
+      "en": "Emotions: Learning About Our Feelings",
+      "es": "Las Emociones: Aprender a Sentir"
+    },
+    "example_name": "Alice",
+    "sources": {
+      "cover": "catalog_models/realistic-125-cover-20261130.webp",
+      "page": "catalog_models/realistic-125-page-20261130.webp",
+      "holding": "catalog_models/realistic-125-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-125": {
+    "id": "catalog-cartoon-125",
+    "catalog_index": 125,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Emoções: Aprender a Sentir",
+      "en": "Emotions: Learning About Our Feelings",
+      "es": "Las Emociones: Aprender a Sentir"
+    },
+    "example_name": "Alice",
+    "sources": {
+      "cover": "catalog_models/cartoon-125-cover-20261130.webp",
+      "page": "catalog_models/cartoon-125-page-20261130.webp",
+      "holding": "catalog_models/cartoon-125-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-126": {
+    "id": "catalog-realistic-126",
+    "catalog_index": 126,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pequenos Cidadãos, Grandes Valores",
+      "en": "Little Citizens, Great Values",
+      "es": "Pequeños Ciudadanos, Grandes Valores"
+    },
+    "example_name": "André",
+    "sources": {
+      "cover": "catalog_models/realistic-126-cover-20261130.webp",
+      "page": "catalog_models/realistic-126-page-20261130.webp",
+      "holding": "catalog_models/realistic-126-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-126": {
+    "id": "catalog-cartoon-126",
+    "catalog_index": 126,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pequenos Cidadãos, Grandes Valores",
+      "en": "Little Citizens, Great Values",
+      "es": "Pequeños Ciudadanos, Grandes Valores"
+    },
+    "example_name": "André",
+    "sources": {
+      "cover": "catalog_models/cartoon-126-cover-20261130.webp",
+      "page": "catalog_models/cartoon-126-page-20261130.webp",
+      "holding": "catalog_models/cartoon-126-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-127": {
+    "id": "catalog-realistic-127",
+    "catalog_index": 127,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Diferentes, mas Todos Iguais: Inclusão e Empatia",
+      "en": "Different, Yet Equal: Inclusion and Empathy",
+      "es": "Diferentes, pero Iguales: Inclusión y Empatía"
+    },
+    "example_name": "Miriam",
+    "sources": {
+      "cover": "catalog_models/realistic-127-cover-20261130.webp",
+      "page": "catalog_models/realistic-127-page-20261130.webp",
+      "holding": "catalog_models/realistic-127-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-127": {
+    "id": "catalog-cartoon-127",
+    "catalog_index": 127,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Diferentes, mas Todos Iguais: Inclusão e Empatia",
+      "en": "Different, Yet Equal: Inclusion and Empathy",
+      "es": "Diferentes, pero Iguales: Inclusión y Empatía"
+    },
+    "example_name": "Miriam",
+    "sources": {
+      "cover": "catalog_models/cartoon-127-cover-20261130.webp",
+      "page": "catalog_models/cartoon-127-page-20261130.webp",
+      "holding": "catalog_models/cartoon-127-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-128": {
+    "id": "catalog-realistic-128",
+    "catalog_index": 128,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Segurança Aprender a Andar na Rua",
+      "en": "Safety: Learning to Walk on the Street",
+      "es": "Seguridad: Aprender a Caminar por la Calle"
+    },
+    "example_name": "Pedro",
+    "sources": {
+      "cover": "catalog_models/realistic-128-cover-20261130.webp",
+      "page": "catalog_models/realistic-128-page-20261130.webp",
+      "holding": "catalog_models/realistic-128-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-128": {
+    "id": "catalog-cartoon-128",
+    "catalog_index": 128,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Segurança Aprender a Andar na Rua",
+      "en": "Safety: Learning to Walk on the Street",
+      "es": "Seguridad: Aprender a Caminar por la Calle"
+    },
+    "example_name": "Pedro",
+    "sources": {
+      "cover": "catalog_models/cartoon-128-cover-20261130.webp",
+      "page": "catalog_models/cartoon-128-page-20261130.webp",
+      "holding": "catalog_models/cartoon-128-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-129": {
+    "id": "catalog-realistic-129",
+    "catalog_index": 129,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Primeiros Socorros para Pequenos Heróis",
+      "en": "First Aid for Little Heroes",
+      "es": "Primeros Auxilios para Pequeños Héroes"
+    },
+    "example_name": "Rafael",
+    "sources": {
+      "cover": "catalog_models/realistic-129-cover-20261130.webp",
+      "page": "catalog_models/realistic-129-page-20261130.webp",
+      "holding": "catalog_models/realistic-129-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-129": {
+    "id": "catalog-cartoon-129",
+    "catalog_index": 129,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Primeiros Socorros para Pequenos Heróis",
+      "en": "First Aid for Little Heroes",
+      "es": "Primeros Auxilios para Pequeños Héroes"
+    },
+    "example_name": "Rafael",
+    "sources": {
+      "cover": "catalog_models/cartoon-129-cover-20261130.webp",
+      "page": "catalog_models/cartoon-129-page-20261130.webp",
+      "holding": "catalog_models/cartoon-129-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-130": {
+    "id": "catalog-realistic-130",
+    "catalog_index": 130,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Quatro Estações",
+      "en": "The Four Seasons",
+      "es": "Las Cuatro Estaciones"
+    },
+    "example_name": "Inês",
+    "sources": {
+      "cover": "catalog_models/realistic-130-cover-20261130.webp",
+      "page": "catalog_models/realistic-130-page-20261130.webp",
+      "holding": "catalog_models/realistic-130-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-130": {
+    "id": "catalog-cartoon-130",
+    "catalog_index": 130,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Quatro Estações",
+      "en": "The Four Seasons",
+      "es": "Las Cuatro Estaciones"
+    },
+    "example_name": "Inês",
+    "sources": {
+      "cover": "catalog_models/cartoon-130-cover-20261130.webp",
+      "page": "catalog_models/cartoon-130-page-20261130.webp",
+      "holding": "catalog_models/cartoon-130-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-131": {
+    "id": "catalog-realistic-131",
+    "catalog_index": 131,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Animais e os Seus Habitats",
+      "en": "Animals and Their Habitats",
+      "es": "Los Animales y Sus Hábitats"
+    },
+    "example_name": "Diogo",
+    "sources": {
+      "cover": "catalog_models/realistic-131-cover-20261130.webp",
+      "page": "catalog_models/realistic-131-page-20261130.webp",
+      "holding": "catalog_models/realistic-131-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-131": {
+    "id": "catalog-cartoon-131",
+    "catalog_index": 131,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Animais e os Seus Habitats",
+      "en": "Animals and Their Habitats",
+      "es": "Los Animales y Sus Hábitats"
+    },
+    "example_name": "Diogo",
+    "sources": {
+      "cover": "catalog_models/cartoon-131-cover-20261130.webp",
+      "page": "catalog_models/cartoon-131-page-20261130.webp",
+      "holding": "catalog_models/cartoon-131-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-132": {
+    "id": "catalog-realistic-132",
+    "catalog_index": 132,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Da Semente ao Prato: A Nossa Horta Pedagógica",
+      "en": "From Seed to Plate: Our Learning Garden",
+      "es": "De la Semilla al Plato: Nuestro Huerto Escolar"
+    },
+    "example_name": "Eva",
+    "sources": {
+      "cover": "catalog_models/realistic-132-cover-20261130.webp",
+      "page": "catalog_models/realistic-132-page-20261130.webp",
+      "holding": "catalog_models/realistic-132-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-132": {
+    "id": "catalog-cartoon-132",
+    "catalog_index": 132,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Da Semente ao Prato: A Nossa Horta Pedagógica",
+      "en": "From Seed to Plate: Our Learning Garden",
+      "es": "De la Semilla al Plato: Nuestro Huerto Escolar"
+    },
+    "example_name": "Eva",
+    "sources": {
+      "cover": "catalog_models/cartoon-132-cover-20261130.webp",
+      "page": "catalog_models/cartoon-132-page-20261130.webp",
+      "holding": "catalog_models/cartoon-132-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-133": {
+    "id": "catalog-realistic-133",
+    "catalog_index": 133,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Guardiões do Planeta: Reciclar, Reduzir e Reutilizar",
+      "en": "Planet Guardians: Recycle, Reduce and Reuse",
+      "es": "Guardianes del Planeta: Reciclar, Reducir y Reutilizar"
+    },
+    "example_name": "Tiago",
+    "sources": {
+      "cover": "catalog_models/realistic-133-cover-20261130.webp",
+      "page": "catalog_models/realistic-133-page-20261130.webp",
+      "holding": "catalog_models/realistic-133-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-133": {
+    "id": "catalog-cartoon-133",
+    "catalog_index": 133,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Guardiões do Planeta: Reciclar, Reduzir e Reutilizar",
+      "en": "Planet Guardians: Recycle, Reduce and Reuse",
+      "es": "Guardianes del Planeta: Reciclar, Reducir y Reutilizar"
+    },
+    "example_name": "Tiago",
+    "sources": {
+      "cover": "catalog_models/cartoon-133-cover-20261130.webp",
+      "page": "catalog_models/cartoon-133-page-20261130.webp",
+      "holding": "catalog_models/cartoon-133-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-134": {
+    "id": "catalog-realistic-134",
+    "catalog_index": 134,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "A Viagem da Gota de Água",
+      "en": "The Journey of a Water Drop",
+      "es": "El Viaje de una Gota de Agua"
+    },
+    "example_name": "Luna",
+    "sources": {
+      "cover": "catalog_models/realistic-134-cover-20261130.webp",
+      "page": "catalog_models/realistic-134-page-20261130.webp",
+      "holding": "catalog_models/realistic-134-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-134": {
+    "id": "catalog-cartoon-134",
+    "catalog_index": 134,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "A Viagem da Gota de Água",
+      "en": "The Journey of a Water Drop",
+      "es": "El Viaje de una Gota de Agua"
+    },
+    "example_name": "Luna",
+    "sources": {
+      "cover": "catalog_models/cartoon-134-cover-20261130.webp",
+      "page": "catalog_models/cartoon-134-page-20261130.webp",
+      "holding": "catalog_models/cartoon-134-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-135": {
+    "id": "catalog-realistic-135",
+    "catalog_index": 135,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Energias Limpas e o Futuro da Terra",
+      "en": "Clean Energy and Earth’s Future",
+      "es": "Energías Limpias y el Futuro de la Tierra"
+    },
+    "example_name": "Afonso",
+    "sources": {
+      "cover": "catalog_models/realistic-135-cover-20261130.webp",
+      "page": "catalog_models/realistic-135-page-20261130.webp",
+      "holding": "catalog_models/realistic-135-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-135": {
+    "id": "catalog-cartoon-135",
+    "catalog_index": 135,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Energias Limpas e o Futuro da Terra",
+      "en": "Clean Energy and Earth’s Future",
+      "es": "Energías Limpias y el Futuro de la Tierra"
+    },
+    "example_name": "Afonso",
+    "sources": {
+      "cover": "catalog_models/cartoon-135-cover-20261130.webp",
+      "page": "catalog_models/cartoon-135-page-20261130.webp",
+      "holding": "catalog_models/cartoon-135-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-136": {
+    "id": "catalog-realistic-136",
+    "catalog_index": 136,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Cores, as Formas e as Texturas",
+      "en": "Colors, Shapes and Textures",
+      "es": "Los Colores, las Formas y las Texturas"
+    },
+    "example_name": "Cora",
+    "sources": {
+      "cover": "catalog_models/realistic-136-cover-20261130.webp",
+      "page": "catalog_models/realistic-136-page-20261130.webp",
+      "holding": "catalog_models/realistic-136-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-136": {
+    "id": "catalog-cartoon-136",
+    "catalog_index": 136,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "As Cores, as Formas e as Texturas",
+      "en": "Colors, Shapes and Textures",
+      "es": "Los Colores, las Formas y las Texturas"
+    },
+    "example_name": "Cora",
+    "sources": {
+      "cover": "catalog_models/cartoon-136-cover-20261130.webp",
+      "page": "catalog_models/cartoon-136-page-20261130.webp",
+      "holding": "catalog_models/cartoon-136-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-137": {
+    "id": "catalog-realistic-137",
+    "catalog_index": 137,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Sons, Ritmos e Instrumentos",
+      "en": "Sounds, Rhythms and Instruments",
+      "es": "Sonidos, Ritmos e Instrumentos"
+    },
+    "example_name": "Tomás",
+    "sources": {
+      "cover": "catalog_models/realistic-137-cover-20261130.webp",
+      "page": "catalog_models/realistic-137-page-20261130.webp",
+      "holding": "catalog_models/realistic-137-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-137": {
+    "id": "catalog-cartoon-137",
+    "catalog_index": 137,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Sons, Ritmos e Instrumentos",
+      "en": "Sounds, Rhythms and Instruments",
+      "es": "Sonidos, Ritmos e Instrumentos"
+    },
+    "example_name": "Tomás",
+    "sources": {
+      "cover": "catalog_models/cartoon-137-cover-20261130.webp",
+      "page": "catalog_models/cartoon-137-page-20261130.webp",
+      "holding": "catalog_models/cartoon-137-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-138": {
+    "id": "catalog-realistic-138",
+    "catalog_index": 138,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pintores Famosos e Pequenos Artistas",
+      "en": "Famous Painters and Little Artists",
+      "es": "Pintores Famosos y Pequeños Artistas"
+    },
+    "example_name": "Leonor",
+    "sources": {
+      "cover": "catalog_models/realistic-138-cover-20261130.webp",
+      "page": "catalog_models/realistic-138-page-20261130.webp",
+      "holding": "catalog_models/realistic-138-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-138": {
+    "id": "catalog-cartoon-138",
+    "catalog_index": 138,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Pintores Famosos e Pequenos Artistas",
+      "en": "Famous Painters and Little Artists",
+      "es": "Pintores Famosos y Pequeños Artistas"
+    },
+    "example_name": "Leonor",
+    "sources": {
+      "cover": "catalog_models/cartoon-138-cover-20261130.webp",
+      "page": "catalog_models/cartoon-138-page-20261130.webp",
+      "holding": "catalog_models/cartoon-138-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-139": {
+    "id": "catalog-realistic-139",
+    "catalog_index": 139,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Universo da Poesia e das Rimas",
+      "en": "The World of Poetry and Rhymes",
+      "es": "El Universo de la Poesía y las Rimas"
+    },
+    "example_name": "Simão",
+    "sources": {
+      "cover": "catalog_models/realistic-139-cover-20261130.webp",
+      "page": "catalog_models/realistic-139-page-20261130.webp",
+      "holding": "catalog_models/realistic-139-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-139": {
+    "id": "catalog-cartoon-139",
+    "catalog_index": 139,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Universo da Poesia e das Rimas",
+      "en": "The World of Poetry and Rhymes",
+      "es": "El Universo de la Poesía y las Rimas"
+    },
+    "example_name": "Simão",
+    "sources": {
+      "cover": "catalog_models/cartoon-139-cover-20261130.webp",
+      "page": "catalog_models/cartoon-139-page-20261130.webp",
+      "holding": "catalog_models/cartoon-139-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-140": {
+    "id": "catalog-realistic-140",
+    "catalog_index": 140,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Os Alimentos e o Poder das Frutas",
+      "en": "Food and the Goodness of Fruit",
+      "es": "Los Alimentos y el Poder de las Frutas"
+    },
+    "example_name": "Madalena",
+    "sources": {
+      "cover": "catalog_models/realistic-140-cover-20261130.webp",
+      "page": "catalog_models/realistic-140-page-20261130.webp",
+      "holding": "catalog_models/realistic-140-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-140": {
+    "id": "catalog-cartoon-140",
+    "catalog_index": 140,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Os Alimentos e o Poder das Frutas",
+      "en": "Food and the Goodness of Fruit",
+      "es": "Los Alimentos y el Poder de las Frutas"
+    },
+    "example_name": "Madalena",
+    "sources": {
+      "cover": "catalog_models/cartoon-140-cover-20261130.webp",
+      "page": "catalog_models/cartoon-140-page-20261130.webp",
+      "holding": "catalog_models/cartoon-140-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-141": {
+    "id": "catalog-realistic-141",
+    "catalog_index": 141,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Higiene Oral e Corporal: Cuidar de Mim",
+      "en": "Healthy Teeth and Body: Caring for Myself",
+      "es": "Higiene Bucal y Corporal: Cuidar de Mí"
+    },
+    "example_name": "Benício",
+    "sources": {
+      "cover": "catalog_models/realistic-141-cover-20261130.webp",
+      "page": "catalog_models/realistic-141-page-20261130.webp",
+      "holding": "catalog_models/realistic-141-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-141": {
+    "id": "catalog-cartoon-141",
+    "catalog_index": 141,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Higiene Oral e Corporal: Cuidar de Mim",
+      "en": "Healthy Teeth and Body: Caring for Myself",
+      "es": "Higiene Bucal y Corporal: Cuidar de Mí"
+    },
+    "example_name": "Benício",
+    "sources": {
+      "cover": "catalog_models/cartoon-141-cover-20261130.webp",
+      "page": "catalog_models/cartoon-141-page-20261130.webp",
+      "holding": "catalog_models/cartoon-141-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-142": {
+    "id": "catalog-realistic-142",
+    "catalog_index": 142,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Mente Sã em Corpo São: Despertar, Sono e Brincadeira",
+      "en": "Healthy Mind, Healthy Body: Waking, Sleeping and Playing",
+      "es": "Mente Sana en Cuerpo Sano: Despertar, Dormir y Jugar"
+    },
+    "example_name": "Teresa",
+    "sources": {
+      "cover": "catalog_models/realistic-142-cover-20261130.webp",
+      "page": "catalog_models/realistic-142-page-20261130.webp",
+      "holding": "catalog_models/realistic-142-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-142": {
+    "id": "catalog-cartoon-142",
+    "catalog_index": 142,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Mente Sã em Corpo São: Despertar, Sono e Brincadeira",
+      "en": "Healthy Mind, Healthy Body: Waking, Sleeping and Playing",
+      "es": "Mente Sana en Cuerpo Sano: Despertar, Dormir y Jugar"
+    },
+    "example_name": "Teresa",
+    "sources": {
+      "cover": "catalog_models/cartoon-142-cover-20261130.webp",
+      "page": "catalog_models/cartoon-142-page-20261130.webp",
+      "holding": "catalog_models/cartoon-142-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-143": {
+    "id": "catalog-realistic-143",
+    "catalog_index": 143,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Mini-Chefs: Cozinha Saudável e Sem Desperdício",
+      "en": "Mini Chefs: Healthy Cooking with Less Waste",
+      "es": "Mini-Chefs: Cocina Saludable y sin Desperdicio"
+    },
+    "example_name": "Vicente",
+    "sources": {
+      "cover": "catalog_models/realistic-143-cover-20261130.webp",
+      "page": "catalog_models/realistic-143-page-20261130.webp",
+      "holding": "catalog_models/realistic-143-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-143": {
+    "id": "catalog-cartoon-143",
+    "catalog_index": 143,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Mini-Chefs: Cozinha Saudável e Sem Desperdício",
+      "en": "Mini Chefs: Healthy Cooking with Less Waste",
+      "es": "Mini-Chefs: Cocina Saludable y sin Desperdicio"
+    },
+    "example_name": "Vicente",
+    "sources": {
+      "cover": "catalog_models/cartoon-143-cover-20261130.webp",
+      "page": "catalog_models/cartoon-143-page-20261130.webp",
+      "holding": "catalog_models/cartoon-143-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-144": {
+    "id": "catalog-realistic-144",
+    "catalog_index": 144,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Contar",
+      "en": "Counting",
+      "es": "Contar"
+    },
+    "example_name": "Mafalda",
+    "sources": {
+      "cover": "catalog_models/realistic-144-cover-20261130.webp",
+      "page": "catalog_models/realistic-144-page-20261130.webp",
+      "holding": "catalog_models/realistic-144-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-144": {
+    "id": "catalog-cartoon-144",
+    "catalog_index": 144,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Contar",
+      "en": "Counting",
+      "es": "Contar"
+    },
+    "example_name": "Mafalda",
+    "sources": {
+      "cover": "catalog_models/cartoon-144-cover-20261130.webp",
+      "page": "catalog_models/cartoon-144-page-20261130.webp",
+      "holding": "catalog_models/cartoon-144-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-145": {
+    "id": "catalog-realistic-145",
+    "catalog_index": 145,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Relógio, os Dias da Semana e o Calendário",
+      "en": "Clocks, Days of the Week and Calendars",
+      "es": "El Reloj, los Días de la Semana y el Calendario"
+    },
+    "example_name": "Gonçalo",
+    "sources": {
+      "cover": "catalog_models/realistic-145-cover-20261130.webp",
+      "page": "catalog_models/realistic-145-page-20261130.webp",
+      "holding": "catalog_models/realistic-145-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-145": {
+    "id": "catalog-cartoon-145",
+    "catalog_index": 145,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "O Relógio, os Dias da Semana e o Calendário",
+      "en": "Clocks, Days of the Week and Calendars",
+      "es": "El Reloj, los Días de la Semana y el Calendario"
+    },
+    "example_name": "Gonçalo",
+    "sources": {
+      "cover": "catalog_models/cartoon-145-cover-20261130.webp",
+      "page": "catalog_models/cartoon-145-page-20261130.webp",
+      "holding": "catalog_models/cartoon-145-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-146": {
+    "id": "catalog-realistic-146",
+    "catalog_index": 146,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Educação Financeira para Crianças: Poupar e Gerar e Investir",
+      "en": "Financial Education for Children: Saving, Earning and Investing",
+      "es": "Educación Financiera para Niños: Ahorrar, Generar e Invertir"
+    },
+    "example_name": "Beatriz",
+    "sources": {
+      "cover": "catalog_models/realistic-146-cover-20261130.webp",
+      "page": "catalog_models/realistic-146-page-20261130.webp",
+      "holding": "catalog_models/realistic-146-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-146": {
+    "id": "catalog-cartoon-146",
+    "catalog_index": 146,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Educação Financeira para Crianças: Poupar e Gerar e Investir",
+      "en": "Financial Education for Children: Saving, Earning and Investing",
+      "es": "Educación Financiera para Niños: Ahorrar, Generar e Invertir"
+    },
+    "example_name": "Beatriz",
+    "sources": {
+      "cover": "catalog_models/cartoon-146-cover-20261130.webp",
+      "page": "catalog_models/cartoon-146-page-20261130.webp",
+      "holding": "catalog_models/cartoon-146-holding-20261130.webp"
+    }
+  },
+  "catalog-realistic-147": {
+    "id": "catalog-realistic-147",
+    "catalog_index": 147,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Geometria na Arquitetura e na Natureza",
+      "en": "Geometry in Architecture and Nature",
+      "es": "Geometría en la Arquitectura y la Naturaleza"
+    },
+    "example_name": "Duarte",
+    "sources": {
+      "cover": "catalog_models/realistic-147-cover-20261130.webp",
+      "page": "catalog_models/realistic-147-page-20261130.webp",
+      "holding": "catalog_models/realistic-147-holding-20261130.webp"
+    }
+  },
+  "catalog-cartoon-147": {
+    "id": "catalog-cartoon-147",
+    "catalog_index": 147,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Geometria na Arquitetura e na Natureza",
+      "en": "Geometry in Architecture and Nature",
+      "es": "Geometría en la Arquitectura y la Naturaleza"
+    },
+    "example_name": "Duarte",
+    "sources": {
+      "cover": "catalog_models/cartoon-147-cover-20261130.webp",
+      "page": "catalog_models/cartoon-147-page-20261130.webp",
+      "holding": "catalog_models/cartoon-147-holding-20261130.webp"
+    }
   }
 }
