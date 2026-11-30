@@ -7,13 +7,13 @@ for (const lang of ["pt", "en", "es"]) for (const width of [390, 1440]) {
     // Permit only the site's typography provider; the fixture still blocks live API writes.
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.continue());
     await page.goto("/catalogo");
-    await expect(page.getByTestId("landing-catalog-card")).toHaveCount(138);
+    await expect(page.getByTestId("landing-catalog-card")).toHaveCount(141);
     await page.evaluate(() => document.fonts.ready);
     const frames = await page.locator(".cat-book").evaluateAll(elements => elements.map(element => {
       const box = element.getBoundingClientRect();
       return { width: box.width, height: box.height };
     }));
-    expect(frames).toHaveLength(138);
+    expect(frames).toHaveLength(141);
     for (const frame of frames) {
       expect(Math.abs(frame.width - frames[0].width)).toBeLessThanOrEqual(1);
       expect(Math.abs(frame.height - frames[0].height)).toBeLessThanOrEqual(1);

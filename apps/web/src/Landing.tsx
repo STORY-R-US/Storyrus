@@ -11,11 +11,12 @@ import coverBounds from "./coverBounds.json";
 import { catalogModel, catalogModelId, unavailableCatalogCopy } from "./catalogModel";
 import previousPublication from "./catalogPublication20261124.json";
 import educationalPublication from "./catalogEducational20261130.json";
+import recoveredPublication from "./catalogRecovered20261130.json";
 import logo from "./assets/logo.png";
 import "./landing.css";
 import "./landing-flip-fold.css";
 
-const catalogPublication = [...previousPublication, ...educationalPublication];
+const catalogPublication = [...previousPublication, ...educationalPublication, ...recoveredPublication];
 
 type LandingSession =
   | { status: "out" }
@@ -33,7 +34,9 @@ export type Lang = SiteLang;
 
 /** Approved photographic previews; numeric indexes preserve existing book URLs. */
 const publicationImage = (index: number, role: "cover" | "page" | "holding") =>
-  index >= 119
+  index >= 148
+    ? `recovered-20261130/${index}/realistic/${role}-pt.webp`
+    : index >= 119
     ? `educational-20261130/${index}/realistic/${role}-pt.webp`
     : `catalog-20261124/${index}/${role}-pt.webp`;
 
@@ -192,7 +195,9 @@ const CARTOON_HERO: Record<string, { cover?: string; page?: string; photo?: stri
 };
 const CARTOON_COVER: Record<number, string | Record<Lang, string>> = {
   ...Object.fromEntries(catalogPublication.map(({ catalog_index }) =>
-    [catalog_index, catalog_index >= 119
+    [catalog_index, catalog_index >= 148
+      ? `recovered-20261130/${catalog_index}/cartoon/cover-pt.webp`
+      : catalog_index >= 119
       ? `educational-20261130/${catalog_index}/cartoon/cover-pt.webp`
       : `cartoon-20261124/${catalog_index}/cover-pt.webp`])),
   68: "covers/cartoon-capa-davi-brasil-v1-pt.webp",
@@ -773,6 +778,7 @@ const RELATED_CATALOG_THEMES: Record<number, readonly string[]> = {
   46: ["family_love"], 51: ["grandparents_love", "family_love"],
   52: ["family_love"], 53: ["sport"], 54: ["family_love"],
   56: ["family_love"],
+  150: ["family_love"],
 };
 function belongsToCatalogTheme(index: number, theme: string): boolean {
   // Ballet faz parte de esportes e movimento, sem mudar o link de personalização.

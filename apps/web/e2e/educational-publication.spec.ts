@@ -38,9 +38,9 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
       await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.continue());
       const query = style === "cartoon" ? "?modo=cartoon" : "";
       await page.goto(`/catalogo${query}`);
-      await expect(page.getByTestId("landing-catalog-card")).toHaveCount(138);
+      await expect(page.getByTestId("landing-catalog-card")).toHaveCount(141);
       const inventory = await page.locator(".cat-book-link").evaluateAll(items => items.map(item => Number(item.getAttribute("href")!.match(/livro\/(\d+)/)![1])));
-      expect(new Set(inventory).size).toBe(138);
+      expect(new Set(inventory).size).toBe(141);
       for (const book of books) expect(inventory).toContain(book.catalog_index);
       const frames = await page.locator(".cat-book").evaluateAll(items => items.map(item => {
         const r = item.getBoundingClientRect(); return { w: r.width, h: r.height };
@@ -54,7 +54,7 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
       for (const group of groups) {
         await page.goto(`/catalogo${query}#educativo-${group}`);
         const matching = books.filter(book => book.theme_id === group);
-        await expect(page.getByTestId("landing-catalog-card")).toHaveCount(matching.length + (group === "biblico" ? 3 : 0));
+        await expect(page.getByTestId("landing-catalog-card")).toHaveCount(matching.length + (group === "biblico" ? 3 : group === "artes_expressao_literatura" ? 1 : 0));
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
       await page.locator(".cat-book img").evaluateAll(items => items.forEach(item => { (item as HTMLImageElement).loading = "eager"; }));

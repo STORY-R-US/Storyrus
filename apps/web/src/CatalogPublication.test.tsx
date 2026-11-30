@@ -63,8 +63,8 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
 
     expect(publication.map((book) => book.catalog_index)).toEqual(newIndexes);
     expect(new Set(publication.map((book) => book.stable_slug)).size).toBe(50);
-    expect(uniqueIndexes(realistic)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes]);
-    expect(uniqueIndexes(realistic)).toHaveLength(138);
+    expect(uniqueIndexes(realistic)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes, 148, 149, 150]);
+    expect(uniqueIndexes(realistic)).toHaveLength(141);
     expect(realistic.map((section) => [section.id, section.subs.length])).toEqual([
       ["aventuras", 7], ["voce-e-eu", 10], ["ocasioes", 6], ["educativo", 14],
     ]);
@@ -119,9 +119,9 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
     expect(publication.filter((book) => book.theme_id === "fathers_day")
       .map((book) => [book.catalog_index, book.hero_name])).toEqual([[81, "Eduardo"], [82, "Laura"]]);
 
-    expect(uniqueIndexes(cartoon)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes]);
+    expect(uniqueIndexes(cartoon)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes, 148, 149, 150]);
     expect(topology(cartoon)).toEqual(topology(realistic));
-    expect(uniqueIndexes(cartoon)).toHaveLength(138);
+    expect(uniqueIndexes(cartoon)).toHaveLength(141);
     for (const book of cartoon.flatMap((section) => section.books)) {
       expect(book.img, `${lang}: Cartoon book ${book.catalogI}`).not.toContain("catalog-20261124/");
       expect(book.img).toBe(catalogCoverFile(book.catalogI!, lang, "cartoon"));

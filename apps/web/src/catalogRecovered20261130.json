@@ -1,0 +1,98 @@
+[
+  {
+    "catalog_index": 148,
+    "stable_slug": "sr-cristobal-recuperado",
+    "theme_id": "sport",
+    "hero_name": "Cristobal",
+    "locales": {
+      "pt": {
+        "t": "Cristobal e Seu Esporte Favorito",
+        "p": "Cristobal descobre no caiaque o equilíbrio, a confiança e o respeito pela natureza.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Esportes",
+        "quote": ""
+      },
+      "en": {
+        "t": "Cristobal and His Favorite Sport",
+        "p": "Cristobal discovers balance, confidence and respect for nature through kayaking.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Sports",
+        "quote": ""
+      },
+      "es": {
+        "t": "Cristóbal y Su Deporte Favorito",
+        "p": "Cristóbal descubre en el kayak el equilibrio, la confianza y el respeto por la naturaleza.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Deportes",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 149,
+    "stable_slug": "sr-ana-clara-recuperado",
+    "theme_id": "artes_expressao_literatura",
+    "hero_name": "Ana Clara",
+    "locales": {
+      "pt": {
+        "t": "Ana Clara, Pintar e Desenhar",
+        "p": "Ana Clara mistura cores, desenha uma árvore e descobre a alegria de aprender pintando.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes e Literatura",
+        "quote": ""
+      },
+      "en": {
+        "t": "Ana Clara, Painting and Drawing",
+        "p": "Ana Clara mixes colors, draws a tree and discovers the joy of learning through painting.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Arts and Literature",
+        "quote": ""
+      },
+      "es": {
+        "t": "Ana Clara, Pintar y Dibujar",
+        "p": "Ana Clara mezcla colores, dibuja un árbol y descubre la alegría de aprender pintando.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Artes y Literatura",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "catalog_index": 150,
+    "stable_slug": "sr-time-abencoado-recuperado",
+    "theme_id": "christmas",
+    "hero_name": "",
+    "locales": {
+      "pt": {
+        "t": "Lado a lado, um time abençoado",
+        "p": "Uma família de cinco enfeita a árvore e compartilha o pão em um Natal cheio de união.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Natal em Família",
+        "quote": ""
+      },
+      "en": {
+        "t": "Side by Side, a Blessed Team",
+        "p": "A family of five decorates the tree and shares bread at a Christmas filled with togetherness.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Family Christmas",
+        "quote": ""
+      },
+      "es": {
+        "t": "Lado a lado, un equipo bendecido",
+        "p": "Una familia de cinco adorna el árbol y comparte el pan en una Navidad llena de unión.",
+        "cover": "Hard",
+        "size": "M",
+        "tag": "Navidad en Familia",
+        "quote": ""
+      }
+    }
+  }
+]
