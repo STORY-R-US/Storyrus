@@ -17,6 +17,7 @@ const languages = ["pt", "en", "es"] as const;
 const roles = ["cover", "page", "holding"] as const;
 const publicationDate = new Date("2026-11-24T12:00:00Z");
 const newIndexes = Array.from({ length: 50 }, (_, offset) => 69 + offset);
+const educationalIndexes = Array.from({ length: 29 }, (_, offset) => 119 + offset);
 const revisedIndexes = [62, 63, 64, 65, 66, 67];
 const publishedIndexes = [...revisedIndexes, ...newIndexes];
 
@@ -62,13 +63,13 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
 
     expect(publication.map((book) => book.catalog_index)).toEqual(newIndexes);
     expect(new Set(publication.map((book) => book.stable_slug)).size).toBe(50);
-    expect(uniqueIndexes(realistic)).toEqual([...previousIndexes, ...newIndexes]);
-    expect(uniqueIndexes(realistic)).toHaveLength(109);
+    expect(uniqueIndexes(realistic)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes]);
+    expect(uniqueIndexes(realistic)).toHaveLength(138);
     expect(realistic.map((section) => [section.id, section.subs.length])).toEqual([
-      ["aventuras", 7], ["voce-e-eu", 10], ["ocasioes", 6], ["educativo", 9],
+      ["aventuras", 7], ["voce-e-eu", 10], ["ocasioes", 6], ["educativo", 14],
     ]);
     const themes = realistic.flatMap((section) => section.subs);
-    expect(themes).toHaveLength(32);
+    expect(themes).toHaveLength(37);
     for (const section of realistic) {
       for (const sub of section.subs) {
         const ids = indexes(sub.books);
@@ -107,7 +108,7 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
     expect(occurrences(realistic, 42)).toEqual(["educativo/consciencia_corporal"]);
     expect(occurrences(cartoon, 42)).toEqual(["educativo/consciencia_corporal"]);
     for (const sections of [realistic, cartoon]) {
-      expect(themeIndexes(sections, "educativo", "biblico")).toEqual([20, 38, 47]);
+      expect(themeIndexes(sections, "educativo", "biblico")).toEqual([20, 38, 47, 119, 120, 121, 122, 123]);
       expect(themeIndexes(sections, "voce-e-eu", "mothers_day")).toContain(44);
       expect(themeIndexes(sections, "voce-e-eu", "family_love")).toContain(44);
     }
@@ -118,9 +119,9 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
     expect(publication.filter((book) => book.theme_id === "fathers_day")
       .map((book) => [book.catalog_index, book.hero_name])).toEqual([[81, "Eduardo"], [82, "Laura"]]);
 
-    expect(uniqueIndexes(cartoon)).toEqual([...previousIndexes, ...newIndexes]);
+    expect(uniqueIndexes(cartoon)).toEqual([...previousIndexes, ...newIndexes, ...educationalIndexes]);
     expect(topology(cartoon)).toEqual(topology(realistic));
-    expect(uniqueIndexes(cartoon)).toHaveLength(109);
+    expect(uniqueIndexes(cartoon)).toHaveLength(138);
     for (const book of cartoon.flatMap((section) => section.books)) {
       expect(book.img, `${lang}: Cartoon book ${book.catalogI}`).not.toContain("catalog-20261124/");
       expect(book.img).toBe(catalogCoverFile(book.catalogI!, lang, "cartoon"));

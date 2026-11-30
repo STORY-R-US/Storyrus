@@ -1,5 +1,7 @@
 import type { CatalogBookSeo } from "./pageMeta";
-import catalogPublication from "./catalogPublication20261124.json";
+import previousPublication from "./catalogPublication20261124.json";
+import educationalPublication from "./catalogEducational20261130.json";
+const catalogPublication = [...previousPublication, ...educationalPublication];
 
 /**
  * Índice fora da página de livro: `toCatalogCard` devolve null para o 3

@@ -75,9 +75,11 @@ describe("catálogo no sitemap", () => {
     expect(xml).not.toContain("https://storyrus.ai/livro/3</loc>");
     expect(xml).not.toContain("https://storyrus.ai/livro/4</loc>");
     expect(xml).not.toContain("https://storyrus.ai/livro/50</loc>");
-    expect(xml).not.toContain("https://storyrus.ai/livro/13");
-    expect(xml).not.toContain("https://storyrus.ai/livro/16");
-    expect(xml).not.toContain("https://storyrus.ai/livro/17");
+    expect(xml).not.toContain("https://storyrus.ai/livro/13</loc>");
+    expect(xml).not.toContain("https://storyrus.ai/livro/16</loc>");
+    expect(xml).not.toContain("https://storyrus.ai/livro/17</loc>");
+    expect(xml).toContain("https://storyrus.ai/livro/130</loc>");
+    expect(xml).toContain("https://storyrus.ai/livro/147</loc>");
     expect(xml).not.toContain("https://storyrus.ai/livro/61</loc>");
     expect(xml).not.toContain("/gastos");
     expect(xml).not.toContain("/pedidos");
