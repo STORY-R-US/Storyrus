@@ -182,6 +182,16 @@ class Settings(BaseSettings):
     price_digital_ebook_cents: int = 17700
     price_digital_video_cents: int = 28900
     price_digital_bundle_cents: int = 29900
+    # Chile (CLP em pesos inteiros: o CLP não tem centavos). Aprovados pelo André em 30/11/2026,
+    # com IVA de 19% e frete grátis. Dá para trocar no Render (ex.: CL_PRINT_PRICE_HARD).
+    cl_print_price_hard: int = 95990
+    cl_print_price_soft: int = 88990
+    cl_price_extra_ebook: int = 5990
+    cl_price_extra_video: int = 25990
+    cl_price_extra_bundle: int = 27990
+    cl_price_digital_ebook: int = 41990
+    cl_price_digital_video: int = 66990
+    cl_price_digital_bundle: int = 68990
     # História animada vendida: capa, páginas (20 nos livros novos) e contracapa,
     # um clipe Kling por página.
     story_video_clip_s: int = 5

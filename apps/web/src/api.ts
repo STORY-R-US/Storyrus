@@ -9,6 +9,7 @@ import type {
   OwnerUserUpdate,
   Project,
   PrintAddress,
+  PrintCountry,
   PrintOrder,
   PurchaseChoice,
   StoryTemplate,
@@ -796,6 +797,12 @@ export const api = {
     return req<PrintOrder>(`/v1/projects/${id}/print-order/purchase`, {
       method: "PUT",
       body: JSON.stringify(body),
+    });
+  },
+  async setPrintCountry(id: string, country: PrintCountry) {
+    return req<PrintOrder>(`/v1/projects/${id}/print-order/country`, {
+      method: "PUT",
+      body: JSON.stringify({ country }),
     });
   },
   async setPrintQuantity(id: string, quantity: number) {

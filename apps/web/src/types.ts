@@ -230,6 +230,8 @@ export interface OrderTicket {
   tracking_code?: string | null;
   payment_status?: string | null;
   amount_cents?: number | null;
+  country?: PrintCountry | null;
+  currency?: PrintCurrency | null;
   account_email?: string | null;
   mine?: boolean;
   child_name?: string | null;
@@ -252,6 +254,10 @@ export interface FreightOption {
   price_cents: number;
   delivery_days: number | null;
 }
+
+/** País de entrega e da cobrança do pedido: Brasil (BRL) ou Chile (CLP, desde 30/11/2026). */
+export type PrintCountry = "BR" | "CL";
+export type PrintCurrency = "BRL" | "CLP";
 
 export interface PrintAddress {
   recipient_name: string;
@@ -284,6 +290,8 @@ export interface PrintOrder {
   quantity: number;
   status: string;
   block_reason: string | null;
+  country?: PrintCountry;
+  currency?: PrintCurrency;
   book_price_cents: number | null;
   freight_options: FreightOption[];
   freight_service_id: number | null;

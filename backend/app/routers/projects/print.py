@@ -12,6 +12,7 @@ from app.deps import get_current_user, require_registered_user
 from app.models import PrintOrder, Project, User
 from app.owner_auth import user_is_admin
 from app.printkit.gateway import GatewayNotConfigured, checkout_available
+from app.printkit.market import currency_for, normalize_country
 from app.printkit.pricing import price_table, purchase_choice
 from app.printkit.service import (
     address_complete,
@@ -23,6 +24,7 @@ from app.printkit.service import (
     price_for,
     quote_order,
     select_freight,
+    set_country,
     set_purchase,
     set_quantity,
     start_checkout,
@@ -32,6 +34,7 @@ from app.schemas import (
     FreightSelectIn,
     PrintAddressIn,
     PrintCheckoutIn,
+    PrintCountryIn,
     PrintOrderOut,
     PrintPurchaseIn,
     PrintQuantityIn,
@@ -53,10 +56,13 @@ def _items_price(order: PrintOrder) -> int | None:
 def to_print_out(order: PrintOrder, *, checkout_url: str | None = None) -> PrintOrderOut:
     options = order.freight_options or []
     choice = purchase_choice(order.project)
+    country = normalize_country(order.country)
     return PrintOrderOut(
         id=order.id,
         project_id=order.project_id,
         code=order.code,
+        country=country,
+        currency=currency_for(country),
         book_size=order.book_size,
         cover_type=order.cover_type,
         quantity=order.quantity,
@@ -78,7 +84,7 @@ def to_print_out(order: PrintOrder, *, checkout_url: str | None = None) -> Print
         extra_ebook=choice["ebook"],
         extra_video=choice["video"],
         items_price_cents=_items_price(order),
-        prices=price_table(order.project.theme),
+        prices=price_table(order.project.theme, country),
         recipient_name=order.recipient_name,
         postal_code=order.postal_code,
         street=order.street,
@@ -142,6 +148,24 @@ def save_print_address(
         raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     if not address_complete(order):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Endereço de entrega incompleto.")
+    db.commit()
+    db.refresh(order)
+    return to_print_out(order)
+
+
+@router.put("/{project_id}/print-order/country", response_model=PrintOrderOut)
+def save_print_country(
+    project_id: uuid.UUID,
+    body: PrintCountryIn,
+    user: User = Depends(require_registered_user),
+    db: Session = Depends(get_db),
+) -> PrintOrderOut:
+    """País de entrega (Brasil ou Chile). Só antes do pagamento; limpa o endereço e o frete."""
+    _project, order = _owned_order(db, user, project_id)
+    try:
+        set_country(order, body.country)
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     db.commit()
     db.refresh(order)
     return to_print_out(order)

@@ -346,6 +346,10 @@ class PrintOrder(Base):
         GUID, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
     )
     code: Mapped[str] = mapped_column(String(16), nullable=False)
+    # País de entrega e da cobrança: BR (BRL) ou CL (CLP). Pedidos antigos ficam BR.
+    country: Mapped[str] = mapped_column(
+        String(2), nullable=False, default="BR", server_default="BR"
+    )
     book_size: Mapped[str | None] = mapped_column(String(1), nullable=True)
     cover_type: Mapped[str | None] = mapped_column(String(8), nullable=True)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False, default=1)

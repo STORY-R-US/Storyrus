@@ -1915,7 +1915,7 @@ const I18N = {
     chloe_title: "La Historia De Chloe",
     fmt_title: "Elige el formato", fmt_sub: "Del mismo personaje, tres formas de guardar la historia.",
     formats: [
-      { t: "Libro en PDF", p: "Portada y páginas ilustradas, listas en la plataforma. El impreso tiene el envío calculado por Melhor Envio.", feats: ["Portada + páginas ilustradas", "PDF al instante", "Personaje fiel a la foto"], cta: "Crear mi libro", badge: "Más querido" },
+      { t: "Libro en PDF", p: "Portada y páginas ilustradas, listas en la plataforma. El impreso tiene envío gratis en Chile.", feats: ["Portada + páginas ilustradas", "PDF al instante", "Personaje fiel a la foto"], cta: "Crear mi libro", badge: "Más querido" },
       { t: "Video narrado", p: "La historia gana voz y música, perfecta para ver en familia.", feats: ["Narración encantadora", "Escenas ilustradas", "Fácil de compartir"], cta: "Crear mi video", badge: "" },
       { t: "Animación", p: "El personaje cobra vida en una animación corta.", feats: ["Movimiento y magia", "Basada en tu historia", "Un regalo diferente"], cta: "Crear animación", badge: "" },
     ],
@@ -2014,7 +2014,7 @@ const I18N = {
       { t: "Privacidad de la foto", p: "La foto que envías se usa solo para crear el libro — nunca para promoción. Los ejemplos de esta página son demostraciones de la plataforma." },
       { t: "Impresión pensada como regalo", p: "Preparado para verse hermoso en las manos, en la lectura en familia y al momento de entregarlo." },
       { t: "Vista previa antes de avanzar", p: "Ves la portada y las páginas y entiendes lo que estás creando antes de finalizar." },
-      { t: "Entrega sin complicaciones", p: "El E-Book y el V-Book, si los eliges, quedan listos en la plataforma. En el libro impreso, el envío y el plazo se calculan por el código postal con Melhor Envio, antes de pagar." },
+      { t: "Entrega sin complicaciones", p: "El E-Book y el V-Book, si los eliges, quedan listos en la plataforma. El libro impreso tiene envío gratis en Chile." },
     ],
     faq_title: "Preguntas frecuentes", faq_sub: "Todo lo que necesitas saber.",
     faq: [
@@ -2328,7 +2328,8 @@ function FlipBook({
 // Livro de 20 páginas, 20 × 20 cm (o 15 × 15 cm saiu do site em 20/11/2026). Preços aprovados em 24/11/2026:
 // capa dura R$ 259 e capa flexível R$ 229 (PRINT_PRICE_HARD/SOFT_CENTS); extras e só digital iguais a
 // PRICE_EXTRA_* e PRICE_DIGITAL_* (config.py / Render).
-// Inglês em dólar e espanhol em euro (câmbio de 2 out 2026: USD 5,22 e EUR 5,88).
+// Inglês em dólar (câmbio de 2 out 2026: USD 5,22). Espanhol em pesos chilenos desde 30/11/2026,
+// com frete grátis no Chile: iguais a CL_* (config.py / Render), aprovados pelo André.
 const FORMAT_COPY: Record<Lang, {
   pages: string;
   hard: string;
@@ -2370,9 +2371,9 @@ const FORMAT_COPY: Record<Lang, {
     hard: "HARD",
     soft: "SOFT",
     sizeM: "20 × 20 cm",
-    priceHard: "44,05 €",
-    priceSoft: "38,95 €",
-    freight: "Envío no incluido.",
+    priceHard: "$95.990",
+    priceSoft: "$88.990",
+    freight: "Envío gratis en Chile.",
     allPrices: "Ver todos los precios",
     hardText: "Resistente y duradera. Utilizada en ediciones especiales o de colección.",
     softText: "Ligera y flexible. Común en libros y ediciones económicas.",
@@ -2471,26 +2472,26 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         lead: "El libro físico, con 20 páginas de papel encuadernadas y tapa. Hecho para regalar o coleccionar.",
         rows: [],
         book: true,
-        note: "Envío no incluido.",
+        note: "Envío gratis en Chile.",
       },
       {
         tag: "E-Book",
         title: "PDF",
         lead: "El libro en PDF, con el mismo aspecto en cualquier pantalla: móvil, tableta u ordenador. Bueno para compartir y usar en recuerdos de cumpleaños, baby shower, compromiso y boda.",
-        rows: [["Junto con el libro impreso", "+ 4,93 €"], ["Solo el E-Book, sin impresión", "30,10 €"]],
+        rows: [["Junto con el libro impreso", "+ $5.990"], ["Solo el E-Book, sin impresión", "$41.990"]],
         note: "Queda listo en la plataforma, sin envío.",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "El libro en video: la historia animada, página a página, para ver y compartir.",
-        rows: [["Junto con el libro impreso", "+ 18,54 €"], ["Solo el V-Book, sin impresión", "49,15 €"]],
+        rows: [["Junto con el libro impreso", "+ $25.990"], ["Solo el V-Book, sin impresión", "$66.990"]],
         note: "Queda listo en la plataforma, sin envío.",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
-      rows: [["Junto con el libro impreso", "+ 20,24 €"], ["Solo digital, sin impresión", "50,85 €"]],
+      rows: [["Junto con el libro impreso", "+ $27.990"], ["Solo digital, sin impresión", "$68.990"]],
       note: "Sin el libro impreso, el precio ya incluye la creación del libro.",
     },
     cta: "Crear",
