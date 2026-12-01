@@ -1712,6 +1712,15 @@ img.ex-tab-cover {
 }
 .cat-note-line .cat-opt { flex: none; margin-top: 2px; }
 .cat-notes-sizes .cat-note-line span:last-child { display: inline; }
+/* Páginas e tamanho na mesma linha; quebra só se a tela for estreita demais. */
+.cat-notes-sizes .cat-notes-format {
+  margin-top: 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.cat-notes-sizes .cat-notes-format .cat-notes-lead { margin: 0; }
 .cat-notes-sizes .is-price { color: var(--yellow); font-weight: 800; }
 .cat-notes-sizes .cat-note-extras { margin: 6px 0 0; font-size: 0.86em; opacity: 0.9; }
 .cat-notes-sizes .cat-note-extras a { color: var(--yellow); text-underline-offset: 3px; }

@@ -2627,8 +2627,9 @@ export function CatalogBookCard({
   const notes = (
     <div className="cat-notes">
       <div className="cat-notes-sizes">
-        <p className="cat-notes-lead">{copy.pages}</p>
-        <p className="cat-note-line">
+        {/* "20 páginas" e "20 × 20 cm" na mesma linha (pedido da Ana, 30/11/2026). */}
+        <p className="cat-note-line cat-notes-format" data-testid="catalog-format-line">
+          <span className="cat-notes-lead">{copy.pages}</span>
           <span>{copy.sizeM}</span>
         </p>
         {book.catalogI !== 58 && (
@@ -3733,8 +3734,10 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                 // Mesmo visual do card do catálogo: tamanho num quadro e as capas com o valor no botão amarelo.
                 <div className="cat-notes price-book" data-testid="landing-prices-book">
                   <div className="cat-notes-sizes">
-                    <p className="cat-notes-lead">{FORMAT_COPY[lang].pages}</p>
-                    <p className="cat-note-line"><span>{FORMAT_COPY[lang].sizeM}</span></p>
+                    <p className="cat-note-line cat-notes-format">
+                      <span className="cat-notes-lead">{FORMAT_COPY[lang].pages}</span>
+                      <span>{FORMAT_COPY[lang].sizeM}</span>
+                    </p>
                   </div>
                   <div className="cat-note-grid">
                     {(["hard", "soft"] as const).map((choice) => (
