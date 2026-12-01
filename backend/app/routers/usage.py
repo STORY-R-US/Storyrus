@@ -31,6 +31,7 @@ from app.models import (
 )
 from app.order_tickets import backfill_order_tickets
 from app.owner_auth import is_owner_email, require_owner_password
+from app.printkit.market import currency_for, normalize_country
 from app.printkit.pricing import purchase_choice
 from app.printkit.service import attach_service_orders
 from app.routers.projects.common import purge_project
@@ -467,6 +468,8 @@ def _collect_orders(
                     tracking_code=_opt_str(printed.tracking_code) if printed else None,
                     payment_status=_opt_str(printed.payment_status) if printed else None,
                     amount_cents=_opt_int(printed.amount_cents) if printed else None,
+                    country=normalize_country(printed.country) if printed else None,
+                    currency=currency_for(printed.country) if printed else None,
                     account_email=account_email,
                     mine=is_owner_email(account_email),
                     child_name=_opt_str(project.child_name) if project else None,

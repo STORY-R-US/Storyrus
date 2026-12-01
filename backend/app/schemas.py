@@ -523,6 +523,8 @@ class OrderTicketOut(BaseModel):
     tracking_code: str | None = None
     payment_status: str | None = None
     amount_cents: int | None = None
+    country: str | None = None
+    currency: str | None = None
     account_email: str | None = None
     mine: bool = False
     child_name: str | None = None
@@ -575,7 +577,9 @@ class FreightOptionOut(BaseModel):
 
 class PrintAddressIn(BaseModel):
     recipient_name: str = Field(min_length=1, max_length=120)
-    postal_code: str = Field(min_length=8, max_length=16)
+    # Brasil: CEP de 8 dígitos. Chile: código postal opcional (7 dígitos), por isso pode vir vazio.
+    # O formato de cada país é conferido em `address_complete`.
+    postal_code: str = Field(default="", max_length=16)
     street: str = Field(min_length=1, max_length=160)
     number: str = Field(min_length=1, max_length=20)
     complement: str | None = Field(default=None, max_length=80)
@@ -590,6 +594,10 @@ class FreightSelectIn(BaseModel):
 
 class PrintQuantityIn(BaseModel):
     quantity: int = Field(ge=1, le=500)
+
+
+class PrintCountryIn(BaseModel):
+    country: str = Field(pattern="^(BR|CL)$")
 
 
 class PrintPurchaseIn(BaseModel):
@@ -610,6 +618,8 @@ class PrintOrderOut(BaseModel):
     id: uuid.UUID
     project_id: uuid.UUID
     code: str
+    country: str = "BR"
+    currency: str = "BRL"
     book_size: str | None = None
     cover_type: str | None = None
     quantity: int

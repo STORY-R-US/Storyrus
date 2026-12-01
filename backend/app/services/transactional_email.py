@@ -601,10 +601,13 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
 
 def notify_print_shop(_db, project, order) -> bool:
     """E-mail interno com a ficha da gráfica e os dois PDFs de impressão em anexo."""
+    from app.printkit.market import CL, country_name, normalize_country
+
     attachments = _shop_attachments(_db, project, order)
     account = project.user
+    country = normalize_country(getattr(order, "country", None))
     postal = "".join(ch for ch in (order.postal_code or "") if ch.isdigit())
-    if len(postal) == 8:
+    if country != CL and len(postal) == 8:
         postal = f"{postal[:5]}-{postal[5:]}"
     address = ", ".join(
         part
@@ -631,12 +634,14 @@ def notify_print_shop(_db, project, order) -> bool:
         ("Idioma", (project.language or "pt-BR").strip()),
         ("Dedicatória", (project.dedication or "").strip() or "—"),
         ("Destinatário", (order.recipient_name or "").strip() or "—"),
+        ("País", country_name(country)),
         ("Entrega", address or "—"),
         ("Cliente", (account.full_name or "").strip() or "—"),
         ("E-mail do cliente", (account.email or "").strip() or "—"),
         ("Telefone", (account.phone or "").strip() or "—"),
     ]
-    subject = f"Gráfica — {order.code} — {(project.child_name or 'livro').strip()}"
+    prefix = "Gráfica CHILE" if country == CL else "Gráfica"
+    subject = f"{prefix} — {order.code} — {(project.child_name or 'livro').strip()}"
     paired = len(attachments) == 2
     intro = (
         "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "

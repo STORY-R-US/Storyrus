@@ -39,6 +39,7 @@ class PrintGateway(Protocol):
         order_code: str,
         amount_cents: int,
         installments: int,
+        currency: str = "BRL",
     ) -> ChargeResult: ...
 
     def parse_webhook(self, body: bytes, signature: str | None) -> PaymentNotice: ...

@@ -402,8 +402,9 @@ describe("Landing — catálogo", () => {
     expect(within(esCatalog).getAllByRole("button", { name: /^HARD/ }).length).toBeGreaterThan(0);
     expect(within(esCatalog).getAllByText(/resistente y duradera/i).length).toBeGreaterThan(0);
     expect(esCatalog.textContent).toContain("20 × 20 cm");
-    expect(esCatalog.textContent).toContain("44,05 €");
-    expect(esCatalog.textContent).toContain("38,95 €");
+    expect(esCatalog.textContent).toContain("$95.990");
+    expect(esCatalog.textContent).toContain("$88.990");
+    expect(esCatalog.textContent).toContain("Envío gratis en Chile.");
     expect(esCatalog.textContent?.replace(/R\$ 0,50/g, "")).not.toContain("R$");
   });
 

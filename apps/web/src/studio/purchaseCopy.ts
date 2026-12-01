@@ -126,6 +126,16 @@ const pt = {
   videoMaking: "Estamos animando as páginas do livro. Leva cerca de meia hora; pode sair desta tela.",
   videoRetry: "Gerar o V-Book",
   videoFailed: "O V-Book não ficou pronto. Tente de novo.",
+  country: "País de entrega",
+  countryBR: "Brasil",
+  countryCL: "Chile",
+  freeFreight: "Grátis",
+  freeFreightHint: "Frete grátis no Chile. O valor desta etapa já é o total.",
+  printOptionHintFree: "{price} · o livro físico, com frete grátis",
+  region: "Região",
+  regionPick: "Escolha a região",
+  comuna: "Comuna",
+  postalOptional: "Código postal (opcional)",
 };
 type Copy = typeof pt;
 const en: Copy = {
@@ -254,6 +264,16 @@ const en: Copy = {
   videoMaking: "We are animating the book's pages. It takes about half an hour; you can leave this screen.",
   videoRetry: "Create the V-Book",
   videoFailed: "The V-Book was not finished. Please try again.",
+  country: "Delivery country",
+  countryBR: "Brazil",
+  countryCL: "Chile",
+  freeFreight: "Free",
+  freeFreightHint: "Free shipping in Chile. This step's amount is already the total.",
+  printOptionHintFree: "{price} · the physical book, free shipping",
+  region: "Region",
+  regionPick: "Choose the region",
+  comuna: "Comuna",
+  postalOptional: "Postal code (optional)",
 };
 const es: Copy = {
   next: "Revisa tu vista previa y continúa tu pedido",
@@ -383,12 +403,55 @@ const es: Copy = {
   videoMaking: "Estamos animando las páginas del libro. Tarda cerca de media hora; puedes salir de esta pantalla.",
   videoRetry: "Crear el V-Book",
   videoFailed: "El V-Book no quedó listo. Inténtalo de nuevo.",
+  country: "País de entrega",
+  countryBR: "Brasil",
+  countryCL: "Chile",
+  freeFreight: "Envío gratis",
+  freeFreightHint: "Envío gratis en Chile. El valor de esta etapa ya es el total.",
+  printOptionHintFree: "{price} · el libro físico, con envío gratis",
+  region: "Región",
+  regionPick: "Elige la región",
+  comuna: "Comuna",
+  postalOptional: "Código postal (opcional)",
 };
 export const purchaseCopy = (lang: Lang): Copy => ({ pt, en, es })[lang];
-export const money = (cents: number | null | undefined) =>
+
+/** Pesos chilenos como no Chile: "$95.990" (o CLP não tem centavos). */
+function clp(pesos: number): string {
+  const digits = String(Math.round(Math.abs(pesos))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${pesos < 0 ? "-" : ""}$${digits}`;
+}
+
+/**
+ * Valor do pedido na moeda dele. No BRL vem em centavos; no CLP vem em pesos inteiros,
+ * a unidade mínima do CLP (como o servidor e o Stripe usam).
+ */
+export const money = (cents: number | null | undefined, currency: string = "BRL") =>
   cents == null
     ? "—"
-    : (cents / 100).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-      });
+    : currency === "CLP"
+      ? clp(cents)
+      : (cents / 100).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+
+/** Regiões do Chile (código ISO 3166-2:CL, o mesmo que o servidor confere). */
+export const CL_REGIONS: [string, string][] = [
+  ["AP", "Arica y Parinacota"],
+  ["TA", "Tarapacá"],
+  ["AN", "Antofagasta"],
+  ["AT", "Atacama"],
+  ["CO", "Coquimbo"],
+  ["VS", "Valparaíso"],
+  ["RM", "Metropolitana de Santiago"],
+  ["LI", "O'Higgins"],
+  ["ML", "Maule"],
+  ["NB", "Ñuble"],
+  ["BI", "Biobío"],
+  ["AR", "La Araucanía"],
+  ["LR", "Los Ríos"],
+  ["LL", "Los Lagos"],
+  ["AI", "Aysén"],
+  ["MA", "Magallanes"],
+];

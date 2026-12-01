@@ -49,11 +49,22 @@ class StripeGateway:
         order_code: str,
         amount_cents: int,
         installments: int,
+        currency: str = "BRL",
     ) -> ChargeResult:
+        """`amount_cents` vem na unidade mínima da moeda: centavos no BRL, pesos no CLP."""
         self._use_key()
         if amount_cents <= 0:
             raise ValueError("Valor do pedido ausente.")
+        code = (currency or "BRL").strip().lower()
+        if code not in {"brl", "clp"}:
+            raise ValueError("Moeda do pedido inválida.")
         origin = (settings.public_web_origin or "https://storyrus.ai").rstrip("/")
+        extra: dict = {}
+        product = f"Livro personalizado {order_code}"
+        if code == "clp":
+            # Chile: tela do Stripe em espanhol latino e valor em pesos (o CLP não tem centavos).
+            extra["locale"] = "es-419"
+            product = f"Libro personalizado {order_code}"
         try:
             session = stripe.checkout.Session.create(
                 mode="payment",
@@ -63,14 +74,15 @@ class StripeGateway:
                     {
                         "quantity": 1,
                         "price_data": {
-                            "currency": "brl",
+                            "currency": code,
                             "unit_amount": amount_cents,
-                            "product_data": {"name": f"Livro personalizado {order_code}"},
+                            "product_data": {"name": product},
                         },
                     }
                 ],
                 success_url=f"{origin}/meus-pedidos?pagamento=ok",
                 cancel_url=f"{origin}/meus-pedidos?pagamento=cancelado",
+                **extra,
             )
         except Exception as exc:
             log.warning("stripe checkout failed: %s", type(exc).__name__)

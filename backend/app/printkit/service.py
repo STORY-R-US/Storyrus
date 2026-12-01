@@ -15,6 +15,13 @@ from app.config import settings
 from app.models import Asset, AssetKind, PrintOrder, Project, _now
 from app.printkit.files import build_print_pdfs
 from app.printkit.gateway import configured_gateway
+from app.printkit.market import (
+    CL,
+    CL_REGIONS,
+    currency_for,
+    default_country,
+    normalize_country,
+)
 from app.printkit.pricing import (
     DIGITAL,
     PRINT,
@@ -224,6 +231,9 @@ def _seed_delivery(order: PrintOrder, project: Project) -> None:
     name = (user.full_name or "").strip() or (user.email or "").strip()
     if name:
         order.recipient_name = name[:120]
+    if normalize_country(order.country) == CL:
+        # O cadastro da conta segue o formato do Brasil (CEP, UF): no Chile só o nome vem.
+        return
     postal = "".join(ch for ch in (user.postal_code or "") if ch.isdigit())
     if len(postal) == 8:
         order.postal_code = postal
@@ -261,6 +271,7 @@ def open_print_order(
             id=order_id,
             project_id=project.id,
             code=order_code(order_id),
+            country=default_country(project),
             quantity=1,
             status="awaiting_spec",
             payment_status="unpaid",
@@ -367,6 +378,17 @@ def advance_validation(order: PrintOrder, target: str) -> None:
 
 def address_complete(order: PrintOrder) -> bool:
     postal = "".join(ch for ch in (order.postal_code or "") if ch.isdigit())
+    if normalize_country(order.country) == CL:
+        # Chile: comuna no `district`, região ISO no `state` e código postal opcional (7 dígitos).
+        return bool(
+            (order.recipient_name or "").strip()
+            and len(postal) in {0, 7}
+            and (order.street or "").strip()
+            and (order.number or "").strip()
+            and (order.district or "").strip()
+            and (order.city or "").strip()
+            and (order.state or "").strip().upper() in CL_REGIONS
+        )
     return bool(
         (order.recipient_name or "").strip()
         and len(postal) == 8
@@ -399,13 +421,37 @@ def apply_address(order: PrintOrder, data: dict) -> None:
     if order.payment_status not in {"paid", "pending"}:
         _clear_freight(order)
     order.recipient_name = data["recipient_name"].strip()
-    order.postal_code = "".join(ch for ch in data["postal_code"] if ch.isdigit())
+    order.postal_code = "".join(ch for ch in (data.get("postal_code") or "") if ch.isdigit())
     order.street = data["street"].strip()
     order.number = data["number"].strip()
     order.complement = (data.get("complement") or "").strip() or None
     order.district = data["district"].strip()
     order.city = data["city"].strip()
     order.state = data["state"].strip().upper()
+
+
+def set_country(order: PrintOrder, country: str) -> None:
+    """Troca o país de entrega (BR ou CL) antes do pagamento.
+
+    Os preços e a moeda mudam junto, então o endereço e o frete do outro país são limpos.
+    """
+    target = normalize_country(country)
+    if order.payment_status in {"paid", "pending"}:
+        raise ValueError("O país não pode mudar depois de iniciar o pagamento.")
+    if order.status in {"sent_for_validation", "approved"} or order.tracking_code:
+        raise ValueError("A entrega não pode mudar depois que o livro foi para a gráfica.")
+    if normalize_country(order.country) == target:
+        order.country = target
+        return
+    order.country = target
+    order.postal_code = None
+    order.street = None
+    order.number = None
+    order.complement = None
+    order.district = None
+    order.city = None
+    order.state = None
+    _clear_freight(order)
 
 
 def set_purchase(order: PrintOrder, *, fulfillment: str, ebook: bool, video: bool) -> None:
@@ -442,17 +488,20 @@ def _record_purchase(order: PrintOrder) -> None:
 def items_price_cents(order: PrintOrder) -> int:
     """Livros e extras, sem o frete."""
     theme = order.project.theme
+    country = normalize_country(order.country)
     choice = purchase_choice(order.project)
     if choice["fulfillment"] == DIGITAL:
-        return digital_price_cents(choice["ebook"], choice["video"], theme)
+        return digital_price_cents(choice["ebook"], choice["video"], theme, country)
     copies = max(1, int(order.quantity or 1))
-    books = book_price_cents(order.book_size, theme, order.cover_type) * copies
-    return books + extras_price_cents(choice["ebook"], choice["video"], theme)
+    books = book_price_cents(order.book_size, theme, order.cover_type, country) * copies
+    return books + extras_price_cents(choice["ebook"], choice["video"], theme, country)
 
 
 def quote_order(order: PrintOrder):
     from app.printkit.shipping import quote_freight
 
+    if normalize_country(order.country) == CL:
+        raise ShippingError("Envío gratis en Chile: no hay envío que calcular.")
     if not address_complete(order):
         raise ShippingError("Endereço de entrega incompleto.")
     options = quote_freight(order.postal_code or "", quantity=max(1, order.quantity or 1))
@@ -515,12 +564,17 @@ def start_checkout(order: PrintOrder, installments: int):
         order.payment_provider = None
         order.payment_reference = None
     books = items_price_cents(order)
-    freight = 0 if digital else int(order.freight_price_cents or 0)
+    chile = normalize_country(order.country) == CL
+    # Chile: frete grátis e pagamento à vista (sem parcelas).
+    freight = 0 if digital or chile else int(order.freight_price_cents or 0)
     _record_purchase(order)
+    # O Brasil segue com a mesma chamada de antes; só o Chile informa a moeda (CLP).
+    currency = {"currency": currency_for(order.country)} if chile else {}
     charge = gateway.create_charge(
         order_code=order.code,
         amount_cents=books + freight,
-        installments=installments,
+        installments=1 if chile else installments,
+        **currency,
     )
     order.payment_status = "pending"
     if purchase:
@@ -575,6 +629,8 @@ def prepare_shipping_label(db: Session, order: PrintOrder) -> None:
 
 def price_for(order: PrintOrder) -> int | None:
     try:
-        return book_price_cents(order.book_size, order.project.theme, order.cover_type)
+        return book_price_cents(
+            order.book_size, order.project.theme, order.cover_type, order.country
+        )
     except ValueError:
         return None

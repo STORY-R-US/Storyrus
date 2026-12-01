@@ -15,6 +15,7 @@ import {
   readOwnerSecret,
 } from "./ownerSession";
 import { useOwnerPageTitle } from "./useOwnerPageTitle";
+import { money } from "./studio/purchaseCopy";
 import type { ErrorReportItem, OrderTicket } from "./types";
 import "./usage.css";
 
@@ -155,11 +156,10 @@ function fieldsOf(order: OrderTicket): { label: string; value: string }[] {
     };
     rows.push({ label: "Faturamento", value: payment[order.payment_status] ?? order.payment_status });
   }
+  if (order.country === "CL") rows.push({ label: "País", value: "Chile" });
   if (order.amount_cents != null) {
-    rows.push({
-      label: "Valor",
-      value: (order.amount_cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
-    });
+    // Valor na moeda do pedido: centavos no BRL, pesos inteiros no CLP (Chile).
+    rows.push({ label: "Valor", value: money(order.amount_cents, order.currency || "BRL") });
   }
   if (order.tracking_code) rows.push({ label: "Rastreio", value: order.tracking_code });
   return rows;

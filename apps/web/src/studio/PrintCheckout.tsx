@@ -1,9 +1,9 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { formatCep, useCepLookup, type CepStatus } from "../cepLookup";
-import type { PrintAddress, PrintOrder, Project, PurchaseChoice } from "../types";
+import type { PrintAddress, PrintCountry, PrintOrder, Project, PurchaseChoice } from "../types";
 import { useStudioI18n } from "./useStudioI18n";
-import { money, purchaseCopy } from "./purchaseCopy";
+import { CL_REGIONS, money as formatMoney, purchaseCopy } from "./purchaseCopy";
 
 const CEP_STATUS: Record<string, Partial<Record<CepStatus, string>>> = {
   pt: { loading: "Buscando endereço…", ok: "Endereço preenchido. Confira e informe o número.", miss: "CEP não encontrado. Preencha o endereço.", error: "Não foi possível buscar o CEP. Preencha o endereço." },
@@ -46,9 +46,14 @@ export function PrintCheckout({
   const deliverySent =
     ["sent_for_validation", "approved"].includes(order?.status || "") ||
     Boolean(order?.tracking_code);
+  // Chile (desde 30/11/2026): valores em CLP, frete grátis, região e comuna, sem busca de CEP.
+  const country: PrintCountry = order?.country === "CL" ? "CL" : "BR";
+  const chile = country === "CL";
+  const money = (cents: number | null | undefined) =>
+    formatMoney(cents, order?.currency || (chile ? "CLP" : "BRL"));
   const cepStatus = useCepLookup(
     address.postal_code,
-    address.postal_code !== savedAddress.postal_code && !busy && !deliverySent,
+    !chile && address.postal_code !== savedAddress.postal_code && !busy && !deliverySent,
     (a) =>
       setAddress((prev) => ({
         ...prev,
@@ -160,6 +165,19 @@ export function PrintCheckout({
   function choose(next: PurchaseChoice) {
     void run(async () => setOrder(await api.setPrintPurchase(projectId, next)));
   }
+  function chooseCountry(next: PrintCountry) {
+    if (next === country) return;
+    void run(async () => {
+      const updated = await api.setPrintCountry(projectId, next);
+      setOrder(updated);
+      // Trocar de país limpa o endereço no servidor: o formulário acompanha.
+      const a = Object.fromEntries(
+        Object.keys(empty).map((key) => [key, updated[key as keyof PrintOrder] || ""]),
+      ) as unknown as PrintAddress;
+      setAddress(a);
+      setSavedAddress(a);
+    });
+  }
   function saveAddress(event: FormEvent) {
     event.preventDefault();
     void run(async () => {
@@ -175,6 +193,19 @@ export function PrintCheckout({
       <p className="muted">{digital ? t.includesDigital : t.includes}</p>
       <div className="purchase-checkout-layout">
       <div className="purchase-checkout-details">
+      <fieldset disabled={specLocked || deliverySent} className="purchase-fields">
+        <label>
+          {t.country}
+          <select
+            data-testid="print-country"
+            value={country}
+            onChange={(e) => chooseCountry(e.target.value as PrintCountry)}
+          >
+            <option value="BR">{t.countryBR}</option>
+            <option value="CL">{t.countryCL}</option>
+          </select>
+        </label>
+      </fieldset>
       {prices && (
         <fieldset disabled={specLocked} className="purchase-options">
           <legend>{t.format}</legend>
@@ -188,7 +219,12 @@ export function PrintCheckout({
               />
               <span>
                 <strong>{t.printOption}</strong>
-                <small>{t.printOptionHint.replace("{price}", money(order.book_price_cents))}</small>
+                <small>
+                  {(chile ? t.printOptionHintFree : t.printOptionHint).replace(
+                    "{price}",
+                    money(order.book_price_cents),
+                  )}
+                </small>
               </span>
             </label>
             <label className="purchase-option">
@@ -330,20 +366,36 @@ export function PrintCheckout({
               {
                 {
                   recipient_name: t.name,
-                  postal_code: t.cep,
+                  postal_code: chile ? t.postalOptional : t.cep,
                   street: t.street,
                   number: t.number,
                   complement: t.complement,
-                  district: t.district,
+                  district: chile ? t.comuna : t.district,
                   city: t.city,
-                  state: t.state,
+                  state: chile ? t.region : t.state,
                 }[key]
               }
+              {chile && key === "state" ? (
+                <select
+                  required
+                  data-testid="delivery-region"
+                  value={address.state || ""}
+                  onChange={(e) => setAddress({ ...address, state: e.target.value })}
+                >
+                  <option value="">{t.regionPick}</option>
+                  {CL_REGIONS.map(([code, label]) => (
+                    <option key={code} value={code}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
               <input
-                required={key !== "complement"}
+                required={key !== "complement" && !(chile && key === "postal_code")}
                 value={address[key] || ""}
+                inputMode={chile && key === "postal_code" ? "numeric" : undefined}
                 maxLength={
-                  key === "state" ? 2 : key === "postal_code" ? 9 : 160
+                  key === "state" ? 2 : key === "postal_code" ? (chile ? 7 : 9) : 160
                 }
                 autoComplete={
                   key === "postal_code"
@@ -357,14 +409,17 @@ export function PrintCheckout({
                     ...address,
                     [key]:
                       key === "postal_code"
-                        ? formatCep(e.target.value)
+                        ? chile
+                          ? e.target.value.replace(/\D/g, "").slice(0, 7)
+                          : formatCep(e.target.value)
                         : key === "state"
                           ? e.target.value.toUpperCase()
                           : e.target.value,
                   })
                 }
               />
-              {key === "postal_code" && CEP_STATUS[lang]?.[cepStatus] && (
+              )}
+              {!chile && key === "postal_code" && CEP_STATUS[lang]?.[cepStatus] && (
                 <small className="muted" role="status" data-testid="delivery-cep-status">
                   {CEP_STATUS[lang][cepStatus]}
                 </small>
@@ -405,14 +460,14 @@ export function PrintCheckout({
         )}
         <div>
           <dt>{t.freight}</dt>
-          <dd>{digital ? t.noFreight : t.printerFreight}</dd>
+          <dd>{digital ? t.noFreight : chile ? t.freeFreight : t.printerFreight}</dd>
         </div>
         <div>
           <dt>{t.total}</dt>
           <dd>{money(total)}</dd>
         </div>
       </dl>
-      {!digital && <p className="muted">{t.printerFreightHint}</p>}
+      {!digital && <p className="muted">{chile ? t.freeFreightHint : t.printerFreightHint}</p>}
       {order.payment_status === "paid" ? (
         <p className="purchase-payment-status is-complete" role="status">{t.paid}</p>
       ) : order.payment_status === "pending" ? (
@@ -425,7 +480,7 @@ export function PrintCheckout({
               disabled={busy}
               onClick={() =>
                 void run(async () => {
-                  const next = await api.checkoutPrint(projectId, installments);
+                  const next = await api.checkoutPrint(projectId, chile ? 1 : installments);
                   setOrder(next);
                   if (next.checkout_url) window.location.assign(next.checkout_url);
                 })
@@ -439,7 +494,7 @@ export function PrintCheckout({
         <>
           {order.checkout_available ? (
             <>
-              <label>
+              {!chile && <label>
                 {t.installments}
                 <select
                   disabled={busy}
@@ -452,16 +507,17 @@ export function PrintCheckout({
                     </option>
                   ))}
                 </select>
-              </label>
+              </label>}
               <button
                 className="kbtn kbtn-primary"
                 type="button"
                 disabled={specLocked || !ready || quantityDirty}
                 onClick={() =>
                   void run(async () => {
+                    // No Chile o pagamento é à vista (sem parcelas).
                     const next = await api.checkoutPrint(
                       projectId,
-                      installments,
+                      chile ? 1 : installments,
                     );
                     setOrder(next);
                     if (next.checkout_url)
