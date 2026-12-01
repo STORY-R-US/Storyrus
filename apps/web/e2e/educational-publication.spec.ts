@@ -71,7 +71,7 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
         for (const [position, role] of ["cover", "page", "holding"].entries()) {
           await tabs.nth(position).click();
           const image = page.locator(".book-series img");
-          await expect(image).toHaveAttribute("src", `/exemplos/educational-20261130/${index}/${style}/${role}-${lang}.webp`);
+          await expect(image).toHaveAttribute("src", `/exemplos/educational-illustrative-20261201/${index}/${style}/${role}-${lang}.webp`);
           await expect.poll(() => image.evaluate((item, role) => {
             const im = item as HTMLImageElement;
             return im.complete && im.naturalWidth === (role === "page" ? 1774 : 1254) && im.naturalHeight === (role === "page" ? 887 : 1254);
@@ -82,16 +82,18 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
         await expect(link).toHaveAttribute("href", new RegExp(`modelo=catalog-${style}-${index}(?:&|$)`));
         if (index === 119 || index === 146) {
           await tabs.first().click();
+          // Wait for the newly selected cover to decode before visual evidence.
+          await page.locator(".book-series img").evaluate(image => (image as HTMLImageElement).decode());
           await page.screenshot({ path: testInfo.outputPath(`book-${index}-${style}-${lang}-${width}.png`), fullPage: true });
           await link.click();
           const selected = page.getByTestId("studio-selected-catalog-model");
-          await expect(selected).toBeVisible();
+          await expect(selected).toBeVisible({ timeout: 15_000 });
           await expect(selected.locator("strong").first()).toHaveText(book.locales[lang].t);
           await selected.locator(".catalog-book-design-samples summary").click();
           const examples = selected.locator(".catalog-book-design-trio img");
           await expect(examples).toHaveCount(3);
           for (const [i, role] of ["cover", "page", "holding"].entries()) {
-            await expect(examples.nth(i)).toHaveAttribute("src", `/exemplos/educational-20261130/${index}/${style}/${role}-${lang}.webp`);
+            await expect(examples.nth(i)).toHaveAttribute("src", `/exemplos/educational-illustrative-20261201/${index}/${style}/${role}-${lang}.webp`);
           }
         }
       }

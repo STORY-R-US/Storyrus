@@ -276,6 +276,8 @@ def _preview_validation_prompt(project, language: str, role: str) -> str:
 
 
 async def _prepare(db, job, project, photos):
+    from app.services import illustrative_style
+
     profile = project.book_profile
     if profile.get("locales"):
         return
@@ -310,6 +312,7 @@ async def _prepare(db, job, project, photos):
                     "age": project.child_age,
                     "gender": profile["gender"],
                     "title": profile.get("title"),
+                    "illustrative_style": profile.get("illustrative_style"),
                     "theme": profile.get("theme_description") or project.theme,
                     "style": project.style,
                     "costume": profile.get("costume"),
@@ -354,6 +357,10 @@ async def _prepare(db, job, project, photos):
             locale = prepared.get("locales", {}).get(lang, {})
             if lang == project.language and profile.get("title"):
                 locale["title"] = profile["title"]
+            if illustrative_style.enabled(profile):
+                locale["title"] = illustrative_style.personalized_title(
+                    locale.get("title"), project.child_name
+                )
             if not all(
                 isinstance(locale.get(k), str) and locale[k].strip()
                 for k in ("title", "left", "right")
@@ -410,6 +417,11 @@ async def _prepare(db, job, project, photos):
     # A supplied title is immutable in the main language.
     if profile.get("title"):
         prepared["locales"][project.language]["title"] = profile["title"]
+    if illustrative_style.enabled(profile):
+        for locale in prepared["locales"].values():
+            locale["title"] = illustrative_style.personalized_title(
+                locale["title"], project.child_name
+            )
     contract.update(
         project,
         **{

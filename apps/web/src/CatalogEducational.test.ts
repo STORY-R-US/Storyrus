@@ -33,9 +33,9 @@ describe("29 approved educational books", () => {
           expect(model.available).toBe(true);
           expect(model.titles[lang]).toBe(book.locales[lang].t);
           for (const role of ["cover", "page", "holding"] as const) {
-            const file = `educational-20261130/${index}/${style}/${role}-${lang}.webp`;
+            const file = `educational-illustrative-20261201/${index}/${style}/${role}-${lang}.webp`;
             expect(localizedExample(model.sources[role], lang)).toBe(file);
-            expect(localizedExample(`educational-20261130/${index}/${style}/${role}-pt.webp`, lang)).toBe(file);
+            expect(localizedExample(`educational-illustrative-20261201/${index}/${style}/${role}-pt.webp`, lang)).toBe(file);
             expect(existsSync(resolve("public/exemplos", file))).toBe(true);
             expect(existsSync(resolve("../../backend/app/assets/composition_examples", model.sources[role]))).toBe(true);
             if (role === "cover") expect(catalogCoverFile(index, lang, style === "cartoon" ? "cartoon" : "photo")).toBe(file);

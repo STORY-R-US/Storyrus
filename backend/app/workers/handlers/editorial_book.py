@@ -15,6 +15,7 @@ from app.services import (
     composition_examples,
     editorial_profile,
     editorial_review,
+    illustrative_style,
     purchase_flow,
     scene_composition,
     spend_guard,
@@ -103,6 +104,10 @@ class Pipeline:
         }
         if self.design:
             self.base["book_design"] = {"id": self.design["id"], "sha256": self.design["sha256"]}
+        if illustrative_style.enabled(self.profile):
+            self.base["illustrative_style"] = self.profile["illustrative_style"]
+            self.base["continuity"]["animal"] = self.profile.get("animal", "")
+            self.base["cast_contract"]["rule"] = illustrative_style.cast_rule()
         if self.designed:
             self.base["continuity"]["scene_world"] = self.profile.get("scene_world")
 
@@ -965,6 +970,8 @@ class Pipeline:
 
         # The customer's explicit theme wins over the catalog's example title.
         theme = self.profile.get("theme_description") or self.project.theme
+        if illustrative_style.enabled(self.profile):
+            return illustrative_style.direction(self.profile, self.project.style, role)
         return scene_richness.direction(
             theme=theme,
             action=action,
@@ -2236,6 +2243,13 @@ class Pipeline:
 
     def integrated_lettering_contract(self):
         typography = (self.design or {}).get("typography", {})
+        if illustrative_style.enabled(self.profile):
+            return (
+                "LETTERING CONTRACT: Meu Pai, Meu Heroi heavy rounded solid navy cover "
+                "lettering, including the uppercase child's name. Preserve EVERY word "
+                "of the literal title. Rounded Medium/SemiBold interior text, lighter than "
+                "the title. This approved direction takes precedence over old sample fonts. "
+            )
         return (
             "LETTERING CONTRACT: match the selected catalog's letter shapes, weight and spacing. "
             "For the default Meu Pai, Meu Heroi style use heavy rounded sans-serif children's "
@@ -2487,6 +2501,8 @@ class Pipeline:
             elif role == "illustration_page":
                 prompt += "This is the illustration-only page of the selected model: no text or reserved text strip. "
         prompt += self.integrated_lettering_contract()
+        if illustrative_style.enabled(self.profile):
+            prompt += self.scenery_direction(action, design_role)
         prompt += f"References 1 through {len(self.photos)} are ORIGINAL identity photos. "
         if continuity:
             prompt += f"Reference {len(self.photos) + 1} is this project's approved cover, defining character and story continuity, not text to copy onto pages. "
@@ -2521,7 +2537,11 @@ class Pipeline:
                     character_ref=self.photos[0],
                     photo=self.photos[0],
                     extra_refs=references,
-                    style=self.design["finish"]
+                    style=illustrative_style.direction(
+                        self.profile, self.project.style, design_role
+                    )
+                    if illustrative_style.enabled(self.profile)
+                    else self.design["finish"]
                     if self.design
                     else contract.art_direction(self.project.style),
                     landscape=spread,
@@ -2566,7 +2586,9 @@ class Pipeline:
                 ),
                 cover=continuity,
                 landscape=spread,
-                style=self.design["finish"]
+                style=illustrative_style.direction(self.profile, self.project.style, design_role)
+                if illustrative_style.enabled(self.profile)
+                else self.design["finish"]
                 if self.design
                 else contract.art_direction(self.project.style),
                 mandatory=True,
@@ -2671,6 +2693,7 @@ class Pipeline:
                 f"Reference {len(self.photos) + 2} is ONLY the catalog's photographic finish and "
                 "physical book presentation. Never copy its people, printed text or cover art. "
             )
+        prompt += illustrative_style.direction(self.profile, self.project.style, "holding")
         prompt += json.dumps(
             {
                 "literal_title": title,

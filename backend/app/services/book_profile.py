@@ -7,7 +7,7 @@ import unicodedata
 
 from fastapi import HTTPException
 
-from app.services import cartoon_style
+from app.services import cartoon_style, illustrative_style
 
 VERSION = 1
 LANGUAGES = {"pt-BR": "PORTUGUES", "en": "INGLES", "es": "ESPANHOL"}
@@ -159,6 +159,8 @@ def apply_title(project, title: str) -> None:
 
     title = title.strip()
     profile = project.book_profile or {}
+    if illustrative_style.enabled(profile):
+        title = illustrative_style.personalized_title(title, project.child_name)
     locales = {
         lang: {**locale, "title": title} if isinstance(locale, dict) else locale
         for lang, locale in (profile.get("locales") or {}).items()
@@ -251,7 +253,8 @@ def initial_profile(body) -> dict:
         "version": VERSION,
         "stage": "ficha",
         "natural_cover_framing": 1,
-        "title": body.title or "",
+        "illustrative_style": illustrative_style.VERSION,
+        "title": illustrative_style.personalized_title(body.title, body.child_name),
         "gender": body.gender,
         "languages": [body.language or "pt-BR"],
         "editorial": editorial_profile.snapshot(),
