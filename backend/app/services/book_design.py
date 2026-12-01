@@ -7,11 +7,11 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-from app.services import book_profile, cartoon_style
+from app.services import book_profile, cartoon_style, illustrative_style
 
 ROOT = Path(__file__).resolve().parents[1] / "assets/composition_examples"
-CURRENT_CATALOG_VERSION = 7
-CATALOG_VERSIONS = frozenset({4, 5, 6, 7})
+CURRENT_CATALOG_VERSION = 8
+CATALOG_VERSIONS = frozenset({4, 5, 6, 7, 8})
 
 
 def _signature(value):
@@ -20,7 +20,7 @@ def _signature(value):
     ).hexdigest()
 
 
-@lru_cache(maxsize=5)
+@lru_cache(maxsize=8)
 def definitions(version=1):
     if version not in {1, 2, 3, *CATALOG_VERSIONS}:
         raise HTTPException(409, "Versão do padrão visual indisponível")
@@ -103,6 +103,11 @@ def select(project, requested):
             )
             for language, literal in design["title_templates"].items()
         }
+        if illustrative_style.enabled(project.book_profile):
+            titles = {
+                language: illustrative_style.personalized_title(title, project.child_name)
+                for language, title in titles.items()
+            }
         # The catalog supplies an initial suggestion, never a lock on user copy.
         literal = (project.book_profile.get("title") or "").strip()
         language = project.language or "pt-BR"

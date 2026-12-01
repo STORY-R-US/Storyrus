@@ -34,7 +34,7 @@ export type Lang = SiteLang;
 /** Approved photographic previews; numeric indexes preserve existing book URLs. */
 const publicationImage = (index: number, role: "cover" | "page" | "holding") =>
   index >= 119
-    ? `educational-20261130/${index}/realistic/${role}-pt.webp`
+    ? `educational-illustrative-20261201/${index}/realistic/${role}-pt.webp`
     : `catalog-20261124/${index}/${role}-pt.webp`;
 
 /* ---------------- ícones (SVG, sem emojis) ---------------- */
@@ -193,7 +193,7 @@ const CARTOON_HERO: Record<string, { cover?: string; page?: string; photo?: stri
 const CARTOON_COVER: Record<number, string | Record<Lang, string>> = {
   ...Object.fromEntries(catalogPublication.map(({ catalog_index }) =>
     [catalog_index, catalog_index >= 119
-      ? `educational-20261130/${catalog_index}/cartoon/cover-pt.webp`
+      ? `educational-illustrative-20261201/${catalog_index}/cartoon/cover-pt.webp`
       : `cartoon-20261124/${catalog_index}/cover-pt.webp`])),
   68: "covers/cartoon-capa-davi-brasil-v1-pt.webp",
   57: "covers/cartoon-capa-matteo-trator-v1-pt.webp",

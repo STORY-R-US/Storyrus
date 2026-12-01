@@ -1,0 +1,4968 @@
+{
+  "catalog_version": 8,
+  "direction": "Approved richer thematic scenes, no logo; child name first and uppercase; complete exact theme title retained.",
+  "approval": "User authorized integration and publication on 2026-12-01",
+  "books": [
+    {
+      "index": 119,
+      "name": "Gabriel",
+      "titles": {
+        "pt": "GABRIEL\nPequenos Passos com Jesus",
+        "en": "GABRIEL\nLittle Steps with Jesus",
+        "es": "GABRIEL\nPequeños Pasos con Jesús"
+      }
+    },
+    {
+      "index": 120,
+      "name": "Sara",
+      "titles": {
+        "pt": "SARA\nDeus Criou Tudo e Criou a Mim",
+        "en": "SARA\nGod Made Everything and Made Me Too",
+        "es": "SARA\nDios Creó Todo y También Me Creó a Mí"
+      }
+    },
+    {
+      "index": 121,
+      "name": "Isaac",
+      "titles": {
+        "pt": "ISAAC\nGrandes Heróis para Pequenos Corações",
+        "en": "ISAAC\nGreat Heroes for Little Hearts",
+        "es": "ISAAC\nGrandes Héroes para Pequeños Corazones"
+      }
+    },
+    {
+      "index": 122,
+      "name": "Ester",
+      "titles": {
+        "pt": "ESTER\nO Amor de Deus é Bem Grandão",
+        "en": "ESTER\nGod’s Love Is So Very Big",
+        "es": "ESTER\nEl Amor de Dios Es Muy Grande"
+      }
+    },
+    {
+      "index": 123,
+      "name": "Josué",
+      "titles": {
+        "pt": "JOSUÉ\nObedecer é Bom Demais",
+        "en": "JOSUÉ\nLearning to Listen and Do What’s Right",
+        "es": "JOSUÉ\nObedecer Es Algo Muy Bueno"
+      }
+    },
+    {
+      "index": 124,
+      "name": "Noemi",
+      "titles": {
+        "pt": "NOEMI\nEu, a Minha Família e os Meus Afetos",
+        "en": "NOEMI\nMe, My Family and the People I Love",
+        "es": "NOEMI\nYo, Mi Familia y Mis Afectos"
+      }
+    },
+    {
+      "index": 125,
+      "name": "Alice",
+      "titles": {
+        "pt": "ALICE\nAs Emoções: Aprender a Sentir",
+        "en": "ALICE\nEmotions: Learning About Our Feelings",
+        "es": "ALICE\nLas Emociones: Aprender a Sentir"
+      }
+    },
+    {
+      "index": 126,
+      "name": "André",
+      "titles": {
+        "pt": "ANDRÉ\nPequenos Cidadãos, Grandes Valores",
+        "en": "ANDRÉ\nLittle Citizens, Great Values",
+        "es": "ANDRÉ\nPequeños Ciudadanos, Grandes Valores"
+      }
+    },
+    {
+      "index": 127,
+      "name": "Miriam",
+      "titles": {
+        "pt": "MIRIAM\nDiferentes, mas Todos Iguais: Inclusão e Empatia",
+        "en": "MIRIAM\nDifferent, Yet Equal: Inclusion and Empathy",
+        "es": "MIRIAM\nDiferentes, pero Iguales: Inclusión y Empatía"
+      }
+    },
+    {
+      "index": 128,
+      "name": "Pedro",
+      "titles": {
+        "pt": "PEDRO\nSegurança Aprender a Andar na Rua",
+        "en": "PEDRO\nSafety: Learning to Walk on the Street",
+        "es": "PEDRO\nSeguridad: Aprender a Caminar por la Calle"
+      }
+    },
+    {
+      "index": 129,
+      "name": "Rafael",
+      "titles": {
+        "pt": "RAFAEL\nPrimeiros Socorros para Pequenos Heróis",
+        "en": "RAFAEL\nFirst Aid for Little Heroes",
+        "es": "RAFAEL\nPrimeros Auxilios para Pequeños Héroes"
+      }
+    },
+    {
+      "index": 130,
+      "name": "Inês",
+      "titles": {
+        "pt": "INÊS\nAs Quatro Estações",
+        "en": "INÊS\nThe Four Seasons",
+        "es": "INÊS\nLas Cuatro Estaciones"
+      }
+    },
+    {
+      "index": 131,
+      "name": "Diogo",
+      "titles": {
+        "pt": "DIOGO\nAnimais e os Seus Habitats",
+        "en": "DIOGO\nAnimals and Their Habitats",
+        "es": "DIOGO\nLos Animales y Sus Hábitats"
+      }
+    },
+    {
+      "index": 132,
+      "name": "Eva",
+      "titles": {
+        "pt": "EVA\nDa Semente ao Prato: A Nossa Horta Pedagógica",
+        "en": "EVA\nFrom Seed to Plate: Our Learning Garden",
+        "es": "EVA\nDe la Semilla al Plato: Nuestro Huerto Escolar"
+      }
+    },
+    {
+      "index": 133,
+      "name": "Tiago",
+      "titles": {
+        "pt": "TIAGO\nGuardiões do Planeta: Reciclar, Reduzir e Reutilizar",
+        "en": "TIAGO\nPlanet Guardians: Recycle, Reduce and Reuse",
+        "es": "TIAGO\nGuardianes del Planeta: Reciclar, Reducir y Reutilizar"
+      }
+    },
+    {
+      "index": 134,
+      "name": "Luna",
+      "titles": {
+        "pt": "LUNA\nA Viagem da Gota de Água",
+        "en": "LUNA\nThe Journey of a Water Drop",
+        "es": "LUNA\nEl Viaje de una Gota de Agua"
+      }
+    },
+    {
+      "index": 135,
+      "name": "Afonso",
+      "titles": {
+        "pt": "AFONSO\nEnergias Limpas e o Futuro da Terra",
+        "en": "AFONSO\nClean Energy and Earth’s Future",
+        "es": "AFONSO\nEnergías Limpias y el Futuro de la Tierra"
+      }
+    },
+    {
+      "index": 136,
+      "name": "Cora",
+      "titles": {
+        "pt": "CORA\nAs Cores, as Formas e as Texturas",
+        "en": "CORA\nColors, Shapes and Textures",
+        "es": "CORA\nLos Colores, las Formas y las Texturas"
+      }
+    },
+    {
+      "index": 137,
+      "name": "Tomás",
+      "titles": {
+        "pt": "TOMÁS\nSons, Ritmos e Instrumentos",
+        "en": "TOMÁS\nSounds, Rhythms and Instruments",
+        "es": "TOMÁS\nSonidos, Ritmos e Instrumentos"
+      }
+    },
+    {
+      "index": 138,
+      "name": "Leonor",
+      "titles": {
+        "pt": "LEONOR\nPintores Famosos e Pequenos Artistas",
+        "en": "LEONOR\nFamous Painters and Little Artists",
+        "es": "LEONOR\nPintores Famosos y Pequeños Artistas"
+      }
+    },
+    {
+      "index": 139,
+      "name": "Simão",
+      "titles": {
+        "pt": "SIMÃO\nO Universo da Poesia e das Rimas",
+        "en": "SIMÃO\nThe World of Poetry and Rhymes",
+        "es": "SIMÃO\nEl Universo de la Poesía y las Rimas"
+      }
+    },
+    {
+      "index": 140,
+      "name": "Madalena",
+      "titles": {
+        "pt": "MADALENA\nOs Alimentos e o Poder das Frutas",
+        "en": "MADALENA\nFood and the Goodness of Fruit",
+        "es": "MADALENA\nLos Alimentos y el Poder de las Frutas"
+      }
+    },
+    {
+      "index": 141,
+      "name": "Benício",
+      "titles": {
+        "pt": "BENÍCIO\nHigiene Oral e Corporal: Cuidar de Mim",
+        "en": "BENÍCIO\nHealthy Teeth and Body: Caring for Myself",
+        "es": "BENÍCIO\nHigiene Bucal y Corporal: Cuidar de Mí"
+      }
+    },
+    {
+      "index": 142,
+      "name": "Teresa",
+      "titles": {
+        "pt": "TERESA\nMente Sã em Corpo São: Despertar, Sono e Brincadeira",
+        "en": "TERESA\nHealthy Mind, Healthy Body: Waking, Sleeping and Playing",
+        "es": "TERESA\nMente Sana en Cuerpo Sano: Despertar, Dormir y Jugar"
+      }
+    },
+    {
+      "index": 143,
+      "name": "Vicente",
+      "titles": {
+        "pt": "VICENTE\nMini-Chefs: Cozinha Saudável e Sem Desperdício",
+        "en": "VICENTE\nMini Chefs: Healthy Cooking with Less Waste",
+        "es": "VICENTE\nMini-Chefs: Cocina Saludable y sin Desperdicio"
+      }
+    },
+    {
+      "index": 144,
+      "name": "Mafalda",
+      "titles": {
+        "pt": "MAFALDA\nContar",
+        "en": "MAFALDA\nCounting",
+        "es": "MAFALDA\nContar"
+      }
+    },
+    {
+      "index": 145,
+      "name": "Gonçalo",
+      "titles": {
+        "pt": "GONÇALO\nO Relógio, os Dias da Semana e o Calendário",
+        "en": "GONÇALO\nClocks, Days of the Week and Calendars",
+        "es": "GONÇALO\nEl Reloj, los Días de la Semana y el Calendario"
+      }
+    },
+    {
+      "index": 146,
+      "name": "Beatriz",
+      "titles": {
+        "pt": "BEATRIZ\nEducação Financeira para Crianças: Poupar e Gerar e Investir",
+        "en": "BEATRIZ\nFinancial Education for Children: Saving, Earning and Investing",
+        "es": "BEATRIZ\nEducación Financiera para Niños: Ahorrar, Generar e Invertir"
+      }
+    },
+    {
+      "index": 147,
+      "name": "Duarte",
+      "titles": {
+        "pt": "DUARTE\nGeometria na Arquitetura e na Natureza",
+        "en": "DUARTE\nGeometry in Architecture and Nature",
+        "es": "DUARTE\nGeometría en la Arquitectura y la Naturaleza"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/cover-pt.webp",
+      "source_sha256": "405aa6fb9c8590e055d6b6a4c7f33add781c70fa5e1a48011e1dfdc40eed3a81",
+      "webp_sha256": "b40a6f2d3eba947c81a47019c0ba38160b62cbc202233f74bd318131af424d8e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/cover-en.webp",
+      "source_sha256": "147551cd53406f343ca7899dddffae5f132f6420bd388562540c0ad338913500",
+      "webp_sha256": "d36c3e52d6cd18b0a46a8fbffa29f1f1ee5ed87998614f9d1198a14e1da1c4de",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/cover-es.webp",
+      "source_sha256": "32e58d03e30401b8f3bb9d7791481855e9f73152f41ad9ddcba959a13f596a22",
+      "webp_sha256": "a9b8251265a0ef3802fae6eeb52863fb521390bbb7f6d43fab781cefe3c0f7a1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/page-pt.webp",
+      "source_sha256": "4dd34ccf047e94f14e17a6c9f9c005d7d8fa90ee896b58f23c43259668c2fce2",
+      "webp_sha256": "a8da5eef20f9284c1170ef819f102b235aae4373c50360e48617a1d807c65808",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/page-en.webp",
+      "source_sha256": "e6b73277c810f1472f4b7af254aea307955992455fb98117e8bc6d08c81edcea",
+      "webp_sha256": "4238bdd42a79d0a6e528497a3800a9d1cc221221993a865dc436e0ac991d85cb",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/page-es.webp",
+      "source_sha256": "ae8450e3f3348e3ddd786e4482d785e942c24e4dde3873f1b19b3940792dacf3",
+      "webp_sha256": "721ba2cd13f550da66a90462336bf9cf83aa49a7719900239c57bb00d1ebf878",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/holding-pt.webp",
+      "source_sha256": "ed3b7214f5e3da0e238d0e0939df36caddd9e511d53f94c21222062ec33ba3a9",
+      "webp_sha256": "6cbee07eed59e40c54055d4949f64e5081ae4479fd49cf02e6728079050fff10",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/holding-en.webp",
+      "source_sha256": "cf9da7ab843ab3c27da7416a589c62e8136867b17243645597cd89a3a549c1e7",
+      "webp_sha256": "31400be837390896f33e14e2c75d77d02691a4d199a79ae770230beacc24d22d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/realistic/holding-es.webp",
+      "source_sha256": "e195453359a42749dd0c1d9737d7a0ec34cbb322e6e3e213326b06d6380dfc2a",
+      "webp_sha256": "973a50e897c6674f4bbf6707ce0dae42a651584ec51bbaf9ba3caa59cbb81e15",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/cover-pt.webp",
+      "source_sha256": "0323e55514adc04104d70de44d52f4259dec15710e59de8a40864c07d05afed2",
+      "webp_sha256": "d4ead300780cb317594c47bb5819850b9d488c96d032607579d2d6106a6392f0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/cover-en.webp",
+      "source_sha256": "a5b07fd0729b5f2a7846db98550040f838f866a63931ae91e75f7dabf97b3bff",
+      "webp_sha256": "c8040598817faad5f4cff6665935e1a0fb0ec9b0aa996f9305933a4f2cbba5cd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/cover-es.webp",
+      "source_sha256": "5db84159d8be13305fd71747d98302811c00765f2ee07a3deb7e1f398e304731",
+      "webp_sha256": "3fa2c2805a391c14d1ea5de93d39b3a30f740be56dbca6b5cd77bcb07390e05b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/page-pt.webp",
+      "source_sha256": "ae2b31b7625921915e5c50fd9a3dfa23d6fd3d4a3d4b570ed3c0a27ffb02ded7",
+      "webp_sha256": "59cf43a11bbb15d51e3ad998cd8f654bd8798979612d2c59ad1593b07426d617",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/page-en.webp",
+      "source_sha256": "329d46269d4eaa4ed0481e6c1e3de09d5a4d9c032e17d296d79edf068303f6c9",
+      "webp_sha256": "854c92e0f70f095a46d80816cbbee7551b7c9b890ff84ce64dc3c41630427c56",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/page-es.webp",
+      "source_sha256": "5f8778f93b5f37ba5e070794535cc40d71de5ae989d7a5bce6abb751579b461b",
+      "webp_sha256": "154fcb74c8762283667c4122a009a9b7ead2e80723c1ab9308747f41a361b759",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/holding-pt.webp",
+      "source_sha256": "b852773fb2f9842819935bc11cc2ba058ec318c7d3bfb18ca12b9b78049d90ed",
+      "webp_sha256": "ee02d114faf437f7ad6cbec05c98e6a9f3b5c4da95f2b34f9e8f0e06a3a1ac34",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/holding-en.webp",
+      "source_sha256": "37c8fb1f5467947d06e96f2d349cbf73a88703bb3353b8d0ff3951955be422d0",
+      "webp_sha256": "ea87fcd7c063d389ba9fa1ea55bc42bd4237e60fb7c848fb47008d2089446941",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/119/cartoon/holding-es.webp",
+      "source_sha256": "59c46f912df2c59f3a3aa295e80b2368af60215e5fafe78dfe1068c022b549d6",
+      "webp_sha256": "ab4a07afa71c03082d0d33abc79940968e0d93138215f35cdba39bd6e0670e57",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/cover-pt.webp",
+      "source_sha256": "524447a383b64c130f563d47644f8ae0bab914cf76eeb9deb13bb75897903094",
+      "webp_sha256": "edac15668e077144bb43481694b0e60c248f80cf03fb9f7c008564b92a5559c3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/cover-en.webp",
+      "source_sha256": "157aaf17217141d40575a9388f9ec918e82c55341922855b0eb10f2706b11e40",
+      "webp_sha256": "6d3525984dd84a91b6669c25aad98b9704bec94d265cbc0779c2f144d9e36d1e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/cover-es.webp",
+      "source_sha256": "07a3b4e6a143b446190b1a2d0e47bb3be2d3e46dddd8a87cb9c88b8870a46d86",
+      "webp_sha256": "9dba40c483fbdb6e2401d43c0a45f9b867274559190b396ee934d5db258ffbc3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/page-pt.webp",
+      "source_sha256": "2a9a228753ae33a666560cc6e661bb3f0bcbeb59f25389fcfe8a5c4c8d344cc3",
+      "webp_sha256": "2edce0d13c7fe3504db40319e871e33f78e45d29469821b5c196a5edb9cab9de",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/page-en.webp",
+      "source_sha256": "a8b0f02b2b6b90508da805b12be074431c1e5b6f342af58d1f806cd98ce2e1e3",
+      "webp_sha256": "7702b18a21a6fc4ca6c4d74ad6d55a52a737a63143322c130b90f484bdc4d7c2",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/page-es.webp",
+      "source_sha256": "73b48eb85f70aaadcf8d7aa2e6c36fff0c5d102673e252136baa4bc54a1453d1",
+      "webp_sha256": "227276c976dc4ddadd3d6c19ce3178e05d904260ea94674470912855aaebb8ef",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/holding-pt.webp",
+      "source_sha256": "9f68feef9c97f21d6edbf3fb2a3da0ca08c04ad0bae22c0561821344bc42b6fe",
+      "webp_sha256": "7fc6222dc36b01db358de76fd80f52323d68d9ed4588131100c991f51bf134e7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/holding-en.webp",
+      "source_sha256": "cac687aa6d5edd16e0e8ea9ba956230ef482e0371221c6313b6c47e8e7c855dd",
+      "webp_sha256": "3f4e679ff9bd5ea108abad6fea75bf0ef10aae1e35c5aeffbfcd440284dc2e34",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/realistic/holding-es.webp",
+      "source_sha256": "b46a31d2fd85d08b04d667e058050763cb09f8d68feeedabcde40c4216be067c",
+      "webp_sha256": "a010fe98522582630ac9ae37de4fd5fe56d7b940578f0c224d93279c3741e1a8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/cover-pt.webp",
+      "source_sha256": "daeb44440fd52f9f96b73537d29dff090d5d1b8eb57f25eb6773d952355cb277",
+      "webp_sha256": "a3607c6c077f98a0d9a622c4b7b960767dd30e4463bab2dbb687a8a50b8f6ecf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/cover-en.webp",
+      "source_sha256": "2426c4f4c55b767d55b8f71224e1e58413d9f03b0004af499348ee045fd76536",
+      "webp_sha256": "b8aa6aabd37c9d44da6dd1923466c176fdaaa7bdaa3ffe7daadd28fe76c5a0a3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/cover-es.webp",
+      "source_sha256": "ba37ba9bcac9e3d8501c7de3c4964d8efd0e0217e6ba8b79e15a42efdd9cb9fb",
+      "webp_sha256": "556c7786e5645352df22920e84030bfa7a8be772a3f50378e658d5faac05476d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/page-pt.webp",
+      "source_sha256": "1d4b838dbe860f3cdf0a269a6c11083e1f051cafc44005f2aca13bc44884b940",
+      "webp_sha256": "31b245f2935f82ce359001f2447ff3b41c72bebf9f2fdbd1cca957b11c9c2a02",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/page-en.webp",
+      "source_sha256": "7dbb0229f6c021be4052e47c2b15586a2424ec094d74b2ca8df6b07db2cc48c1",
+      "webp_sha256": "ac2a3fcc095161d8824ffa1ca901501476c6103641c43d289ea0d43955a886b1",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/page-es.webp",
+      "source_sha256": "c652f05d8f700de0540d3c13d583e06033b90c924366ed7ee6f0bddcaafb0a43",
+      "webp_sha256": "c477e207aab96849b3928db82fae2f0a87f5623abef5e14aa07ed8fb36b6ca13",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/holding-pt.webp",
+      "source_sha256": "38319c6b6cca52e1adbb3b4d2434cd80621f15bc4d937fe0dc7ef55e2ac6f432",
+      "webp_sha256": "8f0d2ae9e1208c818e804b74e5262c22865bad96bcd88c60a51dcf229263493c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/holding-en.webp",
+      "source_sha256": "34ce17484be8e80027f9ac8d2459d9d7046dca7e24a2cb7050c48a5c5254b5f6",
+      "webp_sha256": "2f6059985d23170613f2b1b4930805b79c4ccd8cca39847bea070de8c2a1b7b8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/120/cartoon/holding-es.webp",
+      "source_sha256": "b6dad6d511e7458c2c4492d8a11966aa1c0de5eab4402c9029bbc6a936e62284",
+      "webp_sha256": "e812ca726223542d55e26e3edd2e8e502523cfdb2a55224ffff03e4eaeabc03d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/cover-pt.webp",
+      "source_sha256": "6768fd5fd1d47aff7d45fc5b4005a253c532f7fbb718edae0aead25b57544824",
+      "webp_sha256": "df103e1717e33fb534ec386aedc2bb3964d33cafd62839d3f67cdf4c537fc303",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/cover-en.webp",
+      "source_sha256": "8a31c0e4435791c365cd9f455835b23168b0bba7c039100425593485b202d4dc",
+      "webp_sha256": "5ee31214a683d0081db431058485e24d48b8d506015ba9129d94a474b6ddafec",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/cover-es.webp",
+      "source_sha256": "2bac237e50d69e9b03af3c5daf6d911a33d9f995cff73e9c0f717c7b38d139bf",
+      "webp_sha256": "3f5841a5077091622c18f3ec59866dadb34ad7be0890a7386dea534f57f6231d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/page-pt.webp",
+      "source_sha256": "d168e152281782c29ef3d483a4e6760763cc37f0364a140a5edb2863988d7d8b",
+      "webp_sha256": "1f12144f09e9549ba9050c479380566829dd442cb7e464ccfbf4e3ec5f346c25",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/page-en.webp",
+      "source_sha256": "7483f3fb259fa3b8ff2a1c0746abe805bcb28ca941d0d6a1100cb56eb2f6519f",
+      "webp_sha256": "68dca0acb4bd3fd6098158fed9c19135a59466f1da81cdaa67aad7f5c5d426a5",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/page-es.webp",
+      "source_sha256": "42fdac9c7ee5f47086b69fc59c0c9deba5253b7b8fa92b61e5b8fc310e273d92",
+      "webp_sha256": "bd16589a2305b34f045bf20ecacc852bd0754e4afc18bd0d88dece703fc6666b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/holding-pt.webp",
+      "source_sha256": "d4a63d064d25d1cf7aee792dca6277adf456b052ce6a7f0af45a22c645c42b87",
+      "webp_sha256": "a0c30123831115c5b5b14eb1c3ca87fee2b3c2f7acfd296cd4c769b00d2c2b0c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/holding-en.webp",
+      "source_sha256": "f182baa5c0d0b3155a3ffd7b392aa68aaf35d090dbec11757a39a706b2fe4a90",
+      "webp_sha256": "797e2c51bd5173dde75305afbd51addc3e078bc9dc6ed8eb5f772e80427562bd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/realistic/holding-es.webp",
+      "source_sha256": "7561faa7bb94e5fcad991300063b1428a5940ece881dc49df4059079ca47640d",
+      "webp_sha256": "64142f94d094e3d0b6c781a9842efe7b928cb299803220c36b087ee0d0c9c170",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/cover-pt.webp",
+      "source_sha256": "c08c4a9100cf74d3ead49d7995386f27a9d4553f6a46f26d2f144eb14c7bc0c0",
+      "webp_sha256": "ebef1c5c1cfc3d520e4248850c932031cdbe7bd6d1ba308d363f38b183c62157",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/cover-en.webp",
+      "source_sha256": "30f744f4934abf99b4662dd652280ad47267ea110cdab0c46369c9dcdce6f52b",
+      "webp_sha256": "91a27d3adc00ea713e297b1ace39ba25208f50fdc6bba58caa4691bc5a163a77",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/cover-es.webp",
+      "source_sha256": "17cea165edbf74d3358e47773482af3fd207b1818ed4d45339c5d29b2b549986",
+      "webp_sha256": "81e9e455fbdaeca90e72b532f7de233bc2f665915c18ab2e679b1fbe2d48d919",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/page-pt.webp",
+      "source_sha256": "5767ee8e7029bf251b548f449e885790ebfe17476c77c33d45afe84671cf0150",
+      "webp_sha256": "d7a8a52ee01f3989b772fe16b455535d21018b58f18fe0d9368e6aab38a75edc",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/page-en.webp",
+      "source_sha256": "109877ebec5fd36746681d5f138bce95b047bf4fb260c0e7abaf3c4c9f80592f",
+      "webp_sha256": "2ed6e4bc595083deaad75c7df674c1416348355b2e20740be0c11524d9fb343d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/page-es.webp",
+      "source_sha256": "f124d267a8dd4dcbb58f484f46421a9e660d13146ae0d82dd8e7a6c96eef0734",
+      "webp_sha256": "2f3ad90b039388e5ee60e3ae8259f29c34db94594e2e9f862493aab67b5763c9",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/holding-pt.webp",
+      "source_sha256": "bd49afa7ba06a435b2005d322d49b8f137ace6912f3a0db4904f2c5cf00c7290",
+      "webp_sha256": "c6cd2c7c97b189000430257a6a367f1d351eee1970d7bdd61f7fb79db43e645d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/holding-en.webp",
+      "source_sha256": "a6ae74b6d1e351fac02427900fd2ca0d448fc15ccfa05dc8fdc8250cf8ff95cb",
+      "webp_sha256": "a1426a46fde83e52a798ece46ba7cda642c1911f92ea06393cb85b9ca1b8e5b9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/121/cartoon/holding-es.webp",
+      "source_sha256": "786331bfd3354ed532a864372ad7d2b7c25395469e0315cd71958ee8b70a015b",
+      "webp_sha256": "da3c490a4ac7205e1f9f386d426e99f7ea54f6a2205075e6a1de301ceeb594be",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/cover-pt.webp",
+      "source_sha256": "6ea7ae166023989ab4fa39fe5d842cd3dd230a42baa26a2a6db08f108628720e",
+      "webp_sha256": "6a752042e9bff686796d26af5cfedc80a1886f24166e3a8b383b038dff8930dc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/cover-en.webp",
+      "source_sha256": "18a49b28c992522775bd48f4d934a3ddb97af8c75bbba91e6c6d158701b868ff",
+      "webp_sha256": "8ec37b3a0a775c157657ad82eb8c9c4548c8687f25c198149d1978a2a87d5bf9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/cover-es.webp",
+      "source_sha256": "559c75900b06e8fb038216e9ecd26a4654efad8ee89914f525be6ed53758b202",
+      "webp_sha256": "a12fb3a275b966f6ac8094c8e0425428a4c0ae6b3511c112f9d9a4f3093d3c5f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/page-pt.webp",
+      "source_sha256": "4abd212db738bc2ecc5450a223401200d9e3000b5e84ef61a0218e1804f96c9b",
+      "webp_sha256": "d84be48265fb7b435b344dff1f86317ba24a20363feda8fa4d6671d17e855afc",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/page-en.webp",
+      "source_sha256": "e5b0f322907dc2f87f1d291805afd91e1c7a9e8feabe3dfe786bae13f3782724",
+      "webp_sha256": "44f395c5bcc42fdd278a531f328799669046b1df9f1320d635c5f3557f97ed50",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/page-es.webp",
+      "source_sha256": "80dcc756bd5f754f12c47ff5dc1fc20b917c5367d6e2912459b2c37786efd95a",
+      "webp_sha256": "8e08e69a48efc812b8857f0b80efb9a9ae1b340bd6ab4563a99b177439393ce8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/holding-pt.webp",
+      "source_sha256": "c7163551c05531675ea28a305499fbc9ffe382956ab0c6ba7d6e6ac9806526ec",
+      "webp_sha256": "13f638847697825e5daa8a61bde9ba02d27e4304234b65a1bb433e523213867c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/holding-en.webp",
+      "source_sha256": "ad75997037e94098209ee3804861abe23942f3f7f9c84a5f59796dac052f9844",
+      "webp_sha256": "51acdc324a7ff12636f404bdb7f28903320d64ee843e82adf7adc17b5cf833aa",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/realistic/holding-es.webp",
+      "source_sha256": "5a02bef43dd7da376d687d82c75734b700eff47acd9d3b679288d9ffd7180030",
+      "webp_sha256": "5f78c655175e7733a9203a3fa634e779b576c86449268f6efd3222366a3334b1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/cover-pt.webp",
+      "source_sha256": "5a5f5a3c26fcb2c6278fbe78d401208a4946316396fdbcfbd211599fa56c872c",
+      "webp_sha256": "c26ab024a076e43f0cbcd65e321e9ba8e37de6c2b74e7a80199e736c775a98a7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/cover-en.webp",
+      "source_sha256": "ee7c86811bb8720a37c395878f65872c5861eb540812383cedc3ef8734eba760",
+      "webp_sha256": "7895b9bb9357a0b3f18af3e739ab1c1687374f0c46619b04509ef7a7a038d80b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/cover-es.webp",
+      "source_sha256": "2ce9066f9c41f86f0540d275a6d71cf84f6e14e83b0fb3dbcca033212103c4e4",
+      "webp_sha256": "0b8a0cfd8241f64f112aaa5545e2c75ee556f5f1ad80146a0d71180fc3f5bc11",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/page-pt.webp",
+      "source_sha256": "6cda9a93e9f0d49f6a17c9793412580e5b730c9090044d06ca6c1fea5fc3ae13",
+      "webp_sha256": "76bc0d1e071a246d1653916cd24fe78c70132c84c1ca428a41baba001efd05b4",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/page-en.webp",
+      "source_sha256": "2d0dbad1754de046239c7b8333e7ac853ebc9408477922400d102f5eb1766e28",
+      "webp_sha256": "64018a5e92d83c91c2ea58f9a41c0f2907006c8d507d5e0e42003d00c2d89f13",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/page-es.webp",
+      "source_sha256": "3e8ead71e4f0f40761696e6bea0b26e8ce4ab83b3e7ca36526011fc0755d5e7c",
+      "webp_sha256": "cd168b2c00ce6fdde2b62ce0fef8bc23beb6c16e0df3336f20db608dcfa3bbd6",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/holding-pt.webp",
+      "source_sha256": "e8c15eca8686f2d8cc16d738c2990881a94134bcb152bb97475884e635103315",
+      "webp_sha256": "dcabf4c68aa1ecebddd3284b92bd8d0106962231e94af58e28432c02f3a48bc2",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/holding-en.webp",
+      "source_sha256": "df1d95ec9e53e05742d3207be98d51cfde7a89aaa098fda6f65184223a0b59d1",
+      "webp_sha256": "0e7a33ff6055b3858e5ef079d0cead1c76a590c4583d4e18c3f641299ebb4ff2",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/122/cartoon/holding-es.webp",
+      "source_sha256": "99134d9808de37eaa069e1faeb5a2ecaf3fd215dbb63b1a5b6532eeaa50a712c",
+      "webp_sha256": "4736379556110c2939d9bf96d68038183161840b42971f4f972dcfc68efcc3d1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/cover-pt.webp",
+      "source_sha256": "108379a2670d1d46fe546fa75b65fb0486c2b0a8fb77296e03797b1312bbb293",
+      "webp_sha256": "12396b99f89178363d00b7b05b91e300c135ab34d58e1564b9cc6539703a01e1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/cover-en.webp",
+      "source_sha256": "a9d36047c7cd5d1c7152fa49a013cd487f9900a266deddf3acfd6f8c7d3afec8",
+      "webp_sha256": "f91ced0fc94e0bb4acb0f1171a64e8106c0558d88571e2b8a3eae6ff901429fb",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/cover-es.webp",
+      "source_sha256": "846eb7ae35b6a72a29506846ae4ba1d00f3836b4412e210c122971fdb937a775",
+      "webp_sha256": "bf155b9b55735a23fbcee0d7c5efa3d741526b2ed4dfebba2aea2eba56c80a30",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/page-pt.webp",
+      "source_sha256": "60ae3a248a4faf1a41dd16ecd29990e7f9044ae40f6c3b27aac28e687957850e",
+      "webp_sha256": "4d377fe154e5185bdafb4d129f64b5693f13defc9ff33146c2bdecafdb1790ca",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/page-en.webp",
+      "source_sha256": "a88f34647d70f38c75971a7c51f72591905b88d45188dd8ab1be4936731f88fd",
+      "webp_sha256": "da71eb8cefec615375ee0374f23811b049906d6a503a9ae845eae97d1be62558",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/page-es.webp",
+      "source_sha256": "e5d5ee083a2626f6d6ecdb54063287eaa3b8582c5f355829fb4b648916820172",
+      "webp_sha256": "729f8980b48b0f89f888129bad090de0b86ba62fc4c6922fa1a5eff0e9fa228a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/holding-pt.webp",
+      "source_sha256": "879661f0c251c25d189c36d3d4688c432c85fbfb871b74221392eee16a26ecca",
+      "webp_sha256": "d49a09319f6acd0f60a7aaf7f83c41ed768945dfc58fe117f4d26b4b1ac9a1ea",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/holding-en.webp",
+      "source_sha256": "1f1644a5ca3e16ed99082686888a127d2774cd497e2ccf141c6c863ba64a4f8c",
+      "webp_sha256": "ee91e86ccf70c4af95b4f4020b0664e1c57f0f6c774b29e6d5962848ada572c5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/realistic/holding-es.webp",
+      "source_sha256": "b94544fcce392430e80c72e8f643b5343e00c7b13d86230ccfcb302a9b27e5e5",
+      "webp_sha256": "f7fc01dd38d17dc8cb7d04bbf1450cf9f130872270b77ee418781c4a5c7aa366",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/cover-pt.webp",
+      "source_sha256": "cfb1ae9f443668a82895f0e670e09377ab5e26e702edb2d6fec0a7da665291b4",
+      "webp_sha256": "7595aa453d2ac5a22da2b02a7acc727acf2d1a87e478783b5af26c0d03258fca",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/cover-en.webp",
+      "source_sha256": "74eb96b966025a27ec536fe2350babc0cbdc49cf7b8f5dac753226f99ac30837",
+      "webp_sha256": "860dc6d8eb19203a15ac31d9efd55309d65c5504d21e4a0f5f70abae7ef0e1f4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/cover-es.webp",
+      "source_sha256": "8c84eedda87347e7f9d52df3d398fecbc8817f66cc2f24bfb87d65d4551b1264",
+      "webp_sha256": "9b051b67c74b192e393bb8f60aed790afccc19cd34481f3e592911876d4af794",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/page-pt.webp",
+      "source_sha256": "aaf999b752f47a046bb1455f8f8ce2e5f87c7305e277b6f6e90bf0bfebf8f147",
+      "webp_sha256": "ecf72f415aec28e4569ce5c8ca3edb4d245382623bda2da628f02a26dacb6b2d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/page-en.webp",
+      "source_sha256": "f942756c372c37fa9c9ba0bc9a513c723ad77db44d3a44e15ac320f5ae032b5f",
+      "webp_sha256": "d8a822903d88f0054900b53db09013452124f6a2b6ad8d890274e8c3733d45aa",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/page-es.webp",
+      "source_sha256": "837a4b42ee95d0fc9fbb0bfc9c60c83065cb4a4efb389da2fc77288d840cef3e",
+      "webp_sha256": "b65ddd6cb226081cad17f3c9b9183eb4a44294e2528ce23fd3a124193414a57e",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/holding-pt.webp",
+      "source_sha256": "6b642a18e4aba643a4a992ee76cb55fdf74ffcda8443be70cc94b321f88a6474",
+      "webp_sha256": "c7197e27609602411e57b8939d75bcdc241f7da8783749daf4b324d1e843c1f6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/holding-en.webp",
+      "source_sha256": "aa5ce0fcea9f5e953a037b589bce93de12d8e06640d42a66adb1d6448aef63b7",
+      "webp_sha256": "712dddfd17897988fcec8de309fa0fa153242b3ba7b3577ce23257a2116424d8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/123/cartoon/holding-es.webp",
+      "source_sha256": "d97d7e3d3527b2c26550ea4b7ed15592dd3d9ed78ed83354e64fb4e722d7a1d8",
+      "webp_sha256": "2925688846214ffad1557d845b215153ada7d04d94109524c376dfc099706fb5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/cover-pt.webp",
+      "source_sha256": "bc1bda2d04ebd40331eeafecae531887a8f1cd0b3a0348e7c3a0f28ddb9aa3df",
+      "webp_sha256": "27c77bac73a59854063f9040300518b3a1f5676ae0cd9c8b0e6d09e5e9aaf895",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/cover-en.webp",
+      "source_sha256": "8bb224acaa22c69fa7b2ab43e1e64148c15f8bd181fad41422a2f261ab06b17e",
+      "webp_sha256": "d1899fa78d8a641e28fb86580f31fe88ddedd6e2611debcf005a1738b9b42f8d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/cover-es.webp",
+      "source_sha256": "a3a6063b39e695871a448218a1006923caeedac46188cb189d4d3d064e39ecff",
+      "webp_sha256": "10cf8c668983f62b58ecfba6eff858e00e2cac4cdb4a7fde0d70b6c13bdaf45f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/page-pt.webp",
+      "source_sha256": "82bbc086cf68fde72a2baedd3714fb844c8e4568bfd269b5071eb0f3cf9ac30f",
+      "webp_sha256": "cc1cf5ada9bf3a6dd1bffeca2b1e95c7527430e5a94216d9d1ebc8829eb93ffa",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/page-en.webp",
+      "source_sha256": "ba310c3ec3112d65274936330f6b04e906316ce5bccbbbbdc08eb43417110448",
+      "webp_sha256": "62bf8465065f7a64b09e2282df1766b7740211fb68f6588ba4637f86f1b0640d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/page-es.webp",
+      "source_sha256": "1707ce5e147a4d13cf22c49e902e4f089a167a2b646f5b5b9a088f76c5dc8752",
+      "webp_sha256": "29fe59a0f508d90d0308c8bd5486c1789a80e1ab756fe2313c4137d93bcdb7f7",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/holding-pt.webp",
+      "source_sha256": "80e7e784c56a896bbb93042e5ad73786fcfc6e795269ba6e46357ebbb7df3b28",
+      "webp_sha256": "1e7d8b6612665008c4452e6f9776fa3a90f10f01f37d767f72f3f1efb821196a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/holding-en.webp",
+      "source_sha256": "ff9620203d49904fa5de00c7d3ab9ff820163c0ab231cba449310cfdadb42033",
+      "webp_sha256": "ddfdb6c4181e4cb66a5fbf127314be07d8597bcb37a382a2a770f80923dc469d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/realistic/holding-es.webp",
+      "source_sha256": "ab3b9aed67e0c3c6150d1fed431a39be2355829e4206366049d86cbbce893013",
+      "webp_sha256": "246e14d8055c6d8d6f97d7446dd793da52823389431c83841173d94c91a4e549",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/cover-pt.webp",
+      "source_sha256": "e7696d2a9d53255d80b1c042681e2dec8c908bffef8d3fa51c12dffc2104296b",
+      "webp_sha256": "763a24ea47ab8c79cb5f0ff9b306eae62037b0e63cae076660ee60e741a9cf33",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/cover-en.webp",
+      "source_sha256": "c3da4ca82d2c482e543e531db3f34a84fb20373f0726d9f0175de54487c42ab2",
+      "webp_sha256": "99d97752a034f64c21a6c0d701836cce714c2d3ad1a080daec2a77f13ccac75f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/cover-es.webp",
+      "source_sha256": "de540701bdc3020a80605c3b8404ec874c9356db528456676d52059486dd0dd1",
+      "webp_sha256": "18e07c6c83a1e9441bae98ec667b1bf3fcaf5309f042eab99cb0939f51ec3ec8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/page-pt.webp",
+      "source_sha256": "7e836a7851ed14a42a84b77396be538e767637232da5f8ec286b70a631158889",
+      "webp_sha256": "62191ea74f6241e21a024aad24f156231360a0a9ce53cf49df9cb1e78f9803cc",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/page-en.webp",
+      "source_sha256": "e0cbf3216f4d5a5a55943e4f7749861c93076d20aa45c01182d8179900e192c0",
+      "webp_sha256": "75447598eb8968b74b83ed2dfc9fad4d7d9d49e8e0bec6967a55f619edc2d190",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/page-es.webp",
+      "source_sha256": "746b3f3be1ee8722f1cbffbeb054875d0a6383e2be6c556e2a287b8c18c3e935",
+      "webp_sha256": "ccb142c7a246e8948b2fe7ba63644ae0290c1022420d8a9808107bf51b9d80c9",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/holding-pt.webp",
+      "source_sha256": "6e1957b1ad545fe13bb84e422b82d73ea801739b0532a384cfcff1a470138a0c",
+      "webp_sha256": "d3a068482defcb1d3a93d1ffcc45fe5dce3e1ae8d08db49256f6cce61da30ab4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/holding-en.webp",
+      "source_sha256": "18c4ff44188fc3602239983a6109988d8f0d69dbfe00cb83b345351a33b48a10",
+      "webp_sha256": "a942fcd550331c87cade75e9e24c19e1a60e410caaa97780f9b87054d91f2e15",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/124/cartoon/holding-es.webp",
+      "source_sha256": "d5546d11e5a8961b3a0b34a05e7b6dfa3b32e34a737c64e83ab0e5ba2513f508",
+      "webp_sha256": "8d19d25d408ec9c34fb2672e3b5ab79b50fd7bd38cdc8e521f4f614477b5c3e6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/cover-pt.webp",
+      "source_sha256": "a9d6962f4d04b919d383694cdeb9f020275fd0cc8d043c94cdef7c10bbd485e2",
+      "webp_sha256": "11b8380074c6de725fb861282755a4e05f28505832ae7909dbc76ea5458ca2e9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/cover-en.webp",
+      "source_sha256": "e09f9dd8a54c2a8f21c3525e5d0b2f9d3c39d08c0ec4168e0ed66fcb8ec292ff",
+      "webp_sha256": "7911336008a33b18a0718200cfa322b8fa2e0f5456800261aeacf79df55f1518",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/cover-es.webp",
+      "source_sha256": "4b92891a945b4278512f6cdb759fe2ee2d96930f88bf1d03be7c4ca8a7caf79a",
+      "webp_sha256": "75eb490161a348209026aad340e6730bcf2244b452671fb76049c86d7c498916",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/page-pt.webp",
+      "source_sha256": "2c0fe7fbfca6ab72942d4f121930179bfa48d88d19be226f40cf307fa181bec4",
+      "webp_sha256": "28a57fa37cb993be0f031834143611c2a7ff838269d45e472c4cc2bf5519fb43",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/page-en.webp",
+      "source_sha256": "d566631f557da6af1da131c036bc98f7603dc2c1b66431d992a4cc661898e7b4",
+      "webp_sha256": "38f36f80b8f042a2a453eb4a6ba248c38701aa7d012aaba288393c9cfc31e4b7",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/page-es.webp",
+      "source_sha256": "59791607f9dae977a632038acb53c2a73cf3e7362ac7f4a0d0ac319be3ad3ca9",
+      "webp_sha256": "082eaec3991fd528b33ffacf1019098bcb4ac3eec433a67e6e67cd5930023ab0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/holding-pt.webp",
+      "source_sha256": "7fd9f72344c5e5d750aa51409fa3f93a5b65a63b05e933845d33d7413b4d74b9",
+      "webp_sha256": "0115366ce38d2bbaa5c4cb9844a283c93ce54c36236e3ddd67910da5eeac742a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/holding-en.webp",
+      "source_sha256": "6d3d5af2db4c9c72022cfe0e7f8790eb364e629da73e60b08291ff138ffc32fa",
+      "webp_sha256": "1fc2af5e8621c67267eb884fe3d9bbb84f944804b289d48683ef81cdff13030a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/realistic/holding-es.webp",
+      "source_sha256": "9349f6df94efa5609cf4972e24c56ccfbb64d597d2c16010b96dac1c3975cacb",
+      "webp_sha256": "cf29353418686746c2867b9d402fc89649cce06582a3747b1e274ddcf427f52a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/cover-pt.webp",
+      "source_sha256": "ef9492b2e938d05f9db69cd6e65d857b1612470d60d650d2431458e55d906b05",
+      "webp_sha256": "f2b912be24b21dab6bccda2dec91dca7c03d9a898db63700e437992142a13bd0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/cover-en.webp",
+      "source_sha256": "95f0349254721620a61716f399b773e45158ac248ef2969cd0f7f628b1785814",
+      "webp_sha256": "e2aafb2454c248437ec8011c0b966956751efc67ee894a11c44bc24aed185f92",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/cover-es.webp",
+      "source_sha256": "b0df4e2482914d63b4701155d9f086302b778ef34c0d524a5dcd75c4a9c90dd3",
+      "webp_sha256": "d4c9c7ff8824269fef7d6ecb9aab83952c49c4df4099b1df33bc6f0c1251a4e6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/page-pt.webp",
+      "source_sha256": "6df789651fb66b1fd992e0ee9a983c4af7b8e8119e28c0cea8814d1cc6c2646b",
+      "webp_sha256": "60ff5398f5a5844c0a1db15680de4a04b6fe6e766899b882e0afbf63046c7dd0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/page-en.webp",
+      "source_sha256": "3fe7c09b7722f97d4a4235abd6bacb0318742034713ea200a72a8ea55ba5254c",
+      "webp_sha256": "c7cb0d4011020a9eb912c01f6919e89075812ec79b0ff091001befcd5d32ce64",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/page-es.webp",
+      "source_sha256": "7f14cddb2ce3b8c9c072e040315015daff273919bfaee0436587f82b95f7e01f",
+      "webp_sha256": "2ae4b860ce397864cc5422018ad575e22582d7f10b17211cd10e96baf22e25d0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/holding-pt.webp",
+      "source_sha256": "0fc09daf807d72de509c20d4776f44ad71cf6d8eea449090bbba25a500dec3c7",
+      "webp_sha256": "8784d4cf915f4bca32d63e76b55f8eb2b90e3b4ebe6f369f260cde1a217dd538",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/holding-en.webp",
+      "source_sha256": "9c50457cced2242294836304a9c02af0bcbb1d9155c1bcf3041b41cf88ce39b5",
+      "webp_sha256": "5c823ddd750d4765ee77bd3c942f8e3ba1300c58fda39c00c93a36ccef53f657",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/125/cartoon/holding-es.webp",
+      "source_sha256": "aae3d9f07dedcefbb69f52f343a7773538e65a4b83d243cf0d463b4d48f7c81b",
+      "webp_sha256": "6c9d36268767502ef2ae5bf886119656941d9ebf15a0f43d11a02e481af406e8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/cover-pt.webp",
+      "source_sha256": "48bffd37fb57482092d0067202f1557d833f98a95bb3eaea7f1bb11c3837a6dc",
+      "webp_sha256": "f6354ef2b665a266c7a9a58ea6f8ea8c59276cb9e12f92b35a3014cadfeb4d4b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/cover-en.webp",
+      "source_sha256": "878478ceee487ea3f64dc46731609fe3a550bf6e66f86dfd31d1051c93bbaeb2",
+      "webp_sha256": "3a19ac041df92a7e15f1327e9c281dc8258fad68c6cd410aa1f56513fc08806a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/cover-es.webp",
+      "source_sha256": "d98b71226d9b27a69ef4075b4adbca0d7f3a2041d4e550ead73169761619ad35",
+      "webp_sha256": "370dcf5edc47c0d680c4c1a15ec5a02a1487683e8ec7304067066b0522b01c56",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/page-pt.webp",
+      "source_sha256": "b1707cb88963552d147c0a7a7542eacacce633018807561b453dfa413a54764d",
+      "webp_sha256": "fbee41a4c6c91c70089a4b30d18eec1a37906a5d34cf4dafca135ebe55ef10e7",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/page-en.webp",
+      "source_sha256": "9aca9f3635b1656230ed073dc40ea7800941a51e9995f35d0a8c78a7b9aa84c0",
+      "webp_sha256": "370141004c02e7353568615ad23d9490c2cdc8bfa4c49a1a3b32b62d8e9a4515",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/page-es.webp",
+      "source_sha256": "f772bd9b98ca5c7139e65cdc507f71870a6d8a997cca29a4639a5a08291270dd",
+      "webp_sha256": "503fa350fdbd14b33e87234eda3eccc111494af2281abe60f440cd5ab9fdf5d0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/holding-pt.webp",
+      "source_sha256": "d74bc8454b22d4ff00335400d18f635ef8db7d4f4f88bcb2db6e7b9e226acafd",
+      "webp_sha256": "298327d578ba9149542ac21b6b8000802ac86ddf1a8ed83ea3829c81af87716b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/holding-en.webp",
+      "source_sha256": "f7f5f85bbbd6db48038a1bde7871fbf29535fc5589c7718bd80fbf654d9cbf5a",
+      "webp_sha256": "6699199bdc740c51986a95e6315923327aafb361a9c32bdf3f920cc0a3909dff",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/realistic/holding-es.webp",
+      "source_sha256": "95a2b93b29042af3069f8a1ccd3aa27d9f03e0ccd172f9826a77323468113f6c",
+      "webp_sha256": "1e5227e21785c5b5433814267fea4a80fb6e6a98e64ace374f072e8f570c93e6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/cover-pt.webp",
+      "source_sha256": "87471e9dd77a4088fdba1cbc2dae58cc3be2c9cf17a3c85499d76c5565ca20b9",
+      "webp_sha256": "4c17b6a807f1fd5ef8f9a757f9e063875e61bd04e359ac17cc264118b01f8e81",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/cover-en.webp",
+      "source_sha256": "b06f4f8c11d20c9232dc49521d5c312e3238bb0d4c3dea4ee208e2f693d327b9",
+      "webp_sha256": "6c671d033832d5ae1421d38192934dba76bf17b3fee5c723d75a0efaa8640233",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/cover-es.webp",
+      "source_sha256": "ad6e66b9915e024be4ddff84a8283d6cfd5241fabecebc2db0057209eae14d62",
+      "webp_sha256": "166021926bfa15a15d88e39a2fb7ed68048a71eecf9ab6954a186da4d7e0c439",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/page-pt.webp",
+      "source_sha256": "521bb25feb8b2343b1ccd30844ca75957df72225c6eb98b0300288c5ef03b1a1",
+      "webp_sha256": "4e6b03c854bccb745d5546d7ed4635ceb1c7d0af20c5e97d4788be7fc00c4033",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/page-en.webp",
+      "source_sha256": "b63b5b530bcc5e02a9ff599f6ba005806b8e38fed1f204d7297ef4a65c7f75e7",
+      "webp_sha256": "b2928139dea8303101f93a2f0f5cb42483c20766d609a9cbdfe45290b1ea718d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/page-es.webp",
+      "source_sha256": "9d4dd85499ce26d664537afd668f60cfd656393c9d1d1bab72811dfa5c12c934",
+      "webp_sha256": "2b18ae3017630a2e8b415bb24d06b280d48708afcdeb30e3cee7c87ddda8ad19",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/holding-pt.webp",
+      "source_sha256": "7e81a55b42587d640be5cc9dfb33acaf81377496d36bf910102f5c41cab092ee",
+      "webp_sha256": "bc8ac78decc774519ec55946f0db0142ebf3037466f8d25ae6d471634d0e079b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/holding-en.webp",
+      "source_sha256": "2c9baa7c3f412a659a077a182997503c0207a5e7fc0f91f081a9add2c1f3455c",
+      "webp_sha256": "4847eb14ce50c3985212df1d1e0501554bad8f10d4d686e43f94e5a39dc17260",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/126/cartoon/holding-es.webp",
+      "source_sha256": "cd692045f498d13bb643dcef91e44f2b8527f4fcbe49d7af66aa9f61bd767ff0",
+      "webp_sha256": "c11a8681bffe362d83f0f982190a0eb91954f60fc1ff1e781639bc7b2a8a17fc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/cover-pt.webp",
+      "source_sha256": "1dfeb36183c16003db7f1f1b1ecac181cc3955d6e5034b75bf32184d29a4545d",
+      "webp_sha256": "49bbb9fa604a1aab5ca701029ece3a6347838e9a83d9199b52573d957f7fbd4f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/cover-en.webp",
+      "source_sha256": "220100f30f13b72573821c2d2162e94b81c699e759a560f478e71ce72fdf3164",
+      "webp_sha256": "844692f5118d729f15a7efc8e8bdaa5d61ae33c13df0414c3e6190183bce4ac5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/cover-es.webp",
+      "source_sha256": "8d5a6156ba0011ecb7e2fed1b86e75cf4dab735ab8867528670491766e6251a0",
+      "webp_sha256": "2152168a5d46920c3916fc356bc69bcd1020f90ec5e02a17b701761091724ccb",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/page-pt.webp",
+      "source_sha256": "52320d15bbcc456218bd86148d52394ebb5a57d5d3e72ec83906748a2087bf3d",
+      "webp_sha256": "36c2dde2bc57e91abec657152afca980cf8202ebc75b6fff485636e33aa5b053",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/page-en.webp",
+      "source_sha256": "3e08362a42b0aaa3a9f4d0679882971b897ad3253f46cd249b08ec5e4674a221",
+      "webp_sha256": "69c90d560b5bfa78a833145f1c27b3336bb3e80e936531b7858371c73d3f2ab3",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/page-es.webp",
+      "source_sha256": "6ec8a75a9f96d7179117aa955fb2497a1ac7c23b901eef4538d9247d2f262584",
+      "webp_sha256": "3e36324393d69b5983f4d36b2aebd6ab3105cb5259292bf7274b3bab2a4b1e09",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/holding-pt.webp",
+      "source_sha256": "851f85ccded475afc52b0ce72f76171664115f2b698cbd48914a5117ac281355",
+      "webp_sha256": "cea1729b0eaaea5d0c2cb6be6ed8187d945c26081a783d88f259e9715485d037",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/holding-en.webp",
+      "source_sha256": "9a591337fca5936b953c5fb1f5b39821a3a5705f2a6426c2df274780313cebd8",
+      "webp_sha256": "a17e9cc44e188129c10efed21c8cb8e46a4e18e8bf220930429607b393127e5d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/realistic/holding-es.webp",
+      "source_sha256": "5610e86d87ac3f249a7a547e03a3b49d0b700150802ba47eda9e4bf4562f4de1",
+      "webp_sha256": "312b33008ba85025996d61e3ad16127e8bb9d88073f9f03df106a6f028ca3694",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/cover-pt.webp",
+      "source_sha256": "ec8c29b381caeed462beccecef5f153b1a722c7bc108cd8a0360a2bc4d3ba24f",
+      "webp_sha256": "00998c3d25d45006a891c4b5fa38a10830f382dda01234e9af90cd45af9552f3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/cover-en.webp",
+      "source_sha256": "7a1aa2d4a51a539d5650db6a3a1cb1a55794269e4e919944b1578edfbe4ea8c5",
+      "webp_sha256": "25045d212da692b37779eb17ea968d62c9288d1a3a1a618d0b0fd172f6d94b98",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/cover-es.webp",
+      "source_sha256": "920be2fb0c79dc9c6538ae1464a23f71b65cb94677d196ac4460bfa3cb0c2e9d",
+      "webp_sha256": "6640ec8135894c5c55a3b94dd11c4954bb628179424e6db7563e19df2b069637",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/page-pt.webp",
+      "source_sha256": "fc2d03fc08c3f09172d5ac78a167ab3020b47c86048351e1654ad156aa7a9005",
+      "webp_sha256": "109ff24e45c841ea241283a84d39b49915db82ecc51dc14629ff176d338bf154",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/page-en.webp",
+      "source_sha256": "fadbd1a23180142bc9d9696f842e3c37fdfdf3899f53d000e5c00ad90cdf3acc",
+      "webp_sha256": "75062ebc84ea7b84ec82a8d988bfe522674dbea982838af71386b757c6dc27e3",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/page-es.webp",
+      "source_sha256": "406aee04b0e7b19ad31c20a651e257b9b5879e2d4a13f577f80b681dc95a75fd",
+      "webp_sha256": "7854e5b6bdbd4c6d5f856d28850980f047d5d7b882b426f7ae5b0e3ba576fbcf",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/holding-pt.webp",
+      "source_sha256": "950749e5401974bab8ca4ae26c3a3c98416d95deaceb04fead69c0a80d76e917",
+      "webp_sha256": "4111b2a7d607dcc68841de0a2a08114aee16ae668257817a41d120aa8f1cfaef",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/holding-en.webp",
+      "source_sha256": "fdc339e88e0a76a34f425544867cd21967f08c1bf1a25cac3d6d3d97976c99af",
+      "webp_sha256": "10359356eae692d3ba043ebc386895df80767330a9b3ab62455f0eb8618cf6b8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/127/cartoon/holding-es.webp",
+      "source_sha256": "3ca0fa127dc1e6f56c5a600ef3f47c4aa533df1d9310638597c447376b89153c",
+      "webp_sha256": "29e550e50821725d2e50be3776ebc13887c89a3d737904a8482ad24e38f4c7be",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/cover-pt.webp",
+      "source_sha256": "5c5f364f741c763d963f53e457b25d7e3096ca31708ceebd6381ba4cbc93cc5d",
+      "webp_sha256": "1d9e13163bd895b73c05c0b2d0a90609c0a38f883101f6dce17550ae0996f5af",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/cover-en.webp",
+      "source_sha256": "94ff02f4e4c89815a4d046cc3b7cafd23c6e7186e057c9449e4d01ff170cb20a",
+      "webp_sha256": "912ca5a25c43827d6dc6a508bf8d3a2be59f3cee2d5660571d79b3fc8b443896",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/cover-es.webp",
+      "source_sha256": "597b5854908de09424d67009f33299a99878957eeb03166a95b72ecbb272a468",
+      "webp_sha256": "477536a9d956e27e10913a07e7b632908c52f5f89dac3597802d004dc590804a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/page-pt.webp",
+      "source_sha256": "921a8caea3a95396d81491f55a6e5d497d686eb4b1e74a3157a9621c17c1edd1",
+      "webp_sha256": "1f2c798ecb9532becbe34d1c9f36a7dca49064fc3c14b4b7bbb5034a4e67ae12",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/page-en.webp",
+      "source_sha256": "27cdc7474b87916c39a5bc8376d2b671c26150d9808f4f2080c561a9702a224b",
+      "webp_sha256": "ca99a4097d63e916b2fee6a5aa5eafe17d336c8860b00c58e4bedfd3f65968bc",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/page-es.webp",
+      "source_sha256": "587e0fa0dc6985a60f56ec894778ac0e510bfed3d77bafef73f7dabab8a9d896",
+      "webp_sha256": "617b82c470fb13fb7065112df26ea393b073c758f0853b774c6738a6dffc3787",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/holding-pt.webp",
+      "source_sha256": "5aec7169c02cf4d210f6c56d113c2c727690c4555b0f9654635af7147339e3a8",
+      "webp_sha256": "5cadc054640c1c54fbf8bcd51a98036f960fda660afe15ee0f15e518518309c6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/holding-en.webp",
+      "source_sha256": "f5a78bc00febf683c22fb4e3050faa18706add1c87af73ab34a1b4755879e943",
+      "webp_sha256": "5e506ff4de37eb314b929ceb896d152be2a5764cb38d64c640ff6324142e589a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/realistic/holding-es.webp",
+      "source_sha256": "048d9fb2beb295a0bc629f8c560ab20fc4330ece795c1aa091d4f63d74427153",
+      "webp_sha256": "cb51a0c4834106bce934827d42609359a7aebcc32d62c283064ebd7cade6c0e0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/cover-pt.webp",
+      "source_sha256": "f35e620f8c2e2654f56ce4be5674e33256d1a4498c4460c6c4c3df03dc393730",
+      "webp_sha256": "997f9a565c379da0f056b5689578dbf60ff8f13a76364a012b750ce839383e3d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/cover-en.webp",
+      "source_sha256": "0db62ecce60261a607b63313f02663ad62acd2e28787ada68a35ece97b9ae721",
+      "webp_sha256": "5964a5a3f8f9115fcbf31d7e434bbf5f2ae9a9e1958a5e8285f142d524cf88ba",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/cover-es.webp",
+      "source_sha256": "3fe0a5647f3aa9e65227e97d89bb95a75e82c442c6485bf22ef52a0ecd5c84f1",
+      "webp_sha256": "8cb9fde2645c35818022dfa14b89ee45f951d5ea48db1eedf3551c4d7f48732c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/page-pt.webp",
+      "source_sha256": "89c3e3feb85cb0b88ae689bfe83e02fa51498bff76e0e8bc5ca2dddd75fcb388",
+      "webp_sha256": "ce391f2c3bc92b5ba01e18f8ba57e02d5b8c1ee0a5541e7ace71d604192ecb8f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/page-en.webp",
+      "source_sha256": "94ca0ee600515db549778dec48486c024e59d4bd3b3e74d53b2e67ed6ac501e7",
+      "webp_sha256": "a06f615ccedfb8c8986b9e9c3ac6301c0f750829a3b3724217850435b8364f38",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/page-es.webp",
+      "source_sha256": "3b0975c525989ce65a05a2ad44b5b7efb0e928d98bb845dd11b56631e48fdf31",
+      "webp_sha256": "3ea1cc41d99157f5de9c1abeedcce6f5ab81a5f2e117c3d6bf6b01ad8ce5d1ed",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/holding-pt.webp",
+      "source_sha256": "ee3611d2e0698a70def6ab6212fb01136cf4414def7b068b6f69d008404e51ac",
+      "webp_sha256": "da2965501a8fcbc607102674448acc120ad6570f2a6c90d358bc8a3b1dfad066",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/holding-en.webp",
+      "source_sha256": "90a6a2c0f510f1456a2807a67595f40bf4b9a721cf1bc949f3ba796bb3a4dffa",
+      "webp_sha256": "f9ef2caa0d944b0c4dd735ea96235b49b51a21549a6e694f6f0999f03069b8bf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/128/cartoon/holding-es.webp",
+      "source_sha256": "fbda996c1d9b7b10cdf6930bf0b8c02fe3f1880121fb22b5a00a117d8d13dcae",
+      "webp_sha256": "e5f7740f8fa1a7a27103c68da6ddf772f510be3f7fb0586a8c009cad73d000c2",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/cover-pt.webp",
+      "source_sha256": "19323f95093264ece6347176b79aed7c22d10db8d04dd47dd90ffb29c1c68ba5",
+      "webp_sha256": "2c6020776594f57013892a55853e2dd7140316f62ffadcdb48ad2298ef971bed",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/cover-en.webp",
+      "source_sha256": "9bfeb55172710c8fefec06804b5dafaf1aeda8651b2094d7ed5e6a0c2b3b4329",
+      "webp_sha256": "7915ff78020fa6d0b9ddeb34512764acceead8b573d4ef2c5a1c0ed779ba8798",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/cover-es.webp",
+      "source_sha256": "704b30559edfbf7fb06dcbd2f4841b29b8d2ecae5b7d910855b86d125e0e7d63",
+      "webp_sha256": "b914fd013ac092a247e3a049709b7e97e2134662cba03694adc47988afba3e2f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/page-pt.webp",
+      "source_sha256": "53cda753e42d3a6c84b4367525f5de32dd5b6f8ba13bfa5a5ed3763d1882d321",
+      "webp_sha256": "69be9d763d1617a63db860161424e1bbedcbe4e264695cd84ce816236cc3ad63",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/page-en.webp",
+      "source_sha256": "838d988c14d91f455ddb23f99d6d7824cdf3cdab46058e63259c55953e6e91a0",
+      "webp_sha256": "9433dafaa633fa95c7bb85b38d8460dd916126da91918a2459fe193e41d1f89f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/page-es.webp",
+      "source_sha256": "55a3d83aa50c642f040c6a110f732bc428065c942e335f15ca30a0b37cd8c0b1",
+      "webp_sha256": "4d7c71602e5d9ecfe846a2b512a8bd86bc3e876cb8ff28d7e7b494d1205102e0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/holding-pt.webp",
+      "source_sha256": "48d4c05d75de722147e10a2422291cd09b78d1ab1b3c59f2acfdbba8e48d6b7a",
+      "webp_sha256": "23f48c472903da528e8c71058b03909859148bcaa9d8ed013446a89b586ca363",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/holding-en.webp",
+      "source_sha256": "c2357c71b75acca338b7fd2b2887f385105e657a5f459114c4003b63f10a4061",
+      "webp_sha256": "4994aad90587ceadc327e56dcf4053fee24f27081c4306ef885c21a699d8b563",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/realistic/holding-es.webp",
+      "source_sha256": "09981674fc68a959e030bfee4193acc7eed8b7591b0bb06b4dc54e6d7be41cd4",
+      "webp_sha256": "fa182718a8bf6b9d38560dd4130cc875ded2efd386effc7ad3ac35e6e32db87e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/cover-pt.webp",
+      "source_sha256": "27444244837568f529a04f0704b697420b67c4ab08c4f8f2b5e6747037dc637c",
+      "webp_sha256": "5eb5c3b664d736f8216ca94d5feee355673decf02d444b1d5bb3331c6e600387",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/cover-en.webp",
+      "source_sha256": "8c7fba65de3b6a3f36cfc28fb76f56ff2fead2d68358e3514f27ce3d35aa00c2",
+      "webp_sha256": "81c3767a27a7349c5b8cb095cfd8766086f1abd37a39986184ff7d5fc036a531",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/cover-es.webp",
+      "source_sha256": "d2127ec07ce1d3be065084fe06094a7540214621d6516357cf9b90245b9c609f",
+      "webp_sha256": "4fb126934a0c63d1ceb7e696bda5db734b5c99c5dc539f8cb42dfc8448a35d01",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/page-pt.webp",
+      "source_sha256": "0157e35b9f3d86f3f0263a0dd4b632a3b9ad076f16e3612fd458407608d5487f",
+      "webp_sha256": "b7043c8e709968e107525fba897f65f909a3fddb47dea751feeea6b6bb1258eb",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/page-en.webp",
+      "source_sha256": "fceeecc2176e623569a8cc68f444f0da211418007c892900df9cee7cdd5cd70d",
+      "webp_sha256": "652e9be54914c4f73fd6b87eb657499e90e672481a223b77428a4569d7cb39c4",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/page-es.webp",
+      "source_sha256": "35196800266f6a13ff0c3227d0a80624eecc473ffc0506d23d42685c74854953",
+      "webp_sha256": "7bff67eb7545fb494f4e642c85731b817528d41edd9e7891fcfadc4816a28ea6",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/holding-pt.webp",
+      "source_sha256": "8f6b51e50ae1b70cf8d328b41c3826f4d5f777073ce4e8b9bb8927e5a7a781d4",
+      "webp_sha256": "ee09b4dfb880bde32ee869db9a5962829cb5cb9f2a02bd9a35e0415631b5c639",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/holding-en.webp",
+      "source_sha256": "c857a2077e2c126ec1e5bb3d85e3fc2050da0c78803a7c45bc152bcf9d6cb74b",
+      "webp_sha256": "995519083f48701cd163e52cd665f120689eac9cb4d33241670f6e1f932b3b78",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/129/cartoon/holding-es.webp",
+      "source_sha256": "20583110a881218980bec2dfe907d28232f77008154eda1f396bde33d002236c",
+      "webp_sha256": "5f6741b0bd410e4d941d09b34e579e33aa35c620f41621fe83e78e25ff55c36c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/cover-pt.webp",
+      "source_sha256": "fa4e8df5c998406a3dcc2a2297ae417b898bb7b2f58ae96a227bbc7f93ecc796",
+      "webp_sha256": "1b1c83476918dff5e70e306b0149a7b8356af316942f2ba8bbfa74ab6b82cb3a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/cover-en.webp",
+      "source_sha256": "822bb2ac0efe66e5232577b4b428863083860d562d00a9529b35462d5970fbb8",
+      "webp_sha256": "3e066425faf4dc375c077b005669c0375ca4422a378106d36973bcb0da3e88c4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/cover-es.webp",
+      "source_sha256": "0324a78192557b534ec5cc5a6d5608b278e3a64c3f9aa632d707fd5278b38c81",
+      "webp_sha256": "db6c55a6d686401cb8fcd8aa76011f38f09e82be2484f6c58c974402fed92e0f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/page-pt.webp",
+      "source_sha256": "194e2646dd8d6d02a08fdb15838cf1625189c7ea6365830d8c41771b869ff3d4",
+      "webp_sha256": "0f1c84aa028226a9b884b33a0d6d19b1833ee0c9f01f4d0236771d450fc7295a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/page-en.webp",
+      "source_sha256": "de2a57ac23f33d16956eea7bc42d05a9a656aceacc966a01925765b28cf36630",
+      "webp_sha256": "f20d86c654cb5373d1c5da1e5e47746a6d62673a328f8ff5bcc9e9bffde9fa57",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/page-es.webp",
+      "source_sha256": "e1e50e1fd134a3786155b1d49c4e9636a44486ac07be2c4ffa8cff50d125c68d",
+      "webp_sha256": "fd922837da003192a23de745eb96649b7b069d25a2abb15775e487791d3f4e8f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/holding-pt.webp",
+      "source_sha256": "cb7e94c9d7b8d5adccff766b6f6fb8b2b483db98f48b931bff00741dc7248f62",
+      "webp_sha256": "b20d8b6170de6c66e83e054ca06e09edb762d4cb8904603820fffb1220a0e62e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/holding-en.webp",
+      "source_sha256": "bc3271006181e82f47a9cd0d313aaf176cb0287dddcd952eabdb76ea62aed342",
+      "webp_sha256": "178319e32ae0df97b5a8e9ad91b744d2c4f264cfc7af34a8ea4958c58a7d2e5d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/realistic/holding-es.webp",
+      "source_sha256": "327d089ce3b2e269b16099592331cf67faef66dcbc4547afa969c06d282bf2a3",
+      "webp_sha256": "01eabe83defa08bc942883929d4d2d610a8b31f53097d83f5130f0ff3f3ffdf1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/cover-pt.webp",
+      "source_sha256": "b9edb0f15d3133b9a673559e0bc5f42a658f855d3d3c80c76deb55f236612c4a",
+      "webp_sha256": "468723c0a1f471032597831ee137ae99a1fa4eacc984364152080b6e7eb9cdd7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/cover-en.webp",
+      "source_sha256": "5a9a2962bf2391cd2d8b1c7a4bc69047be204f92ccbbc35daa859ea49fa0adf2",
+      "webp_sha256": "0a4e0d9e85921fc44c0db4c19c8513ab82cfcc1127b0098af7a9f56ecb732d0c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/cover-es.webp",
+      "source_sha256": "9de18c5d6cb6579056d73997479b8a811a4c2ce50a082ca8c788235fc3add7ad",
+      "webp_sha256": "7d762eaca1b5a7954031a089f22c94e0629093d61c8c311d2e71429001e16baf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/page-pt.webp",
+      "source_sha256": "08549445e06b436d7e2d4e25e92e02f0f6a7a9ba966b0ad60b888d58ebe67e90",
+      "webp_sha256": "e5d169196d55fd431fee17aa4cee67c9c5ced599aa0e5cd10ff18eac4be2d7c9",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/page-en.webp",
+      "source_sha256": "b760d3bdb9a82bdc5bf08ea17526df9418ff9d533b46acaed3a09be94c9b97c5",
+      "webp_sha256": "a8c3a6ce4ade0964f89b82abfbb8d3e80a2cb6d8b48cc2450f425a84498aa777",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/page-es.webp",
+      "source_sha256": "72e07d85ba2a80913761e85e30355c751c68168bd5e2239b6688b6611a4a122a",
+      "webp_sha256": "e016c9cfa7750b1c9fe020951703ceb8efb63beebc21ca5534db414b72028457",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/holding-pt.webp",
+      "source_sha256": "54af0f744e80effdf89c74565caa8f92ca5f123fa361e55d9395ba0734628071",
+      "webp_sha256": "ee4a63b3328c8d4e3924afb0161a66799f4e1f65afca20e054a07d571e8ca00d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/holding-en.webp",
+      "source_sha256": "a536449b95bb953cdb2def7ddb07c0263a00dec5051ea4997e15e38a2b06df5a",
+      "webp_sha256": "558c15fe264f9e053843f54622df1636b5a6f6da07e288625481878748af22fa",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/130/cartoon/holding-es.webp",
+      "source_sha256": "30ee601407704626eb490d8f3620f4fc8db3eddfb81e0ccf51e0be5ce54ad761",
+      "webp_sha256": "68761afc2748528e8bb39e7d2f60f9731dffe1a43788d4331c0925bfd5a6d448",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/cover-pt.webp",
+      "source_sha256": "0f6d5e56d72bc6a2e574cefa7b3407477ca5a0c15a7deb71d5483a7c65fafd64",
+      "webp_sha256": "100971746b1623aed5925897991edfd241ed7adf410ad3f7c80597e9e8f84c66",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/cover-en.webp",
+      "source_sha256": "90c11c9b6dd5f29cc94aaf00f71581eb11a74c266065a01457e020c6dd614ceb",
+      "webp_sha256": "db72aeaef887180a0b582269965c2d1483038efce5e25e52e0a11318d31067f5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/cover-es.webp",
+      "source_sha256": "3498d83041fb14828099f751e8336660c3439be96009b1f3391508af2d9ca238",
+      "webp_sha256": "bff2b9c268751a576f9b89043733154a1f31a112a31b115ac867450b27871fcf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/page-pt.webp",
+      "source_sha256": "de39781cd2f10a2d7078397b64ca3fc88fabab79fbf159b169929392e8762f83",
+      "webp_sha256": "dbf5e2396d97854ceeb6816416c49aa6f37db6057a78460aa215d334fa1efc83",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/page-en.webp",
+      "source_sha256": "af1e7b2f6e01e7b9787b8ef80e6107bbdb2dee6791b5987143cf29fd3d80edc2",
+      "webp_sha256": "ef0e883e170f3904148d8a4cd790f6fa062616820b5f45b63af04b2ad04135d4",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/page-es.webp",
+      "source_sha256": "100fd1682d24efd0351c6c854c3966cef9a6893d453d169950a96a418f1cd6c7",
+      "webp_sha256": "8897b1cebf1b53ae4bb4c8a2c001588e2e27bf8fe036728961e5f541f9d943dd",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/holding-pt.webp",
+      "source_sha256": "d5a0c2d0f29bd9d3aa0e153817885066d40d351e37a929ae238e143fd4f25b32",
+      "webp_sha256": "9c6214c2cbd236a2198e41bf2b0e8b8b2fab5a4bdc610eee35154f77e29621ca",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/holding-en.webp",
+      "source_sha256": "801823d602952435480e0d15edff36480167f6668a554e111fa32047ad7a8a8f",
+      "webp_sha256": "82cf0a91c562e552a5e0bbfeac8d31fcec6584fef4e4f378256d8d2da7a08d71",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/realistic/holding-es.webp",
+      "source_sha256": "1373372cc4aff4cee14c429c59da2434646c001b69c31680ad6394ac6d2e228d",
+      "webp_sha256": "6d6d90dbdaeec78a57353b8bbd4d0bc98d00a965fb95c56072091b70a27d827f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/cover-pt.webp",
+      "source_sha256": "89d3504ed46eab0508c7b95f2ae488d5188abfc55d87d4e53b492d8c9aeb9d28",
+      "webp_sha256": "1ead7b9737f83d58773572ae39b335be65e18ba5523e5de520e6dbccbf14fb02",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/cover-en.webp",
+      "source_sha256": "48e4211f1c4fa86373b053265466e4e6ab72a2683f29aaa877492edd947fe1b3",
+      "webp_sha256": "2f108fc9435f3abc41e3617caec5a20d3866e5beb207dc1c0fdb5dca5b685d0a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/cover-es.webp",
+      "source_sha256": "b863db6098ec7fb3b61fe5ebe43d57cd5f2cd3c99db1925de5cec79b60856127",
+      "webp_sha256": "bcd17f8eb3e32e53c27bed55762d729052043ed931a90ae5830f8a00b6da0116",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/page-pt.webp",
+      "source_sha256": "c5e4b1c55dfe84c7b8735a16a5427ef8f831bfc2c043ca6b9a454dabc7d3469a",
+      "webp_sha256": "6e19fb9a3f76983384573508aa4cdd639270c8d127b324f667db98e4e29d196e",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/page-en.webp",
+      "source_sha256": "0d4744e24f5a8c1282514d05ffa2ecc89a0c6276f213f6c9047aa061770cf279",
+      "webp_sha256": "43a80e189732710067bb1d60d0b0564fdc85ffd71ace582ad0b2002b3209ce5d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/page-es.webp",
+      "source_sha256": "141fc3e5c73b1d2bc88fd0d835be3efddab9d519d4a08eb82ad0754f1e40d5db",
+      "webp_sha256": "bc2d8af90b861407f87039fdd0fcc720421636d83d901140cd2c2b84e4623242",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/holding-pt.webp",
+      "source_sha256": "2015b45f4630a71e7524d5bdb86590f1829324d261fc90956edc4fbb89e0fedf",
+      "webp_sha256": "cc6e05ae57247da2450b29ac40ce53a381dba68db4c970d940c9a3edc05bade3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/holding-en.webp",
+      "source_sha256": "647ec6e68d6dbab8f6a53c2e0c3f38a3f57bce782d78901d066cf377547ce8c9",
+      "webp_sha256": "2109e339092028f8c0294c448dd26f8d8a139b701920e5bbd47637ada6ec0575",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/131/cartoon/holding-es.webp",
+      "source_sha256": "4533b764de9a742c1a0f0b0cf49ee73ec4544c9dc2e8936e31c2d2d58f95684b",
+      "webp_sha256": "7e775e7104ade6d74e57f475ff5eac02a55f5cf1e9e3b263ff2820ab977b0b11",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/cover-pt.webp",
+      "source_sha256": "3ce8008399cb2cc1121ffe6a2bddac79f8b182a97d697b142ef620313487d22c",
+      "webp_sha256": "a6bfa099d47385cba8f844978e8812a755cb862604ba35877f3064c429b599dd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/cover-en.webp",
+      "source_sha256": "cdd9fac3d00a1be2ffa0ecd7390b7a49b79f28c8c4a626c3ee4c7f52a626c3bf",
+      "webp_sha256": "f859bb392a462bd877414159ca492569752add87da038ea755eb8f7b119a283e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/cover-es.webp",
+      "source_sha256": "1a91b4bfeeeb5c110a5ed6076509a2eacadb688c4d4aa2719fe309753fd1de99",
+      "webp_sha256": "ab2d33dd7129e111e5698d9b102ce4ac2466654177006c5873bcd4b8bc63d491",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/page-pt.webp",
+      "source_sha256": "a1c0d2332fa98f9f6a0bb2d8cfe2f9e155adbc3d2d6c415601f7ede173c9c135",
+      "webp_sha256": "e8567b1eec37f459d59d41ba801b8c85d4a37eb2cd3cce44281ec55b6e7fa5a5",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/page-en.webp",
+      "source_sha256": "93e74e5b0ca1fd857cbe0adab2ac809febf43a410e55aa61ce2c877ee6baf0c6",
+      "webp_sha256": "d7abad369307c25523d9b26f991a2d9f98167e6f102fd236c2544811d3238bd4",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/page-es.webp",
+      "source_sha256": "ba4efb125d1a02f46cdac7abc209adbbe2145dcaa60c64875ddd4a3ac0045c17",
+      "webp_sha256": "1ca6f00d1f64a28a971d912c22b1bb3f384a518a858e6a583475deb936a2f51d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/holding-pt.webp",
+      "source_sha256": "7e73d8267b1666e0f6d17bb10b4181eb7baa50ee4d4586c16350f8469fa198af",
+      "webp_sha256": "b67585a18d84c1473205438af04cf5349549d36de7ee20096b004d51ce4bf020",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/holding-en.webp",
+      "source_sha256": "b3da3cd66e39e69e68db685db4b48f308fe35300c247070b721945da76340c31",
+      "webp_sha256": "f6415f82bbf3904c5b8be582ec01f469ee5de600574921a3921cdb17545438fa",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/realistic/holding-es.webp",
+      "source_sha256": "75ebac722990fba74d58e5229284c7e90e933157eb8640ab5065e4c7a25ba95a",
+      "webp_sha256": "c3df674fcf417558be68dad268444d5fb9991c79ba1145b88618bc7635c77690",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/cover-pt.webp",
+      "source_sha256": "b7a3fda49dac831f04f3720c11da125d6e67c2d450f1dc345576726bec7ac7ed",
+      "webp_sha256": "2e9cf4f2651f83bedb23d4f03a055dbdf0cf5cfcf09c593f7f4859eccf996d5b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/cover-en.webp",
+      "source_sha256": "e75f04e688a1805b86d779e54d079b0418016100cbfc3c35239bcdae6301c8a5",
+      "webp_sha256": "d788b7bcf47c3557f4c8129c10a4c68156c470a27450552d7c1d28444e2adc64",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/cover-es.webp",
+      "source_sha256": "774b6d85aef8d31628c826c8017bc4279dadcfa291f1c9df0a12d7bf2d7f5cf0",
+      "webp_sha256": "06016921979944b8478e6e2296ba26e2fee5fda9c6d2745cbcf4af4fb571dd3e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/page-pt.webp",
+      "source_sha256": "0166b6b31ac17d3d3eb90c2c2a2da5b3385056809aeae17067a7cbe0b6ca6b0f",
+      "webp_sha256": "f953739b5404917c03f1503842b4acbfcc3fbe7dce02a88ad0826963a7116bff",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/page-en.webp",
+      "source_sha256": "6b81aa497fc4f7978cec0d54864228a5ca1bdf40c0254ed368937679b54c6340",
+      "webp_sha256": "1186abb1104795194a7043222afd26ed4a11772e76cebf7a52e948624865e99a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/page-es.webp",
+      "source_sha256": "7a5677c15bc89a7b49398687141ce3a30786d2685f8fd67a0391140fb56fc87c",
+      "webp_sha256": "c9b3f5ca68365b5b183a35bd9f5a59cb328b62b90daeb58512b1e12e0dd32626",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/holding-pt.webp",
+      "source_sha256": "3e96ad0d743221b2ffd2d2b97b40e4e012ff6028693a67863cd4b67478fc399d",
+      "webp_sha256": "75859ca60ab544bb3e66122770f3a20efeb7ccc7499d01b6618d0e7b57cb06e3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/holding-en.webp",
+      "source_sha256": "f002185848b35a0a5606aee77d1675cb2b367abb90d2eb28c3056188f985be56",
+      "webp_sha256": "8be9d80fc007cca148c7a9a28a0f213efb4e6388478beeb3b504354196d3ba5e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/132/cartoon/holding-es.webp",
+      "source_sha256": "6564ea81de6c8a077361ef0a00eab696f3c91a099346f98c1ea50e9b50f3026e",
+      "webp_sha256": "3fc4ab7b77c2740219d611c51b30da1b2709386f8bff6df938620a6dfecba645",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/cover-pt.webp",
+      "source_sha256": "734834d660627a939cfc2b7c3185be824caa66b34dcab00ac8b9801a3f64907e",
+      "webp_sha256": "4efe53167c0add5fb0338d6bde81b17b8f81d3b5e0af836bd093ad2a0fd47d2e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/cover-en.webp",
+      "source_sha256": "4e9028c18fe5b831cf1e6f25a70f07ee358725665c1b60a63a167f8281bd7bd4",
+      "webp_sha256": "dd255368704265daa54d9b6663d90838be7e700394243b7188e3f300b4eafc04",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/cover-es.webp",
+      "source_sha256": "7995608e3fc1596aad5f6d328ed4bdcb25f3f0dd7cd7e2f70d27a34e69aa5012",
+      "webp_sha256": "1032e93d0610a9ca70f66d3600f8ed9516ec55b2d2d65bd08a6d8ae3501e2c54",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/page-pt.webp",
+      "source_sha256": "c06cf528c973b399ed89fcc707052ddd7304aaec97d2ebcd1647b8a6c6bbeb03",
+      "webp_sha256": "47212fdb5676d917622b4b8e196895865d1763c263b82a269c478acbf7739264",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/page-en.webp",
+      "source_sha256": "b4e02e96cb217070307b25312b9f70b04cec9efe4bbf36d94a194e340b4552e1",
+      "webp_sha256": "452ebb4595dae461f2f75cfe4c6ef0dde6ccc691a2bcdedd2df3cd5e73ace543",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/page-es.webp",
+      "source_sha256": "f233d56da1f8ecc230300b2b0303eaccdb62e6eb41f8060f1173303c6706d5b0",
+      "webp_sha256": "4481eba6cc44c0e8e6293bc0a1934a7786766ed69de8eec845beda46cce66bcf",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/holding-pt.webp",
+      "source_sha256": "915b5cf78d940f9b084e2b5850a36185476dfebcdf58502cff6a1f85c046fe4a",
+      "webp_sha256": "aafbed90242e5b2eaecd56668fdcb3e6a76ab00f21572afae8fac2710d09a2b6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/holding-en.webp",
+      "source_sha256": "b1bdcf9072e9e6019f9a71b4bf02962844117459848c97f7a576d561517867ea",
+      "webp_sha256": "0b890d48f067ad6df0e7e7293e1eead11f5df551f85cceaa8dccfb3ae975c1d0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/realistic/holding-es.webp",
+      "source_sha256": "5d910c99aa9c8069aa9cd53864aea6fdd5319454ad56e8e54ee8ee937997760d",
+      "webp_sha256": "7d2b79b4e0a9fa8b56e8c8b4980f1817208be19428d031a2a5e25e6e5dd0a340",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/cover-pt.webp",
+      "source_sha256": "9941d578677a2e8a909d251a67a849df380cba511fefd59cfa25b893fb8ecffc",
+      "webp_sha256": "e62a7f1041e90fd9b709075b6f511d527f3c3f3171634e181ad89e2f837d45da",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/cover-en.webp",
+      "source_sha256": "3ce7a28545c3c95a719c1a6c6d2f45e58c5613d5ffdf77a5c4040ee00d574cf4",
+      "webp_sha256": "4ebaae99b190de361a53755d00472fc167a129c89c635e18b30d0cb6e2ca8766",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/cover-es.webp",
+      "source_sha256": "3b54087eef8c5a0c4b69e6b6032f7fc8e5e75f7e5c0988926e00068cacc732a2",
+      "webp_sha256": "df59d0a2e15ae87e93c920adc450f1abac9a552406c030d01018d66e51471f4e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/page-pt.webp",
+      "source_sha256": "955e06a0756e802cfafbd80da60b657d728f05d1ae1b4215becdadab633b7b86",
+      "webp_sha256": "e285bf5165fbc916a59bd09de5a6bad0c421cf618015feaabc7fab5cf820c8d3",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/page-en.webp",
+      "source_sha256": "6265007169f889b0f3213570acfdef0328e01b9a9a1ac37f44ac9b67fdfbfcae",
+      "webp_sha256": "bc124743f963521867d66485981213791090d819a0bcc494f010e00eaf301046",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/page-es.webp",
+      "source_sha256": "b74c740da63e71f46567f8b4640050cff4b43ca431c47f96119a6cf4f8d71de5",
+      "webp_sha256": "4031180878742dde8efab5a6e96311c63e0fa7cd4d46217a49cc2c68b7e8fd84",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/holding-pt.webp",
+      "source_sha256": "0ffb357143cc0601edb566ac74a30765e5e09f99addfef309c1d09a0f46511ae",
+      "webp_sha256": "adbff7670d420496f40c2dccac76ca2915e99d495f7ad540990fe589f95cbf6c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/holding-en.webp",
+      "source_sha256": "b9498e92741b4b96232346b2148585cbd924212e50b56b25bba7ee02c607d7f7",
+      "webp_sha256": "c60df02bedf525d78007509a67849242c338884c6d3958f9fe80dbf83096371d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/133/cartoon/holding-es.webp",
+      "source_sha256": "1c6b608fb0980c5f5fe77db376e1e714037cdde602cf50c0621a119dc14dec93",
+      "webp_sha256": "f396bc11934762f4178e5a40f6141dbdbd1cf5eb094a0934498019c64796bcc5",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/cover-pt.webp",
+      "source_sha256": "30abab38055498d10d84fdb490738c286c5093bc8ab0bd091ed4fcff40a0eee3",
+      "webp_sha256": "b56b8c126d4dda0eb53b2942634a81fd481a2f068324f81a546a922b239ea576",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/cover-en.webp",
+      "source_sha256": "2d710d8f13ecf2023a8569295099fcbf4a670961b0f6602bca1ca2b0106abaf4",
+      "webp_sha256": "96d373955df3de6d0f08437b9c27730daa6f4473f7debb07f441499e127dba51",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/cover-es.webp",
+      "source_sha256": "0f1d154762e04d0fb090fd50416fdc10aaea5696947c654cc5b1490c4bdcb325",
+      "webp_sha256": "7672d724991fed9890a007d48b11d86aa99beaa89441f4aa84764ac6901b2c1d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/page-pt.webp",
+      "source_sha256": "9a7ad324c9ab67863385bb1a56d5290df590ea647da550d7edad6b3b627837d6",
+      "webp_sha256": "f76538d6f924e3688352a57bc92913920a88f61b417a4a42c8696f8dc21767ac",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/page-en.webp",
+      "source_sha256": "c9123a8312d61b48a364ba176ef858a21cc1164b04acfa5dc41665948cdd8685",
+      "webp_sha256": "5c0c282832341666203612a1f1d1e256b61cc278f8b30a2630ca6f73dc8161a3",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/page-es.webp",
+      "source_sha256": "de6b1cc856a424c1358e678eb1f99f09a6d461afc3f6440cd48407720a326e4d",
+      "webp_sha256": "df4a09355e8f66bce323b50611da597a18d42b48a4cd905a0f032ccfb92f8b22",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/holding-pt.webp",
+      "source_sha256": "18d365843ccfeb19226429e1bc0514910bfbada27732f03519238925ab46e5eb",
+      "webp_sha256": "c0d4591d4ed2b5a5870b90deb407709ad78e7bb95992c05d667e6fd20f3d8bd9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/holding-en.webp",
+      "source_sha256": "c3521ebb59f82c7bbb2dc81c76474aa26e09fe240217612e69bdea128d31d41e",
+      "webp_sha256": "b7e44cc6b511991bef2283b636728515c48c2bfec790302c4bcfc81a4a7b6a6e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/realistic/holding-es.webp",
+      "source_sha256": "24b74b8319a16f77544edb948da8f5602035a266cf687adf01b3bd2b980ad48b",
+      "webp_sha256": "b98336d1ff8362b2ab422d8410b3a350b50b3f20472e9b47061f0200968cf896",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/cover-pt.webp",
+      "source_sha256": "5e358a36b5376932dde15eaaf1cf0f3cb87bd154e1d589568f9125235619bf3f",
+      "webp_sha256": "8b5a1b8adde05d57067d9f2fe892d41c4b7a160f8ad16809cd447ce3ab036088",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/cover-en.webp",
+      "source_sha256": "3062bfe0f27655ef70a6b3e7732852483dcc9c42ba1a067d761a1818bb4e7f49",
+      "webp_sha256": "7514f1c940010128d8e3c78b315c72bdb18ee489b344690fff32a435b4648c30",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/cover-es.webp",
+      "source_sha256": "c1c4ff5e4abdcfda84cbdd44c8c756d13abf567a25898dc32b1e6245842c695f",
+      "webp_sha256": "6bcbb5630c3868520269876b32b2872402965f9592ea0cba3084676d1153c30c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/page-pt.webp",
+      "source_sha256": "9ab49c0bea1f98a535d44191d66db71f7ab75e927cd42c9ebc4cbc2376a35184",
+      "webp_sha256": "1453f25b627c8567bcdef1381b5034b45e606e1e57fb2556df9502d5b2bf588d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/page-en.webp",
+      "source_sha256": "e282f754fdc26d2380e37dca96d96323a24fb35664bd98a0f98db291fb6c3533",
+      "webp_sha256": "dd9714e48b60137bf0bdb674851d213c53c3051ce8b751e29b441370cc7b5c80",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/page-es.webp",
+      "source_sha256": "e7202e8e8c4019cb08605ff25f9ed567e492a58af63b3769ebde09b112e87e4a",
+      "webp_sha256": "e2d33ab8c7b9e5fda2e86a1b2016c31fffe86c1da86e60057799bf6b9dcb5d6a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/holding-pt.webp",
+      "source_sha256": "4fb7bd0be48494bd0223b30e9b9d85edccdc3623e42f4ad71870443e5cf8303d",
+      "webp_sha256": "a998a9527bae690d23bb529d4d72d367d95516a0c2b7cc88210cb326464421dc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/holding-en.webp",
+      "source_sha256": "b3a0b5ed7a84a5d7398ba5176bbeed3289e2fb2953abf51a340f1e9e1ae69269",
+      "webp_sha256": "5c9b3adbedeabde6ad4d3dcb18a2cb36da1ccc7d62b423b3ba0e0486fdad0e7f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/134/cartoon/holding-es.webp",
+      "source_sha256": "2e77dc10666fd2fc178e4dba7489419acab06bcc2f11ecc6ca50d735f146702f",
+      "webp_sha256": "6d0c077039377215f3597c6d78b64bf7dc1a19df0f7b3082fce6753bcd09b1be",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/cover-pt.webp",
+      "source_sha256": "180ea3120df72e0f408da0c5e7af6e32a548f2bf1620706d21fabc5f4a23753c",
+      "webp_sha256": "2239ce8431a604ec99acd536275e0853c7a54dab34a4452196fcc4f727c0a207",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/cover-en.webp",
+      "source_sha256": "3e1e24733aeeb8874c840557105b5f56894ec16070e150b0204b035cb71cbcad",
+      "webp_sha256": "2acbc1564b1e6decf164cba2f1ddc7983e870d3018034e3dbfeeb2aca0313039",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/cover-es.webp",
+      "source_sha256": "467b09b56d3060fc4f4985d443d235f47c3df3cd42646c6f7cc37c7b040a854b",
+      "webp_sha256": "6c0bc69877731250fd9f68ab967343aaafc56fdf94529b5145288b229c46b2f4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/page-pt.webp",
+      "source_sha256": "6c28963510ffb73f93f05e76bc3f8957006d9d0a416b2bacc8e5bbfde592a55c",
+      "webp_sha256": "cd58b233d32f42bb74f7f8a05a055842d2ede2364ce373c9f75a55e9fda3c2a9",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/page-en.webp",
+      "source_sha256": "b31b1341d5febd825ca40fe304135423fca35bff372c56da451bd73f95db3649",
+      "webp_sha256": "2749b3493b196a8f5f57b2772884dd443eeb35ae84f2489fc87454f7267de377",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/page-es.webp",
+      "source_sha256": "ebc27eca88bdd51fd6fd323c9fe2cc97e34745478582dfb5916ce1c45262aedb",
+      "webp_sha256": "dfe5e95cd60d5b9803ae52e0885cf04a126c0b5e9c0c22c1c4321c8cda6c856b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/holding-pt.webp",
+      "source_sha256": "7700f9e46abcda16742c3acd6273c3e4d260ef7ced88dbe83448c15d47692606",
+      "webp_sha256": "1ebb1902419ebc2b463285c1fc498ba57d7a85903b18efead29e41f319491e87",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/holding-en.webp",
+      "source_sha256": "7873138aa8c13d903327dad169c13c4db0797dcb256f8f78ed2dbdc9ff4e9c42",
+      "webp_sha256": "9b0b65c9f8974240409b227e47ff44cabfcb4756544ca76be8564e3e8e4cb3f8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/realistic/holding-es.webp",
+      "source_sha256": "c53714965f37f7ee504dfe7717cb589777ca43b5a83fb5fe86834b4b69d6bec7",
+      "webp_sha256": "713702a2dbbaa5d66c6f73174a6146c80ed054e5a49a8daabc243d4eabd22643",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/cover-pt.webp",
+      "source_sha256": "6ee607d531a07c2c439329b3196261f6d10d100ae6a86b4dba5d8069de60f412",
+      "webp_sha256": "f81097cf7f9a15aa8aebd061b9eba3b4cf8ed0b9fcac60b99063858dd8f9b700",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/cover-en.webp",
+      "source_sha256": "42be053ce32326d2906f0afc258488a7c9f909d28f6f45491fd147e70ac47879",
+      "webp_sha256": "4663214fbc880d58132cef9c197c885cd3ac3466794116cef2cd8c90ddc41e1d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/cover-es.webp",
+      "source_sha256": "287c3dcc5b6782813b136cc2fa94bf1e29a69bce2db5915380a1cd48964b23e8",
+      "webp_sha256": "09c8040c87620cc311ca0472da3d715f3af108696a2dc125cdeb950c075c7fb6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/page-pt.webp",
+      "source_sha256": "d5c7dd1a2982be5902593a80537c882888b02d840adb0b0bad869ca4e9eb030e",
+      "webp_sha256": "51df0e75bb2ba27459fa4c2b200153be8a1099bc4fc68c3bc76f137d22f72217",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/page-en.webp",
+      "source_sha256": "9324c4135c9e9505b075baea881f76d0b9f75003dd6070bc5f9cd87b7c5a3ea1",
+      "webp_sha256": "d07cc6c7650a5977aaab56fa674366b4227f043d132120f85d72b07772cd81b2",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/page-es.webp",
+      "source_sha256": "c3343a7806950b0b17aa1e8ebf8b4cf2539107a5de1088432d53d8b2eeb2cfa7",
+      "webp_sha256": "2795e12a2c451f1ca5e602773db742dd16e742eb61249815e4270db6d475ddcb",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/holding-pt.webp",
+      "source_sha256": "2dc511965d89d644d805f48dd705cc28c3c8efac7b85b21c4171311da29b852b",
+      "webp_sha256": "bdb84e404526c2d66dc5f52bffd4e2cca6ef864ddc9a23424d5ef71a59d1ad00",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/holding-en.webp",
+      "source_sha256": "95b32b3dc76f5c64670e8d0ee6cf0dd7e99933e422da088241dcf57d293df5a1",
+      "webp_sha256": "9d34e9420225028896c0c1440658a80dcc67eb2b9331430f46fd73bbb723832c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/135/cartoon/holding-es.webp",
+      "source_sha256": "14db69c07bd2914156151b3814525c704fa1bc1b9f2f25bc678e25a043813104",
+      "webp_sha256": "1da1875512de8603582af965624ac4381630b15742150278cfe4a17aaf1a8e64",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/cover-pt.webp",
+      "source_sha256": "e155912b05cff839d41e87d0c6ebedf21c3d2a7ad8405000f5696719058f6a1f",
+      "webp_sha256": "d36ad3d3002d532f08ae858f2a06e5e0aa7839f15243c90ee1f7f48923f6bf69",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/cover-en.webp",
+      "source_sha256": "ee25b1a4a1ba124072b1244e962127f5072d0003810905937e79a3c9da17ba83",
+      "webp_sha256": "67f2a3fcab665987037af8840e79509eb43e15659003afa0dd45eee7f16609f4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/cover-es.webp",
+      "source_sha256": "170b367df01d025832ea1084dc92139b9f129947e4255cccf9faa326e180a730",
+      "webp_sha256": "821ab7a626fc90add2f8d805e87f46c0fc7ece0d0276a9ad86f15ddfbf39679c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/page-pt.webp",
+      "source_sha256": "6d8016f771598fec4c40d89aea031e21a121e72ae34cd268f9cdee6ec3bb9711",
+      "webp_sha256": "4617432d4b20b05df7d0d19b97b6c75a9b1e3d95adf6dfae970df3271d6b58c7",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/page-en.webp",
+      "source_sha256": "082b8240d7fa81d0a71006a326121ff0c6eded4bc5e8125f13f48b1ae7476997",
+      "webp_sha256": "2e28209af959d717dd56d3e2b0a4c8b809ae77afa65261346c95424c1c459f63",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/page-es.webp",
+      "source_sha256": "9bfbcfdb58e4752822fdf7c436effe936f9257659f6dd1b38257b1e513a17edb",
+      "webp_sha256": "31eabefc19dd008073c3c792323dbcb59b0ac29f1047e81bd9e378ef62900b33",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/holding-pt.webp",
+      "source_sha256": "e66404cf9fd6ed2a1642a00caf5bb018299802e3c6b67411d9a359c8ce769a44",
+      "webp_sha256": "1b43745d0fdd6120e387d318e97b00fb7d1c0577839b2374bebfbb1f8c399e75",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/holding-en.webp",
+      "source_sha256": "03520d06e0561af82fec5f40f7f640baf8e956912bc3ca3ad179ff618133c4a6",
+      "webp_sha256": "8181469e3413f46d1f8efb5d1d9ecb5a52bad4141ba512bc4ab029c2db355819",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/realistic/holding-es.webp",
+      "source_sha256": "d87844d9fa9f162e24abf971c8c9733e1a96cd856c828da92d11815ff6b3ba46",
+      "webp_sha256": "aa001c2b443aaf610debbf1f5922062c53e53244375871ac55189a13e5ab6263",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/cover-pt.webp",
+      "source_sha256": "0797218a2ade543d5c22dc443e9c5b851ffdbb7d58f38c02bcdefdff5a9497ad",
+      "webp_sha256": "0f4c3169737c8cbb0c547b3c42addb0887e69e345382b363d88d2e57b7ce56a4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/cover-en.webp",
+      "source_sha256": "392932734ee2d1c17161a07d42105b442293879e45d6e6c6b743e3c500a13f71",
+      "webp_sha256": "810aa29b569ce76ab7b8508113ead4baec299bca0c7de8a4de1aba205614d6f9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/cover-es.webp",
+      "source_sha256": "11c6ba80d1164658dee44f18333bdd5aee62e7ba6bbda8348500dc1d29e34fe6",
+      "webp_sha256": "a07953e5911c22be1c5785f322b4f5158e38c03c38b89bc28ba9276ab8219e20",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/page-pt.webp",
+      "source_sha256": "a8cc05e5dfbb58232ab989142921b5a55613e51e773323c24544a0daf6205d82",
+      "webp_sha256": "71dd6c105f4e82439a720d82d6ddd2e3f59205a4e6bf4b8bef4e60787fda7f7a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/page-en.webp",
+      "source_sha256": "0d661142de5123a4e296bea9f7728b1006680b3638ac839c12d612caddcd560b",
+      "webp_sha256": "906d801f7076e18239abd3a9adf56f263887bba7306a2bd9991630ee67642d62",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/page-es.webp",
+      "source_sha256": "6f781e79a2aececd347f6d94120b0cf95dd45d17ac28a188f128da08fe27fcc5",
+      "webp_sha256": "5f7ca95c95689383f8962869056ebfb2625b01c9ace3a46ef35b5776833545db",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/holding-pt.webp",
+      "source_sha256": "f985b4ab072fe66674c43f0f67729c67e64fda72ffe3aed14e9f2de661d500db",
+      "webp_sha256": "1d7f6856650f6ec248376a201db6a9c9508356d15715edabab0758d431f51f48",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/holding-en.webp",
+      "source_sha256": "0ac756d35ac540fb018d3d00d0fc4088cb0cbce53ede81c1afd9e59299ec46d2",
+      "webp_sha256": "2191ace54ebd4f89db9788736cbc7d0ef529c27b3c3bbade00052cc9d6f4c215",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/136/cartoon/holding-es.webp",
+      "source_sha256": "ddc968df3bbf1c7cfcad6b0a5bd44f1dc27bbcf839346c2b0f24656b0c75bb66",
+      "webp_sha256": "93fbdb06a874bad61292fbd30c4a0e528c1565ec5f34df0369317ebaf2a6e5ee",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/cover-pt.webp",
+      "source_sha256": "2ca5824dc0806232f1a723cc575ed405358428342a4ff271b91a760e265cfde5",
+      "webp_sha256": "ca409fa517e0a65a60012727a07c508c2a68f8610bcfdb911a0f840efb6e0301",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/cover-en.webp",
+      "source_sha256": "2bb15b71bd62bbb05a07ac0d305a6e626c2e5706ee8cccf11f214080ce77cb5c",
+      "webp_sha256": "a3246f3a1f3b73b1b653e6ab6c295cd8f9f1696ce9b4245fc23ec7397178a687",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/cover-es.webp",
+      "source_sha256": "78199db3b7b813735c4055de877e33579244ffbeb69796c19a96bffdef5536d1",
+      "webp_sha256": "bf629166cdb606b3aa78b90b3ac1cfd1b784626f295c71b7d3a7f004c0a0b3f0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/page-pt.webp",
+      "source_sha256": "da0c4a17c1e8f23036756cf173922d688140ecaa3d44704252a393d86d7a3715",
+      "webp_sha256": "e0b868dee002ee5f4e891649f58e9b017f745d3c8e80f788a7e064bebcab9ce1",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/page-en.webp",
+      "source_sha256": "efc6f2d8ebcc5d16c5dd62b813a4be658f12c30d8e8b0a40a82f79ff3e332375",
+      "webp_sha256": "5094ed3fe70b923f135fb4ef31e74c389f6db50b65c9642a824322005f010a25",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/page-es.webp",
+      "source_sha256": "d9c8c3ff1614014780e341958c0ee5d1a8adfa5d0f9a64dfec842bbcf3bd114c",
+      "webp_sha256": "62fe5756d86e7894fbabe90c6e1afe5c08efaf2361e212f318a5c2e664e0defc",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/holding-pt.webp",
+      "source_sha256": "8e6682a14e397b748add1fec2131acf57d4a617f1035cbb8ac4711815916c659",
+      "webp_sha256": "d20b7a3e9ad32da5bfa6501dc434567f06bc50288c0fd671f5385256c40b9a04",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/holding-en.webp",
+      "source_sha256": "6fd1be614ac2fcbb169101260140775e96dab8604f9ab1ed3c913e2bdabbf221",
+      "webp_sha256": "cc45e69ebfe22b10d3d5cdf2cc657143c9f85706ee1e0ccbae69757cb7d77bef",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/realistic/holding-es.webp",
+      "source_sha256": "d72b5573911074e137041577cbc3543184286fbde4cfbb07d699b833fcc8782e",
+      "webp_sha256": "0bce26325bdd604689a5f2be9ac0b0fa214756118837cb9f20c7df121cf366ce",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/cover-pt.webp",
+      "source_sha256": "c7b7b042d15f064822031276abfd9bc3730970e8b03a3df4ed59a0d17756994d",
+      "webp_sha256": "7fc4a1a3eb1e7c6d4c6f1ca09f0a28d1cb64036b9e95af9e07857498d0c04a9f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/cover-en.webp",
+      "source_sha256": "57e6c5f01fee3fe911b796651a215ced65caee0f44b2db9b11ac51354d842d1a",
+      "webp_sha256": "b6bd8c7bd0b1604de57f78e429c6e09d49e2d38de29f32ce6e550ce2685eb939",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/cover-es.webp",
+      "source_sha256": "98f17cbd508b30dfea2666f9a77775458137b3088543c5771c0bb92868a9ce64",
+      "webp_sha256": "cd3c5973b43eb49434345e6332e432b5dba4328ff289c1df2ba119f987cab9f6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/page-pt.webp",
+      "source_sha256": "32ff92d7ce8c74b64ce69a7ca814e2407bd8bfd2f88f297193bdfe168f54af69",
+      "webp_sha256": "90287fe21d73f234bd3db106c27c435173973dd768c80b3596f180a57765885a",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/page-en.webp",
+      "source_sha256": "f37233314ba9f1dafa8c81dbb23972a031d78de818c5ac11275ae3fd76ffec8d",
+      "webp_sha256": "6390fb1a80fb0023cfa1b6c513e8ddaf321a3715f0baa1ac2153572f5142773e",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/page-es.webp",
+      "source_sha256": "f7e0ab645837547919a5a87b2c47989791f65bd6fffaaab22453fb6b589ef4bc",
+      "webp_sha256": "57a9fb89e78a22a13be3b2baccd6b57a36dbcfdae782fea45eaf5406df8b2403",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/holding-pt.webp",
+      "source_sha256": "439bf1a5e220540798020245a2d65cfdff3ed942b2a356287178bbd2b1576e00",
+      "webp_sha256": "bc93884d90b9467275f3399aa45ef3e1b6c5d0c83bfc2c4f3700be3676d10e09",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/holding-en.webp",
+      "source_sha256": "d8f5193e7e065f5b754b7c3caac243bf96981b3b69d9a66f35b1ed10836f8962",
+      "webp_sha256": "f2ca68da0b6d2120070d12c8e1f6e81758f1e17dc5586e11aa2955dfed57dae1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/137/cartoon/holding-es.webp",
+      "source_sha256": "0d6110b0eb8c41f4f9009dc66aeaf8fecd2de4992b1abbd7e9ad0f9eef10d608",
+      "webp_sha256": "cf26b2c5c541de89f4d969ca113042fdd7ff2f4fedd3a7ddb36fb76924934598",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/cover-pt.webp",
+      "source_sha256": "b3c8b6c245a8dd2ef6a49601549481069c67be331442e8cadfcc128c0aeb5355",
+      "webp_sha256": "3fd0b6e220f834b4562057fa706bba3ab3793b296a06cac1d90bec86117a8f32",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/cover-en.webp",
+      "source_sha256": "18c4932e5713f889669b971988bf66c90b236e8a2fe5c1c21438129be20bad73",
+      "webp_sha256": "528dc11e709a99b8dc7f5f0c80e012d2994aca815f376569061e836c86c19c39",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/cover-es.webp",
+      "source_sha256": "341a857a64c7d2d0c3549dda9e8ee5efc94b8f75ed6ba5556a68d694c0dae5da",
+      "webp_sha256": "7f7b1473f363298246ee34a7e043616d4638b2e4f81436cb9d6c114778b6793f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/page-pt.webp",
+      "source_sha256": "fb072e0ae3e465d14bf1c072d73770f0c6b36be463a87c02e9194755e13db97c",
+      "webp_sha256": "9e52c317f9c3c4fb5fb94e3b1ec4b8ef8c8150a6a1facc4149d4ab38bcbd5c26",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/page-en.webp",
+      "source_sha256": "6e22c8ca89702e8a0bf9d78d7277d9f3338c37ad7bb3d10cafb63e2299615a37",
+      "webp_sha256": "10032864c739cb264e23c13ae62ce1dc64796f7b4212a4717e1b425366e93521",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/page-es.webp",
+      "source_sha256": "f11ef9b0cbd748c0ac2d3608f53f637e30dfa4b8cde75b2efa1f05ab98656eaa",
+      "webp_sha256": "910fddc46d961a28e4d8a88e67ae629f0d845137948b1f28839a36b6236ee474",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/holding-pt.webp",
+      "source_sha256": "c9aac08f5e70f579355fc7d49d1ffb2f7043f631e2ff6765202fa69ef58f55a7",
+      "webp_sha256": "006026546f33e85b24d348f156103da132e495e274ffd8cad3e20bd0d1ee290f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/holding-en.webp",
+      "source_sha256": "2ab0d09a12f090e3ff1c2c0290f3d200ba90ad86cc73912e9e10ecb6a650caae",
+      "webp_sha256": "5ca6ae70d912eb4149091634fa4ba8aa507e02fe603150db549120f9165d87b8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/realistic/holding-es.webp",
+      "source_sha256": "4253dca1d3cfafe7590dd9a146bfb178c8fa3dbb5802ec3c802cb08fdd6717a1",
+      "webp_sha256": "a8ddb28c4f048a8708f032969168aa4312eed737cca08f3b833484cd30e8c9b9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/cover-pt.webp",
+      "source_sha256": "04df9ada7dbce595308df22c66ec7d430007e971a7d365057f99f5c6bbdb1c07",
+      "webp_sha256": "32c69603b00c0e9af7c052a5e4fec68a7079dffd07ab03ba14f9d940dcfa6ea4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/cover-en.webp",
+      "source_sha256": "79f56e8179a843c2b7b0af9d63e10b85fc7a9be3c3cac95997aeaeba4eb691a7",
+      "webp_sha256": "8e48355b7cc0fa55c496429dceee81cd8e96b7157ff27b1cf1529359f7eb814c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/cover-es.webp",
+      "source_sha256": "4f213fb341b959267fa672ed00421503de81d148ca6ad425091c3dde2f42a23c",
+      "webp_sha256": "4db6b4f6ccfec7ba76c7cfeb96d44de9e7bdf761c88087dadcd97b578fd3480b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/page-pt.webp",
+      "source_sha256": "1323715e6e73b3adbb296b2b02e0d7ac3e260c28f189cd983f42194840f54edc",
+      "webp_sha256": "7dd165fdab1c40b2ecf05a68b1d3146ff28b5b64b25b3c49cfd4ab37c7e298d8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/page-en.webp",
+      "source_sha256": "b3fda5a7bed841e909e6119fe6bf21d6299034198eaa426898bbfb854343ce6f",
+      "webp_sha256": "16538ee45530abd4d379453c8106e606af2e9b1e49e912b1e7cb92755b5aef6e",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/page-es.webp",
+      "source_sha256": "b0d122d8c9a3e82be037cde14faf0d95ea04f1ebc52215b2708c7a5f996a1f32",
+      "webp_sha256": "d94f80ceabbf5d004616cf844b2b283f83b824e27d4e8c890b1f119e9f68c6c8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/holding-pt.webp",
+      "source_sha256": "1952e69e0407d8b5fec46c243d6236e7defb7c35461461d7bbfa3720bd3b88f6",
+      "webp_sha256": "0bcc7a2502ef938f67dfebe129697faccc3dd0dc956ff253734163a42b661657",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/holding-en.webp",
+      "source_sha256": "c883718fc3913d2039b7a574b816333c52807dbeb2c027706ae0497f7ce45c3d",
+      "webp_sha256": "e37b252bb349704e5c4cf956aed5922347c8094b78bf8811092c6dcbad75be57",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/138/cartoon/holding-es.webp",
+      "source_sha256": "5a58067a60afec1a91699828779b2a1e26b23c5b1c7765b5af293a0832e821ae",
+      "webp_sha256": "623bfa6f764471c38e32d9ee97b8294db79fe916a39672fa15e01fc6357cf556",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/cover-pt.webp",
+      "source_sha256": "b57d6339145ab720b5753781eb45408d7508a4fa04f0c62fe52412aa8a96e669",
+      "webp_sha256": "a5ca1e07fe0c441450f9bb9bd0913eb1f3a2500216e2a79dfe28dbf497219a36",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/cover-en.webp",
+      "source_sha256": "cce2592c56059d31046d2ba19d0b5bc892dd6eab7c698adb6e27303750416d45",
+      "webp_sha256": "5a339a8ef3e156a5b50978ebe26226cc725822434062995b432113b49a143b82",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/cover-es.webp",
+      "source_sha256": "b1ae100205f809bd7c2f9cf5f07ee662ae6e44113835ec4fbe53cd9d70c013e6",
+      "webp_sha256": "3743ef4558a8fd9711c621715a739547a94cf3aa58a7e6f5dd86b2532cf2146a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/page-pt.webp",
+      "source_sha256": "2b638b7262cd6c30aaff8f5aa3cadcc9ddc549d60660c424eff0fbd1ffac382d",
+      "webp_sha256": "e196d521a826ae485c514d9159d97f788df3bcc781e9ee67a29ef92961b2bac4",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/page-en.webp",
+      "source_sha256": "5942a30ce384d0ac9356aec5ed87b48c0d2dcdaccd46310aa337e6d6026c6a08",
+      "webp_sha256": "6c509f85f9188baa466b0f79c87b2cf16119b5c64e07a18d6d8a9aa1e44f6054",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/page-es.webp",
+      "source_sha256": "90ed51ece7274fa9558b029e39c211bac46fad25356734bd81c790be06f27929",
+      "webp_sha256": "5460b527fa121981ac609ba786e71d29146306d480119a8736408ce74aed57c3",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/holding-pt.webp",
+      "source_sha256": "60e6a3c30fce506d78b8082f288d28d17e850689d4f1b1da1643f6a89825f8f7",
+      "webp_sha256": "4f2b03e7370c31542d8312b65d4f11296e38b376803e688dcf9b1a97401700c6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/holding-en.webp",
+      "source_sha256": "465ecea2dcfa1e29d1bbdf775c9b70f52765db4d7634c5415523e5a3864acc1b",
+      "webp_sha256": "7fc9c5c550bc08cb9a48915239e25e37b35ffcab03fa6af65fad6b6c3880c793",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/realistic/holding-es.webp",
+      "source_sha256": "3fcb71bcaebd32e63091f89fa0f64b4c3f24147f36f661d098a074d1424010c3",
+      "webp_sha256": "21ee2cb0b6df48f2f4a76ea4e76ffa65bb0799822c0b480ca0373a512130bf0c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/cover-pt.webp",
+      "source_sha256": "05b3d835b1b696ef2c1aa692c84b4195c2935844ecc0a8721e27010633255510",
+      "webp_sha256": "ea3d42de96ff51e442d87a0fa5a1eb8e418ae2b916d238309b1c805d2405ff77",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/cover-en.webp",
+      "source_sha256": "8795090e9a809aebb9eaa9de707536ab5a73ac2c19c2756b0ef4872d4d0cc504",
+      "webp_sha256": "dd3711499cfad2f4193de4f64c2ff447353ff0a927a0543c344a163a637b7eee",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/cover-es.webp",
+      "source_sha256": "f09ace8670f0dc0a8ed2c336db53ee94af8205ca3d07aa857329cf15b7e3ce05",
+      "webp_sha256": "d5e86fb1cc891f8c7244f644c83fff773f7e4ad5833e4fdadd10a6c56aa86812",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/page-pt.webp",
+      "source_sha256": "5973bc0cb4dfef2cf7136a37dc4f22e5f98d8527a8ebe18fc9a3e3f59dd85926",
+      "webp_sha256": "2a7b44686412fdc15e3418a1068301c31ab91df97e9aea6d5f172f84a1bc8559",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/page-en.webp",
+      "source_sha256": "e6dac571b9fc6964e95aaf64efc20cba58c2d7f23bdb64ee5a82fd6e3db2cfb9",
+      "webp_sha256": "c6b651470dc596d18d8fe732b3796d5496eba9b31aadc84ca4a1611b9a4e3692",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/page-es.webp",
+      "source_sha256": "51c9d169e3b209e0a259649a88e0c9437cbbdacecf8aeebee70d3d0c55a88ec8",
+      "webp_sha256": "1411e80854b110c6daf0f3d28257072fdf4fefed9481d6f3cef5b6a569cdbc46",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/holding-pt.webp",
+      "source_sha256": "f78c95223358558ac73518d1b1b19ec326b734db049eced4991d284241eaa853",
+      "webp_sha256": "5688acb0adf8d31e0a04f04372b0076dfb376ac3e96dab2d48248d7406be51e4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/holding-en.webp",
+      "source_sha256": "06c7427c97f24e46c1ac8da5d568ea33ad8c196da78c14d690bb99b35bf02e4c",
+      "webp_sha256": "20c4eae90330a1c1b9dc1172044f1c62e7b324110129a344d698f3aa78b2609e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/139/cartoon/holding-es.webp",
+      "source_sha256": "3bfaa862fdee6b2d2bde9a300a40d53804ee39ec85fad36251c91aae8c0aee56",
+      "webp_sha256": "0c7852e0fbe20553132c5577435534e88390ba07b6e6339c68851eaeca60e47e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/cover-pt.webp",
+      "source_sha256": "bc250e4ff55de166b348fd1675ed888e6440b06d19ec3e4a4aa9024202f1573c",
+      "webp_sha256": "1a2c1f4639eedd4b27b05d6757d85449f9c1fe8b7723e9a83d4cd8ec5400a77b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/cover-en.webp",
+      "source_sha256": "a22dc2d8eb232db04fab706af1c40ad2e815edd16e4ee4e916009130497f1ca1",
+      "webp_sha256": "d98dcf6fdce503af9039de9aff3bd1ee0bc78fbeb46ec2e4a3cf5b91d5dce42f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/cover-es.webp",
+      "source_sha256": "5480e9f0c8ce1e2712befd2c6e24d275f15b09ca16b4f1e6482469a3c8bfbc3b",
+      "webp_sha256": "dcf96c4c7a4676bf857521ab937f19e8a491bd6d6786ce50fbf95c588d5350dd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/page-pt.webp",
+      "source_sha256": "7473109eb8d2f430a2012b29ef33cf2e61d320fdcc11aff404eb0f2902c98e37",
+      "webp_sha256": "a14754f79abb60e771081915b1ccb8663ea43c090d320e7317ae99ea6e542e22",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/page-en.webp",
+      "source_sha256": "eecf2646c3588ffed5193c58008acd831f5570123e0992b29361a508b033550a",
+      "webp_sha256": "ce2467a992eb164a6cc28c17182bdb0e2247cab3e253b844aa1bd3de760130ac",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/page-es.webp",
+      "source_sha256": "924495b0323d087de08e1c715048a3bf16f993cf85a5923e9856adec47611e99",
+      "webp_sha256": "c075d7002a1b2167670286e61c800a5e8c714d09b883e3badd99bd2348225d56",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/holding-pt.webp",
+      "source_sha256": "3874b476e1e5f9470af7320a1f4b7c230862ee61743d85c63eb838dfd3e81882",
+      "webp_sha256": "462facb654df4b4cfb3800f8278cb871f5731817ff53181237327d9745924fe1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/holding-en.webp",
+      "source_sha256": "85e5a8a8f199782f310563f23576691fcf0271871c6d766f5c789d0607b84885",
+      "webp_sha256": "8190992b83033ac28f9ea1db6afa1671bdbc1d388641cc049cdb760c03c4ee46",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/realistic/holding-es.webp",
+      "source_sha256": "66110dba0570f4a10ad5df3b89aa9bde8505217984faa67c7d19010411ca3e2b",
+      "webp_sha256": "8a8bb393a4532388f99ee74322b34d91622f5530c12ce96dab18bf9fb6c0d031",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/cover-pt.webp",
+      "source_sha256": "0035600840111b39f34bd8d0d2c390aae9f38ba8fcc4e615eca4859e29b6a80b",
+      "webp_sha256": "760d4d6861e77b49a8f7c34dce772d7c81b8cf140fdf0aad5e1dfb9cef50b789",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/cover-en.webp",
+      "source_sha256": "5b988274bc23875868f99cb3ef16fb6254d0b91472cbca0450cc419c27891d3b",
+      "webp_sha256": "b0a7a71f999e50002e49116fc029bd3740fae89ca34501d3a0ff904aa4cc22f3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/cover-es.webp",
+      "source_sha256": "2561e61dd044e9313ee824c94f9e15e39e60aafedb5cfdec43926290a375028b",
+      "webp_sha256": "395a6012797bd79638bfb80c69786ebb21c9ec8188760d9ca3247a58f28188f3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/page-pt.webp",
+      "source_sha256": "635a1cd17064e00e9891f5453d915f35ee3c0675af450710148e209ce376ce9c",
+      "webp_sha256": "db9f87c1e83d08ac9a96d465bae5e4ab6d0a7541e466c1387019e985703963ca",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/page-en.webp",
+      "source_sha256": "8ad714452658d51e203b6c3b919b13bca01e4ba865f57a4e3aa788874af9825a",
+      "webp_sha256": "b22d70a65ade1154a8dac437921e1e360055dd265df89d06ecb40d3fb77b3fb8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/page-es.webp",
+      "source_sha256": "3f56c7041830914be22225e35d0947aecf076aec9dec4060eda43341a1a18282",
+      "webp_sha256": "2b447a489a9e64f943191a457d0189064f611713288a4907155d267e93bcd1fe",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/holding-pt.webp",
+      "source_sha256": "bbb73cdc6a4cd24ccbb5e2ffb1f3e7133fbeec2d7806456b0669ff43f13f5159",
+      "webp_sha256": "71e6c5105284e500dd3ea0fe129587e1c1e68e5cd307ec8e9d7a63886f3916cc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/holding-en.webp",
+      "source_sha256": "f59620923f83ce5c2e60e8db32c82c96b314ce8f842147020a6fb93dfcecb46a",
+      "webp_sha256": "794c90953bc08822c7661f1bffb228a3748c916a673d46f065852e427d579034",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/140/cartoon/holding-es.webp",
+      "source_sha256": "28177f0ec969b492e61c651506bce72dbc77a477675b16a4e69c94d26bff344c",
+      "webp_sha256": "1454af33df9967d2a36d1773c90808f48f5068f1a2a06f244b3138858a46cbc7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/cover-pt.webp",
+      "source_sha256": "7eff14d216f70be28b5aa72d7c1416a245951ea628adc16cf63e019605c9ad0a",
+      "webp_sha256": "50a4daba06b6a5e2d5fe05128313cf4d446efddb10978b344ab3bb49f490640d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/cover-en.webp",
+      "source_sha256": "198e25767c5a6bd887bf59c3a6588b881c68762d82c4090093d59123053f8018",
+      "webp_sha256": "4dfe97f27da146b84e42f7e96e424517357df1300a2b5ca510a9ff1f419df369",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/cover-es.webp",
+      "source_sha256": "c41c08650b34e5e1bf35bb68af487e106952b9b82fc2a38b5201a9e08a52108e",
+      "webp_sha256": "eeba49a2a7bb679cbe62c85ef259fbca7091477fe4b3a080a3c4c9bd4558c235",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/page-pt.webp",
+      "source_sha256": "2cbc768525dcc44aa872eddda4a2f77b254a11a2b094e48b400e5150a3a6c82a",
+      "webp_sha256": "dfd1fa0b34bf2eafc09f14bd135eeab9eb9d0f433e3814fb57b2a6a588f95189",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/page-en.webp",
+      "source_sha256": "01531c4d92f0e053c6ab58bfca5767085a1b34967de6d2a72f0aa7f9a2526c8a",
+      "webp_sha256": "6e972cb846c99482ceaa553c1de20830a0e8d949213b811bb1c2935471a914ba",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/page-es.webp",
+      "source_sha256": "10023a5f8e9f25c402833046f9846b0b540167e034603dba36b507fa816f1bb3",
+      "webp_sha256": "f9771eb628f0ce0bb004e68da95874f11df136fc11786b78244d2943c3ec7175",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/holding-pt.webp",
+      "source_sha256": "4cd1c0c9b84f8735d02ad617d2a5bec5aa4637f7feaaf09ac29e9670cbe9446a",
+      "webp_sha256": "37603ad4b2fbd66739b6b1f5deeab7a6b5e0a6a448b9cbe95eecbaa4ce2a4440",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/holding-en.webp",
+      "source_sha256": "35dad564e28cf6d6142260a88c88f56351fa1f1d54efa0bb5231901ae50bfc2b",
+      "webp_sha256": "634fd9cc10727551bb06db70c2c95957147fc6275ccb7ad00bff5945fbc6f0e3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/realistic/holding-es.webp",
+      "source_sha256": "2fb32c6b9cf9af0c5f80f0e44961f1654e74e06a8493b3957726d4088337ab6b",
+      "webp_sha256": "77cc653f55082a0289ec77bec12a4b0235704ee0e7fa626fae7d962f27ee5fd7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/cover-pt.webp",
+      "source_sha256": "24afa01114bd00c2f4c257063a108cc37b5eb269fce5612bbdde5498ef45ecca",
+      "webp_sha256": "e9797d27451d8c53d8f5b84404caea66f9391a23ab2aaa831a13fd0376f6f9e4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/cover-en.webp",
+      "source_sha256": "ae41afd4a3d3e3d018f4c4fc7f66d92126b99226e318abaab42894f4e2d49666",
+      "webp_sha256": "a108378c41f65341738236b2c362e247a72e80bb59eb12e191360797a3bae0ad",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/cover-es.webp",
+      "source_sha256": "40ec1b389046259dd9eb39f2830e8d4a5d745ea341406bb0402a015a34690118",
+      "webp_sha256": "c3e4e358cd70aa5669d16607cddd6e71efb0415f2effa9dd6c560216f78b6404",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/page-pt.webp",
+      "source_sha256": "586827eeb0f7ceeed154b898fa5b7f4f8218ad4b852da66fff6aefc8c72f2224",
+      "webp_sha256": "290850a3e4adaa02be77081ec6d9186df3dd572dac8e4846d32e8d5b5ec51a07",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/page-en.webp",
+      "source_sha256": "a3b0d24de2e7af397b6ffa9b6abb198da221d70d91d45e1b0cb2173b63b7e5cf",
+      "webp_sha256": "e6dd06e0c8cf05e378869f1caa6d25deb35fdb2b95f10205480b096342835a6b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/page-es.webp",
+      "source_sha256": "1e9edb99f677cc6974e73220db775b0869e62cbe12bb1669560c626229529689",
+      "webp_sha256": "8a7ddc1c8a0d485df60bc0af337221640f9bf24fb629b05b58bc056386652fb8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/holding-pt.webp",
+      "source_sha256": "1b66da731b7d5d29c8d60875107e4a6a00909f6c9a05b63097bbade34b0b13d5",
+      "webp_sha256": "739aee0a5f9e02c993dfe89490277d9de41b77d680c58d28b48fa903bad3919d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/holding-en.webp",
+      "source_sha256": "b56e3217842d08d5d3333cb68ed3758d3175f2bbceedaa7a6bb26b2ce70d69e0",
+      "webp_sha256": "7212e3ee4d689c7de58d7f32b174eed30011be2bb6d4558d114b488faeba9ae7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/141/cartoon/holding-es.webp",
+      "source_sha256": "4988028f5d8cf504e545735b15914426650d31fdb9f7dfc2f7cff28dc5c45507",
+      "webp_sha256": "02fc0d248804b0ba43f3ba5968e51d02348c086e73d8878fe2dd3fa7dd8d36a1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/cover-pt.webp",
+      "source_sha256": "1f10ea512d53aed2f46a7d98b1cd5db4427685ef2bac97947aec54ec29237cad",
+      "webp_sha256": "5e6d069b13940007c9cd3adfed105ad149f0523a6ec9ae26f533edd65a91355f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/cover-en.webp",
+      "source_sha256": "92792f8a6082a277c37c109cff5f501ecc5d6ef5c24299d1f70752dd59adc338",
+      "webp_sha256": "4aca1ec46d32a5aa8d74f26c46969dd2f96c38a1cc416c8334acff22088794c1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/cover-es.webp",
+      "source_sha256": "73de601f9618c70807cb5adf4649fed6cca353bbc78ab6ac027e2859c6bcf840",
+      "webp_sha256": "edbab25ae5823cdab821577e8978a63775cefd45f3042dd59c02d4f6e5eb3686",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/page-pt.webp",
+      "source_sha256": "857af0ab3840e4e107fec915f4c63d23f0676e0f13437445c0cf0c804cb30407",
+      "webp_sha256": "c10efc809e3edc57695064a997e8f1dad35c5e91b68a67058ac8cfa9bacb0737",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/page-en.webp",
+      "source_sha256": "8d2742129e45cac4b6f09b6d22fbab8dffb14336c4b03bd503627ec1f4f7846e",
+      "webp_sha256": "b6dce56e0cb0e8f31d52a670027d81dd96148e43afc3735d8126bb622bb2f6a1",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/page-es.webp",
+      "source_sha256": "10ab9d73ae401f69ead4b03525aa86a7eb35a7a1c847ae1c1d3cfad04416c6c5",
+      "webp_sha256": "f1ad8ee3dde281b41e9f0911fbbe47f944401dc72b20f6b6b367c7e57a4ee5ac",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/holding-pt.webp",
+      "source_sha256": "072572c5888d4e323059d4f76eb197d140154fb253718cab91d9801ff29cef45",
+      "webp_sha256": "cb6470d9357a142cb00abdf34393b73f9e908f87ca27174cdbbf197ef569ea02",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/holding-en.webp",
+      "source_sha256": "c9ba132604ab20ea9f5473793cd23d7162c31046d556156ce63aeb6861730e01",
+      "webp_sha256": "bbd9c61f09cd8439a2b9509534dde1e6f05717af753c33d3a6b82f60ffadc9e1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/realistic/holding-es.webp",
+      "source_sha256": "f6260e7f0d60b2d747742c5a6494bf0d504a99634451409146d2d7c2efa96ba1",
+      "webp_sha256": "945714e707046c999590cf2ca8f135651373c00d19de92e17a2666c63be3c65c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/cover-pt.webp",
+      "source_sha256": "dbc7f70907ff10b86e629bbf11993ae619a976ca28c486a5ae327d139f29c802",
+      "webp_sha256": "e5d36a98242887a6449460123624cb49282984e739e5a1e3df7c434aa78eb486",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/cover-en.webp",
+      "source_sha256": "e3041e6abd0bf98f76868887198d697bd911d68a7e1041a6be40e90b9b567c3a",
+      "webp_sha256": "2fe02d380e4fa71bf65c15fefe4880c128c52a83760fc1d6319d9ca66882d8f0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/cover-es.webp",
+      "source_sha256": "e95356312ba8975327619410b055444e877504dac579631f2c5f551eca19bfdf",
+      "webp_sha256": "6cf75dbeb7da830fd1de23a1f11fdff311df921650511e66a5dd69956a07357e",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/page-pt.webp",
+      "source_sha256": "4d5f01d7a224c045f01c3461603952310d8f98bc3f80a7a19bd2fab1308024b1",
+      "webp_sha256": "f52abe806e90673e2705320d9bfe78860cbb030c6c4373d318b0ed784ffafca0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/page-en.webp",
+      "source_sha256": "e7127433f7651a5ac1ed805173c9c20f03c610ffe977281a94b4581e908495f8",
+      "webp_sha256": "4a5e90d5af76da7cf2c3a18fcf826464ffc0080b9da554c7c24e511aaebdbe58",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/page-es.webp",
+      "source_sha256": "c9f748ff1faa2d62db74de001fb735b21ff3cfd285aaf5cf11db60a40f276e5a",
+      "webp_sha256": "ac7c4a540ab69f86d5e11831e6f129fec988f242496d1efc83f8d0e04521e0cd",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/holding-pt.webp",
+      "source_sha256": "58815d0ae5b859396ca49ffb0aaa122fe53bc5ea3276327315ab4b08be73fa1f",
+      "webp_sha256": "18cff840a67b6881e40924bbbb7314557d2177ca119b820d3ceae7ae9bf36213",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/holding-en.webp",
+      "source_sha256": "2d36becb655bbaebeb21134f8f3dee4d881842822c3766106dfa49ea129fbe97",
+      "webp_sha256": "ed1b0d5eca2e394c1f8f016ec64d20cda323211f2337f8305b898574071da513",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/142/cartoon/holding-es.webp",
+      "source_sha256": "d97e4b7795a931199dc1c271706d8aef77f4c839b4d5f227227cea3b8fbd923f",
+      "webp_sha256": "8fb6115686a852045ca7b540be9131c8312276272464d9ecca2a7fd0110220ba",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/cover-pt.webp",
+      "source_sha256": "da4e001558ae6b10121c171fe48e532c1863a27f3c167ad7dc794abdb5da96c5",
+      "webp_sha256": "d84e1ecd1a4c0113bbcf767768d1b35e729107c3cfe82e2c0b7686a673715a3c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/cover-en.webp",
+      "source_sha256": "09dab1d81ddd24da7fdfb1ea3149cc51ccad1e3872c679397a2d8fcbb0c380b9",
+      "webp_sha256": "309f7b62d6d1b58cb3e710a3acce0f1a62bb7a8e73afc7f213da8b4ef67eebbd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/cover-es.webp",
+      "source_sha256": "6967d5c0b6db0d76e2fec148aaec6d7517128eda2e59ce09bb54ce43f5529fde",
+      "webp_sha256": "d0a99e6321e594daf1c1af8cfde5ed9febd24811742d0efd678d2607376bc077",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/page-pt.webp",
+      "source_sha256": "c96d38b1b784d3d252f0974d008ffbee4f9b83a9441cadb0230050379f14273f",
+      "webp_sha256": "d0156014091c8ba2ce6f19851f71ce560567f2f719778015dbbb3999eb039dbd",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/page-en.webp",
+      "source_sha256": "bafafdb0a2e6883fc10ca3d75971c25e89b7837e9d1f9aba2c5d63f1a4df6b11",
+      "webp_sha256": "34d1342a1c1acb6af97d64684c9b6c99f64e5f2fa30acbfe178aa6557272ed01",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/page-es.webp",
+      "source_sha256": "043887b2d76a8e91f3a786082f40ffb797cdc428814b181fe51559bd76f52c71",
+      "webp_sha256": "48c7192f5f786814b48780ecfffb77f633ceced51aa1356b02df392caf91e060",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/holding-pt.webp",
+      "source_sha256": "f0161f559e633f17b68bce4f35a5fb006160c81b1096de53106f068fe92015ea",
+      "webp_sha256": "15fbac6289bb36b3341ab5f25675d3c318c1e6e412031c75716b2636365cca85",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/holding-en.webp",
+      "source_sha256": "9ec70255ddb6c8ac1d0374e4cbb96ccd58b1889f1abad03bfdf3cb6b0d321546",
+      "webp_sha256": "7016d9a80b09fcc5729928f75a77bbcd2dce79b2853b462051c1a52c9ef11f84",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/realistic/holding-es.webp",
+      "source_sha256": "33913dbd571356bbca914688c069f6b08e1b70c6079e33652f42209ba17c4c7d",
+      "webp_sha256": "502c62d804ee1a178fd95840cb1ee765f8e8458072b5e2b4dc45cee7abc5b093",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/cover-pt.webp",
+      "source_sha256": "edec5d3e9a0b12d5a2da774c0ab7220879861e7af5b52052f21d997ec8d97b20",
+      "webp_sha256": "15a006335e1302a210fa6635d18b273519d59cded22046907a41ff745b8d408b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/cover-en.webp",
+      "source_sha256": "9bee568fab67313a167ebd45ec59c66f2e70f51f4ce7dd82de3048922f50c7c5",
+      "webp_sha256": "a6e14854edc46e6dd05e9a6b572c857a1e71286e37bd54d3869a3c8c49ea19c4",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/cover-es.webp",
+      "source_sha256": "e58d28f796804b71ac38ecbf30a61386cfd75d1bd4b80fd150400ff971e1e097",
+      "webp_sha256": "e61d182565c89ce5eb1237e61aad647fdf30305fa260b17e20203c09588c3e9a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/page-pt.webp",
+      "source_sha256": "5b7a96a213a41c7acc98350dcbb89f378d86350ba4716b3d81a74b60f8bb1814",
+      "webp_sha256": "139d86dfab30d22832482e2e659d14ca1f56320ebdf56dcb6b19520c5c4e3bbf",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/page-en.webp",
+      "source_sha256": "c3fb9e4c09096749549d1a9cc3a9d5c2cfdcf0a0412fd53ee5b12433b31c3ffa",
+      "webp_sha256": "2ebb84c708be9e82f37a3b272543acf910942981565ca5f1c00c8daffecea538",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/page-es.webp",
+      "source_sha256": "51cc4e373dd193b7402efc19281cdd2e81c1464bfe20e67c023fa49da9b050d6",
+      "webp_sha256": "6bc4c07b6a35d44bfc0947767b69104fa026a857de144ee2f6d8329ce090bb91",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/holding-pt.webp",
+      "source_sha256": "4a5b66110c64c48a9c45ffcae7fff38de78641730f9b81b8fe2d6b24319e09d9",
+      "webp_sha256": "16415db1bb2f435b1ccb3a82e9fa00557c47b7a3b5e47467cce20e3fc84169e8",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/holding-en.webp",
+      "source_sha256": "458e90f2783cc3891e09b8ec7ceca05c89513c0734254a4ad463842f26beb069",
+      "webp_sha256": "c8793f82e6f3ad019e0aa2c82ed9c5ef7ac55d0b938ec5d9ad99439aa32b2fdb",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/143/cartoon/holding-es.webp",
+      "source_sha256": "b26849f3e1794b7ea8e074d4ec8b811cbdf2fb6bb9f2b19af2324331468ac8ed",
+      "webp_sha256": "ddc7e9a18239432ce4eb84a6f66edc607b80be068ad2c7b4b7c7b96f87dc2759",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/cover-pt.webp",
+      "source_sha256": "52ced633f834d8471691c219303542cb5de582504dd863e9df9abe8e02374e34",
+      "webp_sha256": "0d9dee33fa6656acb23b2d8ed697bd24be73b2b1c7a2b218389386405123b95a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/cover-en.webp",
+      "source_sha256": "63b9ef54752114ae8eafdb74b80cee33844372d9b0acfa9a06f547463388752e",
+      "webp_sha256": "9687a707eecece339851660fe85510ad7cfc3ec3f270cdbff4d49338601c8d3f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/cover-es.webp",
+      "source_sha256": "19ad1cb4d0a38eb2147d9c108c63341ae8669ed94a34a5a7da5cbd3edaa67422",
+      "webp_sha256": "dc9535142b60d8f9902cfd85d47532914b20a8990566c736f2346dbdc9eed2bf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/page-pt.webp",
+      "source_sha256": "a9d9ec5bc4c3b7a8f168e7e430142728ff75009490da9ebd7cceae0aa8fcdc31",
+      "webp_sha256": "756d66b00f192f38f574f2e52cfb3a2a19003fa5309860b3df97d95c70ed814f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/page-en.webp",
+      "source_sha256": "0782a25ae99debe0d9a3dfdddc2b54eeabce676119ae4fb427d05d9ff540b58e",
+      "webp_sha256": "499b6facccb8365609dae370c003225a6d9aac35f59f45b0c92a52da3f9bbbeb",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/page-es.webp",
+      "source_sha256": "2eec40f4341d1a7f6514f5b16f77b6c5d09200e5c2bae191c1f936bfa8b4affd",
+      "webp_sha256": "5969e49f98669cc2df1ddc43d90a3057b5f856b685f06a537178c85506925d58",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/holding-pt.webp",
+      "source_sha256": "27c63b614a199bc70a5902ed7a817b82a4e7891a1b8f24bb886b90a35962b334",
+      "webp_sha256": "d71a345889d118661aa125bd9f4baf4e97ef263276174d11dd6ca0531f453144",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/holding-en.webp",
+      "source_sha256": "31cb4b6bfd7edaf3ac41cf06e6491b298591f79d948733cbbe9d5901d3a535c4",
+      "webp_sha256": "d648282a509014ea8a119964a506c0204d108eb2e011984ee89a67070aa68433",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/realistic/holding-es.webp",
+      "source_sha256": "425ea5c0cc6dfd71066f2e969724668879e5b52d1ebacf91c694172933b8d0e8",
+      "webp_sha256": "90966954a02027f5d6c468c732eb3ca18debd857de4e36cd09c66eefea46978c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/cover-pt.webp",
+      "source_sha256": "bfb816fe993127fd8f68b55604cdf108edfb1853fcef06140b3b360dbd0198b8",
+      "webp_sha256": "92a2da4dbb69d47a1937fed4cb3667334ee435fc3f96ed98694e7c7135075b20",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/cover-en.webp",
+      "source_sha256": "aa9bcdcc15cc46f2ab9741898a9758a8d879f7f598320f7e731a7567395f059b",
+      "webp_sha256": "dce9c083dd1c6c91a5532fc66f5e986a13feee8f81797cfa6adaf37e905dbc66",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/cover-es.webp",
+      "source_sha256": "7044123d36c6fe683186638a1168278b3d072fd83179d02509641dd42188b18b",
+      "webp_sha256": "0ff6252c2d13c8033c331e018f523a0bae43d5321c3ea32195a5b4d6ad024214",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/page-pt.webp",
+      "source_sha256": "ce9022a620199bb62ec195350b8764d5d8832d9ee1141ad68d1d3de830a95649",
+      "webp_sha256": "917959a97de934a87e5bd774619d27473282ec443bdd6fe9462f9bd328a76791",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/page-en.webp",
+      "source_sha256": "6b486ddaa119427afc2391e98f27bd516257139d11f7849f4f3fe08b0c71c5a7",
+      "webp_sha256": "9abe06e1012ce5cb5157c12c2f705485504ce65f9aaf228f6fb0f4a11d96d15f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/page-es.webp",
+      "source_sha256": "56dedb363bc54476ec8d3cd6a0c31ee429d6499f03af1d67cc3c42fcfba4c5d8",
+      "webp_sha256": "d7e49da2cc6e2aea5105ad254da7d915d5759c0fb52a63cdee7075aedf2ec57d",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/holding-pt.webp",
+      "source_sha256": "68decba870c31c298893c3ecdc78e96dfb0c1aaacd828b3bba4c678d00cea630",
+      "webp_sha256": "9a3aa8a13d55c26f9566eb80bdfe593be157e41724abcc13da64b100d8478ea2",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/holding-en.webp",
+      "source_sha256": "f09b408aa3925902ac234c5814f4ce79080c8c3b560f0555f46488f76ca116fe",
+      "webp_sha256": "61a1a1c12488e9abf42342e1728770385a8473a5c55e2e0eac7f17cdff7751a7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/144/cartoon/holding-es.webp",
+      "source_sha256": "971411899490dcc6e4940ed64946fccd5b470247d4d1463114cc95b12a751bbc",
+      "webp_sha256": "b3c6191c8a04b74a9887d3f0b5f9f673a47bb96f4ff809e576866d8222d92e25",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/cover-pt.webp",
+      "source_sha256": "908c0dc8636d97df3d01deb9bf94a9776c03f0b6e9fd021c4fc950dde7923981",
+      "webp_sha256": "347c8638dd89f18ace02d86fa0ec825394bb575dfa45ef24438c9edadc13ef7c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/cover-en.webp",
+      "source_sha256": "517e0d06e0ed76ef43f2cc359d7da970e245de23a52e5d96a2434879a3db311f",
+      "webp_sha256": "37e1512fe2bbffc4e47dbd00b861345ecca008284a18adbe3c4d7ff9aa8a8535",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/cover-es.webp",
+      "source_sha256": "420ab2cee29927665ad2f4132f874321a5c41f8b7b25ac06ff2455dc5be7b74b",
+      "webp_sha256": "1e3c5a672078267f92b2213ac421b196090c68e2d6342d93911531bb1a6f9fac",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/page-pt.webp",
+      "source_sha256": "eb58ca092df558adfb3e88a9c32287f8a41cd42c2f7fe74012d6be75bed1dc62",
+      "webp_sha256": "27a9e628a78b505f00738e2ffa490d0581201bf3c6e7876faae44697b2857934",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/page-en.webp",
+      "source_sha256": "853eba518952e2f2111f3d0a9efaddc972c9816f5d45493759818d30c0f2c8d6",
+      "webp_sha256": "a2e8860e9305e2c7d03e70e18614c9f50e2b7d0a30709378fb6d5e4105b8d840",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/page-es.webp",
+      "source_sha256": "6a2a09e1ba789274c46a3cf96b09ede5e7719988de86250333bd75c005678b9b",
+      "webp_sha256": "4abffcc0e77d28773c7b24a2d11e7bf28bd5ab7eabdca35ac25795d2bca77c02",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/holding-pt.webp",
+      "source_sha256": "9d0527a56b568db1c96f650dd8cac0007ba9ed1783ab37d7aef15d0d5c270491",
+      "webp_sha256": "2c454a6b32e9a3844dc8a2a6e3fb44ee60797c79ec60a2f326030a75fdad1b33",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/holding-en.webp",
+      "source_sha256": "36d4faa5f0fa5e164cc38af66600b78fd370529284a6d1d85f969bd1f8dffc4c",
+      "webp_sha256": "5a6c58e01179db14c76cb21781377bf8d7b67778d0bbace9371b626fd4f25fd0",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/realistic/holding-es.webp",
+      "source_sha256": "082bfcddb9b8dddcbabef0604a17426973bb32c45fdff21cae99365f08cc0f56",
+      "webp_sha256": "9e5f9cddd4526fb85859018662255c0b3d39e978f4306af064ff466438012a37",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/cover-pt.webp",
+      "source_sha256": "7641f30c8bbcf5c40faf192849d3e8cd599a8b928d0e19391e11a579aa649c29",
+      "webp_sha256": "36fc80a7daf96b73687c09b7a4e98029b4ccb22bde94b24b132f3880393a1470",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/cover-en.webp",
+      "source_sha256": "7873727ab77077fdba57a7d6c0b13cc6c03f598271e85482067326c1b7abf2bf",
+      "webp_sha256": "83a6b2f6c2dd78041ee92034f83ab5907607b53148018826730314cda08e0b76",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/cover-es.webp",
+      "source_sha256": "efa624392d0427ddb3a71f7483b990f4595d62c8c27dde910fce87d0b7787e42",
+      "webp_sha256": "dc40c3b9b3e8678ad2b30d7ad5a2b524758951ee59ed605c8bc62eee3712b593",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/page-pt.webp",
+      "source_sha256": "3376fa8d46b0fb1fa763d80e945e870f43b9058dfba511658bf4f84bd316f230",
+      "webp_sha256": "c8768b2a00a27da110fa8d22ac071affb989bcc7ac8848769a69b3affdba7450",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/page-en.webp",
+      "source_sha256": "1c1a5f989c2d51cbc85eed7a9aef71975282cdd963d351448ec93d58db5ecea7",
+      "webp_sha256": "29a6a5e0b62041cabf2a3d7fe66f31b2caeb068f02afca6412e4fedfda6d7a01",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/page-es.webp",
+      "source_sha256": "7efa3cb9d5afbe0e7e4dbf6cf7e0214751b57fb30c8339e4d90e829d1822f3f9",
+      "webp_sha256": "da78f741e6a2ce21b41bfd4638f4254531643187b03ff8e6c9e6fe14da8115b0",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/holding-pt.webp",
+      "source_sha256": "f31baa95a333347ab6d8bcca4f6f1f1e011223fc5cbb463a78993c1e3706e475",
+      "webp_sha256": "51c559a5eed530f8e64c8e0ee1afa7ad875187435539abf6ab7e859e9c9f0354",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/holding-en.webp",
+      "source_sha256": "12ce25aa19d1766cd4bbcc038086b991b220af723124ed9e09c4fc915d511545",
+      "webp_sha256": "31c2859b41ac6beae9ae9982a34cc7e02e40cac5ac23690ef9614221f3990d4d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/145/cartoon/holding-es.webp",
+      "source_sha256": "49f3c4cd507945aeffa1adc8674f48b133c8a1721f338c866a8fc9fab3bb9cc9",
+      "webp_sha256": "a8a3ccf3ba58f8ee4274b28e72ec8e2f882c3cf2b2a9e9f82c95bcfb9454f787",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/cover-pt.webp",
+      "source_sha256": "42e656ce8fafdb0cb048be824da42b23b4cca2ed3fcc2a623f8de53a1c40d896",
+      "webp_sha256": "21ca71d482e871389e2185672c2a45af311b8d396d042624337d07d56df01b73",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/cover-en.webp",
+      "source_sha256": "7aa6fcafb0d7bcbfcbc5315035b70cbcfe0e15af270f58846c3c0bc469cafd5b",
+      "webp_sha256": "e8aef1a65547cf65d042352ffb79fea84e46d3f511b81eb63eb3a465d7268ecf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/cover-es.webp",
+      "source_sha256": "299e745c8de0ca1cf85f0cef33957ad4a1e0dfed7dadd011916a0e446e8bac76",
+      "webp_sha256": "cb12b09d671880780b0bb6fedb8c2b2d962a28d01d558e10c0977e7a29f6f179",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/page-pt.webp",
+      "source_sha256": "d694fbd49f5514891d29f5d76aadff2c06a2657507371a6b82fa80d1d4845d08",
+      "webp_sha256": "dc2a0ab6dafa516968ec8bfd05cbddbecbc425aaa78da53c0aa875c806521d5c",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/page-en.webp",
+      "source_sha256": "44d21c93a49629bd1063061d5f538f48570e5de0306ac1aa0c27646230e980a8",
+      "webp_sha256": "1e6b4178a4aee82730ce0f887f481446ea4734bb2347152c1f2b22175e908c6f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/page-es.webp",
+      "source_sha256": "9446289aeef30aa3c21dd594d2b013be115d6ff8ea1e15503b6c1194f148137d",
+      "webp_sha256": "20c4b16efac41d0795ef0e8ae849b933882cb59c7bf8973d77aea909fbe009b8",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/holding-pt.webp",
+      "source_sha256": "2781d8887fe6cd457d5c68a92f7888f900514a289d838cc2d1535d74224cf1af",
+      "webp_sha256": "4955a24cc8bece6b27b10a4e76705f11be856e8df1a00807c83e306a315d35b3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/holding-en.webp",
+      "source_sha256": "2626c83b0c63ed1646aaac9f86c7044eeba858e70725c8c292005c17026246c4",
+      "webp_sha256": "e74a794a56bf9793135ed029f585ca087d02bffb20e2997741eda0bd7f265110",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/realistic/holding-es.webp",
+      "source_sha256": "ed8a784dbd3120691941aa203bcf7950f43f3f469302d5e86275b258a33a619e",
+      "webp_sha256": "5ccd462a86bddc075d78e3dbd601696c8947e80aa3eefe94431d6ee796ee2a59",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/cover-pt.webp",
+      "source_sha256": "140923c1186417c9df1e2600101d5f313d072efa220e0abd80bc0513a4270da1",
+      "webp_sha256": "71dc3040011690981f821d6154cff8839cf4879fa4e81a4815bf2b658fffe97f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/cover-en.webp",
+      "source_sha256": "fb74a0806a9d9f624f88b1fb825ab1c87e293b74699920c1cb327f39ec954bb9",
+      "webp_sha256": "855796ef69341bd9999b4b842661ec67eb9ff9e5960c817a389b1685b1de59ae",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/cover-es.webp",
+      "source_sha256": "e0bcb15e1e7a0585fd6d3da39ca92d2325782c55828ce86762107f63b1110011",
+      "webp_sha256": "18eaf076b9b90d5b182da038e83a671afd24b5a7105c9819108516be5f0f4c0f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/page-pt.webp",
+      "source_sha256": "054516d65344f6a139f34c4e26eb3a70437a2750fc57c9d717593a0559d2a3c9",
+      "webp_sha256": "4094775ddeccdc9bd26d684a408f4165fe42e2dcde46d82f8867b6c202c974e5",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/page-en.webp",
+      "source_sha256": "a4fc2658e9d7be0041ce5c0cc3f8019a0658b80619c77f2b81a5eb013e05f9f0",
+      "webp_sha256": "949570a5cb8e5f93ed65b4b500b580199944db749b9e13be88f9bf15b60bc21b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/page-es.webp",
+      "source_sha256": "7c688de5f6882250ce41a8e0d90850e7fd94b5d5b061cfe2171b13b4e830a223",
+      "webp_sha256": "891b99a78252434ca24ae738b6fe699a661a47c1b2b4c3b8113a145259e9cea1",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/holding-pt.webp",
+      "source_sha256": "270658c0973cbd914b03b402c564dace4ef631c073a3d5c22ec03dddd2aef7ec",
+      "webp_sha256": "711e793864c140c4fc77e69099b416a9128fca7f3e5b9222beb0d213acd6f4ff",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/holding-en.webp",
+      "source_sha256": "7204359a8a881b5cd85d0317197701ae6fab6a08e2636f13cbcba2d10e3e5f39",
+      "webp_sha256": "6ac0b672011b7485b721b4dab3c47a469e72b6c5d8dba8d7b25f59b6338f3094",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/146/cartoon/holding-es.webp",
+      "source_sha256": "3f0fe8776c8fcadca309d0f52f343d612bde9956895dbac987558b1226c45e1f",
+      "webp_sha256": "77359b0f608fddfc96adc92c783bb3dd81b38ebd656f2790fdb59225737c8421",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/cover-pt.webp",
+      "source_sha256": "067e6a4e08ff8ac621f290731a1e106dd31fc745916589640192b7fca6d49d4a",
+      "webp_sha256": "908e70254cfbcc7ba5061db05d219b95e6785b7f96aaf5a98578d861eeafc4d9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/cover-en.webp",
+      "source_sha256": "5d00af863c9e77be4cf0db76bfb3a8ceb1d65e74be6893e77d6c666a5a5f26e0",
+      "webp_sha256": "db6fccfd2d987fe5e842643f45032ac3266176fc25a3bdcb1a724572cf8cf98c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/cover-es.webp",
+      "source_sha256": "f3882752abdedea386c3def98360ae50a2c674a4960d375e6184d766767c7378",
+      "webp_sha256": "2fac3ab450156dd30b6d6320a63846eae641fa3777319b553b16d63f0cd528b7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/page-pt.webp",
+      "source_sha256": "6f4e8be9301537f6a0fa0529caaf53f2ca2b47cf1c70d92d9bcc901c127eb97d",
+      "webp_sha256": "b9ea5c6b63b15762f6052a10a3d02c56a233f7e136f3a683a8023fc46a1e985f",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/page-en.webp",
+      "source_sha256": "870263c5984d36d7c04445436b0ab7733ebb12a393fa093e5752e3709f5cd9e4",
+      "webp_sha256": "d072c57ef19d381a499cc2fbd3576db3135db96f83dcb86430144af8a93bab5b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/page-es.webp",
+      "source_sha256": "fd8744bce6708eb850d66012e18b68468e5da17aff3df18cb1c7554418f1faea",
+      "webp_sha256": "9aec3ee05583de863c9e5944b4c382ef4baa483b8b7b0be5a8bad00628175d03",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/holding-pt.webp",
+      "source_sha256": "6d9f5cd3f024e49144b4a88e0d6c1e7ea80fe79a4fa503fb3e827a257a78e053",
+      "webp_sha256": "0f6de4d8171c5e9d22c53f7f7fb7b488efca851a9f740049dccd5c841a45427c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/holding-en.webp",
+      "source_sha256": "018106cd577ce638db8f7043bc108f8b8790a2cd7f091e638cf2ca14eff26f0e",
+      "webp_sha256": "27c292fbd590a98f55d3a6ea948ac711c0ee0e6416c02581fb4aae4b0466bbab",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/realistic/holding-es.webp",
+      "source_sha256": "4c3ae6a9261b96235af453a4c3eccdfd0864215ff41c8d9290c7812a74dff04f",
+      "webp_sha256": "ec15061e3eae21bec695022ac25de58892f46b446b86d8d720a681964f693ac7",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/cover-pt.webp",
+      "source_sha256": "a4704ec96bf36a1460fc7f1fdc459f5186b91b0068f059c62368e54f86e54024",
+      "webp_sha256": "6a9408485528615dc0f44c726462074118d52a62aa7272b491df4a782b9871aa",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/cover-en.webp",
+      "source_sha256": "4ea58efd996edc289abdf020271df69f5537dfb5e1d308d33b834ce314b062a1",
+      "webp_sha256": "3013f7a9775a6874dab6e1cfea303235245312a1865452130ca082f75f0f930a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/cover-es.webp",
+      "source_sha256": "65d21139c07321a8a20df0f080cb4264ecd6ea98ff5e9071882464d5ed4ac922",
+      "webp_sha256": "aabba31543630a83d78c24f35c02896a2aba804deee4452e77b926ca9105d207",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/page-pt.webp",
+      "source_sha256": "5b399c3ce46e40028afa8e6806527d7df19b234b12b48d528eb55c9090c8b56a",
+      "webp_sha256": "462fea14125d3a065c4d319d0ce72de56e2c3e1cdf9f41bd5eba0cb1f08bc650",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/page-en.webp",
+      "source_sha256": "eef6201ad7c2ec6cb0d3888f098745d0f9328db5b816b778abc7bfb79aca840d",
+      "webp_sha256": "c921b08d87834332ba34cb8126ec1730e68f5763a6c44c95c141c483f73cb58b",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/page-es.webp",
+      "source_sha256": "e98e512f39be5df9b7c8c210f3c778905130b731d69f00ea00aab8edfcae01f8",
+      "webp_sha256": "4dd16f52610d81b002ee2df78e861c2ce3f08829dd1b148001972e412b098e31",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/holding-pt.webp",
+      "source_sha256": "2ecb5c5be1faeafc9fcd0d4dd734c4c339f57b544da4e46a079edc07baf2e816",
+      "webp_sha256": "cf60639a6e183d670834f0908ec57b1f430edd3a6c32b0a36f0988bd3fa9164d",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/holding-en.webp",
+      "source_sha256": "952955154668066a40c3f5033a02f94f2f2c4fafd3e60b6987e8bdd6bf81439c",
+      "webp_sha256": "f85e189ec4a406f3a15b60bc1ca1559137bc2585df11fb47e360728cc0b082d2",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "public/exemplos/educational-illustrative-20261201/147/cartoon/holding-es.webp",
+      "source_sha256": "00e7df1629f187c99e696abd9fb757e00710a1b4a1abe308f73821dfd8233486",
+      "webp_sha256": "770a63c2128c558c173cad4b438a04156363257c27a63c36839df0ed95926daf",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}
