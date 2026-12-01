@@ -82,6 +82,8 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
         await expect(link).toHaveAttribute("href", new RegExp(`modelo=catalog-${style}-${index}(?:&|$)`));
         if (index === 119 || index === 146) {
           await tabs.first().click();
+          // Wait for the newly selected cover to decode before visual evidence.
+          await page.locator(".book-series img").evaluate(image => (image as HTMLImageElement).decode());
           await page.screenshot({ path: testInfo.outputPath(`book-${index}-${style}-${lang}-${width}.png`), fullPage: true });
           await link.click();
           const selected = page.getByTestId("studio-selected-catalog-model");
