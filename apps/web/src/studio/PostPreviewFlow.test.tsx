@@ -291,11 +291,12 @@ describe("continuação da prévia", () => {
     expect(screen.getByRole("button", { name: /aprovar livro para impressão/i })).toBeEnabled();
   });
 
-  it("mostra a capa, a dedicatória e seis páginas enquanto o livro é produzido", () => {
+  it.each([false, true])("mostra a dedicatória uma vez, já renderizada: %s", (rendered) => {
     const generating = {
       ...project,
       child_name: "Lia",
       dedication: "Para a Lia, com amor.",
+      book_profile: { version: 1, stage: "page_ready", title: "Lia", gender: "f", languages: ["pt-BR"], current_page: 6, dedication_page: rendered ? 1 : undefined },
       language: "pt-BR",
       purchase_flow: {
         ...project.purchase_flow,
@@ -331,8 +332,13 @@ describe("continuação da prévia", () => {
       />,
     );
     expect(screen.getByRole("img", { name: "Capa" })).toHaveAttribute("src", "/capa-limpa.png");
-    expect(screen.getByRole("heading", { name: "Dedicatória" })).toBeInTheDocument();
-    expect(screen.getByText("Para a Lia, com amor.")).toBeInTheDocument();
+    if (rendered) {
+      expect(screen.queryByRole("heading", { name: "Dedicatória" })).not.toBeInTheDocument();
+      expect(screen.queryByText("Para a Lia, com amor.")).not.toBeInTheDocument();
+    } else {
+      expect(screen.getByRole("heading", { name: "Dedicatória" })).toBeInTheDocument();
+      expect(screen.getByText("Para a Lia, com amor.")).toBeInTheDocument();
+    }
     expect(screen.getAllByRole("img", { name: /^Página / })).toHaveLength(6);
     expect(screen.queryByRole("img", { name: "Página 7" })).not.toBeInTheDocument();
   });

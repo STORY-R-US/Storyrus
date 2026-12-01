@@ -72,6 +72,8 @@ export function PostPreviewFlow({
     .filter((item) => item.role === "com_texto" && item.language === language && item.page)
     .sort((a, b) => (a.page || 0) - (b.page || 0))
     .slice(0, 6);
+  const dedicationIsRendered = project.book_profile?.dedication_page === 1 &&
+    readyPages.some((page) => page.page === 1);
   const active = jobs.some(
     (j) => j.status === "PENDING" || j.status === "RUNNING",
   );
@@ -178,7 +180,7 @@ export function PostPreviewFlow({
                       <figcaption>{t.readyCover}</figcaption>
                     </figure>
                   )}
-                  {dedication && (
+                  {dedication && !dedicationIsRendered && (
                     <article className="purchase-dedication">
                       <h4>{t.readyDedication}</h4>
                       <p>{dedication}</p>
