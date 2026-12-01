@@ -282,7 +282,8 @@ def test_print_shop_email_attaches_cover_and_interior(monkeypatch):
         "SR-TESTE01_02_Miolo_Impares_Espelhadas_Dedicatoria_Sangria_5mm.pdf",
     ]
     assert base64.b64decode(calls[0]["attachments"][1]["content"]) == b"%PDF-miolo"
-    assert "páginas ímpares espelhadas" in calls[0]["text"]
+    assert "dedicatória na primeira página" in calls[0]["text"]
+    assert "sem espelhar" in calls[0]["text"]
 
 
 def test_send_email_many_without_recipients_is_noop(monkeypatch):

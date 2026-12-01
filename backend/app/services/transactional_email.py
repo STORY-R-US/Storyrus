@@ -589,6 +589,7 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
         back_bytes,
         pages,
         dedication=project.dedication,
+        dedication_included=(project.book_profile or {}).get("dedication_page") == 1,
         size_cm=size_cm,
         title=_book_title(project),
     )
@@ -646,7 +647,7 @@ def notify_print_shop(_db, project, order) -> bool:
     intro = (
         "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "
         "O primeiro anexo traz a contracapa e a capa em páginas separadas, com sangria de 5 mm. "
-        "O segundo é o miolo: páginas ímpares espelhadas, dedicatória e a mesma sangria."
+        "O segundo é o miolo: dedicatória na primeira página, sem espelhar as páginas, e a mesma sangria."
         if paired
         else (
             "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "

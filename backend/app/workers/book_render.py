@@ -243,26 +243,39 @@ def shop_pdfs(
     pages: list[bytes],
     *,
     dedication: str | None,
+    dedication_included: bool = False,
     size_cm: int,
     title: str = "",
 ) -> tuple[bytes, bytes]:
     """Capa/contracapa separadas e miolo sem espelhamento, dedicatória e sangria."""
     covers = covers_pdf(back, front, size_cm=size_cm, title=title)
-    interior = interior_pdf(pages, dedication=dedication, size_cm=size_cm, title=title)
+    interior = interior_pdf(
+        pages,
+        dedication=dedication,
+        dedication_included=dedication_included,
+        size_cm=size_cm,
+        title=title,
+    )
     return covers, interior
 
 
 def interior_pdf(
-    pages: list[bytes], *, dedication: str | None, size_cm: int, title: str = ""
+    pages: list[bytes],
+    *,
+    dedication: str | None,
+    size_cm: int,
+    title: str = "",
+    dedication_included: bool = False,
 ) -> bytes:
-    """Preserve page orientation and literal text; dedication closes the file."""
+    """Preserve page orientation and literal text; dedication opens the interior."""
 
     # Encode a single print page at a time instead of retaining the entire
     # high-resolution interior alongside its originals and the finished PDF.
     def frames():
+        if not dedication_included:
+            yield dedication_page(dedication or "")
         for raw in pages:
             yield _print_page(raw)
-        yield dedication_page(dedication or "")
 
     return _pages_pdf(frames(), size_cm=size_cm, title=title)
 
@@ -295,7 +308,7 @@ def _page_badge(image: Image.Image, number: int) -> None:
 
 
 def dedication_page(text: str) -> bytes:
-    """Página branca de dedicatória, no fechamento do miolo."""
+    """Página branca de dedicatória, na abertura do miolo."""
     image = Image.new("RGB", (TARGET_PX, TARGET_PX), (255, 255, 255))
     draw = ImageDraw.Draw(image)
     _dedication_corners(draw, TARGET_PX)

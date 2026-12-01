@@ -1197,7 +1197,7 @@ def test_cover_title_and_back_brand_sit_in_the_sky():
     assert len(covers.pages[0].images) == 1
 
 
-def test_print_interior_preserves_page_orientation_and_closes_with_dedication():
+def test_print_interior_preserves_page_orientation_and_opens_with_dedication():
     art = Image.new("RGB", (80, 80), (20, 40, 80))
     for x in range(60, 80):
         for y in range(0, 20):
@@ -1220,8 +1220,9 @@ def test_print_interior_preserves_page_orientation_and_closes_with_dedication():
         box = image.crop((0, 0, image.width // 4, image.height // 4))
         return sum(pixel[0] for pixel in box.getdata())
 
-    assert red_on_left(doc[0]) == red_on_left(doc[1])
-    assert doc[2].get_images()
+    assert red_on_left(doc[1]) == red_on_left(doc[2])
+    assert red_on_left(doc[0]) != red_on_left(doc[1])
+    assert doc[0].get_images()
     doc.close()
 
 
@@ -4351,3 +4352,41 @@ def test_preview_photos_are_locked_after_the_preview_review(studio):
     db.commit()
     photo = client.get(f"/v1/projects/{pid}/assets").json()["photos"][0]
     assert client.delete(f"/v1/projects/{pid}/photos/{photo['id']}").status_code == 409
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("language", ["pt-BR", "en", "es"])
+async def test_dedication_opens_the_interior_in_each_language(studio, monkeypatch, language):
+    from app.workers.handlers.common import _parse_pages
+
+    _, db, pid, _ = studio
+    project = db.get(Project, uuid.UUID(pid))
+    project.dedication = "Para Lia, com amor."
+    project.language = language
+    book_profile.update(
+        project,
+        stage="preview_ready",
+        languages=[language],
+        costume="azul",
+        locales={language: {"title": "Lia"}},
+    )
+    db.commit()
+    monkeypatch.setattr(settings, "skip_openai", True)
+    await _run(studio, "story")
+    project = db.get(Project, uuid.UUID(pid))
+    passages = _parse_pages(project.book_profile["stories"][language])
+    assert len(passages) == book_profile.page_count(project)
+    assert passages[0] == project.dedication
+    assert passages.count(project.dedication) == 1
+    assert project.book_profile["dedication_page"] == 1
+
+
+def test_print_interior_does_not_repeat_an_included_dedication():
+    dedication = book_render.dedication_page("Para Lia.")
+    blob = book_render.interior_pdf(
+        [dedication, _png()],
+        dedication="Para Lia.",
+        size_cm=20,
+        dedication_included=True,
+    )
+    assert len(PdfReader(io.BytesIO(blob)).pages) == 2

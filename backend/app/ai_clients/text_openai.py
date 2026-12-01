@@ -892,6 +892,9 @@ class OpenAITextProvider:
                 "computer learning into coding unless explicitly requested. Only the approved title on "
                 "the cover; page text has NO section headings, subtitles or morals. "
                 "Preserve literal approved passages, names, punctuation and capitalization. "
+                "When a dedication is supplied, page 1 of the interior is exclusively that "
+                "exact dedication, immediately after the cover; the story starts on page 2. "
+                "Include it within the requested page count, never repeat it later. "
                 "Return only Título: <literal title> followed by exactly the requested number "
                 "of blocks Página N: and the stanza. Markers are metadata, never visible page text."
             ),

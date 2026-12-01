@@ -71,6 +71,7 @@ export interface Project {
     current_page: number;
     /** Páginas do miolo: 20 nos livros novos; sem o campo, 16. */
     page_count?: number;
+    dedication_page?: number | null;
     editorial?: { version: string; sha256: string };
     cover_calibration?: { sha256: string };
     book_design?: { id: string; name: string; style: string; sources: { cover: string; page: string; holding: string } };
