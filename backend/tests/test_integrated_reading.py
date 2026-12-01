@@ -29,7 +29,7 @@ def pipeline(monkeypatch, *, photos=1):
     }
     pipe.cover_continuity = b"approved-cover"
     pipe.project = SimpleNamespace(
-        id="project", book_profile=pipe.profile, style="cartoon", book_size="M"
+        id="project", book_profile=pipe.profile, style="cartoon", book_size="M", theme="football"
     )
     pipe.job = SimpleNamespace(id="job", result={})
     pipe.policy = {"production": {"retryPolicy": {"proposedDefaultMaxRetriesAfterFirstAttempt": 2}}}
@@ -198,6 +198,40 @@ async def test_every_editorial_role_is_integrated_and_resumes_without_repurchase
     assert first == second
     assert provider.generate_scene.await_count == 1
     assert pipe.review.await_count == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("style", ["realistic", "cartoon"])
+@pytest.mark.parametrize("role", ["cover", "open_book", "holding"])
+async def test_approved_direction_reaches_actual_generation_and_reuses_saved_result(
+    monkeypatch, style, role
+):
+    from app.services import illustrative_style
+
+    pipe, provider, _ = pipeline(monkeypatch)
+    pipe.profile["illustrative_style"] = illustrative_style.VERSION
+    pipe.project.style = style
+    monkeypatch.setattr(module.render, "square", lambda _: None)
+    if role == "holding":
+        await pipe.integrated_reading(b"finished-cover")
+    else:
+        text = (
+            {"left": "Vamos brincar.", "right": "Vamos cuidar."}
+            if role == "open_book"
+            else "JOÃO\nContar"
+        )
+        await pipe.integrated_editorial_scene("new:" + role, "learn together", role=role, text=text)
+    args = provider.generate_scene.call_args.kwargs
+    assert "APPROVED ILLUSTRATIVE DIRECTION" in args["prompt"]
+    assert "NO LOGO" in args["prompt"]
+    assert "same scene" in args["prompt"]
+    if role == "holding":
+        assert args["style"] == "fotografia editorial natural"
+        assert "not to the real room" in args["prompt"]
+    else:
+        assert "3–6 meaningful theme objects" in args["prompt"]
+        assert "NO LOGO" in args["style"]
+        assert ("CARTOON:" if style == "cartoon" else "REALISTA:") in args["style"]
 
 
 @pytest.mark.parametrize("existing", ["none", "asset", "interrupted", "unknown"])

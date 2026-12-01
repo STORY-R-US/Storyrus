@@ -841,6 +841,8 @@ def studio(auth_client, monkeypatch):
     profile = dict(legacy.book_profile)
     profile.pop("editorial", None)
     profile.pop("natural_cover_framing", None)  # frozen legacy books; new framing tested below
+    profile.pop("illustrative_style", None)  # frozen books keep their original title and finish
+    profile["title"] = body["title"]
     profile["languages"] = ["pt-BR"]
     legacy.book_profile = profile
     db.commit()

@@ -88,11 +88,21 @@ def policy(profile):
     result = json.loads(
         (_root(editorial["version"]) / "config/editorial-policy.json").read_text(encoding="utf-8")
     )
-    from app.services import book_design
+    from app.services import book_design, illustrative_style
 
     design = book_design.resolve(profile)
     if design and result.get("referenceComposition"):
-        return book_design.apply_policy(design, result)
+        result = book_design.apply_policy(design, result)
+        if illustrative_style.enabled(profile):
+            result["visual"]["artDirection"] = illustrative_style.direction(
+                profile, design["style"], "cover"
+            )
+            result["typography"].update(
+                titleFontFile="Nunito-Black.ttf",
+                titleFontPackage="editorial",
+                titleColor="#061A45",
+            )
+        return result
     if profile.get("visual_master_preset") == "andre-editorial-v1" and result.get(
         "referenceComposition"
     ):

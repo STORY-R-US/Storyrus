@@ -777,6 +777,17 @@ class OpenAITextProvider:
             "sobre a roupa da foto. A atividade e o cenário vêm do tema e dos versos, não do "
             "fundo da fotografia. Preserve os nomes e características distintos de cada pessoa."
         )
+        from app.services import illustrative_style
+
+        if illustrative_style.enabled(ficha):
+            system += illustrative_style.direction(ficha, ficha.get("style"), "cover")
+            system += (
+                " The preceding restriction on invented characters protects real people and "
+                "pets; it does not prohibit the explicitly authorized fictional thematic "
+                "mascot. Define that mascot in animal and keep it identical across locales. "
+                "Start generated titles with the child's uppercase name, without changing "
+                "any supplied title words. Keep names unchanged across languages."
+            )
         return await self._complete(system=system, user=content, max_tokens=2200, json_mode=True)
 
     async def locate_book_surfaces(self, *, data, count):
