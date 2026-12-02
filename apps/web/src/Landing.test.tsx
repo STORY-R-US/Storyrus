@@ -386,9 +386,11 @@ describe("Landing — catálogo", () => {
     expect(enSrcs.some((src) => src.includes("capa-amor-vovo-motor"))).toBe(true);
     expect(enCatalog.textContent).toContain("Martin, The Great Goalkeeper");
     expect(enCatalog.textContent).toContain("Grandpa's Love, My Safe Harbor");
-    expect(enCatalog.textContent).toContain("$49.62");
-    expect(enCatalog.textContent).toContain("$43.87");
-    expect(enCatalog.textContent?.replace(/R\$ 0,50/g, "")).not.toContain("R$");
+    // Desde 01/12/2026 o site em inglês mostra reais (o checkout cobra em BRL).
+    expect(enCatalog.textContent).toContain("R$ 259");
+    expect(enCatalog.textContent).toContain("R$ 229");
+    expect(enCatalog.textContent).toContain("Prices in Brazilian reais (BRL).");
+    expect(enCatalog.textContent).not.toContain("$49.62");
 
     await user.click(screen.getByTestId("landing-lang-es"));
     const esCatalog = (await screen.findByRole("heading", { name: /nuestros libros/i })).closest("section") as HTMLElement;
@@ -404,7 +406,7 @@ describe("Landing — catálogo", () => {
     expect(esCatalog.textContent).toContain("20 × 20 cm");
     expect(esCatalog.textContent).toContain("$95.990");
     expect(esCatalog.textContent).toContain("$88.990");
-    expect(esCatalog.textContent).toContain("Envío gratis en Chile.");
+    expect(esCatalog.textContent).toContain("Precios en pesos chilenos (CLP). Envío gratis en Chile.");
     expect(esCatalog.textContent?.replace(/R\$ 0,50/g, "")).not.toContain("R$");
   });
 
