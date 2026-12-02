@@ -119,7 +119,7 @@ const privacyPt: LegalDoc = {
 
 const termsPt: LegalDoc = {
   title: "Termos De Uso",
-  updated: "Última atualização: 29 de outubro de 2026.",
+  updated: "Última atualização: 1º de dezembro de 2026.",
   home: "Início",
   back: "Voltar à página inicial",
   blocks: [
@@ -142,20 +142,20 @@ const termsPt: LegalDoc = {
       type: "p",
       text: "Só envie foto de criança se você for o responsável legal e autorizar o uso exclusivo para criar este livro. A voz clonada, quando houver, é a sua, de adulto, e não a da criança. Foto e voz não são usadas para divulgação, publicidade ou treino de modelos.",
     },
-    { type: "h", text: "Pagamento do livro impresso" },
+    { type: "h", text: "Pagamento" },
     {
       type: "p",
-      text: "Gerar a história e as imagens entra no pedido. O que se fatura é o livro impresso, na ordem de serviço, conforme tamanho, acabamento, quantidade e frete. O parcelamento no cartão depende do gateway de pagamento estar ativo; até lá, o pedido de impresso pode seguir como cotação.",
+      text: "Você vê a prévia e a história antes de pagar. O pagamento é feito no site, no fim do pedido, e o valor depende do que você escolher: livro impresso (P-Book), E-Book (PDF), V-Book (vídeo) ou uma combinação deles. Os valores estão na seção Valores da página inicial e o total aparece antes de você pagar. Formas de pagamento e parcelamento, quando houver, aparecem na tela de pagamento.",
     },
     { type: "h", text: "Impressão e envio" },
     {
       type: "p",
-      text: "Quando a impressão estiver disponível, o endereço de entrega deve estar completo e válido. Entregas físicas podem estar restritas às regiões atendidas pelos parceiros logísticos. Fora dessas áreas, o livro digital (PDF) continua disponível no pedido.",
+      text: "O livro impresso é produzido por uma gráfica parceira depois do pagamento e da sua aprovação final. O endereço de entrega deve estar completo e válido. A entrega física pode estar restrita às regiões atendidas pelos parceiros. O E-Book e o V-Book, quando comprados, ficam disponíveis no pedido.",
     },
     { type: "h", text: "Usuários internacionais" },
     {
       type: "p",
-      text: "Contas e endereços fora do Brasil são aceitos. A disponibilidade de impressão e entrega depende dos parceiros e é informada antes da cobrança. O tratamento de dados continua sujeito à nossa Política de privacidade.",
+      text: "Contas e endereços fora do Brasil são aceitos. A disponibilidade de impressão e entrega depende dos parceiros e é informada antes da cobrança. No Chile, os preços são em pesos chilenos (CLP) e o envio do livro impresso é grátis. O tratamento de dados continua sujeito à nossa Política de privacidade.",
     },
     { type: "h", text: "Propriedade e uso" },
     {
@@ -263,7 +263,7 @@ const privacyEn: LegalDoc = {
 
 const termsEn: LegalDoc = {
   title: "Terms Of Use",
-  updated: "Last updated: October 29, 2026.",
+  updated: "Last updated: December 1, 2026.",
   home: "Home",
   back: "Back to home",
   blocks: [
@@ -286,20 +286,20 @@ const termsEn: LegalDoc = {
       type: "p",
       text: "Upload a child's photo only if you are the legal guardian and you authorize its use solely to create this book. A cloned voice, if you provide one, is your adult voice, not the child's. Photos and voice are not used for promotion, advertising, or model training.",
     },
-    { type: "h", text: "Printed book payment" },
+    { type: "h", text: "Payment" },
     {
       type: "p",
-      text: "The story and images are part of the order. What is billed is the printed book, according to size, binding, quantity, and shipping. Card installments depend on the payment gateway. Until then, a print request may remain a quotation.",
+      text: "You see the preview and the story before paying. Payment is made on the site at the end of the order, and the amount depends on what you choose: printed book (P-Book), E-Book (PDF), V-Book (video) or a combination. Prices are in the Prices section of the home page, and the total is shown before you pay. Payment methods and installments, when available, appear on the payment screen.",
     },
     { type: "h", text: "Printing and shipping" },
     {
       type: "p",
-      text: "When printing is available, the delivery address must be complete and valid. Physical delivery may be limited to regions our logistics partners serve. Elsewhere, the digital book (PDF) remains available on the order.",
+      text: "The printed book is produced by a partner print shop after payment and your final approval. The delivery address must be complete and valid. Physical delivery may be limited to regions our partners serve. The E-Book and the V-Book, when purchased, are available on the order.",
     },
     { type: "h", text: "International users" },
     {
       type: "p",
-      text: "Accounts and addresses outside Brazil are accepted. Print and delivery availability depends on our partners and is shown before payment. Information handling remains subject to our Privacy Policy.",
+      text: "Accounts and addresses outside Brazil are accepted. Print and delivery availability depends on our partners and is shown before payment. In Chile, prices are in Chilean pesos (CLP) and shipping of the printed book is free. Information handling remains subject to our Privacy Policy.",
     },
     { type: "h", text: "Ownership and use" },
     {
@@ -388,7 +388,7 @@ const privacyEs: LegalDoc = {
 
 const termsEs: LegalDoc = {
   title: "Términos De Uso",
-  updated: "Última actualización: 29 de octubre de 2026.",
+  updated: "Última actualización: 1 de diciembre de 2026.",
   home: "Inicio",
   back: "Volver al inicio",
   blocks: [
@@ -410,6 +410,16 @@ const termsEs: LegalDoc = {
     {
       type: "p",
       text: "Envía la foto de un niño solo si eres el responsable legal y autorizas el uso exclusivo para crear este libro. La voz clonada, si la hay, es la tuya, de adulto, y no la del niño.",
+    },
+    { type: "h", text: "Pago" },
+    {
+      type: "p",
+      text: "Ves la vista previa y la historia antes de pagar. El pago se hace en el sitio, al final del pedido, y el valor depende de lo que elijas: libro impreso (P-Book), E-Book (PDF), V-Book (video) o una combinación. Los precios están en la sección Precios de la página de inicio y el total aparece antes de pagar. Las formas de pago y las cuotas, cuando las haya, aparecen en la pantalla de pago.",
+    },
+    { type: "h", text: "Impresión y envío" },
+    {
+      type: "p",
+      text: "El libro impreso lo produce una imprenta asociada después del pago y de tu aprobación final. La dirección de entrega debe estar completa y ser válida. La entrega física puede estar limitada a las regiones que atienden nuestros socios. El E-Book y el V-Book, cuando se compran, quedan disponibles en el pedido. En Chile, los precios están en pesos chilenos (CLP) y el envío del libro impreso es gratis.",
     },
     { type: "h", text: "Contacto" },
     { type: "contact", before: "Contacto: " },

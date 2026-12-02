@@ -1393,7 +1393,7 @@ const I18N = {
     chloe_title: "A História de Chloe",
     fmt_title: "Escolha o formato", fmt_sub: "Do mesmo personagem, três formas de guardar a história.",
     formats: [
-      { t: "Livro em PDF", p: "Capa e páginas ilustradas, prontas na plataforma. O impresso tem o frete calculado pela Melhor Envio.", feats: ["Capa + páginas ilustradas", "PDF na hora", "Personagem fiel à foto"], cta: "Criar meu livro", badge: "Mais amado" },
+      { t: "Livro em PDF", p: "Capa e páginas ilustradas, prontas na plataforma. O impresso é enviado pela gráfica parceira.", feats: ["Capa + páginas ilustradas", "PDF na hora", "Personagem fiel à foto"], cta: "Criar meu livro", badge: "Mais amado" },
       { t: "Vídeo narrado", p: "A história ganha voz e trilha, perfeita para assistir em família.", feats: ["Narração encantadora", "Cenas ilustradas", "Fácil de compartilhar"], cta: "Criar meu vídeo", badge: "" },
       { t: "Animação", p: "O personagem ganha vida numa animação curta.", feats: ["Movimento e magia", "Baseada na sua história", "Um presente diferente"], cta: "Criar animação", badge: "" },
     ],
@@ -1492,7 +1492,7 @@ const I18N = {
       { t: "Privacidade da foto", p: "A foto que você envia é usada só para criar o livro — nunca para divulgação. Os exemplos desta página são demonstrações da plataforma." },
       { t: "Impressão pensada como presente", p: "Preparado para ficar lindo em mãos, na leitura em família e na hora de entregar." },
       { t: "Prévia antes de avançar", p: "Você vê a capa e as páginas e entende o que está criando antes de finalizar." },
-      { t: "Entrega sem complicação", p: "O E-Book e o V-Book, se você escolher, ficam prontos na plataforma. No livro impresso, o frete e o prazo são calculados pelo CEP com a Melhor Envio, antes de pagar." },
+      { t: "Entrega sem complicação", p: "O E-Book e o V-Book, se você escolher, ficam prontos na plataforma. O livro impresso é enviado pela gráfica parceira para o endereço do pedido." },
     ],
     faq_title: "Perguntas frequentes", faq_sub: "Tudo o que você precisa saber.",
     faq: [
@@ -1654,7 +1654,7 @@ const I18N = {
     chloe_title: "Chloe's Story",
     fmt_title: "Choose The Format", fmt_sub: "From the same character, three ways to keep the story.",
     formats: [
-      { t: "PDF Book", p: "Cover and illustrated pages, ready on the platform. Print shipping is calculated by Melhor Envio.", feats: ["Cover + illustrated pages", "PDF right away", "Character true to the photo"], cta: "Create My Book", badge: "Most Loved" },
+      { t: "PDF Book", p: "Cover and illustrated pages, ready on the platform. The printed book is shipped by our partner print shop.", feats: ["Cover + illustrated pages", "PDF right away", "Character true to the photo"], cta: "Create My Book", badge: "Most Loved" },
       { t: "Narrated Video", p: "The story gets a voice and music, perfect to watch together.", feats: ["Enchanting narration", "Illustrated scenes", "Easy to share"], cta: "Create My Video", badge: "" },
       { t: "Animation", p: "The character comes alive in a short animation.", feats: ["Movement and magic", "Based on your story", "A different gift"], cta: "Create Animation", badge: "" },
     ],
@@ -1753,7 +1753,7 @@ const I18N = {
       { t: "Photo Privacy", p: "The photo you upload is used only to create the book — never for promotion. The examples on this page are platform demos." },
       { t: "Print Made as a Gift", p: "Prepared to look beautiful in hand, in shared reading and at the moment you give it." },
       { t: "Preview Before You Continue", p: "You see the cover and pages and understand what you're creating before finishing." },
-      { t: "Hassle-Free Delivery", p: "The E-Book and the V-Book, if you choose them, are ready on the platform. For the printed book, shipping cost and delivery time are calculated from your postal code with Melhor Envio, before you pay." },
+      { t: "Hassle-Free Delivery", p: "The E-Book and the V-Book, if you choose them, are ready on the platform. The printed book is shipped by our partner print shop to the order address." },
     ],
     faq_title: "Frequently Asked Questions", faq_sub: "Everything you need to know.",
     faq: [
@@ -2328,7 +2328,7 @@ function FlipBook({
 // Livro de 20 páginas, 20 × 20 cm (o 15 × 15 cm saiu do site em 20/11/2026). Preços aprovados em 24/11/2026:
 // capa dura R$ 259 e capa flexível R$ 229 (PRINT_PRICE_HARD/SOFT_CENTS); extras e só digital iguais a
 // PRICE_EXTRA_* e PRICE_DIGITAL_* (config.py / Render).
-// Inglês em dólar (câmbio de 2 out 2026: USD 5,22). Espanhol em pesos chilenos desde 30/11/2026,
+// Inglês em reais desde 01/12/2026 (o checkout cobra em BRL; decisão D2 do André). Espanhol em pesos chilenos desde 30/11/2026,
 // com frete grátis no Chile: iguais a CL_* (config.py / Render), aprovados pelo André.
 const FORMAT_COPY: Record<Lang, {
   pages: string;
@@ -2359,9 +2359,9 @@ const FORMAT_COPY: Record<Lang, {
     hard: "HARD",
     soft: "SOFT",
     sizeM: "20 × 20 cm",
-    priceHard: "$49.62",
-    priceSoft: "$43.87",
-    freight: "Shipping not included.",
+    priceHard: "R$ 259",
+    priceSoft: "R$ 229",
+    freight: "Prices in Brazilian reais (BRL). Shipping not included.",
     allPrices: "See all prices",
     hardText: "Sturdy and durable. Used for special or collectible editions.",
     softText: "Light and flexible. Common in books and economical editions.",
@@ -2373,7 +2373,7 @@ const FORMAT_COPY: Record<Lang, {
     sizeM: "20 × 20 cm",
     priceHard: "$95.990",
     priceSoft: "$88.990",
-    freight: "Envío gratis en Chile.",
+    freight: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
     allPrices: "Ver todos los precios",
     hardText: "Resistente y duradera. Utilizada en ediciones especiales o de colección.",
     softText: "Ligera y flexible. Común en libros y ediciones económicas.",
@@ -2438,26 +2438,26 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         lead: "The physical book, with 20 bound paper pages and a cover. Made to gift or collect.",
         rows: [],
         book: true,
-        note: "Shipping not included.",
+        note: "Prices in Brazilian reais (BRL). Shipping not included.",
       },
       {
         tag: "E-Book",
         title: "PDF",
         lead: "The book as a PDF, with the same look on any screen: phone, tablet or computer. Good to share and to use in birthday, baby shower, engagement and wedding keepsakes.",
-        rows: [["With the printed book", "+ $5.56"], ["E-Book only, no printing", "$33.91"]],
+        rows: [["With the printed book", "+ R$ 29"], ["E-Book only, no printing", "R$ 177"]],
         note: "Ready on the platform, no shipping.",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "The book as a video: the animated story, page by page, to watch and share.",
-        rows: [["With the printed book", "+ $20.88"], ["V-Book only, no printing", "$55.36"]],
+        rows: [["With the printed book", "+ R$ 109"], ["V-Book only, no printing", "R$ 289"]],
         note: "Ready on the platform, no shipping.",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
-      rows: [["With the printed book", "+ $22.80"], ["Digital only, no printing", "$57.28"]],
+      rows: [["With the printed book", "+ R$ 119"], ["Digital only, no printing", "R$ 299"]],
       note: "Without the printed book, the price already includes creating the book.",
     },
     cta: "Create",
@@ -2472,7 +2472,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         lead: "El libro físico, con 20 páginas de papel encuadernadas y tapa. Hecho para regalar o coleccionar.",
         rows: [],
         book: true,
-        note: "Envío gratis en Chile.",
+        note: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
       },
       {
         tag: "E-Book",
