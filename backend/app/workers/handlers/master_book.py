@@ -1210,8 +1210,32 @@ async def page(db, job, project):
     provider = _pkg().get_image_provider()
     _set_status(db, project, ProjectStatus.EBOOK_RUNNING)
     shared_art = None
+    # Dedicatória na página 1: arte fixa aprovada (02/12/2026) com o texto, sem IA.
+    dedication_first = profile.get("dedication_page") == 1
+    first_story_page = 2 if dedication_first else 1
     for language in profile["languages"]:
         stanza = _parse_pages(profile["stories"][language])[number - 1]
+        if dedication_first and number == 1:
+            title = profile["locales"][language]["title"]
+            layout = {"kind": "dedication", "text": stanza}
+            for role, data in (
+                ("sem_texto", book_render.dedication_frame(language)),
+                ("com_texto", book_render.dedication_page(stanza, language)),
+            ):
+                _store(
+                    db,
+                    project,
+                    "page_image",
+                    data,
+                    language=language,
+                    role=role,
+                    page=number,
+                    page_role="dedication",
+                    layout=layout,
+                    name=contract.filename(language, f"PAGINA_01_{role.upper()}", title),
+                )
+            db.commit()
+            continue
         cover = _assets(db, project, workflow=1, language=language, role="01_CAPA")[-1]
         cover_bytes = storage.get_bytes(cover.storage_key)
         page_metadata = {}
@@ -1219,16 +1243,20 @@ async def page(db, job, project):
             from .editorial_book import Pipeline
 
             pipe = Pipeline(db, job, project, photos)
-            if number == 1 and pipe.designed and not pipe.integrated_editorial_available():
+            if (
+                number == first_story_page
+                and pipe.designed
+                and not pipe.integrated_editorial_available()
+            ):
                 from app.services import book_design
                 from app.workers import editorial_render
 
                 passages = _parse_pages(profile["stories"][language])
                 blank = _offline_png("layout", palette=((255, 255, 255), (255, 255, 255)))
                 for page_number, passage in enumerate(passages, 1):
-                    if pipe.design and not (
-                        profile.get("dedication_page") == 1 and page_number <= 2
-                    ):
+                    if dedication_first and page_number == 1:
+                        continue  # a dedicatória vai na arte própria, não no layout da história
+                    if pipe.design and not (dedication_first and page_number <= 2):
                         _, passage, _ = book_design.pair_content(pipe.design, page_number, passages)
                     if not passage:
                         continue

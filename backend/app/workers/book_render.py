@@ -13,7 +13,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 _ASSETS = Path(__file__).resolve().parents[1] / "assets"
 FONT = _ASSETS / "fonts/Nunito-SemiBold.ttf"
 COVER_FONT = _ASSETS / "fonts/Fredoka-Bold.ttf"
-DEDICATION_FONT = _ASSETS / "fonts/PlayfairDisplay-Regular.ttf"
+DEDICATION_FRAMES = _ASSETS / "dedication"
+# Área livre da arte, entre o título e os enfeites de baixo (frações da página).
+DEDICATION_TEXT_BOX = (0.21, 0.31, 0.79, 0.645)
+DEDICATION_INK = (34, 66, 96)
 LOGO = _ASSETS / "brand/logo.png"
 QR = _ASSETS / "brand/qr-storyrus.png"
 INK = "#172A3A"
@@ -246,6 +249,7 @@ def shop_pdfs(
     dedication_included: bool = False,
     size_cm: int,
     title: str = "",
+    language: str | None = None,
 ) -> tuple[bytes, bytes]:
     """Capa/contracapa separadas e miolo sem espelhamento, dedicatória e sangria."""
     covers = covers_pdf(back, front, size_cm=size_cm, title=title)
@@ -253,6 +257,7 @@ def shop_pdfs(
         pages,
         dedication=dedication,
         dedication_included=dedication_included,
+        language=language,
         size_cm=size_cm,
         title=title,
     )
@@ -266,6 +271,7 @@ def interior_pdf(
     size_cm: int,
     title: str = "",
     dedication_included: bool = False,
+    language: str | None = None,
 ) -> bytes:
     """Preserve page orientation and literal text; dedication opens the interior."""
 
@@ -273,7 +279,7 @@ def interior_pdf(
     # high-resolution interior alongside its originals and the finished PDF.
     def frames():
         if not dedication_included:
-            yield dedication_page(dedication or "")
+            yield dedication_page(dedication or "", language)
         for raw in pages:
             yield _print_page(raw)
 
@@ -307,71 +313,45 @@ def _page_badge(image: Image.Image, number: int) -> None:
     draw.text((x0 + pad_x, y0 + pad_y * 0.45), label, font=font, fill=NAVY)
 
 
-def dedication_page(text: str) -> bytes:
-    """Página branca de dedicatória, na abertura do miolo."""
-    image = Image.new("RGB", (TARGET_PX, TARGET_PX), (255, 255, 255))
+def dedication_frame(language: str | None = None) -> bytes:
+    """Arte aprovada da dedicatória (02/12/2026), sem o texto, no idioma do livro."""
+    code = (language or "pt").split("-")[0].lower()
+    path = DEDICATION_FRAMES / f"moldura-{code if code in {'en', 'es'} else 'pt'}.png"
+    with Image.open(path) as frame, frame.convert("RGB") as rgb:
+        image = (
+            rgb
+            if rgb.size == (TARGET_PX, TARGET_PX)
+            else rgb.resize((TARGET_PX, TARGET_PX), Image.Resampling.LANCZOS)
+        )
+        out = io.BytesIO()
+        image.save(out, "PNG")
+        return out.getvalue()
+
+
+def dedication_page(text: str, language: str | None = None) -> bytes:
+    """Página 1 do miolo: a arte da dedicatória com o texto do cliente no meio."""
+    image = Image.open(io.BytesIO(dedication_frame(language))).convert("RGB")
     draw = ImageDraw.Draw(image)
-    _dedication_corners(draw, TARGET_PX)
-    title_font = ImageFont.truetype(str(DEDICATION_FONT), int(TARGET_PX * 0.055))
-    title = "Dedicatória"
-    title_w = draw.textlength(title, font=title_font)
-    title_y = int(TARGET_PX * 0.16)
-    draw.text(((TARGET_PX - title_w) / 2, title_y), title, font=title_font, fill=NAVY)
-    heart_y = title_y + title_font.size + int(TARGET_PX * 0.02)
-    _star(draw, TARGET_PX // 2, heart_y, max(8, TARGET_PX // 90))
     body = (text or "").strip()
     if body:
-        column = int(TARGET_PX * 0.62)
-        font = ImageFont.truetype(str(FONT), int(TARGET_PX * 0.028))
-        lines = _wrap(draw, body, font, column)
-        step = int(font.size * 1.45)
-        y = int(TARGET_PX * 0.42)
+        x0, y0, x1, y1 = (int(TARGET_PX * v) for v in DEDICATION_TEXT_BOX)
+        column, room = x1 - x0, y1 - y0
+        largest, smallest = int(TARGET_PX * 0.036), int(TARGET_PX * 0.022)
+        for size in range(largest, smallest - 1, -1):
+            font = ImageFont.truetype(str(FONT), size)
+            lines = _wrap(draw, body, font, column)
+            ascent, descent = font.getmetrics()
+            step = int(size * 1.45)
+            block = step * (len(lines) - 1) + ascent + descent
+            if block <= room and all(draw.textlength(line, font=font) <= column for line in lines):
+                break
+        y = y0 + max(0, (room - block) // 2)
         for line in lines:
-            drawn = draw.textlength(line, font=font)
-            draw.text(((TARGET_PX - drawn) / 2, y), line, font=font, fill=NAVY)
+            draw.text((TARGET_PX / 2, y), line, font=font, fill=DEDICATION_INK, anchor="ma")
             y += step
-    if LOGO.exists():
-        logo = _logo()
-        logo_h = int(TARGET_PX * 0.07)
-        logo_w = max(1, int(logo.width * logo_h / logo.height))
-        logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
-        faded = Image.new("RGBA", logo.size, (255, 255, 255, 0))
-        faded.paste(logo, (0, 0))
-        pixels = [(r, g, b, min(a, 48)) for r, g, b, a in faded.getdata()]
-        faded.putdata(pixels)
-        image.paste(faded, ((TARGET_PX - logo_w) // 2, int(TARGET_PX * 0.72)), faded)
-    else:
-        mark = ImageFont.truetype(str(FONT), int(TARGET_PX * 0.035))
-        label = "STORY R US"
-        drawn = draw.textlength(label, font=mark)
-        draw.text(
-            ((TARGET_PX - drawn) / 2, int(TARGET_PX * 0.74)), label, font=mark, fill=(210, 214, 220)
-        )
     out = io.BytesIO()
     image.save(out, "PNG")
     return out.getvalue()
-
-
-def _dedication_corners(draw: ImageDraw.ImageDraw, side: int) -> None:
-    blue = (126, 176, 214)
-    clusters = (
-        (int(side * 0.08), int(side * 0.08), 1, 1),
-        (int(side * 0.92), int(side * 0.08), -1, 1),
-        (int(side * 0.08), int(side * 0.92), 1, -1),
-        (int(side * 0.92), int(side * 0.92), -1, -1),
-    )
-    for cx, cy, flip_x, flip_y in clusters:
-        _star(draw, cx, cy, side // 48)
-        _star(draw, cx + flip_x * side // 28, cy + flip_y * side // 40, side // 70)
-        draw.ellipse(
-            (
-                cx + flip_x * side // 18 - side // 90,
-                cy + flip_y * side // 22 - side // 90,
-                cx + flip_x * side // 18 + side // 90,
-                cy + flip_y * side // 22 + side // 90,
-            ),
-            fill=blue,
-        )
 
 
 def _pages_pdf(frames: Iterable[bytes], *, size_cm: int, title: str = "") -> bytes:
