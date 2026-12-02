@@ -317,6 +317,24 @@ def _message_text(data: dict) -> str:
     return str(content or "")
 
 
+# Regras de língua da revisão final da história (achados de 01 e 02/12/2026).
+STORY_LANGUAGE_RULES = {
+    "pt-BR": (
+        "Brazilian Portuguese, natural and correct: gender and number agreement; no "
+        "European Portuguese constructions ('a brilhar', 'estar a' + infinitive, "
+        "'connosco', 'pequeno-almoço', 'os meus' as a generic form); no English or slang "
+        "('cool'); no capital letter in the middle of a sentence."
+    ),
+    "es": (
+        "Spanish for Chile, neutral and correct: 'auto' (never 'coche'), 'sala' or "
+        "'living' (never 'salón'), 'Viejito Pascuero' for Santa Claus, 'marcador de "
+        "libros'; 'rama' for a tree branch; no 'vosotros'; articles before nouns "
+        "('el abuelo llama'); gender and number agreement."
+    ),
+    "en": "Natural US English for young children, correct grammar and tense.",
+}
+
+
 class OpenAITextProvider:
     name = "openai"
 
@@ -895,6 +913,9 @@ class OpenAITextProvider:
                 "When a dedication is supplied, page 1 of the interior is exclusively that "
                 "exact dedication, immediately after the cover; the story starts on page 2. "
                 "Include it within the requested page count, never repeat it later. "
+                "brief.preview_spread holds the open-book passages the family already approved: "
+                "they are the literal text of the indicated pages (left, then right); write the "
+                "pages before and after so the story flows into and out of them. "
                 "Return only Título: <literal title> followed by exactly the requested number "
                 "of blocks Página N: and the stanza. Markers are metadata, never visible page text."
             ),
@@ -904,6 +925,37 @@ class OpenAITextProvider:
             ),
             max_tokens=4000,
         )
+
+    async def revise_story(self, *, text, language, title, dedication, pages, cast=""):
+        """Segunda passada só de língua: corrige o texto sem mudar enredo, páginas ou ordem."""
+        rule = STORY_LANGUAGE_RULES.get(language) or STORY_LANGUAGE_RULES["pt-BR"]
+        system = (
+            "You are the final copy editor of a personalized children's picture book. "
+            "Fix language problems only; keep the plot, cast, scenes, page count and order. "
+            f"LANGUAGE: {rule} "
+            "Each page keeps 2-4 short lines; a sentence may continue on the next line, which "
+            "then starts in lowercase unless it begins a new sentence or a name. "
+            "Keep every character's gender and species consistent on every page. "
+            "Never describe clothes or hair accessories as an illustration instruction "
+            "(e.g. 'light yellow T-shirt, shiny hair clip'); keep only actions and feelings. "
+            "Rhyme only when natural: replace forced rhymes, invented or misused words and "
+            "nonsense lines with a clear, simple sentence. No headings, morals or slang. "
+            "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
+            "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
+            f"{pages} blocks 'Página N:' with the stanza."
+        )
+        user = json.dumps(
+            {
+                "title": title,
+                "dedication": dedication or "",
+                "cast": cast,
+                "language": language,
+                "pages": pages,
+                "story": text,
+            },
+            ensure_ascii=False,
+        )
+        return await self._complete(system=system, user=user, max_tokens=4000)
 
     async def validate_editorial_preview(
         self,
