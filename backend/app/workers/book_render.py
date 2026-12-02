@@ -61,14 +61,22 @@ def editorial_text(data: bytes, *, title=None, left=None, right=None) -> bytes:
     return out.getvalue()
 
 
-def preview_watermark(data: bytes) -> bytes:
+PREVIEW_MARK = {"en": "PREVIEW", "es": "VISTA PREVIA"}
+
+
+def preview_word(language: str | None) -> str:
+    """Palavra da marca d'água no idioma da prévia."""
+    return PREVIEW_MARK.get((language or "pt").split("-")[0].lower(), "PRÉVIA")
+
+
+def preview_watermark(data: bytes, language: str | None = None) -> bytes:
     """Repete a marca na imagem da prévia. O original do livro não passa por aqui."""
     base = Image.open(io.BytesIO(data)).convert("RGBA")
     width, height = base.size
     stamp = Image.new("RGBA", (width * 3, height * 3), (0, 0, 0, 0))
     draw = ImageDraw.Draw(stamp)
     font = ImageFont.truetype(str(FONT), max(28, min(width, height) // 12))
-    label = "PRÉVIA  ·  storyrus.ai"
+    label = f"{preview_word(language)}  ·  storyrus.ai"
     span = int(draw.textlength(label, font=font)) + font.size // 2
     step_y = int(font.size * 1.7)
     y = 0

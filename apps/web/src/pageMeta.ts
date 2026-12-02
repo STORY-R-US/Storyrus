@@ -36,7 +36,7 @@ export function siteTitle(label: string): string {
 
 export const NOT_FOUND_PAGE: HtmlPage = {
   path: "/404",
-  title: siteTitle("Página Não Encontrada"),
+  title: siteTitle("Página não encontrada"),
   description: "Esse endereço não existe. Volte à página inicial ou abra o estúdio.",
   robots: "noindex, nofollow",
   canonicalPath: "/404",
@@ -74,28 +74,28 @@ export const STATIC_PAGES: readonly HtmlPage[] = [
   },
   {
     path: "/catalogo",
-    title: siteTitle("Nossos Livros"),
+    title: siteTitle("Nossos livros"),
     description:
       "Catálogo de livros ilustrados personalizados. Escolha um tema e crie com a foto da criança.",
     sitemap: true,
   },
   {
     path: "/exemplos",
-    title: siteTitle("Exemplos Da Plataforma"),
+    title: siteTitle("Exemplos da plataforma"),
     description:
       "As fotos e vídeos de demonstração do site são materiais da Story R Us, separados do que você envia no estúdio.",
     sitemap: true,
   },
   {
     path: "/privacidade",
-    title: siteTitle("Política De Privacidade"),
+    title: siteTitle("Política de privacidade"),
     description:
       "Quais dados a Story R Us trata, para quê, com quem compartilha e como pedir acesso ou exclusão.",
     sitemap: true,
   },
   {
     path: "/termos",
-    title: siteTitle("Termos De Uso"),
+    title: siteTitle("Termos de uso"),
     description:
       "Regras de uso da Story R Us para criar livros ilustrados personalizados e pedir a impressão.",
     sitemap: true,
@@ -111,7 +111,7 @@ export const STATIC_PAGES: readonly HtmlPage[] = [
   },
   {
     path: "/terms",
-    title: siteTitle("Terms Of Use"),
+    title: siteTitle("Terms of Use"),
     description:
       "Rules for using Story R Us. Accounts are for adults 18 or older. Children under 13 may not create an account.",
     canonicalPath: "/termos",
@@ -135,28 +135,28 @@ export const STATIC_PAGES: readonly HtmlPage[] = [
   },
   {
     path: "/cadastro",
-    title: siteTitle("Criar Conta"),
+    title: siteTitle("Criar conta"),
     description: "Crie sua conta Story R Us para transformar uma foto em um livro ilustrado.",
     robots: "noindex, nofollow",
     sitemap: false,
   },
   {
     path: "/verificar-email",
-    title: siteTitle("Confirmar E-mail"),
+    title: siteTitle("Confirmar e-mail"),
     description: "Confirme o e-mail da sua conta Story R Us.",
     robots: "noindex, nofollow",
     sitemap: false,
   },
   {
     path: "/esqueci-senha",
-    title: siteTitle("Esqueci A Senha"),
+    title: siteTitle("Esqueci a senha"),
     description: "Peça um link para redefinir a senha da sua conta Story R Us.",
     robots: "noindex, nofollow",
     sitemap: false,
   },
   {
     path: "/redefinir-senha",
-    title: siteTitle("Redefinir Senha"),
+    title: siteTitle("Redefinir senha"),
     description: "Escolha uma nova senha para a sua conta Story R Us.",
     robots: "noindex, nofollow",
     sitemap: false,
@@ -170,15 +170,15 @@ export const STATIC_PAGES: readonly HtmlPage[] = [
   },
   {
     path: "/conta",
-    title: siteTitle("Meu Perfil"),
+    title: siteTitle("Meu perfil"),
     description: "Atualize nome, telefone e endereço da sua conta Story R Us.",
     robots: "noindex, nofollow",
     sitemap: false,
   },
   {
     path: "/meus-pedidos",
-    title: siteTitle("Meus Pedidos"),
-    description: "Acompanhe a cotação, a produção e a entrega dos seus livros personalizados.",
+    title: siteTitle("Meus pedidos"),
+    description: "Acompanhe a produção e a entrega dos seus livros personalizados.",
     robots: "noindex, nofollow",
     sitemap: false,
     prerender: false,
@@ -199,12 +199,26 @@ const PUBLIC_META: Record<"en" | "es", Record<string, [string, string]>> = {
     "/cartoon": ["Cartoon Books", "Illustrated cartoon books with your child's photo as the hero. Explore the cartoon examples and create your own."],
     "/catalogo": ["Our Books", "A catalog of personalized illustrated books. Choose a theme and create a story from your child's photo."],
     "/exemplos": ["Platform Examples", "The demonstration photos and videos on this website are Story R Us materials, separate from what you upload to the studio."],
+    "/privacidade": ["Privacy Policy", "What Story R Us collects, why, who receives it, and how a parent can review or delete a project."],
+    "/termos": ["Terms of Use", "Rules for using Story R Us to create personalized illustrated books and order printing."],
+    "/entrar": ["Sign In", "Sign in to your account to create personalized illustrated books."],
+    "/cadastro": ["Create Account", "Create your Story R Us account to turn a photo into an illustrated book."],
+    "/conta": ["My Profile", "Update the name, phone and address on your Story R Us account."],
+    "/meus-pedidos": ["My Orders", "Follow the production and delivery of your personalized books."],
+    "/app": ["Studio", "Studio to create the illustrated book from a photo."],
   },
   es: {
     "/": ["Transformamos fotos en libros personalizados, historias en recuerdos eternos.", "Envía una foto y Story R Us crea un personaje ilustrado, un libro en PDF y un video narrado con tu hijo como protagonista."],
     "/cartoon": ["Libros Cartoon", "Libros ilustrados en dibujo con la foto de tu hijo como protagonista. Explora los ejemplos cartoon y crea el tuyo."],
-    "/catalogo": ["Nuestros Libros", "Catálogo de libros ilustrados personalizados. Elige un tema y crea una historia con la foto del niño."],
-    "/exemplos": ["Ejemplos De La Plataforma", "Las fotos y los videos de demostración del sitio son materiales de Story R Us, separados de lo que envías al estudio."],
+    "/catalogo": ["Nuestros libros", "Catálogo de libros ilustrados personalizados. Elige un tema y crea una historia con la foto del niño."],
+    "/exemplos": ["Ejemplos de la plataforma", "Las fotos y los videos de demostración del sitio son materiales de Story R Us, separados de lo que envías al estudio."],
+    "/privacidade": ["Política de privacidad", "Qué datos trata Story R Us, para qué, con quién los comparte y cómo pedir acceso o eliminación."],
+    "/termos": ["Términos de uso", "Reglas de uso de Story R Us para crear libros ilustrados personalizados y pedir la impresión."],
+    "/entrar": ["Iniciar sesión", "Inicia sesión en tu cuenta para crear libros ilustrados personalizados."],
+    "/cadastro": ["Crear cuenta", "Crea tu cuenta de Story R Us para convertir una foto en un libro ilustrado."],
+    "/conta": ["Mi perfil", "Actualiza el nombre, el teléfono y la dirección de tu cuenta de Story R Us."],
+    "/meus-pedidos": ["Mis pedidos", "Sigue la producción y la entrega de tus libros personalizados."],
+    "/app": ["Estudio", "Estudio para crear el libro ilustrado a partir de la foto."],
   },
 };
 
@@ -321,7 +335,9 @@ export function usePageMeta(page: HtmlPage | null) {
   const title = page?.title ?? null;
   const description = page?.description ?? null;
   const path = page?.canonicalPath ?? page?.path ?? null;
-  const robots = page?.robots ?? null;
+  // Páginas públicas gravam "index, follow": um noindex deixado por um painel interno
+  // (Pedidos, Gastos, Usuários) não fica preso na próxima página aberta.
+  const robots = page ? (page.robots ?? "index, follow") : null;
   useEffect(() => {
     if (!title || !description || !path) return;
     const branded = siteTitle(title);

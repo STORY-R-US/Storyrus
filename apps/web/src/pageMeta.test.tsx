@@ -38,17 +38,17 @@ describe("catálogo no sitemap", () => {
   const books = parsePtCatalog(source);
 
   it("acompanha as fichas públicas de livro", () => {
-    expect(catalogEntry("pt", 10)?.t).toBe("Nano E Suas Aventuras");
+    expect(catalogEntry("pt", 10)?.t).toBe("Nano e suas Aventuras");
     expect(catalogEntry("pt", 13)).toBeNull();
     expect(catalogEntry("pt", 16)).toBeNull();
     expect(catalogEntry("pt", 17)).toBeNull();
     expect(catalogEntry("pt", 32)).toBeNull();
     expect(catalogEntry("pt", 61)).toBeNull();
     expect(books.some((book) => book.index === 61)).toBe(false);
-    expect(books.some((book) => book.index === 10 && book.title === "Nano E Suas Aventuras")).toBe(true);
+    expect(books.some((book) => book.index === 10 && book.title === "Nano e suas Aventuras")).toBe(true);
     expect(books.some((book) => book.index === 13)).toBe(false);
-    expect(books.some((book) => book.index === 16 || book.title === "Abigail Em Uma Aventura Pelo Espaço")).toBe(false);
-    expect(books.some((book) => book.index === 17 || book.title === "Miriam E Os Segredos Do Fundo Do Mar")).toBe(false);
+    expect(books.some((book) => book.index === 16 || book.title === "Abigail em uma Aventura pelo Espaço")).toBe(false);
+    expect(books.some((book) => book.index === 17 || book.title === "Miriam e os Segredos do Fundo do Mar")).toBe(false);
     expect(books.some((book) => book.index === 32 || book.title === "Nossa Família")).toBe(false);
     for (const book of books) {
       expect(catalogEntry("pt", book.index)?.t).toBe(book.title);
@@ -113,7 +113,7 @@ describe("HTML por rota", () => {
   it("marca a página 404 com noindex", () => {
     const html = applyPageMeta(INDEX, NOT_FOUND_PAGE);
     expect(html).toContain('name="robots" content="noindex, nofollow"');
-    expect(html).toContain("Página Não Encontrada");
+    expect(html).toContain("Página não encontrada");
   });
 });
 

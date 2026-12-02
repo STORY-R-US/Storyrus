@@ -75,7 +75,7 @@ describe("Meus pedidos", () => {
     expect(storyCard).toHaveTextContent("Sua vez: aprovar a história");
     expect(storyCard.querySelector("img")).toHaveAttribute("src", "https://cdn.test/capa.png");
     expect(screen.getByRole("link", { name: /Ler a história/ })).toHaveAttribute("href", "/app?projeto=story");
-    expect(screen.getByText("Pedido em cotação", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("Sua vez: escolher e pagar", { exact: true })).toBeInTheDocument();
     const finished = screen.getByRole("heading", { name: /Concluídos/ }).closest("section")!;
     expect(finished).toHaveTextContent("Rodrigo no Mar");
     expect(finished).toHaveTextContent("Aprovado para impressão");

@@ -52,8 +52,8 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
   }, [lang]);
   usePageMeta(
     kind === "privacy"
-      ? staticPageMeta(pathname === "/privacy" ? "/privacy" : "/privacidade")
-      : staticPageMeta(pathname === "/terms" ? "/terms" : "/termos"),
+      ? staticPageMeta(pathname === "/privacy" ? "/privacy" : "/privacidade", lang)
+      : staticPageMeta(pathname === "/terms" ? "/terms" : "/termos", lang),
   );
   return (
     <div className="kid legal-page">

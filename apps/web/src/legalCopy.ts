@@ -18,7 +18,7 @@ export type LegalDoc = {
 };
 
 const privacyPt: LegalDoc = {
-  title: "Política De Privacidade",
+  title: "Política de privacidade",
   updated: "Última atualização: 2 de novembro de 2026.",
   home: "Início",
   back: "Voltar à página inicial",
@@ -57,16 +57,16 @@ const privacyPt: LegalDoc = {
       type: "p",
       text: "Quando a geração por IA estiver disponível e for solicitada, fotos, características e textos necessários podem ser processados pela OpenAI. O login utiliza o Clerk; o site e a API usam Vercel e Render, e os arquivos podem ser armazenados em serviços compatíveis com S3, incluindo Cloudflare R2. Fornecedores de e-mail, pagamento, gráfica e entrega recebem apenas os dados necessários à etapa solicitada. O modo de teste genérico informado no Estúdio não faz chamadas aos provedores de IA para gerar seu conteúdo. Retenção e demais condições de cada fornecedor dependem do serviço contratado; solicite os detalhes pelo contato de privacidade.",
     },
-    { type: "h", text: "Voz E Vídeo Opcionais" },
+    { type: "h", text: "Voz e vídeo opcionais" },
     { type: "p", text: "A criação do livro não exige o envio de voz nem um pedido de vídeo. Caso esses recursos estejam disponíveis, a amostra de voz deve ser do próprio adulto e exige autorização específica no envio; o áudio pode ser processado pela ElevenLabs. Conteúdo necessário a um vídeo solicitado pode ser processado pela Kling. A autorização das fotos para o livro não substitui a informação e a autorização exigidas para uma finalidade adicional. Arquivos antigos desses recursos e vozes salvas na conta continuam sujeitos a esta política." },
-    { type: "h", text: "Transferências Internacionais De Dados" },
+    { type: "h", text: "Transferências internacionais de dados" },
     { type: "p", text: "Os fornecedores podem processar dados fora do Brasil. As exigências da LGPD sobre transferências internacionais se aplicam quando cabíveis. Você pode solicitar informações sobre os países de processamento, destinatários e salvaguardas da operação pelo contato de privacidade. Criar uma conta ou aceitar esta política não equivale a uma autorização genérica para qualquer transferência ou nova finalidade." },
     { type: "h", text: "Usuários internacionais" },
     {
       type: "p",
       text: "É possível informar endereço fora do Brasil. A disponibilidade do serviço digital, da impressão e da entrega depende dos recursos e parceiros disponíveis. As condições do pedido devem ser conferidas antes da confirmação e de eventual cobrança.",
     },
-    { type: "h", text: "Exemplos Da Página Inicial" },
+    { type: "h", text: "Exemplos da página inicial" },
     {
       type: "link",
       before: "As fotos de demonstração no site são materiais da plataforma, separados do que você envia no estúdio. A página ",
@@ -108,9 +108,9 @@ const privacyPt: LegalDoc = {
     {"type":"p","text":"Antes de enviar fotos, o adulto deve ler o aviso e confirmar a autorização para criar o livro. Registramos a versão do aviso, o momento, a conta e a finalidade. Em Meus pedidos, é possível retirar a autorização de novos usos das fotos; essa ação é diferente de apagar o projeto. A autorização não permite publicar os arquivos nem usá-los em publicidade. Não envie dados de uma criança sem ser responsável legal ou estar autorizado por ele. Solicitações adicionais podem ser feitas a info@storyrus.ai."},
     {"type":"h","text":"Processamento de imagens e informações sensíveis"},
     {"type":"p","text":"As fotos podem passar por processamento automatizado e comparação de semelhança para manter a aparência nas ilustrações. Essa comparação não verifica a identidade ou a idade do adulto. Não pedimos documento da criança, localização exata, escola ou informações de saúde para criar um livro. Use apenas o primeiro nome ou apelido e a idade necessária à história."},
-    { type: "h", text: "Sessão, Preferências E Serviços Do Navegador" },
+    { type: "h", text: "Sessão, preferências e serviços do navegador" },
     { type: "p", text: "O navegador pode guardar informações de sessão e preferências de idioma e aparência em cookies ou armazenamento local. Sem uma preferência de idioma salva, há uma consulta ao serviço ipapi.co para sugerir o idioma com base no país do IP; o serviço recebe os dados técnicos dessa conexão. Você pode mudar o idioma manualmente. As fontes do site são carregadas do Google Fonts, que também recebe os dados técnicos necessários à conexão. Apagar os dados do navegador pode encerrar a sessão ou remover preferências, mas não exclui os projetos guardados na conta." },
-    { type: "h", text: "Acesso E Segurança" },
+    { type: "h", text: "Acesso e segurança" },
     { type: "p", text: "O acesso aos projetos depende da conta e das permissões do serviço; a equipe autorizada pode acessá-los para operação e atendimento. Os arquivos são disponibilizados por links de acesso temporário quando esse mecanismo de armazenamento é utilizado. Não publique nem compartilhe links privados. Nenhum sistema oferece segurança absoluta; informe suspeitas de acesso indevido pelo contato desta política." },
     { type: "h", text: "Contato" },
     { type: "contact", before: "Dúvidas sobre privacidade: " },
@@ -118,7 +118,7 @@ const privacyPt: LegalDoc = {
 };
 
 const termsPt: LegalDoc = {
-  title: "Termos De Uso",
+  title: "Termos de uso",
   updated: "Última atualização: 1º de dezembro de 2026.",
   home: "Início",
   back: "Voltar à página inicial",
@@ -262,7 +262,7 @@ const privacyEn: LegalDoc = {
 };
 
 const termsEn: LegalDoc = {
-  title: "Terms Of Use",
+  title: "Terms of Use",
   updated: "Last updated: December 1, 2026.",
   home: "Home",
   back: "Back to home",
@@ -312,7 +312,7 @@ const termsEn: LegalDoc = {
 };
 
 const privacyEs: LegalDoc = {
-  title: "Política De Privacidad",
+  title: "Política de privacidad",
   updated: "Última actualización: 2 de noviembre de 2026.",
   home: "Inicio",
   back: "Volver al inicio",
@@ -341,16 +341,16 @@ const privacyEs: LegalDoc = {
       type: "p",
       text: "Usamos los datos necesarios para crear y entregar el libro, mantener la cuenta, enviar comunicaciones del servicio, atender solicitudes y preparar la impresión y entrega solicitadas. La autorización del Estudio cubre el libro; no autoriza automáticamente voz, vídeo, publicación ni publicidad. No vendemos datos personales, no hacemos publicidad segmentada ni usamos los archivos enviados para nuestra propia promoción o entrenamiento de modelos.",
     },
-    { type: "h", text: "Finalidades Y Bases Legales" },
+    { type: "h", text: "Finalidades y bases legales" },
     { type: "p", text: "Tratamos los datos de cuenta y pedido para prestar el servicio y ejecutar el contrato. Podemos conservar información para cumplir obligaciones legales o ejercer derechos. El uso de las fotos en el libro exige la autorización específica que se presenta al adulto antes del envío. El consentimiento puede retirarse cuando sea la base del tratamiento. Los datos de menores requieren atención a su interés superior; la declaración de mayoría de edad del adulto no elimina esa protección. La LGPD brasileña se aplica cuando corresponda." },
     { type: "h", text: "Proveedores" },
     {
       type: "p",
       text: "Cuando la generación con IA esté disponible y se solicite, las fotos, características y textos necesarios pueden ser procesados por OpenAI. Clerk gestiona el acceso; el sitio y la API usan Vercel y Render, y los archivos pueden almacenarse en servicios compatibles con S3, incluido Cloudflare R2. Los proveedores de correo, pago, impresión y entrega reciben lo necesario para la etapa solicitada. El modo de prueba genérico identificado en el Estudio no llama a proveedores de IA para generar su contenido. La conservación y demás condiciones de cada proveedor dependen del servicio contratado; contacta con nosotros para más información.",
     },
-    { type: "h", text: "Voz Y Vídeo Opcionales" },
+    { type: "h", text: "Voz y vídeo opcionales" },
     { type: "p", text: "Crear el libro no requiere enviar voz ni pedir un vídeo. Si estos recursos están disponibles, la muestra de voz debe ser del propio adulto y exige autorización específica al enviarla; el audio puede ser procesado por ElevenLabs. El contenido necesario para un vídeo solicitado puede ser procesado por Kling. La autorización de fotos para el libro no sustituye la información ni la autorización exigidas para una finalidad adicional. Los archivos anteriores de estos recursos y las voces guardadas en la cuenta siguen sujetos a esta política." },
-    { type: "h", text: "Transferencias Internacionales De Datos" },
+    { type: "h", text: "Transferencias internacionales de datos" },
     { type: "p", text: "Los proveedores pueden tratar datos fuera de Brasil. Los requisitos de la LGPD sobre transferencias internacionales se aplican cuando corresponda. Puedes solicitar información sobre países, destinatarios y garantías de la operación mediante el contacto de privacidad. Crear una cuenta o aceptar esta política no equivale a autorizar de forma genérica cualquier transferencia o nueva finalidad." },
     { type: "h", text: "Usuarios Internacionales" },
     { type: "p", text: "Puedes indicar una dirección fuera de Brasil. La disponibilidad del servicio digital, impresión y entrega depende de los recursos y socios disponibles. Revisa las condiciones antes de confirmar el pedido y cualquier cobro." },
@@ -375,9 +375,9 @@ const privacyEs: LegalDoc = {
     {"type":"p","text":"Antes de enviar fotos, el adulto debe leer el aviso y confirmar la autorización para crear el libro. Registramos versión, momento, cuenta y finalidad. En Mis pedidos puedes retirar la autorización para nuevos usos de las fotos; es una acción distinta de borrar el proyecto. La autorización no permite publicar archivos ni usarlos en publicidad. Envía datos de un menor solo si eres su representante legal o tienes su autorización. Para otras solicitudes, escribe a info@storyrus.ai."},
     {"type":"h","text":"Tratamiento de imágenes e información sensible"},
     {"type":"p","text":"Las fotos pueden procesarse automáticamente y compararse para conservar la apariencia en las ilustraciones. Esto no verifica la identidad ni la edad del adulto. No necesitamos documentos, ubicación exacta, escuela o datos de salud del menor. Usa el nombre o apodo y la edad necesaria para la historia."},
-    { type: "h", text: "Sesión, Preferencias Y Servicios Del Navegador" },
+    { type: "h", text: "Sesión, preferencias y servicios del navegador" },
     { type: "p", text: "El navegador puede guardar información de sesión y preferencias de idioma y apariencia en cookies o almacenamiento local. Sin una preferencia de idioma guardada, se consulta ipapi.co para sugerir el idioma según el país de la IP; ese servicio recibe los datos técnicos de la conexión. Puedes cambiar el idioma manualmente. Las fuentes se cargan desde Google Fonts, que también recibe los datos técnicos necesarios para la conexión. Borrar los datos del navegador puede cerrar la sesión o eliminar preferencias, pero no borra los proyectos guardados en la cuenta." },
-    { type: "h", text: "Acceso Y Seguridad" },
+    { type: "h", text: "Acceso y seguridad" },
     { type: "p", text: "El acceso a proyectos depende de la cuenta y los permisos del servicio; el personal autorizado puede acceder para operación y atención. Los archivos se facilitan mediante enlaces temporales cuando se utiliza ese mecanismo de almacenamiento. No publiques ni compartas enlaces privados. Ningún sistema ofrece seguridad absoluta; comunica posibles accesos indebidos mediante nuestro contacto de privacidad." },
     { type: "h", text: "Cambios" },
     { type: "p", text: "Podemos actualizar esta política. La fecha al inicio indica la versión del texto. Los cambios relevantes pueden comunicarse en el sitio o por correo. Una nueva finalidad que requiera consentimiento debe informarse y autorizarse por separado." },
@@ -387,7 +387,7 @@ const privacyEs: LegalDoc = {
 };
 
 const termsEs: LegalDoc = {
-  title: "Términos De Uso",
+  title: "Términos de uso",
   updated: "Última actualización: 1 de diciembre de 2026.",
   home: "Inicio",
   back: "Volver al inicio",

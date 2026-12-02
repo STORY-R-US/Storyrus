@@ -303,6 +303,29 @@ describe("Studio — avisos nos campos", () => {
     );
   });
 
+  it("deixa o livro só em espanhol com o site em português", async () => {
+    state.credits = 10;
+    const create = vi.spyOn(api, "createProject");
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+    const languages = screen.getByRole("group", { name: "Idiomas do livro" });
+    const pt = within(languages).getByRole("button", { name: "Português" });
+    const es = within(languages).getByRole("button", { name: "Español" });
+    expect(pt).toHaveAttribute("aria-pressed", "true");
+    expect(pt).toBeDisabled();
+    await user.click(es);
+    expect(pt).toBeEnabled();
+    await user.click(pt);
+    expect(pt).toHaveAttribute("aria-pressed", "false");
+    expect(es).toHaveAttribute("aria-pressed", "true");
+    expect(es).toBeDisabled();
+    await fillStory(user);
+    await user.click(screen.getByTestId("studio-generate-book"));
+    expect(await screen.findByTestId("studio-order-sent")).toBeInTheDocument();
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ language: "es", languages: ["es"] }));
+  });
+
   it("mantém gerar o livro disponível se o envio da foto falhar", async () => {
     state.credits = 10;
     vi.spyOn(api, "uploadPhoto").mockRejectedValue(new Error("500: falha no upload"));

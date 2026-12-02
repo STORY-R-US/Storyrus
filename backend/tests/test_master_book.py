@@ -4472,3 +4472,40 @@ async def test_first_page_dedication_uses_the_frame_without_image_ai(composed_st
     )
     await _run(studio, "pages/next", {"page": 2})
     assert len(calls) == before + 1  # a história começa na página 2, com a arte da IA
+
+
+def test_preview_mark_follows_the_preview_language():
+    assert book_render.preview_word("pt-BR") == "PRÉVIA"
+    assert book_render.preview_word("en") == "PREVIEW"
+    assert book_render.preview_word("es") == "VISTA PREVIA"
+    raw = _png()
+    assert book_render.preview_watermark(raw, "es") != book_render.preview_watermark(raw, "pt-BR")
+
+
+def test_old_portuguese_mark_is_redone_for_a_spanish_preview(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.services import preview_mark
+
+    store = {"orig": _png(), "old-mark": b"marca-antiga"}
+    monkeypatch.setattr("app.storage.get_bytes", lambda key: store[key])
+    monkeypatch.setattr(
+        "app.storage.put_bytes", lambda key, data, mime="": store.update({key: data})
+    )
+    monkeypatch.setattr("app.storage.new_key", lambda *a, **k: "new-mark.png")
+    asset = SimpleNamespace(
+        project_id=uuid.uuid4(),
+        storage_key="orig",
+        meta={"role": "01_CAPA", "language": "es", "watermark_key": "old-mark"},
+    )
+    db = SimpleNamespace(commit=lambda: None)
+    monkeypatch.setattr(preview_mark, "flag_modified", lambda *a: None)
+    assert preview_mark.display_key(db, asset) == "new-mark.png"
+    assert asset.meta["watermark_word"] == "VISTA PREVIA"
+    assert preview_mark.display_key(db, asset) == "new-mark.png"
+    pt_asset = SimpleNamespace(
+        project_id=uuid.uuid4(),
+        storage_key="orig",
+        meta={"role": "01_CAPA", "language": "pt-BR", "watermark_key": "old-mark"},
+    )
+    assert preview_mark.display_key(db, pt_asset) == "old-mark"

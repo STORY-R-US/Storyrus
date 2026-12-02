@@ -16,7 +16,7 @@ const COPY = {
   pt: {
     preview: "Aprovo a prévia?",
     yes: "Sim, aprovo",
-    story: "Aprovo a história?",
+    story: "Aprova a história?",
     face: "Este é o rosto?",
     next: "Próxima?",
     redo: "Gerar novamente",
@@ -497,6 +497,12 @@ export function MasterBookFlow({
   useEffect(() => {
     if (suggesting) suggestionField.current?.focus();
   }, [suggesting]);
+  // Depois de "Gostei, ver a história completa" o aviso fica no topo: leva a tela até ele.
+  const writingStatus = useRef<HTMLParagraphElement>(null);
+  const writingStory = jobs.some((job) => job.type === "STORY" && (job.status === "PENDING" || job.status === "RUNNING"));
+  useEffect(() => {
+    if (writingStory) writingStatus.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+  }, [writingStory]);
   const [editTitle, setEditTitle] = useState(tidyTitleCase(project.book_profile?.title || ""));
   const [childDraft, setChildDraft] = useState(() => childDraftFrom(project));
   useEffect(() => {
@@ -770,8 +776,8 @@ export function MasterBookFlow({
           onClick={() => void run(() => api.retryRealPreview(project.id))}>{t.exitTest}</button>}
       </section>}
       {error && <p className="studio-error" role="alert">{generationError(studioCopy, error)}</p>}
-      {active && <p className="master-status" role="status">
-        {jobs.some((job) => job.type === "STORY" && (job.status === "PENDING" || job.status === "RUNNING")) ? t.writingStory : t.waiting}
+      {active && <p className="master-status" role="status" ref={writingStatus}>
+        {writingStory ? t.writingStory : t.waiting}
       </p>}
       {!active && failed?.error && <p className="studio-error" role="alert">{generationError(studioCopy, failed.error, failed)}</p>}
       {storyReview && (
