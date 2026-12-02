@@ -2357,7 +2357,7 @@ const FORMAT_COPY: Record<Lang, {
     softText: "Leve e flexível. Comum em livros e edições econômicas.",
   },
   en: {
-    pages: "Book 20 pages",
+    pages: "A 20-page book",
     hard: "HARD",
     soft: "SOFT",
     sizeM: "20 × 20 cm",
