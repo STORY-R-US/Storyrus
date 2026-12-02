@@ -66,23 +66,23 @@ const COPY: Record<
   }
 > = {
   pt: {
-    title: "Meu Perfil",
+    title: "Meu perfil",
     lead: "Atualize nome, telefone e endereço usados nos pedidos.",
     accountSection: "Seus Dados",
-    addressSection: "Endereço De Entrega",
+    addressSection: "Endereço de entrega",
     email: "E-mail",
     emailHint: "O e-mail não pode ser alterado por aqui.",
-    fullName: "Nome Completo",
+    fullName: "Nome completo",
     phone: "Telefone / WhatsApp",
     country: "País",
     street: "Rua / Avenida",
     city: "Cidade",
-    save: "Salvar Alterações",
+    save: "Salvar alterações",
     busy: "Salvando…",
     saved: "Dados atualizados.",
-    studio: "Voltar Ao Estúdio",
+    studio: "Voltar ao estúdio",
     logout: "Sair",
-    changePassword: "Alterar Senha",
+    changePassword: "Alterar senha",
     loading: "Carregando…",
     loadError: "Não foi possível carregar seu perfil.",
     saveError: "Não foi possível salvar. Tente de novo.",
@@ -120,23 +120,23 @@ const COPY: Record<
     cepOk: "Address filled. Check it and add the number.",
   },
   es: {
-    title: "Mi Perfil",
+    title: "Mi perfil",
     lead: "Actualiza nombre, teléfono y dirección usados en los pedidos.",
     accountSection: "Tus Datos",
-    addressSection: "Dirección De Envío",
+    addressSection: "Dirección de envío",
     email: "Correo",
     emailHint: "El correo no se puede cambiar aquí.",
-    fullName: "Nombre Completo",
+    fullName: "Nombre completo",
     phone: "Teléfono / WhatsApp",
     country: "País",
     street: "Calle / Avenida",
     city: "Ciudad",
-    save: "Guardar Cambios",
+    save: "Guardar cambios",
     busy: "Guardando…",
     saved: "Datos actualizados.",
-    studio: "Volver Al Estudio",
+    studio: "Volver al estudio",
     logout: "Salir",
-    changePassword: "Cambiar Contraseña",
+    changePassword: "Cambiar contraseña",
     loading: "Cargando…",
     loadError: "No se pudo cargar tu perfil.",
     saveError: "No se pudo guardar. Inténtalo de nuevo.",
@@ -248,7 +248,7 @@ export function Conta() {
   useEffect(() => {
     const previous = document.title;
     document.title =
-      siteTitle(lang === "en" ? "My Profile" : lang === "es" ? "Mi Perfil" : "Meu Perfil");
+      siteTitle(lang === "en" ? "My Profile" : lang === "es" ? "Mi perfil" : "Meu perfil");
     return () => {
       document.title = previous;
     };

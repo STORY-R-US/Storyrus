@@ -883,7 +883,7 @@ export const api = {
   async generateOrderImages(password: string | null | undefined, id: string) {
     return ownerJson<JobAccepted>(`/v1/usage/orders/${id}/generate`, password, { method: "POST" });
   },
-  /** Pedidos da própria conta (visão de quem não é admin em "Meus Pedidos"). */
+  /** Pedidos da própria conta (visão de quem não é admin em "Meus pedidos"). */
   async myOrders() {
     return req<OrderTicket[]>("/v1/usage/orders/mine");
   },

@@ -299,6 +299,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [childLikes, setChildLikes] = useState("");
   const [bookTitle, setBookTitle] = useState("");
   const [bookLanguages, setBookLanguages] = useState<string[]>([]);
+  // Idioma principal do livro: segue o idioma do site até a família escolher outro.
+  const [bookPrimary, setBookPrimary] = useState<string | null>(null);
   const [themeText, setThemeText] = useState("");
   const [temaId, setTemaId] = useState("");
   const [onlyName, setOnlyName] = useState(false);
@@ -657,7 +659,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     let accepted = false;
     try {
       const age = Number(childAge);
-      const language = lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR";
+      const language = primaryLanguage;
       const themeLabel = (onlyName ? themeText || bookTitle : themeText || bookTitle).trim();
       const languages = [...new Set([language, ...bookLanguages])];
       const fingerprint = JSON.stringify({
@@ -908,7 +910,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     setStoryOutfit(""); setChildWay(""); setChildLikes("");
     setAlsoName(""); setAlsoWho(null); setAlsoGender(null);
     setCastWho("child"); setGender("f"); setAskGender(true);
-    setArtMode("realista"); setBookLanguages([]);
+    setArtMode("realista"); setBookLanguages([]); setBookPrimary(null);
     titlePreset.current = null;
     alsoHero.current = null;
     presetApplied.current = true;
@@ -970,6 +972,27 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   }
 
   const fieldsLocked = !!project && (orderSent || project.book_profile?.stage !== "ficha");
+  const sitePrimary = lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR";
+  const primaryLanguage = bookPrimary ?? sitePrimary;
+  const selectedBookLanguages = [primaryLanguage, ...bookLanguages.filter((code) => code !== primaryLanguage)];
+  /** Qualquer idioma pode ser o único do livro, mesmo com o site em outro idioma. */
+  function toggleBookLanguage(code: string) {
+    if (selectedBookLanguages.includes(code)) {
+      if (selectedBookLanguages.length === 1) return;
+      const rest = selectedBookLanguages.filter((item) => item !== code);
+      if (rest[0] !== primaryLanguage) {
+        // Título do Catálogo ainda sem mudança acompanha o novo idioma principal.
+        const model = catalogModel(selectedCatalogId);
+        const short = (value: string) => (value === "pt-BR" ? "pt" : value) as "pt" | "en" | "es";
+        if (model && bookTitle === model.titles[short(primaryLanguage)]) setBookTitle(model.titles[short(rest[0])]);
+      }
+      setBookPrimary(rest[0]);
+      setBookLanguages(rest.slice(1));
+      return;
+    }
+    setBookPrimary(primaryLanguage);
+    setBookLanguages([...selectedBookLanguages.slice(1), code]);
+  }
   const showBook = isDemo || clientDone || accountKind === "account";
   const showClient = !isDemo && !clientDone && accountKind === "guest";
 
@@ -1150,8 +1173,13 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                     </span>
                   </button>
                   {onLogout && (
-                    <a className="kutil" href={isOwner ? "/pedidos" : "/meus-pedidos"} data-testid="studio-orders">
+                    <a className="kutil" href="/meus-pedidos" data-testid="studio-orders">
                       {t.orders}
+                    </a>
+                  )}
+                  {isOwner && (
+                    <a className="kutil" href="/pedidos" data-testid="studio-panel-orders">
+                      Pedidos
                     </a>
                   )}
                   {isOwner && (
@@ -1550,20 +1578,15 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               <span className="studio-choice-label">{lang === "pt" ? "Idiomas do livro" : lang === "en" ? "Book languages" : "Idiomas del libro"}</span>
               <div className="studio-actions langs">
                 {([['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español']] as const).map(([code, label]) => {
-                  const primaryLanguage = lang === "pt" ? "pt-BR" : lang;
-                  const selected = code === primaryLanguage || bookLanguages.includes(code);
+                  const selected = selectedBookLanguages.includes(code);
                   return (
                     <button
                       key={code}
                       type="button"
                       className={selected ? "studio-pick is-on" : "studio-pick"}
                       aria-pressed={selected}
-                      disabled={fieldsLocked || code === primaryLanguage}
-                      onClick={() =>
-                        setBookLanguages((cur) =>
-                          cur.includes(code) ? cur.filter((item) => item !== code) : [...cur, code],
-                        )
-                      }
+                      disabled={fieldsLocked || (selected && selectedBookLanguages.length === 1)}
+                      onClick={() => toggleBookLanguage(code)}
                     >
                       {label}
                     </button>
@@ -1865,7 +1888,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                       title: bookTitle.trim(),
                       name: childName.trim(),
                       age: childAge.trim() !== "" && !Number.isNaN(age) ? age : undefined,
-                      language: lang === "pt" ? "pt-BR" : lang,
+                      language: primaryLanguage,
                     })
                     .then((res) => setTitleIdeas(res.titles.map(tidyTitleCase)))
                     .catch(() => setTitleIdeasError(AI_HELP[lang].titleAiFail))
@@ -1932,7 +1955,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                     const written = dedication;
                     setImprovingDedication(true);
                     void api
-                      .improveDedication(written, childName.trim(), lang === "pt" ? "pt-BR" : lang)
+                      .improveDedication(written, childName.trim(), primaryLanguage)
                       .then((res) => setDedication(res.dedication.slice(0, 200)))
                       .catch(() => setDedication(polishDedication(written, childName, lang)))
                       .finally(() => setImprovingDedication(false));
@@ -1952,7 +1975,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                       theme: themeText.trim(),
                       title: bookTitle.trim(),
                       draft: "",
-                      language: lang === "pt" ? "pt-BR" : lang,
+                      language: primaryLanguage,
                     })
                     .then((res) => {
                       const ideas = res.dedications.map((text) => text.slice(0, 200));

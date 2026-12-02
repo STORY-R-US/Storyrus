@@ -173,7 +173,7 @@ for (const master of [false, true]) {
       page.getByRole("heading", { name: "Lila e as estrelas" }),
     ).toBeVisible();
     await expect(
-      page.getByText("Pedido em cotação", { exact: true }),
+      page.getByText("Sua vez: escolher e pagar", { exact: true }),
     ).toBeVisible();
   });
 }

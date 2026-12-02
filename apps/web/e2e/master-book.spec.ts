@@ -52,7 +52,7 @@ test("Studio requires preview, story and face approvals in the browser", async (
     return json({ detail: "Unexpected test endpoint" }, 404);
   });
   await page.goto("/app?project=master-browser", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("Aprovo a história?", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Aprova a história?", { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Gostei, continuar com meu livro" })).toHaveCount(0);
   expect(calls).toHaveLength(0);
   for (const label of ["Capa", "Livro aberto", "Segurando o livro"]) {

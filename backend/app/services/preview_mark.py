@@ -19,11 +19,15 @@ def display_key(db: Session, asset) -> str:
     meta = asset.meta or {}
     if meta.get("role") not in PREVIEW_ROLES:
         return asset.storage_key
+    # A marca sai no idioma da prévia; as marcas antigas (sem a palavra gravada) são "PRÉVIA".
+    word = book_render.preview_word(meta.get("language"))
     cached = meta.get("watermark_key")
-    if isinstance(cached, str) and cached:
+    if isinstance(cached, str) and cached and meta.get("watermark_word", "PRÉVIA") == word:
         return cached
     try:
-        marked = book_render.preview_watermark(storage.get_bytes(asset.storage_key))
+        marked = book_render.preview_watermark(
+            storage.get_bytes(asset.storage_key), meta.get("language")
+        )
     except Exception:
         logger.exception("marca da previa falhou")
         return asset.storage_key
@@ -31,6 +35,7 @@ def display_key(db: Session, asset) -> str:
     storage.put_bytes(key, marked, "image/png")
     updated = dict(meta)
     updated["watermark_key"] = key
+    updated["watermark_word"] = word
     asset.meta = updated
     flag_modified(asset, "meta")
     db.commit()

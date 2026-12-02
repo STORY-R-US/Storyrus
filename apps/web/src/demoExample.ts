@@ -26,7 +26,7 @@ Page 5: On the way back, the whole valley accompanied Noah to his gate in a quie
 Page 6: In bed, Noah dreamed of the valley again — and knew that courage lives close to those we love, in every adventure we share.`,
   },
   es: {
-    title: "Noé En La Tierra De Los Dinosaurios", name: "Noé", dedication: "Para Noé, con amor.", theme: "Una aventura con dinosaurios amigables y valentía",
+    title: "Noé en la Tierra de los Dinosaurios", name: "Noé", dedication: "Para Noé, con amor.", theme: "Una aventura con dinosaurios amigables y valentía",
     story: `Página 1: Noé despertó con un suave rugido en el patio. Era un dinosaurio amigo, de ojos amables, listo para mostrarle un camino secreto entre los árboles.
 Página 2: Juntos cruzaron el valle escondido, donde los dinosaurios jugaban entre las piedras tibias y las hojas bailaban con la brisa de la mañana.
 Página 3: Una cría perdida lloraba detrás de una hoja gigante. Noé le tomó la pata con cuidado y prometió ayudarla a encontrar el camino a casa.
@@ -65,7 +65,7 @@ export function demoIdFromSearch(search = window.location.search): string | null
 }
 
 export function getDemoExample(lang: Lang = "pt"): DemoExample {
-  const copy = lang === "pt" ? { title: "Noé Na Terra Dos Dinossauros", name: "Noé", dedication: "Para o Noé, com amor.", theme: "Aventura com dinossauros amigáveis e coragem", story: DEMO_STORY } : DEMO_TRANSLATIONS[lang];
+  const copy = lang === "pt" ? { title: "Noé na Terra dos Dinossauros", name: "Noé", dedication: "Para o Noé, com amor.", theme: "Aventura com dinossauros amigáveis e coragem", story: DEMO_STORY } : DEMO_TRANSLATIONS[lang];
   const image = (file: string) => ex(localizedExample(file, lang));
   return {
     childName: copy.name,

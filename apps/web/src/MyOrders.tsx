@@ -30,6 +30,7 @@ const COPY = {
     generating: "Criando o livro completo…",
     paying: "Confirmando o pagamento…",
     approvePreview: "Sua vez: aprovar a prévia e fazer o pedido",
+    pay: "Sua vez: escolher e pagar",
     approveStory: "Sua vez: aprovar a história",
     seePreview: "Sua vez: ver a prévia",
     approveCover: "Sua vez: aprovar a capa",
@@ -62,6 +63,7 @@ const COPY = {
     generating: "Creating the complete book…",
     paying: "Confirming payment…",
     approvePreview: "Your turn: approve the preview and order",
+    pay: "Your turn: choose and pay",
     approveStory: "Your turn: approve the story",
     seePreview: "Your turn: see the preview",
     approveCover: "Your turn: approve the cover",
@@ -94,6 +96,7 @@ const COPY = {
     generating: "Creando el libro completo…",
     paying: "Confirmando el pago…",
     approvePreview: "Tu turno: aprobar la vista previa y hacer el pedido",
+    pay: "Tu turno: elegir y pagar",
     approveStory: "Tu turno: aprobar la historia",
     seePreview: "Tu turno: ver la vista previa",
     approveCover: "Tu turno: aprobar la portada",
@@ -118,7 +121,7 @@ type Copy = (typeof COPY)["pt"];
 type OrderState = { label: string; tone: Tone; cta: string; done: boolean };
 
 /** What the family sees on the card: where the book is and what to do next. */
-function orderState(p: Project, c: Copy, quotation: string): OrderState {
+function orderState(p: Project, c: Copy): OrderState {
   const flow = p.purchase_flow;
   const stage = p.book_profile?.stage;
   const state = (label: string, tone: Tone, cta: string, done = false): OrderState => ({ label, tone, cta, done });
@@ -128,7 +131,7 @@ function orderState(p: Project, c: Copy, quotation: string): OrderState {
   if (flow?.full_book_ready_at) return state(c.reviewBook, "action", c.reviewBookCta);
   if (flow?.stage === "generating_book") return state(c.generating, "wait", c.follow);
   if (flow?.stage === "awaiting_payment_confirmation") return state(c.paying, "wait", c.follow);
-  if (flow?.preview_approved_at) return state(quotation, "money", c.open);
+  if (flow?.preview_approved_at) return state(c.pay, "money", c.open);
   if (stage === "story_approved") return state(c.approvePreview, "action", c.resume);
   if (stage === "story_ready") return state(c.approveStory, "action", c.readStory);
   if (stage === "cover_ready") return state(c.approveCover, "action", c.seePreviewCta);
@@ -162,8 +165,8 @@ function BookIcon() {
 }
 
 export function MyOrders() {
-  usePageMeta(staticPageMeta("/meus-pedidos"));
   const [lang] = useResolvedLang();
+  usePageMeta(staticPageMeta("/meus-pedidos", lang));
   const t = purchaseCopy(lang);
   const c = COPY[lang] ?? COPY.pt;
   const [projects, setProjects] = useState<Project[] | null>(null);
@@ -245,7 +248,7 @@ export function MyOrders() {
     }
   }
   const locale = lang === "pt" ? "pt-BR" : lang;
-  const cards = (projects ?? []).map((p) => ({ p, state: orderState(p, c, t.quotation) }));
+  const cards = (projects ?? []).map((p) => ({ p, state: orderState(p, c) }));
   // The family's turn comes first; otherwise the newest book first (API order).
   const active = cards
     .filter((card) => !card.state.done)

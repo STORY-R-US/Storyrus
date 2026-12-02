@@ -8,9 +8,9 @@ import "./landing.css";
 export function NotFound() {
   const [lang] = useResolvedLang();
   const copy = {
-    pt: { title: "Página Não Encontrada", description: "Esse endereço não existe. Volte à página inicial ou abra o estúdio.", home: "Início", create: "Criar Minha História" },
+    pt: { title: "Página não encontrada", description: "Esse endereço não existe. Volte à página inicial ou abra o estúdio.", home: "Início", create: "Criar minha história" },
     en: { title: "Page Not Found", description: "This address does not exist. Return to the homepage or open the studio.", home: "Home", create: "Create My Story" },
-    es: { title: "Página No Encontrada", description: "Esta dirección no existe. Vuelve a la página de inicio o abre el estudio.", home: "Inicio", create: "Crear Mi Historia" },
+    es: { title: "Página no encontrada", description: "Esta dirección no existe. Vuelve a la página de inicio o abre el estudio.", home: "Inicio", create: "Crear mi historia" },
   }[lang];
   usePageMeta({ ...NOT_FOUND_PAGE, title: copy.title, description: copy.description });
   return (
