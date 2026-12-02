@@ -250,8 +250,8 @@ describe("Landing — catálogo", () => {
     const cards = within(catalog).getAllByTestId("landing-catalog-card");
     expect(within(catalog).queryByText(/mãos que consertam motores/i)).not.toBeInTheDocument();
     expect(within(cards[0]).queryByText(/capa mole ou capa dura/i)).not.toBeInTheDocument();
-    expect(within(cards[0]).getByText("Livro de 20 páginas")).toBeInTheDocument();
-    expect(cards[0].querySelector(".cat-notes-sizes")).toContainElement(within(cards[0]).getByText("Livro de 20 páginas"));
+    expect(within(cards[0]).getByText("Livro 20 páginas")).toBeInTheDocument();
+    expect(cards[0].querySelector(".cat-notes-sizes")).toContainElement(within(cards[0]).getByText("Livro 20 páginas"));
     expect(cards[0].querySelector(".cat-badges")).not.toBeInTheDocument();
     const noteLabels = [...cards[0].querySelectorAll(".cat-notes button")].map((button) => button.textContent);
     expect(noteLabels).toEqual(["HARDR$ 259", "SOFTR$ 229"]);
@@ -354,7 +354,7 @@ describe("Landing — catálogo", () => {
     expect(prices.textContent).toContain("V-Book");
     expect(within(prices).getByTestId("landing-price-hard")).toHaveTextContent("HARDR$ 259");
     expect(within(prices).getByTestId("landing-price-soft")).toHaveTextContent("SOFTR$ 229");
-    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Livro de 20 páginas");
+    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Livro 20 páginas");
     expect(prices.textContent).toContain("Frete não incluído.");
     expect(prices.textContent).not.toContain("mesmo valor");
     expect(within(prices).getByTestId("landing-prices-cta")).toHaveTextContent("Criar");
@@ -1064,7 +1064,7 @@ describe("Catálogo e página do livro", () => {
     expect(screen.getByRole("heading", { name: /resumo da história/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /detalhes do livro/i })).toBeInTheDocument();
     expect(screen.getByTestId("book-story")).toHaveTextContent(/harpa e as ovelhas/i);
-    expect(screen.getByText(/livro de 20 páginas/i)).toBeInTheDocument();
+    expect(screen.getByText(/livro 20 páginas/i)).toBeInTheDocument();
     expect(studioTarget(screen.getByTestId("landing-personalize").getAttribute("href"))).toContain("tema=biblico");
     expect(screen.getByTestId("site-back-nav")).toBeInTheDocument();
     expect(screen.getByTestId("site-back-home")).toHaveAttribute("href", "/");
