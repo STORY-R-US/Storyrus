@@ -4509,3 +4509,80 @@ def test_old_portuguese_mark_is_redone_for_a_spanish_preview(monkeypatch):
         meta={"role": "01_CAPA", "language": "pt-BR", "watermark_key": "old-mark"},
     )
     assert preview_mark.display_key(db, pt_asset) == "old-mark"
+
+
+@pytest.mark.asyncio
+async def test_story_revision_fixes_language_and_keeps_the_original_when_it_breaks(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.workers.handlers import master_book
+
+    def story(line, total=20):
+        return "Título: Lia\n\n" + "\n\n".join(f"Página {i}:\n{line}" for i in range(1, total + 1))
+
+    calls = []
+
+    class Text:
+        async def revise_story(self, **kwargs):
+            calls.append(kwargs)
+            return TextResult(
+                text=kwargs["revision"] if "revision" in kwargs else revised, cost_usd=0.01
+            )
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    project = SimpleNamespace(
+        id="p1",
+        dedication="Para Lia.",
+        child_name="Lia",
+        book_profile={"gender": "f", "characters": "golfinho"},
+    )
+    job = SimpleNamespace(cost_usd=0)
+    revised = story("Lia sobe no auto do avô.")
+    out = await master_book._revise_story(
+        job, project, story("Lia sobe no coche."), language="es", title="Lia", total=20
+    )
+    assert out == revised
+    assert calls[0]["language"] == "es" and calls[0]["dedication"] == "Para Lia."
+    assert "golfinho" in calls[0]["cast"]
+    assert float(job.cost_usd) > 0
+
+    revised = story("faltando páginas", total=12)
+    original = story("Lia brinca.")
+    assert (
+        await master_book._revise_story(
+            job, project, original, language="pt-BR", title="Lia", total=20
+        )
+        == original
+    )
+
+
+def test_story_language_rules_cover_chile_and_brazil():
+    from app.ai_clients.text_openai import STORY_LANGUAGE_RULES
+
+    assert "auto" in STORY_LANGUAGE_RULES["es"] and "coche" in STORY_LANGUAGE_RULES["es"]
+    assert "a brilhar" in STORY_LANGUAGE_RULES["pt-BR"]
+
+
+def test_story_keeps_the_open_book_verses_the_family_approved():
+    from types import SimpleNamespace
+
+    from app.workers.handlers import master_book
+
+    text = "Título: Lia\n\n" + "\n\n".join(f"Página {i}:\nVerso {i}." for i in range(1, 21))
+    project = SimpleNamespace(
+        dedication="Para Lia.",
+        book_profile={
+            "locales": {"pt-BR": {"left": "Lia abre o mapa.", "right": "E o mar sorri."}}
+        },
+    )
+    out = master_book._keep_preview_spread(project, "pt-BR", text, title="Lia", total=20)
+    pages = master_book._parse_pages(out)
+    assert pages[1] == "Lia abre o mapa." and pages[2] == "E o mar sorri."
+    assert pages[0] == "Verso 1." and pages[3] == "Verso 4." and len(pages) == 20
+    project.dedication = None
+    pages = master_book._parse_pages(
+        master_book._keep_preview_spread(project, "pt-BR", text, title="Lia", total=20)
+    )
+    assert pages[0] == "Lia abre o mapa." and pages[1] == "E o mar sorri."
+    project.book_profile = {"locales": {"pt-BR": {}}}
+    assert master_book._keep_preview_spread(project, "pt-BR", text, title="Lia", total=20) == text

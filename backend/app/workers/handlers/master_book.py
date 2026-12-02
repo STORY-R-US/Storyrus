@@ -1041,6 +1041,60 @@ async def _correct_story_languages(
     _set_status(db, project, ProjectStatus.STORY_READY)
 
 
+def _preview_spread(project, language):
+    """Versos do livro aberto da prévia e as páginas da história onde eles entram."""
+    locale = ((project.book_profile or {}).get("locales") or {}).get(language) or {}
+    left, right = (locale.get("left") or "").strip(), (locale.get("right") or "").strip()
+    if not left or not right:
+        return None
+    first = 2 if project.dedication else 1
+    return {"pages": [first, first + 1], "left": left, "right": right}
+
+
+def _keep_preview_spread(project, language, text, *, title, total):
+    """O livro aberto da prévia foi aprovado pela família: os dois versos ficam no livro."""
+    spread = _preview_spread(project, language)
+    pages = _parse_pages(text)
+    if not spread or len(pages) != total or spread["pages"][1] > total:
+        return text
+    for number, passage in zip(spread["pages"], (spread["left"], spread["right"])):
+        pages[number - 1] = passage
+    return f"Título: {title}\n\n" + "\n\n".join(
+        f"Página {i}:\n{verse}" for i, verse in enumerate(pages, 1)
+    )
+
+
+async def _revise_story(job, project, text, *, language, title, total):
+    """Revisão final de língua (pt-BR, espanhol do Chile, inglês). Na dúvida, fica o original."""
+    revise = getattr(_pkg().get_text_provider(), "revise_story", None)
+    if revise is None or len(_parse_pages(text)) != total:
+        return text
+    try:
+        revised = await revise(
+            text=text,
+            language=language,
+            title=title,
+            dedication=project.dedication,
+            pages=total,
+            cast=", ".join(
+                part
+                for part in (
+                    f"{project.child_name} ({project.book_profile.get('gender') or ''})",
+                    project.book_profile.get("characters") or "",
+                )
+                if part.strip()
+            ),
+        )
+    except ProviderError:
+        logger.warning("story_revision_failed project=%s", project.id, exc_info=True)
+        return text
+    job.cost_usd = add_usd(job.cost_usd, revised.cost_usd)
+    if len(_parse_pages(revised.text)) != total:
+        logger.warning("story_revision_page_count project=%s", project.id)
+        return text
+    return revised.text
+
+
 async def story(db, job, project):
     # Before the preview is approved the story is free text for the family to review.
     # After approval it is part of the paid book again.
@@ -1090,11 +1144,12 @@ async def story(db, job, project):
                     "age": project.child_age,
                     "theme": project.book_profile.get("theme_description") or project.theme,
                     "characters": project.book_profile.get("characters"),
-                    "costume": project.book_profile.get("costume"),
+                    # Sem o figurino: ele é para as imagens; na história virava descrição de roupa.
                     "adjustment": adjustment,
                     "dedication": project.dedication,
                     "dedication_page": 1,
                     "preview": project.book_profile.get("locales", {}).get(language),
+                    "preview_spread": _preview_spread(project, language),
                     "learning_plan": project.book_profile.get("preview_actions", {}).get(language),
                     "scene_world": project.book_profile.get("scene_world"),
                 }
@@ -1122,6 +1177,10 @@ async def story(db, job, project):
                 )
             job.cost_usd = add_usd(job.cost_usd, result.cost_usd)
             text = result.text
+            text = await _revise_story(
+                job, project, text, language=language, title=title, total=total
+            )
+            text = _keep_preview_spread(project, language, text, title=title, total=total)
         pages = _parse_pages(text)
         if len(pages) != total:
             raise ProviderError(
