@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -497,6 +497,37 @@ describe("Studio approval stages", () => {
       page: 1,
       adjustment: "Mais luz na janela",
     }));
+  });
+
+  it("mostra a dedicatória na página 1 sem pedir melhoria de imagem", async () => {
+    const ready = {
+      ...project,
+      book_profile: { ...project.book_profile!, stage: "book_ready", current_page: 2, dedication_page: 1 },
+      purchase_flow: { stage: "book_ready", preview_approved_at: "2026-10-15", full_book_ready_at: "2026-10-15" },
+    };
+    vi.spyOn(api, "getProject").mockResolvedValue(ready);
+    vi.spyOn(api, "listJobs").mockResolvedValue([]);
+    vi.spyOn(api, "getAssets").mockResolvedValue(assets);
+    render(
+      <MasterBookFlow
+        project={ready}
+        assets={{
+          ...assets,
+          page_versions: [
+            { role: "com_texto", language: "pt-BR", page: 1, url: "/p1.png", filename: "p1.png" },
+            { role: "com_texto", language: "pt-BR", page: 2, url: "/p2.png", filename: "p2.png" },
+          ],
+        }}
+        jobs={[]}
+        setProject={vi.fn()}
+        setJobs={vi.fn()}
+        setAssets={vi.fn()}
+      />,
+    );
+    const dedication = screen.getByTestId("master-dedication-page");
+    expect(within(dedication).getByRole("heading", { name: "Página 1 · Dedicatória" })).toBeInTheDocument();
+    expect(within(dedication).queryByLabelText("O que melhorar nesta página")).not.toBeInTheDocument();
+    expect(screen.getAllByLabelText("O que melhorar nesta página")).toHaveLength(1);
   });
 });
 

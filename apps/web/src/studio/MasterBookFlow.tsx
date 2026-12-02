@@ -100,6 +100,7 @@ const COPY = {
     childSave: "Salvar dados da criança",
     goToOrder: "Ir para o pedido",
     pagesHeading: "Páginas do livro",
+    dedicationPage: "Dedicatória",
     improve: "O que melhorar nesta página",
     improveSend: "Melhorar esta página",
     previewAdjustTitle: "Ajustar minha prévia",
@@ -203,6 +204,7 @@ const COPY = {
     childSave: "Save the child's details",
     goToOrder: "Go to the order",
     pagesHeading: "Book Pages",
+    dedicationPage: "Dedication",
     improve: "What to improve on this page",
     improveSend: "Improve this page",
     previewAdjustTitle: "Adjust My Preview",
@@ -306,6 +308,7 @@ const COPY = {
     childSave: "Guardar datos del protagonista",
     goToOrder: "Ir al pedido",
     pagesHeading: "Páginas del libro",
+    dedicationPage: "Dedicatoria",
     improve: "Qué mejorar en esta página",
     improveSend: "Mejorar esta página",
     previewAdjustTitle: "Ajustar mi vista previa",
@@ -1079,14 +1082,17 @@ export function MasterBookFlow({
             {finishedPages.map((image) => {
               const page = image.page ?? 1;
               const note = pageNotes[page] || "";
+              // A dedicatória usa a arte fixa aprovada: não há imagem de IA para melhorar.
+              const isDedication = page === 1 && project.book_profile?.dedication_page === 1;
               return (
-                <article key={`${image.language}-${page}`} className="master-page-card">
-                  <h4>{t.page} {page}</h4>
+                <article key={`${image.language}-${page}`} className="master-page-card"
+                  data-testid={isDedication ? "master-dedication-page" : undefined}>
+                  <h4>{t.page} {page}{isDedication ? ` · ${t.dedicationPage}` : ""}</h4>
                   <img src={image.url} alt={`${t.page} ${page}`} />
                   <a href={image.url} download={image.filename} target="_blank" rel="noreferrer">
                     {t.save}
                   </a>
-                  {!project.book_approved_at && (
+                  {!project.book_approved_at && !isDedication && (
                     <>
                       <label className="studio-field">
                         {t.improve}

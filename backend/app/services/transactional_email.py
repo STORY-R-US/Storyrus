@@ -592,6 +592,7 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
         dedication_included=(project.book_profile or {}).get("dedication_page") == 1,
         size_cm=size_cm,
         title=_book_title(project),
+        language=language,
     )
     code = order.code
     return [

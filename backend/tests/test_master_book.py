@@ -4390,3 +4390,85 @@ def test_print_interior_does_not_repeat_an_included_dedication():
         dedication_included=True,
     )
     assert len(PdfReader(io.BytesIO(blob)).pages) == 2
+
+
+@pytest.mark.parametrize("language", ["pt-BR", "en", "es"])
+def test_dedication_page_uses_the_approved_frame_in_each_language(language):
+    frame = Image.open(io.BytesIO(book_render.dedication_frame(language)))
+    assert frame.size == (book_render.TARGET_PX, book_render.TARGET_PX)
+    text = "Para Lia, que este livro te lembre do quanto você é amada. " * 8
+    page = Image.open(io.BytesIO(book_render.dedication_page(text.strip(), language)))
+    changed = ImageChops.difference(frame.convert("RGB"), page.convert("RGB")).getbbox()
+    assert changed is not None
+    x0, y0, x1, y1 = (int(book_render.TARGET_PX * v) for v in book_render.DEDICATION_TEXT_BOX)
+    # O texto fica só no miolo da arte: título, enfeites e corte da gráfica ficam livres.
+    assert changed[0] >= x0 and changed[1] >= y0 and changed[2] <= x1 and changed[3] <= y1
+
+
+def test_dedication_frame_title_follows_the_book_language():
+    pt, es, en = (
+        Image.open(io.BytesIO(book_render.dedication_frame(code))).convert("RGB")
+        for code in ("pt-BR", "es", "en")
+    )
+    title_band = (0, 0, book_render.TARGET_PX, int(book_render.TARGET_PX * 0.22))
+    # PT ganha o acento de "Dedicatória" e EN troca a palavra; o resto da arte é igual.
+    for other in (pt, en):
+        diff = ImageChops.difference(es, other).getbbox()
+        assert diff is not None
+        assert diff[3] <= title_band[3]
+    assert book_render.dedication_frame("pt") == book_render.dedication_frame("pt-BR")
+
+
+def test_shop_interior_dedication_uses_the_book_language():
+    blob = book_render.interior_pdf([_png()], dedication="Para Lia.", size_cm=20, language="es")
+    assert len(PdfReader(io.BytesIO(blob)).pages) == 2
+
+
+@pytest.mark.asyncio
+async def test_first_page_dedication_uses_the_frame_without_image_ai(composed_studio):
+    from app.printkit.service import get_print_order
+
+    studio, calls, _ = composed_studio
+    client, db, pid, store = studio
+    await _run(studio, "preview")
+    await _review_story(studio)
+    assert client.post(f"/v1/projects/{pid}/preview/approve").status_code == 200
+    project = db.get(Project, uuid.UUID(pid))
+    get_print_order(db, project.id).payment_status = "paid"
+    db.commit()
+    await _run(studio, "story")
+    assert client.post(f"/v1/projects/{pid}/story/approve").status_code == 200
+    project.character_ref = {"storage_key": "test-avatar"}
+    store["test-avatar"] = _png()
+    project.character_approved_at = project.created_at
+    dedication = "Lia, este livro é para você lembrar sempre do nosso amor."
+    project.dedication = dedication
+    story = (
+        "Título: Lia e as estrelas\n\nPágina 1:\n"
+        + dedication
+        + "\n\n"
+        + "\n\n".join(
+            f"Página {i}:\nLia observa o céu.\nÉ tempo de aprender!" for i in range(2, 17)
+        )
+    )
+    book_profile.update(
+        project, stage="avatar_approved", stories={"pt-BR": story}, dedication_page=1
+    )
+    db.commit()
+    before = len(calls)
+    await _run(studio, "pages/next", {"page": 1})
+    assert len(calls) == before  # a página da dedicatória não gasta imagem de IA
+    pages = client.get(f"/v1/projects/{pid}/assets").json()["page_versions"]
+    assert {p["role"] for p in pages} == {"sem_texto", "com_texto"}
+    rendered = next(p for p in pages if p["role"] == "com_texto")
+    assert rendered["page"] == 1 and rendered["page_role"] == "dedication"
+    assert rendered["layout"] == {"kind": "dedication", "text": dedication}
+    assert store[rendered["url"].removeprefix("https://test/")] == book_render.dedication_page(
+        dedication, "pt-BR"
+    )
+    blank = next(p for p in pages if p["role"] == "sem_texto")
+    assert store[blank["url"].removeprefix("https://test/")] == book_render.dedication_frame(
+        "pt-BR"
+    )
+    await _run(studio, "pages/next", {"page": 2})
+    assert len(calls) == before + 1  # a história começa na página 2, com a arte da IA
