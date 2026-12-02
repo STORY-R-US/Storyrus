@@ -3635,11 +3635,12 @@ img.ex-tab-cover {
 }
 /* ---------- Capa com o valor no botão amarelo (catálogo e Valores, 24/11/2026) ---------- */
 .cat-opt .cover-pill {
-  display: inline-flex; align-items: baseline; justify-content: center; gap: 6px;
-  /* Largura fixa: o valor em R$, US$ ou € não muda a quebra do texto ao lado. */
-  width: 9.6em; box-sizing: border-box; white-space: nowrap;
+  /* Duas linhas (02/12/2026, pedido do André): HARD/SOFT em cima e o valor embaixo. */
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  /* Largura fixa: o valor em R$ ou CLP não muda a quebra do texto ao lado. */
+  width: 7.2em; box-sizing: border-box; white-space: nowrap; line-height: 1.15;
   font-family: 'Baloo 2', cursive; font-weight: 800; font-size: .74rem; letter-spacing: .3px;
-  color: #c5d0ea; background: transparent; border: 1.5px solid #3a4a78; padding: 3px 9px; border-radius: 999px;
+  color: #c5d0ea; background: transparent; border: 1.5px solid #3a4a78; padding: 4px 9px; border-radius: 14px;
 }
 .cat-opt span.cover-pill { cursor: default; }
 .cat-opt .cover-pill.is-on { color: #1f3568; background: var(--yellow); border-color: var(--yellow); }
