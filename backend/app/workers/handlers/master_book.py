@@ -19,7 +19,15 @@ from app.services.pricing import add_usd
 from app.services.usage_ledger import flush_usage, lines_of
 from app.workers import book_render
 
-from .common import _offline_png, _parse_pages, _payload, _set_status, _tag_image
+from .common import (
+    _offline_png,
+    _parse_pages,
+    _payload,
+    _set_status,
+    _tag_image,
+    flat_title,
+    with_title_line,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -133,7 +141,7 @@ def _enqueue_next_page(db, job, project, job_type, payload, key) -> None:
 
 
 def _free_story(project, title: str) -> str:
-    return f"Título: {title}\n" + "\n\n".join(
+    return f"Título: {flat_title(title)}\n" + "\n\n".join(
         f"Página {i}:\n{project.child_name} descobre algo novo.\nA aventura continua."
         for i in range(1, contract.page_count(project) + 1)
     )
@@ -993,7 +1001,7 @@ async def _correct_story_languages(
         if isinstance(pages, dict)
     }
     for language in project.book_profile["languages"]:
-        title = project.book_profile["locales"][language]["title"]
+        title = flat_title(project.book_profile["locales"][language]["title"])
         existing = ((project.book_profile or {}).get("stories") or {}).get(language) or ""
         current = _parse_pages(existing)
         total = contract.page_count(project)
@@ -1089,10 +1097,11 @@ async def _revise_story(job, project, text, *, language, title, total):
         logger.warning("story_revision_failed project=%s", project.id, exc_info=True)
         return text
     job.cost_usd = add_usd(job.cost_usd, revised.cost_usd)
-    if len(_parse_pages(revised.text)) != total:
+    revised_text = with_title_line(revised.text, title)
+    if len(_parse_pages(revised_text)) != total:
         logger.warning("story_revision_page_count project=%s", project.id)
         return text
-    return revised.text
+    return revised_text
 
 
 async def story(db, job, project):
@@ -1110,7 +1119,7 @@ async def story(db, job, project):
         return
     stories = {}
     for language in project.book_profile["languages"]:
-        title = project.book_profile["locales"][language]["title"]
+        title = flat_title(project.book_profile["locales"][language]["title"])
         brief = (
             f"Titulo EXATO e imutavel: {title}. Protagonista {project.child_name}, "
             f"{project.child_age} anos. Tema {project.book_profile.get('theme_description') or project.theme}. Traco: {project.child_trait}. "
@@ -1176,7 +1185,7 @@ async def story(db, job, project):
                     )
                 )
             job.cost_usd = add_usd(job.cost_usd, result.cost_usd)
-            text = result.text
+            text = with_title_line(result.text, title)
             text = await _revise_story(
                 job, project, text, language=language, title=title, total=total
             )

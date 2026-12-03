@@ -333,10 +333,9 @@ def set_story_text(
         from app.workers.handlers.common import _parse_pages, _parse_title
 
         total = book_profile.page_count(project)
-        if (
-            len(_parse_pages(text)) != total
-            or _parse_title(text) != project.book_profile["locales"][project.language]["title"]
-        ):
+        if len(_parse_pages(text)) != total or " ".join(
+            (_parse_title(text) or "").split()
+        ) != " ".join(project.book_profile["locales"][project.language]["title"].split()):
             raise HTTPException(400, f"Preserve o titulo aprovado e as {total} paginas")
         book_profile.update(
             project, stories={**project.book_profile["stories"], project.language: text}
