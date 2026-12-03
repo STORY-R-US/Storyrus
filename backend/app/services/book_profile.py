@@ -143,8 +143,12 @@ _TITLE_LINE = re.compile(r"(?im)^(?:t[íi]tulo|title)\s*:[^\n]*")
 
 
 def retitle(text: str, title: str) -> str:
-    """Troca só a linha de título e conserva o restante da história."""
-    line = f"Título: {title}"
+    """Troca só a linha de título e conserva o restante da história.
+
+    O título da capa ilustrativa vem em duas linhas ('NOME\nTítulo'); na história ele
+    fica numa linha só, senão a 2ª linha vira texto solto antes da Página 1.
+    """
+    line = "Título: " + " ".join((title or "").split())
     body = text.strip()
     if not body:
         return line

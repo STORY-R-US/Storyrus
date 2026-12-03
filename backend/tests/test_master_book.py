@@ -4586,3 +4586,78 @@ def test_story_keeps_the_open_book_verses_the_family_approved():
     assert pages[0] == "Lia abre o mapa." and pages[1] == "E o mar sorri."
     project.book_profile = {"locales": {"pt-BR": {}}}
     assert master_book._keep_preview_spread(project, "pt-BR", text, title="Lia", total=20) == text
+
+
+def test_two_line_illustrative_title_stays_on_one_story_line():
+    """Achado de 03/12/2026: 'MATTEO\\nNavidad con Tata y Meme' zerava as páginas da história."""
+    from app.workers.handlers.common import _parse_pages, flat_title, with_title_line
+
+    title = "MATTEO\nNavidad con Tata y Meme"
+    body = "\n\n".join(f"Página {i}:\nVerso {i}." for i in range(1, 21))
+    echoed = f"Título: {title}\n\n{body}"
+    assert _parse_pages(echoed) == []  # o defeito: a 2ª linha do título vira texto solto
+    fixed = with_title_line(echoed, title)
+    assert fixed.startswith("Título: MATTEO Navidad con Tata y Meme\n\nPágina 1:")
+    assert len(_parse_pages(fixed)) == 20
+    assert flat_title(title) == "MATTEO Navidad con Tata y Meme"
+    # Sem 'Título:' no começo, nada é descartado (prosa solta continua recusada).
+    loose = "Prosa solta.\n\n" + body
+    assert with_title_line(loose, title) == loose and _parse_pages(loose) == []
+    # Página 10 não é confundida com a Página 1.
+    assert with_title_line("Título: X\nY\n\nPágina 10:\nz", "X") == "Título: X\nY\n\nPágina 10:\nz"
+    # Trocar o título da história também fica numa linha.
+    retitled = book_profile.retitle("Título: Antigo\n\n" + body, title)
+    assert retitled.startswith("Título: MATTEO Navidad con Tata y Meme\n\n")
+    assert len(_parse_pages(retitled)) == 20
+
+
+@pytest.mark.asyncio
+async def test_story_revision_keeps_a_two_line_title_on_one_line(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.workers.handlers import master_book
+
+    title = "MATTEO\nNavidad con Tata y Meme"
+    body = "\n\n".join(f"Página {i}:\nVerso {i}." for i in range(1, 21))
+
+    class Text:
+        async def revise_story(self, **kwargs):
+            return TextResult(
+                text=f"Título: {title}\n\n{body.replace('Verso', 'Rima')}", cost_usd=0
+            )
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    project = SimpleNamespace(
+        id="p1", dedication=None, child_name="Matteo", book_profile={"gender": "m"}
+    )
+    job = SimpleNamespace(cost_usd=0)
+    original = f"Título: {master_book.flat_title(title)}\n\n{body}"
+    out = await master_book._revise_story(
+        job, project, original, language="es", title=master_book.flat_title(title), total=20
+    )
+    assert out.startswith("Título: MATTEO Navidad con Tata y Meme\n\nPágina 1:\nRima 1.")
+    assert len(master_book._parse_pages(out)) == 20
+
+
+@pytest.mark.asyncio
+async def test_story_is_written_for_a_catalog_title_without_the_child_name(reference_studio):
+    """O título ilustrativo ganha o nome em cima ('NOME\\nTítulo'); a história tem de sair."""
+    studio, _, _ = reference_studio
+    client, db, pid, _ = studio
+    await _run(studio, "preview", key="two-line-title-preview")
+    project = db.get(Project, uuid.UUID(pid))
+    locales = {
+        language: {**locale, "title": "ANDRÉ\nO céu da serra"}
+        for language, locale in project.book_profile["locales"].items()
+    }
+    book_profile.update(project, locales=locales)
+    db.commit()
+    await _run(studio, "story", key="two-line-title-story")
+    project = db.get(Project, uuid.UUID(pid))
+    assert project.book_profile["stage"] == "story_ready"
+    story = project.book_profile["stories"][project.language]
+    assert story.startswith("Título: ANDRÉ O céu da serra\n\nPágina 1:")
+    from app.workers.handlers.common import _parse_pages
+
+    assert len(_parse_pages(story)) == 16
+    assert client.post(f"/v1/projects/{pid}/story/approve").status_code == 200

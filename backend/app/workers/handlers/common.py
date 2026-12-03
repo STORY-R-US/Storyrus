@@ -166,6 +166,31 @@ def _strip_title(story: str) -> str:
     )
 
 
+def flat_title(title: str | None) -> str:
+    """Título numa linha só. O título da capa ilustrativa vem como 'NOME\\nTítulo'."""
+    return " ".join((title or "").split())
+
+
+_FIRST_PAGE = re.compile(
+    r"(?im)^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*|__)?(?:p[áa]gina|page)[ \t]+0*1(?!\d)"
+)
+
+
+def with_title_line(story: str, title: str | None) -> str:
+    """Põe 'Título: <título numa linha>' antes da Página 1.
+
+    Só troca o cabeçalho quando o texto começa com 'Título:'; assim a continuação de um
+    título em duas linhas (ex.: 'MATTEO' / 'Navidad con Tata y Meme') não vira texto
+    solto antes da Página 1, que fazia _parse_pages devolver zero páginas.
+    """
+    story = story or ""
+    first = _FIRST_PAGE.search(story)
+    titled = re.match(r"(?is)\s*(?:#{1,6}\s*)?(?:\*\*)?(?:t[íi]tulo|title)\s*[:\-]", story)
+    if not first or not titled:
+        return story
+    return f"Título: {flat_title(title)}\n\n" + story[first.start() :]
+
+
 def _parse_pages(story: str, limit: int = 200) -> list[str]:
     """Interpreta o texto enviado e divide em paginas para o e-book (sem limite fixo).
 
