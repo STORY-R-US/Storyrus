@@ -44,9 +44,9 @@ def test_existing_v4_project_keeps_its_original_snapshot_and_references(index):
     frozen = book_design.snapshot(model, version=4)
     existing = project(design=frozen)
     existing.book_profile["cover_calibration"] = {"sha256": "approved-cover"}
-    assert book_design.resolve(existing.book_profile) == frozen
-    assert book_design.select(existing, "auto") == frozen
-    assert book_design.select(existing, model) == frozen
+    assert book_design.resolve(existing.book_profile) == book_design.standard_interior(frozen)
+    assert book_design.select(existing, "auto") == book_design.standard_interior(frozen)
+    assert book_design.select(existing, model) == book_design.standard_interior(frozen)
     assert existing.book_profile["book_design"]["version"] == 4
     assert existing.book_profile["cover_calibration"] == {"sha256": "approved-cover"}
     current = book_design.snapshot(model)
@@ -62,9 +62,11 @@ def test_existing_cartoon_v4_project_is_not_migrated_on_auto_selection():
     frozen = book_design.snapshot("catalog-cartoon-67", version=4)
     existing = project(design=frozen)
     existing.style = "cartoon"
-    assert book_design.select(existing, "auto") == frozen
-    assert book_design.select(existing, "catalog-cartoon-67") == frozen
-    assert book_design.resolve(existing.book_profile) == frozen
+    assert book_design.select(existing, "auto") == book_design.standard_interior(frozen)
+    assert book_design.select(existing, "catalog-cartoon-67") == book_design.standard_interior(
+        frozen
+    )
+    assert book_design.resolve(existing.book_profile) == book_design.standard_interior(frozen)
 
 
 @pytest.mark.parametrize("index", sorted(UPDATED | INSERTED))

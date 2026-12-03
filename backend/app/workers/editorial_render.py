@@ -143,10 +143,10 @@ def validate_preview_copy(profile, locale):
         raise TextLayoutError("BOOK_TEXT_INVALID: preencha o título e os dois trechos da prévia.")
     policy = editorial_profile.policy(profile)
     composition = policy.get("referenceComposition", {})
-    design = profile.get("book_design")
-    if design and design["id"] == "family":
-        from app.services import book_design
+    from app.services import book_design
 
+    design = book_design.standard_interior(profile.get("book_design"))
+    if design and design["id"] == "family":
         design = {**design, "interior": book_design.preview_interior(design)}
         composition = {**composition, "bodyRegion": design["interior"]["region"]}
     items = [("título", locale["title"], True)]

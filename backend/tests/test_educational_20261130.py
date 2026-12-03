@@ -29,8 +29,8 @@ def test_v7_only_adds_educational_models_and_preserves_existing_orders():
             style=frozen["style"],
             book_profile={"book_design": frozen, "cover_calibration": {"sha256": "approved"}},
         )
-        assert book_design.select(project, key) == frozen
-        assert book_design.resolve(project.book_profile) == frozen
+        assert book_design.select(project, key) == book_design.standard_interior(frozen)
+        assert book_design.resolve(project.book_profile) == book_design.standard_interior(frozen)
         assert project.book_profile["cover_calibration"] == {"sha256": "approved"}
 
 
@@ -44,7 +44,7 @@ def test_educational_models_have_matching_titles_and_distinct_square_references(
     assert cartoon["visual"]["finish"] == "amor_de_bisavo_cartoon"
     for model in (realistic, cartoon):
         assert model["version"] == 7
-        assert book_design.resolve({"book_design": model}) == model
+        assert book_design.resolve({"book_design": model}) == book_design.standard_interior(model)
         assert len(set(model["reference_sha256"].values())) == 3
         for role, file in model["reference_files"].items():
             with Image.open(book_design.ROOT / file) as im:

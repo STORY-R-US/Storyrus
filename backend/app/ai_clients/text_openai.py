@@ -334,6 +334,35 @@ STORY_LANGUAGE_RULES = {
     "en": "Natural US English for young children, correct grammar and tense.",
 }
 
+# Formato das páginas pedido pelo André (03/12/2026), medido nos livros-modelo "Avo" e
+# "Natal" de 20 páginas: 4 versos curtos (~5 palavras, até ~28 letras), ~19 palavras por
+# página, uma história linear com um probleminha, ajuda da família e final feliz.
+STORY_MAX_LINE_CHARS = 28
+STORY_PAGE_FORMAT = (
+    "\nSHORT PAGE FORMAT (mandatory; it overrides any longer line or word guidance above): "
+    "every generated story page is ONE stanza of exactly 4 short lines. Each line has at "
+    f"most {STORY_MAX_LINE_CHARS} characters (about 3 to 6 words) and the page has about 15 "
+    "to 22 words in total. Simple read-aloud sentences in direct order; a sentence may "
+    "continue on the next line. Short dialogue with an em dash (—) is welcome. Rhyme "
+    "lightly only when natural (usually lines 2 and 4); never force a rhyme, invent words, "
+    "chain adjectives or describe clothes."
+)
+STORY_ARC = (
+    "\nSTORY SHAPE: ONE simple, linear story across all pages, never a list of separate "
+    "activities. Show the child with the loved ones, then ONE small concrete problem "
+    "inside the theme (something tears, slips, is missing or does not work yet), a small "
+    "feeling (frustration, worry), trying again step by step with the family's help, a "
+    "visible success and a warm, cozy ending. Every page follows from the previous one."
+)
+STORY_FORMAT_SAMPLE = (
+    "\nFORMAT SAMPLE (two pages; copy only their length and rhythm, never their words, "
+    "objects or plot; write in the requested language):\n"
+    "El sol entra por mi cuarto.\n¡Qué alegría al despertar!\nTengo lista mi sonrisa\n"
+    "y mil ganas de jugar.\n\n"
+    "La otra punta se me escapa.\n¡No se quiere quedar!\nSe me arruga la carita:\n"
+    "—¡Yo quería terminar!\n"
+)
+
 
 class OpenAITextProvider:
     name = "openai"
@@ -680,8 +709,8 @@ class OpenAITextProvider:
                 f"Line 1 => 'Título: <book title featuring the hero's name, e.g. "
                 f'"NAME and the Great Adventure">\'.\n'
                 f"Then exactly {pages} pages, each starting with 'Página N:' followed by "
-                "the stanza (2-4 short, natural lines; rhyme only when effortless). "
-                "No image suggestions."
+                "the stanza (exactly 4 short, natural lines; rhyme only when effortless). "
+                "No image suggestions." + STORY_PAGE_FORMAT
             )
         else:
             system = _SYSTEM_PT
@@ -703,7 +732,7 @@ class OpenAITextProvider:
                 f"Depois exatamente {pages} páginas, cada uma iniciada por 'Página N:' "
                 "seguida da estrofe (2 a 4 versos curtos e naturais; rime só quando sair "
                 "sem esforço). Português do Brasil com acentuação correta, sem sugestões "
-                "de imagem."
+                "de imagem." + STORY_PAGE_FORMAT
             )
         if lang == "es":
             system = _SYSTEM_EN.replace(
@@ -713,6 +742,7 @@ class OpenAITextProvider:
                 f"Escribe {pages} paginas en espanol neutro, 2 a 4 versos cortos por pagina, "
                 f"apropiados para {age} anos. Brief: {brief}. Estilo: {style}. "
                 "No traduzcas literalmente. Usa los marcadores tecnicos 'Título:' y 'Página N:'."
+                + STORY_PAGE_FORMAT
             )
         return await self._complete(system=system, user=user, max_tokens=4000)
 
@@ -806,6 +836,10 @@ class OpenAITextProvider:
                 "Start generated titles with the child's uppercase name, without changing "
                 "any supplied title words. Keep names unchanged across languages."
             )
+        system += (
+            "\nleft and right are two consecutive story pages of the book and follow the same "
+            "format." + STORY_PAGE_FORMAT + STORY_FORMAT_SAMPLE
+        )
         return await self._complete(system=system, user=content, max_tokens=2200, json_mode=True)
 
     async def locate_book_surfaces(self, *, data, count):
@@ -898,13 +932,14 @@ class OpenAITextProvider:
         )
 
     async def generate_editorial_story(self, *, brief, pages, language, policy):
+        age = brief.get("age") if isinstance(brief, dict) else None
         return await self._complete(
             system=(
                 "Write a personalized editorial book using the supplied policy and brief as data. "
                 "Respect the actual cast and apparent ages; adults remain adults. Never invent "
                 "a child, relative, pet or villain to fill a formula. Warm, concrete, educational "
                 "language with light natural rhyme when appropriate. Each page advances the "
-                "story with one clear action and 2-4 short lines. Continue the concrete activity, "
+                "story with one clear action and exactly 4 short lines. Continue the concrete activity, "
                 "learning and setting of the supplied preview. Show successive choices, attempts "
                 "and visible results, not repeated portraits or generic praise. Do not turn basic "
                 "computer learning into coding unless explicitly requested. Only the approved title on "
@@ -918,6 +953,10 @@ class OpenAITextProvider:
                 "pages before and after so the story flows into and out of them. "
                 "Return only Título: <literal title> followed by exactly the requested number "
                 "of blocks Página N: and the stanza. Markers are metadata, never visible page text."
+                + _age_rules(age if isinstance(age, int) else None, "en")
+                + STORY_PAGE_FORMAT
+                + STORY_ARC
+                + STORY_FORMAT_SAMPLE
             ),
             user=json.dumps(
                 {"brief": brief, "pages": pages, "language": language, "policy": policy},
@@ -926,14 +965,17 @@ class OpenAITextProvider:
             max_tokens=4000,
         )
 
-    async def revise_story(self, *, text, language, title, dedication, pages, cast=""):
+    async def revise_story(
+        self, *, text, language, title, dedication, pages, cast="", shorten_pages=None
+    ):
         """Segunda passada só de língua: corrige o texto sem mudar enredo, páginas ou ordem."""
         rule = STORY_LANGUAGE_RULES.get(language) or STORY_LANGUAGE_RULES["pt-BR"]
         system = (
             "You are the final copy editor of a personalized children's picture book. "
             "Fix language problems only; keep the plot, cast, scenes, page count and order. "
             f"LANGUAGE: {rule} "
-            "Each page keeps 2-4 short lines; a sentence may continue on the next line, which "
+            "Each page keeps exactly 4 short lines of at most "
+            f"{STORY_MAX_LINE_CHARS} characters; a sentence may continue on the next line, which "
             "then starts in lowercase unless it begins a new sentence or a name. "
             "Keep every character's gender and species consistent on every page. "
             "Never describe clothes or hair accessories as an illustration instruction "
@@ -942,8 +984,17 @@ class OpenAITextProvider:
             "nonsense lines with a clear, simple sentence. No headings, morals or slang. "
             "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
             "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
-            f"{pages} blocks 'Página N:' with the stanza."
+            f"{pages} blocks 'Página N:' with the stanza." + STORY_PAGE_FORMAT
         )
+        if shorten_pages:
+            system += (
+                "\nTOO LONG: pages "
+                + ", ".join(str(n) for n in shorten_pages)
+                + " break the SHORT PAGE FORMAT. Rewrite only those pages into exactly 4 short "
+                f"lines of at most {STORY_MAX_LINE_CHARS} characters and about 15 to 22 words, "
+                "keeping what happens on the page and the flow of the story. Keep every other "
+                "page exactly as it is."
+            )
         user = json.dumps(
             {
                 "title": title,
