@@ -52,7 +52,7 @@ def test_new_direction_overrides_old_finish_without_mutating_frozen_catalog(styl
     assert "same scene" in new["visual"]["artDirection"]
     assert new["typography"]["titleColor"] == "#061A45"
     assert editorial_profile.policy(profile) == old
-    assert book_design.resolve(profile) == design
+    assert book_design.resolve(profile) == book_design.standard_interior(design)
 
 
 def test_reading_exterior_remains_photographic_and_quiet_pages_remain_readable():

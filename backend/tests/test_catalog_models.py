@@ -18,7 +18,7 @@ MODELS = book_design.definitions(book_design.CURRENT_CATALOG_VERSION)["models"]
 def test_each_available_catalog_book_has_its_own_frozen_references_and_layout(model):
     design = book_design.snapshot(model)
     assert design["version"] == book_design.CURRENT_CATALOG_VERSION
-    assert book_design.resolve({"book_design": design}) == design
+    assert book_design.resolve({"book_design": design}) == book_design.standard_interior(design)
     assert design["catalog_index"] == int(model.rsplit("-", 1)[1])
     for role in ("cover", "page", "holding"):
         with Image.open(io.BytesIO(book_design.reference(design, role))) as image:
@@ -57,7 +57,7 @@ def test_catalog_title_changes_only_name_while_theme_remains_free(model):
     assert project.book_profile["supplied_locales"]["en"]["title"] == selected["title_templates"][
         "en"
     ].replace(selected["example_name"] or "\0", "João")
-    assert book_design.select(project, "auto") == selected
+    assert book_design.select(project, "auto") == book_design.standard_interior(selected)
 
 
 @pytest.mark.parametrize(

@@ -1072,11 +1072,39 @@ def _keep_preview_spread(project, language, text, *, title, total):
     )
 
 
-async def _revise_story(job, project, text, *, language, title, total):
+# Formato curto (André, 03/12/2026): 4 versos de até ~28 letras e ~19 palavras por página.
+# A conferência tem folga sobre o pedido à IA; acima disso a página é encurtada uma vez.
+STORY_PAGE_MAX_LINES = 4
+STORY_LINE_MAX_CHARS = 32
+STORY_PAGE_MAX_WORDS = 24
+
+
+def _long_pages(project, language, text):
+    """Páginas geradas fora do formato curto (dedicatória e versos aprovados ficam de fora)."""
+    fixed = {1} if project.dedication else set()
+    spread = _preview_spread(project, language)
+    if spread:
+        fixed.update(spread["pages"])
+    long = []
+    for number, passage in enumerate(_parse_pages(text), 1):
+        if number in fixed:
+            continue
+        lines = [line.strip() for line in passage.splitlines() if line.strip()]
+        if (
+            len(lines) > STORY_PAGE_MAX_LINES
+            or any(len(line) > STORY_LINE_MAX_CHARS for line in lines)
+            or len(passage.split()) > STORY_PAGE_MAX_WORDS
+        ):
+            long.append(number)
+    return long
+
+
+async def _revise_story(job, project, text, *, language, title, total, shorten_pages=None):
     """Revisão final de língua (pt-BR, espanhol do Chile, inglês). Na dúvida, fica o original."""
     revise = getattr(_pkg().get_text_provider(), "revise_story", None)
     if revise is None or len(_parse_pages(text)) != total:
         return text
+    extra = {"shorten_pages": shorten_pages} if shorten_pages else {}
     try:
         revised = await revise(
             text=text,
@@ -1092,6 +1120,7 @@ async def _revise_story(job, project, text, *, language, title, total):
                 )
                 if part.strip()
             ),
+            **extra,
         )
     except ProviderError:
         logger.warning("story_revision_failed project=%s", project.id, exc_info=True)
@@ -1189,6 +1218,18 @@ async def story(db, job, project):
             text = await _revise_story(
                 job, project, text, language=language, title=title, total=total
             )
+            long_pages = _long_pages(project, language, text)
+            if long_pages:
+                logger.info("story_long_pages project=%s pages=%s", project.id, long_pages)
+                text = await _revise_story(
+                    job,
+                    project,
+                    text,
+                    language=language,
+                    title=title,
+                    total=total,
+                    shorten_pages=long_pages,
+                )
             text = _keep_preview_spread(project, language, text, title=title, total=total)
         pages = _parse_pages(text)
         if len(pages) != total:

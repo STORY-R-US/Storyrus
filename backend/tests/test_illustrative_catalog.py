@@ -30,8 +30,9 @@ def test_old_educational_orders_keep_their_approved_model(style, index):
     key = f"catalog-{style}-{index}"
     old = book_design.snapshot(key, version=7)
     project = SimpleNamespace(style=style, book_profile={"book_design": old, "stage": "paid"})
-    assert book_design.select(project, key) == old
-    assert book_design.resolve(project.book_profile) == old
+    assert book_design.select(project, key) == book_design.standard_interior(old)
+    assert book_design.resolve(project.book_profile) == book_design.standard_interior(old)
+    assert project.book_profile["book_design"] == old
     new = book_design.snapshot(key)
     assert new["version"] == 8
     assert new["illustrative_style"] == illustrative_style.VERSION

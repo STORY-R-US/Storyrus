@@ -144,7 +144,7 @@ def test_saved_catalog_covers_keep_their_pixels_and_orientation(model, angle):
     inside = cv2.erode(masks[0], np.ones((5, 5), np.uint8)) > 0
     assert np.mean(np.abs(result[inside].astype(float) - expected[inside])) < 18
     assert meta["surfaces"][0]["source_sha256"] == render.digest(art)
-    assert book_design.resolve({"book_design": design}) == design
+    assert book_design.resolve({"book_design": design}) == book_design.standard_interior(design)
 
 
 def test_larger_pink_background_does_not_replace_child_or_hide_book():

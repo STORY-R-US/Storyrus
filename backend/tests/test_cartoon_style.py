@@ -45,7 +45,7 @@ def test_character_and_catalog_policy_use_same_direction_without_changing_saved_
     policy = {"visual": {}, "typography": {}, "referenceComposition": {}}
     book_design.apply_policy(design, policy)
     assert cartoon_style.MARKER in policy["visual"]["artDirection"]
-    assert book_design.resolve({"book_design": design}) == design
+    assert book_design.resolve({"book_design": design}) == book_design.standard_interior(design)
 
 
 @pytest.mark.asyncio

@@ -407,7 +407,7 @@ async def test_complete_integrated_preview_and_print_pages(reference_studio, mon
             select(Asset).where(Asset.project_id == project.id, Asset.kind == "page_image")
         ).all()
         latest = [
-            a for a in reading if a.meta.get("role") == "com_texto" and a.meta.get("page") == 1
+            a for a in reading if a.meta.get("role") == "com_texto" and a.meta.get("page") == 2
         ][-1]
         assert "Lia rega a flor com carinho." in latest.meta["layout"]["text"]
         assert latest.meta["integrated_text"] is True
@@ -1016,10 +1016,12 @@ async def test_complete_catalog_design_controls_preview_and_paid_pages(reference
             assert "quiet decorative reading page" not in call["prompt"]
         assert "two distinct rigid boards" in calls[-1]["prompt"]
         assert "contact shadows" in calls[-1]["prompt"]
-    elif model != "adventure":
+    if model != "adventure":
+        # Regra de 03/12/2026: cada página tem a cena e o seu trecho (nada de página só de texto).
         locale = project.book_profile["locales"]["pt-BR"]
-        assert layouts["preview:reading:text"]["text"] == locale["left"] + "\n\n" + locale["right"]
-        assert layouts["preview:illustration:text"]["illustration_only"]
+        assert layouts["preview:left:text"]["text"] == locale["left"]
+        assert layouts["preview:right:text"]["text"] == locale["right"]
+        assert "preview:reading:text" not in layouts
     await _review_story(studio)
     assert client.post(f"/v1/projects/{pid}/preview/approve").status_code == 200
     get_print_order(db, project.id).payment_status = "paid"
@@ -1066,10 +1068,11 @@ async def test_complete_catalog_design_controls_preview_and_paid_pages(reference
         book_profile.update(project, stories={"pt-BR": revised})
         db.commit()
         before = len(calls)
-        await _run(studio, "pages/next", {"page": 2}, key="correct-paired-passage")
-        assert len(calls) == before + 1  # illustration only; reading text refreshes locally
-        reading = _assets(db, project, workflow=1, language="pt-BR", role="com_texto", page=1)[-1]
-        assert reading.meta["layout"]["text"] == passages[0] + "\n\nLia rega a flor com carinho."
+        await _run(studio, "pages/next", {"page": 2}, key="correct-own-passage")
+        page_two = _assets(db, project, workflow=1, language="pt-BR", role="com_texto", page=2)[-1]
+        assert page_two.meta["layout"]["text"] == "Lia rega a flor com carinho."
+        page_one = _assets(db, project, workflow=1, language="pt-BR", role="com_texto", page=1)[-1]
+        assert page_one.meta["layout"]["text"] == passages[0]
         before = len(calls)
         instruction = "Mude as folhas decorativas para azul-claro"
         await _run(
@@ -3522,7 +3525,8 @@ async def test_resumed_v4_catalog_id_keeps_approved_cover_without_regeneration(
     assert retry.status == "DONE", retry.error
     assert retry.cost_credits == 0
     assert len(calls) == 1
-    assert book_design.resolve(project.book_profile) == frozen
+    assert book_design.resolve(project.book_profile) == book_design.standard_interior(frozen)
+    assert project.book_profile["book_design"] == frozen
     assert project.book_profile["cover_calibration"]["sha256"] == proof["sha256"]
     assert store[proof["flat_key"]] == approved_pixels
 
@@ -4661,3 +4665,113 @@ async def test_story_is_written_for_a_catalog_title_without_the_child_name(refer
 
     assert len(_parse_pages(story)) == 16
     assert client.post(f"/v1/projects/{pid}/story/approve").status_code == 200
+
+
+def test_long_story_pages_are_found_except_dedication_and_approved_preview():
+    """Formato curto de 03/12/2026: 4 versos curtos, ~19 palavras por página."""
+    from types import SimpleNamespace
+
+    from app.workers.handlers import master_book
+
+    short = "El sol entra por mi cuarto.\n¡Qué alegría al despertar!\nTengo lista mi sonrisa\ny mil ganas de jugar."
+    long = (
+        "Matteo coloca la estrella brillante,\nsu Tata ayuda con una sonrisa radiante.\n"
+        "Meme le abraza y juntos van a mirar,\nel árbol encendido empieza a brillar."
+    )
+    pages = [short] * 20
+    pages[0] = pages[1] = pages[2] = long  # dedicatória e versos aprovados da prévia
+    pages[4] = long
+    pages[9] = short + "\nuna línea más"
+    text = "Título: X\n\n" + "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+    project = SimpleNamespace(
+        dedication="Para Matteo.",
+        book_profile={"locales": {"es": {"left": long, "right": long}}},
+    )
+    assert master_book._long_pages(project, "es", text) == [5, 10]
+    project.book_profile = {}
+    project.dedication = None
+    assert master_book._long_pages(project, "es", text) == [1, 2, 3, 5, 10]
+
+
+def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
+    import asyncio
+
+    from app.ai_clients.text_openai import (
+        STORY_FORMAT_SAMPLE,
+        STORY_PAGE_FORMAT,
+        OpenAITextProvider,
+    )
+
+    seen = []
+
+    async def fake_complete(self, *, system, user, **kwargs):
+        seen.append(system)
+        return TextResult(text="", cost_usd=0)
+
+    monkeypatch.setattr(OpenAITextProvider, "_complete", fake_complete)
+    provider = OpenAITextProvider.__new__(OpenAITextProvider)
+    asyncio.run(
+        provider.generate_editorial_story(
+            brief={"age": 3, "title": "X"}, pages=20, language="es", policy={}
+        )
+    )
+    asyncio.run(
+        provider.revise_story(
+            text="t", language="es", title="X", dedication="", pages=20, shorten_pages=[5, 10]
+        )
+    )
+    editorial, revision = seen
+    assert STORY_PAGE_FORMAT in editorial and STORY_FORMAT_SAMPLE in editorial
+    assert "at most 28 characters" in editorial
+    assert "READER AGE: the child is 3 years old" in editorial
+    assert "ONE small, concrete problem" in editorial
+    assert "2-4 short lines" not in editorial
+    assert STORY_PAGE_FORMAT in revision
+    assert "TOO LONG: pages 5, 10" in revision
+
+
+@pytest.mark.asyncio
+async def test_long_story_gets_one_shortening_pass(reference_studio, monkeypatch):
+    studio, _, _ = reference_studio
+    client, db, pid, _ = studio
+    await _run(studio, "preview", key="short-format-preview")
+    from app.workers.handlers import master_book
+
+    long = (
+        "Matteo coloca la estrella brillante,\nsu Tata ayuda con una sonrisa radiante.\n"
+        "Meme le abraza y juntos van a mirar,\nel árbol encendido empieza a brillar."
+    )
+    short = "La estrella se rompió.\n¡Qué pena, qué dolor!\nTata trae la cinta:\n—¡La arreglamos los dos!"
+    calls = []
+    original_provider = handlers.get_text_provider()
+
+    class Text:
+        def __getattr__(self, name):
+            return getattr(original_provider, name)
+
+        async def generate_editorial_story(self, **kwargs):
+            title = kwargs["brief"]["title"]
+            total = kwargs["pages"]
+            body = "\n\n".join(f"Página {i}:\n{long}" for i in range(1, total + 1))
+            return TextResult(text=f"Título: {title}\n\n{body}", cost_usd=0)
+
+        async def revise_story(self, **kwargs):
+            calls.append(kwargs.get("shorten_pages"))
+            if not kwargs.get("shorten_pages"):
+                return TextResult(text=kwargs["text"], cost_usd=0)
+            pages = master_book._parse_pages(kwargs["text"])
+            pages = [short if i + 1 in kwargs["shorten_pages"] else p for i, p in enumerate(pages)]
+            body = "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+            return TextResult(text=f"Título: {kwargs['title']}\n\n{body}", cost_usd=0)
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    monkeypatch.setattr(master_book.settings, "skip_openai", False)
+    monkeypatch.setattr(master_book.settings, "offline_fallback", False)
+    project = db.get(Project, uuid.UUID(pid))
+    monkeypatch.setattr(master_book.contract, "test_mode", lambda project: False)
+    await _run(studio, "story", key="short-format-story")
+    project = db.get(Project, uuid.UUID(pid))
+    assert project.book_profile["stage"] == "story_ready"
+    assert calls[0] is None and calls[1]
+    story = project.book_profile["stories"][project.language]
+    assert master_book._long_pages(project, project.language, story) == []

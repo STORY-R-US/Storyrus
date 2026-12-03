@@ -27,9 +27,9 @@ def test_existing_v5_projects_keep_approved_design_and_calibration(model):
         style=frozen["style"],
         book_profile={"book_design": frozen, "cover_calibration": {"sha256": "approved"}},
     )
-    assert book_design.select(project, "auto") == frozen
-    assert book_design.select(project, model) == frozen
-    assert book_design.resolve(project.book_profile) == frozen
+    assert book_design.select(project, "auto") == book_design.standard_interior(frozen)
+    assert book_design.select(project, model) == book_design.standard_interior(frozen)
+    assert book_design.resolve(project.book_profile) == book_design.standard_interior(frozen)
     assert project.book_profile["cover_calibration"] == {"sha256": "approved"}
 
 

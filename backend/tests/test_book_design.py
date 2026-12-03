@@ -11,7 +11,7 @@ from app.services import book_design
 def test_design_freezes_one_complete_catalog_trio(model):
     design = book_design.snapshot(model)
     assert set(design["reference_sha256"]) == {"cover", "page", "holding"}
-    assert book_design.resolve({"book_design": design}) == design
+    assert book_design.resolve({"book_design": design}) == book_design.standard_interior(design)
     changed = copy.deepcopy(design)
     changed["cover"]["region"][0] += 0.01
     with pytest.raises(HTTPException) as error:
@@ -24,7 +24,7 @@ def test_auto_keeps_the_selected_book_when_theme_changes():
     project = SimpleNamespace(
         book_profile={"book_design": design}, style="realistic", theme="Aventura espacial"
     )
-    assert book_design.select(project, "auto") == design
+    assert book_design.select(project, "auto") == book_design.standard_interior(design)
     with pytest.raises(HTTPException) as error:
         book_design.select(project, "cartoon")
     assert error.value.status_code == 400
@@ -37,18 +37,20 @@ def test_new_realistic_books_use_the_meu_pai_heroi_standard_for_every_theme(them
     assert selected["id"] == "adventure"
     assert selected["version"] == 3
     assert selected["visual"]["finish"] == "premium_photographic_editorial_realism"
-    assert book_design.preview_interior(selected)["alignment"] == "left"
+    # Regra de 03/12/2026: texto no alto e centralizado em todas as páginas (livros-modelo).
+    assert book_design.preview_interior(selected)["alignment"] == "center"
+    assert book_design.preview_interior(selected)["mode"] == "two_scenes"
 
 
 @pytest.mark.parametrize("version", [1, 2])
 def test_existing_frozen_adventure_design_still_resolves_without_migration(version):
     original = book_design.snapshot("adventure", version=version)
-    assert book_design.resolve({"book_design": original}) == original
+    assert book_design.resolve({"book_design": original}) == book_design.standard_interior(original)
     assert original != book_design.snapshot("adventure")
     project = SimpleNamespace(
         book_profile={"book_design": original}, style="realistic", theme="new"
     )
-    assert book_design.select(project, "auto") == original
+    assert book_design.select(project, "auto") == book_design.standard_interior(original)
 
 
 def test_new_quality_policy_uses_realistic_light_and_local_navy_typography():
@@ -101,3 +103,42 @@ def test_all_sixteen_literal_passages_appear_once_in_catalog_layout(model):
     if model != "adventure":
         assert sum(role == "illustration" and not text for role, text, _ in result) == 8
         assert result[0][0] == ("reading" if model == "family" else "illustration")
+
+
+@pytest.mark.parametrize("model", ["catalog-realistic-9", "catalog-realistic-6", "cartoon"])
+def test_every_page_keeps_text_and_illustration_together_at_the_top(model):
+    """Regra de 03/12/2026: nada de página só de texto + página só de imagem."""
+    raw = book_design.snapshot(model)
+    assert raw["interior"]["mode"] in {"text_left", "text_right"}
+    design = book_design.resolve({"book_design": raw})
+    assert design["interior"]["mode"] == "two_scenes"
+    assert design["interior"]["region"] == [0.09, 0.055, 0.91, 0.31]
+    assert design["interior"]["alignment"] == "center"
+    assert design["interior"]["catalog_mode"] == raw["interior"]["mode"]
+    assert book_design.preview_interior(design)["mode"] == "two_scenes"
+    assert "PAGE LAYOUT OVERRIDE" in book_design.prompt(design, "page", "Lia monta a árvore")
+    assert "PAGE LAYOUT OVERRIDE" not in book_design.prompt(design, "cover", "Lia")
+    # O snapshot gravado continua o do catálogo: retomar o pedido não troca o padrão
+    # nem apaga a calibração da capa aprovada.
+    project = SimpleNamespace(
+        book_profile={"book_design": raw, "cover_calibration": {"sha256": "ok"}},
+        style=raw["style"],
+        theme="Natal",
+    )
+    book_design.select(project, model)
+    assert project.book_profile["book_design"] == raw
+    assert project.book_profile["cover_calibration"] == {"sha256": "ok"}
+    tampered = copy.deepcopy(raw)
+    tampered["interior"]["region"][0] += 0.01
+    with pytest.raises(HTTPException):
+        book_design.resolve({"book_design": tampered})
+
+
+def test_catalog_pairs_are_no_longer_split_in_the_book_pipeline():
+    from app.services import editorial_profile
+
+    raw = book_design.snapshot("catalog-realistic-9")
+    profile = {"editorial": editorial_profile.snapshot(), "book_design": raw}
+    policy = editorial_profile.policy(profile)
+    assert policy["referenceComposition"]["bodyRegion"] == [0.09, 0.055, 0.91, 0.31]
+    assert policy["typography"]["bodyAlignment"] == "center"

@@ -62,6 +62,39 @@ def snapshot(model_id, *, version=None):
     return {**model, "sha256": _signature(model)}
 
 
+# Regra do produto (André, 03/12/2026): toda página do miolo tem a ilustração e o seu
+# trecho juntos, com o texto no alto e centralizado (como nos livros-modelo "Avo" e
+# "Natal" de 20 páginas). Nenhum livro usa mais página só de texto + página só de imagem.
+STANDARD_INTERIOR = {
+    "mode": "two_scenes",
+    "region": [0.09, 0.055, 0.91, 0.31],
+    "alignment": "center",
+    "font_ratio": 0.038,
+    "description": (
+        "Every interior page is one full-bleed story scene with its own short passage. "
+        "The passage sits centered near the top, in naturally quiet scenery (sky, wall, "
+        "soft background), and the characters and action fill the lower part of the page. "
+        "Never a text-only page, never an illustration-only page, no box, band or panel "
+        "behind the text."
+    ),
+}
+
+
+def standard_interior(design):
+    """Mesmo padrão de página para todos os modelos; o snapshot gravado fica intacto."""
+    if not design or not design.get("interior"):
+        return design
+    catalog_interior = design["interior"]
+    if catalog_interior.get("description") == STANDARD_INTERIOR["description"]:
+        return design
+    normalized = {**design, "interior": {**STANDARD_INTERIOR}}
+    if catalog_interior.get("mode") != "two_scenes":
+        normalized["interior"]["catalog_mode"] = catalog_interior.get("mode")
+    if design.get("preview_interior"):
+        normalized["preview_interior"] = {**STANDARD_INTERIOR}
+    return normalized
+
+
 def resolve(profile):
     stored = profile.get("book_design")
     if not stored:
@@ -70,13 +103,16 @@ def resolve(profile):
         raise HTTPException(
             409, "O padrão visual deste livro foi alterado; escolha novamente antes de gerar"
         )
-    return stored
+    return standard_interior(stored)
 
 
 def select(project, requested):
-    previous = resolve(project.book_profile or {})
+    resolve(project.book_profile or {})  # valida o snapshot gravado
+    # Compara e grava sempre o snapshot original do catálogo; o miolo padronizado
+    # (standard_interior) é só a leitura.
+    previous = (project.book_profile or {}).get("book_design")
     if requested == "auto" and previous and previous["style"] == project.style:
-        return previous
+        return standard_interior(previous)
     if requested == "auto":
         requested = "cartoon" if project.style == "cartoon" else "adventure"
     # The Studio resends the selected ID when resuming a project. Its frozen
@@ -131,7 +167,7 @@ def select(project, requested):
                 for language, values in project.book_profile.get("locales", {}).items()
             },
         )
-    return design
+    return standard_interior(design)
 
 
 def apply_policy(design, policy):
@@ -158,6 +194,8 @@ def apply_policy(design, policy):
 def preview_interior(design):
     """Preview both story moments without changing existing paid-page contracts."""
     interior = design["interior"]
+    if interior.get("description") == STANDARD_INTERIOR["description"]:
+        return interior
     if design.get("preview_interior"):
         return design["preview_interior"]
     if design["id"] == "family":
@@ -247,6 +285,14 @@ def prompt(design, role, action, *, text_region=None, integrated=False):
             "COVER ONLY: ONE single square front-cover face, not an open book, spread, "
             "front-and-back pair, diptych, gutter, central fold or two facing pages. "
             if role == "cover"
+            else ""
+        )
+        + (
+            "PAGE LAYOUT OVERRIDE: the catalog interior reference may show a text-only "
+            "reading page beside an illustration-only page. Ignore that split. Every page "
+            "of this book is ONE full-bleed story scene with its own short passage centered "
+            "near the top over calm scenery, and the characters and action below. "
+            if interior.get("catalog_mode") and role not in {"cover", "holding", "back_cover"}
             else ""
         )
         + cover_direction
