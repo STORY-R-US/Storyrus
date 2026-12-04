@@ -27,13 +27,60 @@ def definitions(version=1):
     return json.loads((ROOT / f"book-designs-v{version}.json").read_text(encoding="utf-8"))
 
 
-def reference(design, stage):
+def _reference_path(design, stage):
     role = stage if stage in {"cover", "holding"} else "page"
     if design.get("reference_files"):
-        return (ROOT / design["reference_files"][role]).read_bytes()
+        return ROOT / design["reference_files"][role]
     family = design["reference_set"]
     suffix = "png" if family == "adventure" else "jpg"
-    return (ROOT / "catalog" / f"{family}-{role}.{suffix}").read_bytes()
+    return ROOT / "catalog" / f"{family}-{role}.{suffix}"
+
+
+def reference(design, stage):
+    return _reference_path(design, stage).read_bytes()
+
+
+# A referência de miolo do catálogo costuma ser a FOTO de um livro aberto sobre a mesa
+# (2:1, capa, lombada e vinco). Numa página plana, o modelo às vezes copiava esse livro
+# para dentro da arte (04/12/2026, Abuelo pág. 2). Para página plana mandamos só o miolo
+# de UMA página, sem capa, vinco nem mesa.
+SPREAD_ASPECT = 1.6
+PAGE_CROP = {"gutter": 0.12, "outer": 0.12, "top": 0.06, "bottom": 0.09}
+
+
+@lru_cache(maxsize=32)
+def _single_page(path, side):
+    import io
+
+    from PIL import Image
+
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+    width, height = image.size
+    half = width / 2
+    left = half + PAGE_CROP["gutter"] * half if side == "right" else PAGE_CROP["outer"] * half
+    right = (
+        width - PAGE_CROP["outer"] * half if side == "right" else half - PAGE_CROP["gutter"] * half
+    )
+    box = (left, PAGE_CROP["top"] * height, right, height - PAGE_CROP["bottom"] * height)
+    buffer = io.BytesIO()
+    image.crop(tuple(round(value) for value in box)).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def page_reference(design):
+    """Referência de acabamento para UMA página plana, nunca a foto do livro aberto."""
+    from PIL import Image
+
+    path = _reference_path(design, "page")
+    with Image.open(path) as image:
+        width, height = image.size
+    if width < SPREAD_ASPECT * height:
+        return path.read_bytes()
+    interior = design.get("interior") or {}
+    # Nos modelos de texto à direita, a ilustração fica na página esquerda.
+    original_mode = interior.get("catalog_mode") or interior.get("mode")
+    return _single_page(str(path), "left" if original_mode == "text_right" else "right")
 
 
 def snapshot(model_id, *, version=None):
