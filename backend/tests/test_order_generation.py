@@ -194,6 +194,57 @@ def test_failed_job_shows_up_on_the_error_report(auth_client):
     assert any(row["message"] == "Foto ilegivel" and row["stage"] == "EBOOK" for row in rows)
 
 
+def test_owner_retry_releases_generation_with_unknown_outcome(auth_client, monkeypatch):
+    """A OpenAI não respondeu a tempo: o botão do painel precisa destravar a prévia."""
+    monkeypatch.setattr(settings, "usage_dashboard_password", "owner-test")
+    monkeypatch.setattr(settings, "owner_password_fallback", True)
+    monkeypatch.setattr(settings, "offline_fallback", False)
+    ticket_id, project_id = _order(auth_client)
+    db = _session(auth_client)
+    try:
+        project = db.get(Project, project_id)
+        project.book_profile = {
+            "version": 1,
+            "stage": "ficha",
+            "languages": ["pt-BR"],
+            "generation_outcomes_unknown": {"abc": {"stage": "reading:integrated"}},
+        }
+        db.add(
+            Job(
+                project_id=project_id,
+                type="EBOOK",
+                status="FAILED",
+                error="GENERATION_OUTCOME_UNKNOWN",
+                result={
+                    "paid_requests": {
+                        "lost": {"fingerprint": "lost", "state": "unknown"},
+                        "kept": {"fingerprint": "kept", "state": "done"},
+                    }
+                },
+            )
+        )
+        db.commit()
+    finally:
+        db.close()
+    result = auth_client.post(
+        f"/v1/usage/orders/{ticket_id}/generate",
+        headers={"X-Usage-Password": "owner-test"},
+    )
+    assert result.status_code == 202, result.text
+    db = _session(auth_client)
+    try:
+        project = db.get(Project, project_id)
+        assert "generation_outcomes_unknown" not in project.book_profile
+        failed = db.query(Job).filter_by(status="FAILED").one()
+        assert failed.result["paid_requests"]["lost"]["state"] == "abandoned"
+        assert failed.result["paid_requests"]["kept"]["state"] == "done"
+        retry = db.query(Job).filter(Job.status != "FAILED").one()
+        assert retry.type == "EBOOK"
+        assert retry.result["payload"]["master_preview"] is True
+    finally:
+        db.close()
+
+
 def test_regeneration_rejects_demo_mode(auth_client, monkeypatch):
     monkeypatch.setattr(settings, "usage_dashboard_password", "owner-test")
     monkeypatch.setattr(settings, "owner_password_fallback", True)

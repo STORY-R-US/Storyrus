@@ -138,6 +138,41 @@ async def test_storage_failure_after_provider_response_never_sends_again(setup, 
     assert provider.calls == 1
 
 
+@pytest.mark.asyncio
+async def test_operator_release_allows_a_new_request_after_unknown_outcome(setup):
+    """A resposta perdida nunca chega: só a decisão do operador libera nova tentativa."""
+    from app.ai_clients.request_journal import release_unknown
+
+    db, job, _ = setup
+    lost = Provider(db, job, failure=ProviderError("timeout", outcome_unknown=True))
+    with request_journal(db, job):
+        with pytest.raises(ProviderError):
+            await lost.generate(prompt="same")
+    job.status = "FAILED"
+    project = db.get(Project, job.project_id)
+    project.book_profile = {"stage": "ficha", "generation_outcomes_unknown": {"k": {"stage": "x"}}}
+    db.commit()
+    retry = Job(project_id=job.project_id, type="EBOOK", status="RUNNING")
+    db.add(retry)
+    db.commit()
+    blocked = Provider(db, retry)
+    with request_journal(db, retry):
+        with pytest.raises(ProviderError, match="GENERATION_OUTCOME_UNKNOWN"):
+            await blocked.generate(prompt="same")
+    assert blocked.calls == 0
+
+    assert release_unknown(db, project) == 2
+    db.commit()
+    db.refresh(job)
+    assert [entry["state"] for entry in job.result["paid_requests"].values()] == ["abandoned"]
+    assert "generation_outcomes_unknown" not in project.book_profile
+    assert project.book_profile["stage"] == "ficha"
+    with request_journal(db, retry):
+        await blocked.generate(prompt="same")
+    assert blocked.calls == 1
+    assert release_unknown(db, project) == 0
+
+
 @pytest.mark.parametrize("title_refresh", [False, True])
 def test_explicit_image_revision_is_distinct_from_title_only_retry(setup, title_refresh):
     from app.ai_clients.request_journal import RequestJournal
