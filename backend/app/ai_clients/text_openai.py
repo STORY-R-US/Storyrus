@@ -346,6 +346,13 @@ STORY_PAGE_FORMAT = (
     "continue on the next line. Short dialogue with an em dash (—) is welcome. Rhyme "
     "lightly only when natural (usually lines 2 and 4); never force a rhyme, invent words, "
     "chain adjectives or describe clothes."
+    "\nMEANING FIRST (mandatory): every line is a plain, literal sentence or line of dialogue "
+    "that a small child pictures at once. A page with no rhyme at all is correct. A line or "
+    "a line ending written only to rhyme (fillers such as 'sin fin', 'por ahí', 'con razón', "
+    "'sem parar', 'all day long'), a bent word order or a wrong gender or number agreement "
+    "is an error: write the plain sentence instead. Keep ONE narrator voice on every story "
+    "page. The adult shows and encourages; the child does the task: an adult never finishes "
+    "it for the child."
 )
 STORY_ARC = (
     "\nSTORY SHAPE: ONE simple, linear story across all pages, never a list of separate "
@@ -989,7 +996,9 @@ class OpenAITextProvider:
                 "Include it within the requested page count, never repeat it later. "
                 "brief.preview_spread holds the open-book passages the family already approved: "
                 "they are the literal text of the indicated pages (left, then right); write the "
-                "pages before and after so the story flows into and out of them. "
+                "pages before and after so the story flows into and out of them. Each approved "
+                "passage appears exactly once, on its indicated page: never repeat or paraphrase "
+                "it on another page, and never write two pages with the same text. "
                 "Return only Título: <literal title> followed by exactly the requested number "
                 "of blocks Página N: and the stanza. Markers are metadata, never visible page text."
                 + _age_rules(age if isinstance(age, int) else None, "en")
@@ -1006,7 +1015,16 @@ class OpenAITextProvider:
         )
 
     async def revise_story(
-        self, *, text, language, title, dedication, pages, cast="", shorten_pages=None
+        self,
+        *,
+        text,
+        language,
+        title,
+        dedication,
+        pages,
+        cast="",
+        shorten_pages=None,
+        rewrite_pages=None,
     ):
         """Segunda passada só de língua: corrige o texto sem mudar enredo, páginas ou ordem."""
         rule = STORY_LANGUAGE_RULES.get(language) or STORY_LANGUAGE_RULES["pt-BR"]
@@ -1021,7 +1039,10 @@ class OpenAITextProvider:
             "Never describe clothes or hair accessories as an illustration instruction "
             "(e.g. 'light yellow T-shirt, shiny hair clip'); keep only actions and feelings. "
             "Rhyme only when natural: replace forced rhymes, invented or misused words and "
-            "nonsense lines with a clear, simple sentence. No headings, preachy morals or slang; "
+            "nonsense lines with a clear, simple sentence. Read each line alone: a line ending "
+            "that is there only to rhyme, a bent word order or a wrong gender or number "
+            "agreement is rewritten plainly, even if the rhyme is lost. No two pages have the "
+            "same text. No headings, preachy morals or slang; "
             "keep the lesson the story teaches through its actions and dialogue. "
             "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
             "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
@@ -1044,6 +1065,14 @@ class OpenAITextProvider:
                 f"lines of at most {STORY_MAX_LINE_CHARS} characters and about 15 to 22 words, "
                 "keeping what happens on the page and the flow of the story. Keep every other "
                 "page exactly as it is."
+            )
+        if rewrite_pages:
+            system += (
+                "\nREPEATED: pages "
+                + ", ".join(str(n) for n in rewrite_pages)
+                + " repeat the text of another page. Rewrite only those pages: each one tells a "
+                "new concrete moment that links the page before it to the page after it, in the "
+                "SHORT PAGE FORMAT. Keep every other page exactly as it is."
             )
         user = json.dumps(
             {
