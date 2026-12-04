@@ -40,6 +40,24 @@ FLAT_PAGE_REVIEW = (
     "as a visible cover board or binding edge, spine, central gutter or fold, two facing "
     "pages, page curl, paper edges or a table/surface around the page. "
 )
+# Cena de cada página (04/12/2026): as páginas saíam todas na pose da capa e com gente em
+# lugar impossível (avô deitado dentro do lago).
+PAGE_STAGING_RULE = (
+    "STAGING OF THIS PAGE: when the action gives scene, pose and shot, follow them. This "
+    "page has its own body positions and camera angle: never repeat the approved cover's "
+    "pose, framing or left/right arrangement, and do not default to people side by side "
+    "smiling at the camera. Natural, unposed gestures, eyes on the activity or on each "
+    "other. PHYSICAL SENSE: everyone is on a solid, dry, believable surface (ground, "
+    "shore, pier, floor, seat, blanket), with complete bodies that rest naturally on it. "
+    "Nobody sits, lies or stands inside water unless the page text says they swim or "
+    "bathe; by a lake, river, sea or pool the people stay on the bank and only a hand or "
+    "a toy touches the water. Real scale, gravity and anatomy. "
+)
+PAGE_SENSE_REVIEW = (
+    "Reject a scene that makes no physical sense: a person sitting, lying or standing "
+    "inside water when the page text does not say they swim or bathe, a body cut by or "
+    "sunk into the ground, floating people or objects, impossible scale. "
+)
 
 
 def signature(value):
@@ -1334,6 +1352,7 @@ class Pipeline:
                     + json.dumps(self.base["reference_manifest"], ensure_ascii=False)
                     + "\nPROJECT CONTINUITY: "
                     + json.dumps(self.base["continuity"], ensure_ascii=False)
+                    + ("" if title else "\n" + PAGE_STAGING_RULE)
                 )
                 revision = self.revision_for(name)
                 prompt += "\n" + json.dumps(
@@ -2517,6 +2536,7 @@ class Pipeline:
                 "ONE flat square print-ready interior page, full bleed, no book mockup, spine, "
                 "frame or cover title. Render only the literal passage assigned to this page. "
                 + FLAT_PAGE_RULE
+                + PAGE_STAGING_RULE
             )
             if role == "reading_page":
                 prompt += "This catalog uses a quiet reading page with discreet thematic edge details; no people or narrative scene inside its reading area. "
@@ -2527,7 +2547,7 @@ class Pipeline:
             prompt += self.scenery_direction(action, design_role)
         prompt += f"References 1 through {len(self.photos)} are ORIGINAL identity photos. "
         if continuity:
-            prompt += f"Reference {len(self.photos) + 1} is this project's approved cover, defining character and story continuity, not text to copy onto pages. "
+            prompt += f"Reference {len(self.photos) + 1} is this project's approved cover, defining character and story continuity, not text, pose or framing to copy onto pages. "
         if reference:
             prompt += f"Reference {len(self.photos) + int(bool(continuity)) + 1} is ONLY the catalog finish/layout: never copy its cast, title, story props or words. "
         prompt += json.dumps(
@@ -2595,6 +2615,7 @@ class Pipeline:
                 "no text; quiet reading pages need no narrative scene. For an open book, verify "
                 "two equal square pages, coherent binding and the correct passage on each side. "
                 + ("" if spread else FLAT_PAGE_REVIEW)
+                + ("" if spread or title else PAGE_SENSE_REVIEW)
                 + "Literal text and role: "
                 + self.integrated_lettering_contract()
                 + json.dumps(

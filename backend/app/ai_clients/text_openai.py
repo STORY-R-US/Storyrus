@@ -353,6 +353,44 @@ STORY_ARC = (
     "inside the theme (something tears, slips, is missing or does not work yet), a small "
     "feeling (frustration, worry), trying again step by step with the family's help, a "
     "visible success and a warm, cozy ending. Every page follows from the previous one."
+    "\nEDUCATIONAL TONE (mandatory): the story gently teaches ONE clear lesson that fits "
+    "the age and the theme (for example trying again with patience, asking for help, "
+    "sharing, caring for nature or animals, tidying up, naming a feeling, gratitude). The "
+    "child learns it by doing, guided by one or two short lines of an adult in dialogue, "
+    "and also learns one concrete thing along the way (a step, a name, a count or why "
+    "something happens). The last pages show the child using what was learned. Warm and "
+    "natural: never a lecture, a heading or a moral stated to the reader."
+    "\nDRAWABLE PAGES: every page tells one concrete, visible moment that an illustrator "
+    "can draw differently from the page before: change the action, the spot within the "
+    "setting or the body position (walking, kneeling, sitting at a table, standing, "
+    "carrying, pointing, lying on a blanket, hugging). No page made only of feelings or "
+    "scenery, and no two pages in a row with the same action. Everything that happens is "
+    "physically possible and safe for the age."
+    "\nLEARNING PATH (spread over the pages that follow the approved preview pages): "
+    "1) the child notices or asks something (why? how?); 2) an adult shows or explains ONE "
+    "simple idea in a short line of dialogue; 3) the child tries, it goes wrong once and "
+    "the reason is named simply; 4) the child tries again step by step, counting or "
+    "naming the steps; 5) it works and the child does it alone or helps someone with it; "
+    "6) near the end the child says in their own words what they learned. At least four "
+    "pages carry a concrete piece of knowledge (a step, a number, a name or a cause)."
+)
+STORY_LESSON_SAMPLE = (
+    "\nLESSON SAMPLE (two pages; copy only HOW the learning appears, never the words, "
+    "objects or plot; write in the requested language):\n"
+    "—Primero un doblez, y otro\n—dice el abuelo al enseñar.\nCuento despacio: uno, dos,\n"
+    "y el barco empieza a asomar.\n\n"
+    "Se moja el papel y se hunde.\n—El agua lo ablanda, ¿ves?\nProbamos con hoja más firme\n"
+    "y el barco navega otra vez.\n"
+)
+SCENE_SHOTS = (
+    "wide",
+    "medium",
+    "close",
+    "over_shoulder",
+    "from_behind",
+    "low_angle",
+    "high_angle",
+    "detail",
 )
 STORY_FORMAT_SAMPLE = (
     "\nFORMAT SAMPLE (two pages; copy only their length and rhythm, never their words, "
@@ -943,7 +981,8 @@ class OpenAITextProvider:
                 "learning and setting of the supplied preview. Show successive choices, attempts "
                 "and visible results, not repeated portraits or generic praise. Do not turn basic "
                 "computer learning into coding unless explicitly requested. Only the approved title on "
-                "the cover; page text has NO section headings, subtitles or morals. "
+                "the cover; page text has NO section headings, subtitles or moral sentences addressed "
+                "to the reader: the lesson is shown in what the characters do and say. "
                 "Preserve literal approved passages, names, punctuation and capitalization. "
                 "When a dedication is supplied, page 1 of the interior is exclusively that "
                 "exact dedication, immediately after the cover; the story starts on page 2. "
@@ -957,6 +996,7 @@ class OpenAITextProvider:
                 + STORY_PAGE_FORMAT
                 + STORY_ARC
                 + STORY_FORMAT_SAMPLE
+                + STORY_LESSON_SAMPLE
             ),
             user=json.dumps(
                 {"brief": brief, "pages": pages, "language": language, "policy": policy},
@@ -981,10 +1021,20 @@ class OpenAITextProvider:
             "Never describe clothes or hair accessories as an illustration instruction "
             "(e.g. 'light yellow T-shirt, shiny hair clip'); keep only actions and feelings. "
             "Rhyme only when natural: replace forced rhymes, invented or misused words and "
-            "nonsense lines with a clear, simple sentence. No headings, morals or slang. "
+            "nonsense lines with a clear, simple sentence. No headings, preachy morals or slang; "
+            "keep the lesson the story teaches through its actions and dialogue. "
             "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
             "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
             f"{pages} blocks 'Página N:' with the stanza." + STORY_PAGE_FORMAT
+        )
+        system += (
+            "\nEDUCATIONAL CHECK: this is an educational picture book. The story must show "
+            "the child learning ONE concrete thing by doing it, with an adult's short "
+            "guidance in dialogue, at least one page that names a step, a number, a name "
+            "or a cause, and the child using what was learned near the end. If that is "
+            "missing, rewrite at most four story pages (never the dedication) so it is "
+            "there, keeping the plot, the cast, the page order and the short format. If it "
+            "is already there, change nothing for this check."
         )
         if shorten_pages:
             system += (
@@ -1234,6 +1284,46 @@ class OpenAITextProvider:
                 "review_scope": "full_image",
             }
         return result
+
+    async def plan_page_scenes(self, *, pages: dict, brief: dict, language: str) -> TextResult:
+        """Roteiro de ilustração: cena, pose e enquadramento de cada página da história."""
+        system = (
+            "You are the art director of a personalized children's picture book. For every "
+            "story page given, write the illustration brief the image model will follow. "
+            'Reply ONLY with valid JSON: {"scenes":[{"n":2,"scene":"...","pose":"...",'
+            '"shot":"wide"}]}, one entry per page number given, in English. '
+            "scene: one or two sentences saying exactly where the people are and what each "
+            "one is doing with which object, taken literally from the page text and the "
+            "theme. pose: the body position of each person (standing, walking, kneeling, "
+            "crouching, sitting on a bench, carrying, lying on a blanket, hugging...) and "
+            "where they are relative to each other and to the camera. shot: one of "
+            + ", ".join(SCENE_SHOTS)
+            + ". "
+            "VARIETY: two pages in a row never share the same pose or the same shot. Across "
+            "the book use at least five different shots and many different body positions; "
+            "change who is on the left and on the right and the distance to the camera. Do "
+            "not repeat a cover-style portrait of people side by side on every page. "
+            "PHYSICAL SENSE: every person stands, sits, kneels or lies on a solid, dry, "
+            "believable surface (grass, shore, pier, floor, chair, blanket). Nobody is "
+            "inside water, mud or mid-air unless the page text says they swim, bathe or "
+            "jump. By a lake, river, sea or pool the people stay on the bank or pier and "
+            "only a hand or a toy touches the water. Real sizes, distances and gravity; "
+            "hands hold objects the way people really do. "
+            "CONTINUITY: only the given cast, never extra people or animals; the same place "
+            "unless the text moves; an object that broke or left stays that way later. "
+            "Natural, unposed gestures: people look at what they do or at each other, not "
+            "at the camera. Do not describe faces, clothes or lettering and never quote the "
+            "page text."
+        )
+        user = json.dumps(
+            {
+                "brief": brief,
+                "language": language,
+                "pages": [{"n": number, "text": text} for number, text in sorted(pages.items())],
+            },
+            ensure_ascii=False,
+        )
+        return await self._complete(system=system, user=user, max_tokens=3500, json_mode=True)
 
     async def generate_storyboard(
         self, *, story: str, theme: str, title: str = "", language: str = "pt-BR"
