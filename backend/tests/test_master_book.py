@@ -4724,6 +4724,30 @@ def test_long_story_pages_are_found_except_dedication_and_approved_preview():
     assert master_book._long_pages(project, "es", text) == [1, 2, 3, 5, 10]
 
 
+def test_repeated_story_pages_are_found_and_the_approved_preview_is_kept():
+    """Visto em 04/12/2026: as páginas 9 e 10 saíram iguais às 2 e 3 da prévia."""
+    from types import SimpleNamespace
+
+    from app.workers.handlers import master_book
+
+    left = "Pongo esfera en la rama,\nla cuento junto a Meme."
+    right = "Un adorno se ha caído,\nlo arreglo con cuidado."
+    pages = [f"Página única número {i}." for i in range(1, 21)]
+    pages[1], pages[2] = left, right
+    pages[8] = left
+    pages[9] = "un adorno se ha caído\nlo arreglo con cuidado"  # só muda a pontuação
+    pages[14] = pages[13]
+    text = "Título: X\n\n" + "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+    project = SimpleNamespace(
+        dedication="Para Matteo.",
+        book_profile={"locales": {"es": {"left": left, "right": right}}},
+    )
+    assert master_book._repeated_pages(project, "es", text) == [9, 10, 15]
+    pages[8], pages[9], pages[14] = "Otra.", "Y otra más.", "La última."
+    text = "Título: X\n\n" + "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+    assert master_book._repeated_pages(project, "es", text) == []
+
+
 def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
     import asyncio
 
@@ -4749,10 +4773,22 @@ def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
     )
     asyncio.run(
         provider.revise_story(
-            text="t", language="es", title="X", dedication="", pages=20, shorten_pages=[5, 10]
+            text="t",
+            language="es",
+            title="X",
+            dedication="",
+            pages=20,
+            shorten_pages=[5, 10],
+            rewrite_pages=[9, 10],
         )
     )
     editorial, revision = seen
+    assert "MEANING FIRST (mandatory)" in editorial
+    assert "A page with no rhyme at all is correct" in editorial
+    assert "an adult never finishes it for the child" in editorial
+    assert "never repeat or paraphrase it on another page" in editorial
+    assert "REPEATED: pages 9, 10 repeat the text of another page" in revision
+    assert "even if the rhyme is lost" in revision
     assert STORY_PAGE_FORMAT in editorial and STORY_FORMAT_SAMPLE in editorial
     assert "at most 28 characters" in editorial
     assert "READER AGE: the child is 3 years old" in editorial
@@ -4895,6 +4931,60 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
     db.refresh(project)
     assert project.book_profile["page_plans"]["2"] == plans["2"]
     assert len(planned) == asked
+
+
+@pytest.mark.asyncio
+async def test_repeated_story_page_gets_one_rewrite_pass(reference_studio, monkeypatch):
+    studio, _, _ = reference_studio
+    client, db, pid, _ = studio
+    await _run(studio, "preview", key="repeated-page-preview")
+    from app.workers.handlers import master_book
+
+    calls = []
+    original_provider = handlers.get_text_provider()
+
+    def story(pages, title):
+        body = "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+        return TextResult(text=f"Título: {title}\n\n{body}", cost_usd=0)
+
+    class Text:
+        def __getattr__(self, name):
+            return getattr(original_provider, name)
+
+        async def generate_editorial_story(self, **kwargs):
+            total = kwargs["pages"]
+            pages = [
+                f"Verso próprio da página {i}.\nSegue a história." for i in range(1, total + 1)
+            ]
+            spread = kwargs["brief"].get("preview_spread")
+            if spread:
+                # A IA repete um verso aprovado da prévia mais adiante.
+                pages[total - 2] = spread["left"]
+            else:
+                pages[total - 2] = pages[total - 3]
+            return story(pages, kwargs["brief"]["title"])
+
+        async def revise_story(self, **kwargs):
+            calls.append(kwargs.get("rewrite_pages"))
+            if not kwargs.get("rewrite_pages"):
+                return TextResult(text=kwargs["text"], cost_usd=0)
+            pages = master_book._parse_pages(kwargs["text"])
+            for number in kwargs["rewrite_pages"]:
+                pages[number - 1] = f"Momento novo da página {number}.\nLiga as vizinhas."
+            return story(pages, kwargs["title"])
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    monkeypatch.setattr(master_book.settings, "skip_openai", False)
+    monkeypatch.setattr(master_book.settings, "offline_fallback", False)
+    monkeypatch.setattr(master_book.contract, "test_mode", lambda project: False)
+    await _run(studio, "story", key="repeated-page-story")
+    project = db.get(Project, uuid.UUID(pid))
+    assert project.book_profile["stage"] == "story_ready"
+    total = master_book.contract.page_count(project)
+    assert calls == [None, [total - 1]]
+    text = project.book_profile["stories"][project.language]
+    assert master_book._repeated_pages(project, project.language, text) == []
+    assert f"Momento novo da página {total - 1}." in text
 
 
 @pytest.mark.asyncio

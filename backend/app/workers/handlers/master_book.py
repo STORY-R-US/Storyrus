@@ -1179,12 +1179,36 @@ def _long_pages(project, language, text):
     return long
 
 
-async def _revise_story(job, project, text, *, language, title, total, shorten_pages=None):
+def _repeated_pages(project, language, text):
+    """Páginas com o mesmo texto de outra (a IA às vezes repete os versos da prévia)."""
+    fixed = {1} if project.dedication else set()
+    spread = _preview_spread(project, language)
+    if spread:
+        fixed.update(spread["pages"])
+    pages = _parse_pages(text)
+    seen: set[str] = set()
+    repeated = []
+    # As páginas fixas entram primeiro: quem repete é sempre a página livre.
+    for number in sorted(range(1, len(pages) + 1), key=lambda n: (n not in fixed, n)):
+        key = " ".join(re.sub(r"[^\w\s]", "", pages[number - 1].casefold()).split())
+        if not key:
+            continue
+        if key in seen and number not in fixed:
+            repeated.append(number)
+        seen.add(key)
+    return sorted(repeated)
+
+
+async def _revise_story(
+    job, project, text, *, language, title, total, shorten_pages=None, rewrite_pages=None
+):
     """Revisão final de língua (pt-BR, espanhol do Chile, inglês). Na dúvida, fica o original."""
     revise = getattr(_pkg().get_text_provider(), "revise_story", None)
     if revise is None or len(_parse_pages(text)) != total:
         return text
     extra = {"shorten_pages": shorten_pages} if shorten_pages else {}
+    if rewrite_pages:
+        extra["rewrite_pages"] = rewrite_pages
     try:
         revised = await revise(
             text=text,
@@ -1311,6 +1335,20 @@ async def story(db, job, project):
                     shorten_pages=long_pages,
                 )
             text = _keep_preview_spread(project, language, text, title=title, total=total)
+            repeated = _repeated_pages(project, language, text)
+            if repeated:
+                # Visto em 04/12/2026: as páginas 9 e 10 saíram iguais às 2 e 3 da prévia.
+                logger.info("story_repeated_pages project=%s pages=%s", project.id, repeated)
+                text = await _revise_story(
+                    job,
+                    project,
+                    text,
+                    language=language,
+                    title=title,
+                    total=total,
+                    rewrite_pages=repeated,
+                )
+                text = _keep_preview_spread(project, language, text, title=title, total=total)
         pages = _parse_pages(text)
         if len(pages) != total:
             raise ProviderError(
