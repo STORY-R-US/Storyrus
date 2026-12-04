@@ -730,7 +730,14 @@ def regenerate_order_images(
     project.character_approved_at = None
     project.book_approved_at = None
     project.preview_notified_at = None
+    from app.ai_clients.request_journal import release_unknown
     from app.services import book_profile
+
+    # A OpenAI às vezes não responde a tempo e a resposta se perde. Sem esta
+    # liberação, o botão do painel batia no mesmo bloqueio e a prévia ficava presa.
+    released = release_unknown(db, project)
+    if released:
+        logger.info("pedido %s: %s geração(ões) incerta(s) liberada(s)", ticket.id, released)
 
     # Livro novo: a prévia é capa, livro aberto e leitura. O avatar antigo
     # exige uma etapa que esse pedido ainda não tem e a geração morre na hora.

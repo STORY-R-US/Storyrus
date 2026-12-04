@@ -73,6 +73,35 @@ def unresolved_request(job):
     )
 
 
+def release_unknown(db, project) -> int:
+    """Operator decision: stop waiting for paid requests whose answer was lost.
+
+    The provider never delivers a lost answer later, so an unknown outcome would
+    block the same image forever. Only an explicit operator retry calls this; the
+    automatic paths keep refusing to buy the same output twice.
+    """
+    released = 0
+    now = datetime.now(UTC).isoformat()
+    jobs = db.scalars(select(Job).where(Job.project_id == project.id)).all()
+    for job in jobs:
+        if job.status in {"PENDING", "RUNNING"}:
+            continue
+        entries = dict((job.result or {}).get("paid_requests") or {})
+        stale = [k for k, e in entries.items() if e.get("state") in {"started", "unknown"}]
+        if not stale:
+            continue
+        for key in stale:
+            entries[key] = {**entries[key], "state": "abandoned", "abandoned_at": now}
+        job.result = {**(job.result or {}), "paid_requests": entries}
+        released += len(stale)
+    profile = dict(project.book_profile or {})
+    guards = profile.pop("generation_outcomes_unknown", None)
+    if guards:
+        project.book_profile = profile
+        released += len(guards)
+    return released
+
+
 class RequestJournal:
     def __init__(self, db, job):
         self.db, self.job = db, job
