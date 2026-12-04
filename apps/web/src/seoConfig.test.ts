@@ -41,3 +41,11 @@ describe("vercel e robots", () => {
     expect(robots).toContain("Sitemap: https://storyrus.ai/sitemap.xml");
   });
 });
+
+describe("tradução automática do navegador", () => {
+  it("fica desligada: o site já tem PT/EN/ES e a tradução derruba o Estúdio", () => {
+    const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+    expect(html).toMatch(/<html[^>]*\btranslate="no"/);
+    expect(html).toContain('<meta name="google" content="notranslate" />');
+  });
+});
