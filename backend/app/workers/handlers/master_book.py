@@ -118,6 +118,86 @@ def _text(value) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+# Roteiro de cena (04/12/2026): só com os 4 versos, o modelo repetia a pose da capa em todas
+# as páginas e inventava o resto (avô deitado dentro do lago). Cada página passa a ter cena,
+# pose e enquadramento próprios. Sem o roteiro da IA, vale este rodízio fixo.
+_SCENE_CYCLE = (
+    ("wide", "full bodies seen from a distance, walking or standing in the setting"),
+    ("medium", "kneeling or crouching together around the object of the action"),
+    ("close", "close view of hands and faces working on the object"),
+    ("over_shoulder", "seen over the adult's shoulder, the child facing the camera side-on"),
+    ("low_angle", "child standing and reaching or showing the result, seen from a low angle"),
+    ("medium", "sitting side by side on a bench, step or blanket, turned to each other"),
+    ("from_behind", "seen from behind, looking together at what is ahead of them"),
+    ("high_angle", "seen from above, sitting or lying on a dry surface around the activity"),
+)
+_SCENE_SENSE = (
+    "everyone on a solid, dry, believable surface; nobody inside water unless the text "
+    "says they swim or bathe"
+)
+
+
+def _fallback_scene(number: int, stanza: str) -> dict:
+    shot, pose = _SCENE_CYCLE[number % len(_SCENE_CYCLE)]
+    return {"scene": stanza, "pose": pose, "shot": shot, "physical_sense": _SCENE_SENSE}
+
+
+async def _scene_plans(db, job, project, passages: list[str], first_story_page: int) -> dict:
+    """Uma cena por página (texto → cena desenhável, pose e enquadramento variados)."""
+    profile = project.book_profile
+    signature = hashlib.sha256(json.dumps(passages, ensure_ascii=False).encode("utf-8")).hexdigest()
+    stored = profile.get("scene_storyboard") or {}
+    if stored.get("story_sha256") == signature and isinstance(stored.get("pages"), dict):
+        return stored["pages"]
+    pages = {n: text for n, text in enumerate(passages, 1) if n >= first_story_page and text}
+    plans = {str(n): _fallback_scene(n, text) for n, text in pages.items()}
+    planner = getattr(_pkg().get_text_provider(), "plan_page_scenes", None)
+    if (
+        planner is None
+        or contract.test_mode(project)
+        or settings.offline_fallback
+        or settings.skip_openai
+    ):
+        return plans
+    from app.ai_clients.text_openai import SCENE_SHOTS
+
+    try:
+        result = await planner(
+            pages=pages,
+            brief={
+                "protagonist": project.child_name,
+                "age": project.child_age,
+                "theme": profile.get("theme_description") or project.theme,
+                "characters": profile.get("characters"),
+                "scene_world": profile.get("scene_world"),
+            },
+            language=profile["languages"][0],
+        )
+        _account(db, job, result, "Roteiro das cenas")
+        scenes = json.loads(result.text).get("scenes")
+        for item in scenes if isinstance(scenes, list) else []:
+            if not isinstance(item, dict):
+                continue
+            key = str(item.get("n"))
+            scene, pose = _text(item.get("scene")), _text(item.get("pose"))
+            if key not in plans or not scene or not pose:
+                continue
+            shot = item.get("shot")
+            plans[key] = {
+                "scene": scene[:600],
+                "pose": pose[:400],
+                "shot": shot if shot in SCENE_SHOTS else plans[key]["shot"],
+                "physical_sense": _SCENE_SENSE,
+            }
+    except (ProviderError, ValueError, TypeError, AttributeError) as exc:
+        # O roteiro melhora a cena, mas não pode travar o livro pago: segue com o rodízio.
+        logger.warning("scene_plan_fallback project=%s reason=%s", project.id, str(exc)[:200])
+        return plans
+    contract.update(project, scene_storyboard={"story_sha256": signature, "pages": plans})
+    db.commit()
+    return plans
+
+
 def _enqueue_next_page(db, job, project, job_type, payload, key) -> None:
     """Enqueues the next page of an explicitly approved, paid book."""
     from app.models import User
@@ -1322,6 +1402,20 @@ async def page(db, job, project):
     # Dedicatória na página 1: arte fixa aprovada (02/12/2026) com o texto, sem IA.
     dedication_first = profile.get("dedication_page") == 1
     first_story_page = 2 if dedication_first else 1
+    scene_plans: dict = {}
+    if (
+        editorial_profile.composed(profile)
+        and number >= first_story_page
+        and str(number) not in profile.get("page_plans", {})
+    ):
+        scene_plans = await _scene_plans(
+            db,
+            job,
+            project,
+            _parse_pages(profile["stories"][profile["languages"][0]]),
+            first_story_page,
+        )
+        profile = project.book_profile
     for language in profile["languages"]:
         stanza = _parse_pages(profile["stories"][language])[number - 1]
         if dedication_first and number == 1:
@@ -1385,7 +1479,8 @@ async def page(db, job, project):
                 )
             plans = dict(profile.get("page_plans", {}))
             plan_key = str(number)
-            action = plans.get(plan_key) or stanza
+            # Página já gerada mantém a cena gravada; página nova usa o roteiro de cena.
+            action = plans.get(plan_key) or scene_plans.get(plan_key) or stanza
             adjustment = _payload(job).get("adjustment")
             if adjustment and not (
                 isinstance(action, dict) and action.get("request_id") == str(job.id)

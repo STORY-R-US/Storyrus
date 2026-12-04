@@ -4729,6 +4729,7 @@ def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
 
     from app.ai_clients.text_openai import (
         STORY_FORMAT_SAMPLE,
+        STORY_LESSON_SAMPLE,
         STORY_PAGE_FORMAT,
         OpenAITextProvider,
     )
@@ -4759,6 +4760,141 @@ def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
     assert "2-4 short lines" not in editorial
     assert STORY_PAGE_FORMAT in revision
     assert "TOO LONG: pages 5, 10" in revision
+    # 04/12/2026: tom educativo e páginas que dão para desenhar de jeitos diferentes.
+    assert "EDUCATIONAL TONE (mandatory)" in editorial
+    assert "DRAWABLE PAGES" in editorial
+    assert "LEARNING PATH" in editorial and STORY_LESSON_SAMPLE in editorial
+    assert "keep the lesson the story teaches" in revision
+    assert "EDUCATIONAL CHECK" in revision and "at most four story pages" in revision
+    lesson_lines = [
+        line for line in STORY_LESSON_SAMPLE.split(":\n", 1)[1].splitlines() if line.strip()
+    ]
+    assert len(lesson_lines) == 8 and max(map(len, lesson_lines)) <= 28
+
+
+def test_scene_planner_asks_for_varied_poses_and_physical_sense(monkeypatch):
+    import asyncio
+
+    from app.ai_clients.text_openai import SCENE_SHOTS, OpenAITextProvider
+
+    seen = {}
+
+    async def fake_complete(self, *, system, user, **kwargs):
+        seen.update(system=system, user=json.loads(user), kwargs=kwargs)
+        return TextResult(text="{}", cost_usd=0)
+
+    monkeypatch.setattr(OpenAITextProvider, "_complete", fake_complete)
+    provider = OpenAITextProvider.__new__(OpenAITextProvider)
+    asyncio.run(
+        provider.plan_page_scenes(
+            pages={3: "Soplo y el barco navega.", 2: "Doblo papel despacito."},
+            brief={"theme": "abuelo y lago"},
+            language="es",
+        )
+    )
+    assert seen["kwargs"]["json_mode"] is True
+    assert [page["n"] for page in seen["user"]["pages"]] == [2, 3]
+    for needle in ("VARIETY:", "PHYSICAL SENSE:", "Nobody is inside water", *SCENE_SHOTS):
+        assert needle in seen["system"]
+
+
+def test_fallback_scenes_never_repeat_the_shot_on_the_next_page():
+    from app.workers.handlers import master_book
+
+    scenes = [master_book._fallback_scene(n, f"verso {n}") for n in range(2, 21)]
+    assert all(a["shot"] != b["shot"] or a["pose"] != b["pose"] for a, b in zip(scenes, scenes[1:]))
+    assert len({scene["pose"] for scene in scenes}) >= 6
+    assert all("nobody inside water" in scene["physical_sense"] for scene in scenes)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("planner", ["ok", "invalid", "error", "absent"])
+async def test_each_book_page_gets_its_own_scene_pose_and_shot(
+    reference_studio, monkeypatch, planner
+):
+    """04/12/2026: páginas todas na pose da capa e avô dentro do lago. Cada página leva
+    cena, pose e enquadramento próprios; sem o roteiro da IA, vale o rodízio fixo."""
+    from app.printkit.service import get_print_order
+    from app.services import book_design
+    from app.workers.handlers import master_book
+
+    studio, calls, _ = reference_studio
+    client, db, pid, store = studio
+    project = db.get(Project, uuid.UUID(pid))
+    book_profile.update(project, book_design=book_design.snapshot("family"))
+    db.commit()
+    monkeypatch.setattr(Pipeline, "integrated_editorial_available", INTEGRATED_WORKFLOW)
+    monkeypatch.setattr(Pipeline, "integrated_reading_available", INTEGRATED_READING)
+    text_class = type(handlers.get_text_provider())
+    planned = []
+
+    async def plan_page_scenes(self, *, pages, brief, language):
+        planned.append(sorted(pages))
+        if planner == "error":
+            raise ProviderError("fora do ar", transient=True)
+        if planner == "invalid":
+            return TextResult(text="não é json", cost_usd=0)
+        return TextResult(
+            text=json.dumps(
+                {
+                    "scenes": [
+                        {"n": 1, "scene": "On the pier", "pose": "kneeling", "shot": "wide"},
+                        {"n": 2, "scene": "At the table", "pose": "sitting", "shot": "voando"},
+                        {"n": 3, "scene": "", "pose": "", "shot": "close"},
+                        {"n": 99, "scene": "x", "pose": "y", "shot": "close"},
+                        "lixo",
+                    ]
+                }
+            ),
+            cost_usd=0,
+        )
+
+    if planner != "absent":
+        monkeypatch.setattr(text_class, "plan_page_scenes", plan_page_scenes, raising=False)
+    await _run(studio, "preview", key="scene-plan-preview")
+    await _review_story(studio)
+    assert client.post(f"/v1/projects/{pid}/preview/approve").status_code == 200
+    get_print_order(db, project.id).payment_status = "paid"
+    project.character_ref = {"storage_key": "test-avatar"}
+    store["test-avatar"] = _png()
+    project.character_approved_at = project.created_at
+    passages = [f"Lia observa a flor {i:02d}." for i in range(1, 17)]
+    story = "Título: Lia\n\n" + "\n\n".join(
+        f"Página {i}:\n{passage}" for i, passage in enumerate(passages, 1)
+    )
+    book_profile.update(project, stage="avatar_approved", stories={"pt-BR": story})
+    db.commit()
+    before = len(calls)
+    for number in (1, 2, 3):
+        await _run(studio, "pages/next", {"page": number}, key=f"scene-plan-page-{number}")
+    db.refresh(project)
+    plans = project.book_profile["page_plans"]
+    fallback = {str(n): master_book._fallback_scene(n, passages[n - 1]) for n in (1, 2, 3)}
+    if planner == "ok":
+        assert planned == [list(range(1, 17))]  # um pedido para o livro inteiro
+        assert plans["1"]["scene"] == "On the pier" and plans["1"]["shot"] == "wide"
+        assert plans["2"]["pose"] == "sitting"
+        assert plans["2"]["shot"] == fallback["2"]["shot"]  # enquadramento inválido
+        assert plans["3"] == fallback["3"]  # cena vazia fica com o rodízio
+        assert "99" not in project.book_profile["scene_storyboard"]["pages"]
+    else:
+        assert plans == fallback
+        # Sem roteiro gravado: a próxima página tenta de novo, o livro não trava.
+        assert "scene_storyboard" not in project.book_profile
+        assert len(planned) == (0 if planner == "absent" else 3)
+    page_calls = calls[before : before + 3]
+    assert len(page_calls) == 3
+    for number, call in zip((1, 2, 3), page_calls, strict=True):
+        assert "STAGING OF THIS PAGE" in call["prompt"]
+        assert "Nobody sits, lies or stands inside water" in call["prompt"]
+        assert json.dumps(plans[str(number)]["pose"]) in call["prompt"]
+    assert "STAGING OF THIS PAGE" not in calls[0]["prompt"]  # capa
+    # Refazer uma página pronta não troca a cena já gravada nem chama o roteiro de novo.
+    asked = len(planned)
+    await _run(studio, "pages/next", {"page": 2}, key="scene-plan-page-2-again")
+    db.refresh(project)
+    assert project.book_profile["page_plans"]["2"] == plans["2"]
+    assert len(planned) == asked
 
 
 @pytest.mark.asyncio
