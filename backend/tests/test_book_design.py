@@ -142,3 +142,53 @@ def test_catalog_pairs_are_no_longer_split_in_the_book_pipeline():
     policy = editorial_profile.policy(profile)
     assert policy["referenceComposition"]["bodyRegion"] == [0.09, 0.055, 0.91, 0.31]
     assert policy["typography"]["bodyAlignment"] == "center"
+
+
+def _image(data):
+    import io
+
+    from PIL import Image
+
+    with Image.open(io.BytesIO(data)) as image:
+        return image.convert("RGB")
+
+
+@pytest.mark.parametrize(
+    "model,side",
+    [
+        ("catalog-realistic-30", "right"),  # duas cenas
+        ("catalog-realistic-9", "right"),  # texto à esquerda: a ilustração é a direita
+        ("catalog-realistic-6", "left"),  # texto à direita: a ilustração é a esquerda
+        ("family", "right"),
+    ],
+)
+def test_flat_page_reference_is_one_page_never_the_open_book_photo(model, side):
+    """04/12/2026: a página 2 do Abuelo saiu como livro aberto sobre a mesa, copiado da
+    foto de referência do catálogo. Página plana recebe só UMA página, sem capa e vinco."""
+    from PIL import ImageChops
+
+    design = book_design.standard_interior(book_design.snapshot(model))
+    spread = _image(book_design.reference(design, "page"))
+    assert spread.width >= book_design.SPREAD_ASPECT * spread.height
+    page = _image(book_design.page_reference(design))
+    assert page.width < spread.width / 2  # nada do vinco nem da outra página
+    assert 0.75 < page.width / page.height < 1.25
+    half = spread.width / 2
+    crop = book_design.PAGE_CROP
+    left = half + crop["gutter"] * half if side == "right" else crop["outer"] * half
+    expected = spread.crop(
+        (
+            round(left),
+            round(crop["top"] * spread.height),
+            round(left) + page.width,
+            round(crop["top"] * spread.height) + page.height,
+        )
+    )
+    assert ImageChops.difference(page, expected).getbbox() is None
+    assert book_design.page_reference(design) == book_design.page_reference(design)
+
+
+@pytest.mark.parametrize("model", ["adventure", "cartoon", "catalog-cartoon-100"])
+def test_square_page_reference_is_sent_unchanged(model):
+    design = book_design.snapshot(model)
+    assert book_design.page_reference(design) == book_design.reference(design, "page")

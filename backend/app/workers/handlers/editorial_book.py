@@ -26,6 +26,21 @@ from app.services.privacy import require_photo_authorization
 from app.workers import book_mockups
 from app.workers import editorial_render as render
 
+# Página plana: a imagem É a página impressa. Em 04/12/2026 uma página do miolo saiu como
+# foto de livro aberto sobre a mesa, copiada da referência do catálogo. A regra vai no pedido
+# das páginas do miolo; a revisão vale para capa e miolo (tudo que não é o livro aberto).
+FLAT_PAGE_RULE = (
+    "THIS IMAGE IS THE PRINTED PAGE ITSELF, edge to edge. The catalog reference comes "
+    "from a photo of a printed book: copy only its finish and text placement. Never draw "
+    "a physical book, cover board, binding, spine, central gutter or fold, two facing "
+    "pages, page curl, paper edges, paper stack, table or any surface around the page. "
+)
+FLAT_PAGE_REVIEW = (
+    "This is a FLAT page, not a product photo: reject any physical book or mockup, such "
+    "as a visible cover board or binding edge, spine, central gutter or fold, two facing "
+    "pages, page curl, paper edges or a table/surface around the page. "
+)
+
 
 def signature(value):
     return hashlib.sha256(
@@ -1330,7 +1345,11 @@ class Pipeline:
                     ensure_ascii=False,
                 )
             visual_master = (
-                book_design.reference(self.design, "cover" if title else "page")
+                (
+                    book_design.reference(self.design, "cover")
+                    if title
+                    else book_design.page_reference(self.design)
+                )
                 if self.design
                 else (
                     visual_reference.load(
@@ -2104,7 +2123,7 @@ class Pipeline:
                         photo=self.photos[0],
                         extra_refs=self.photos[1:]
                         + ([self.cover_continuity] if self.cover_continuity else [])
-                        + ([book_design.reference(design, "page")]),
+                        + ([book_design.page_reference(design)]),
                         style=design["finish"],
                     )
                 )
@@ -2445,6 +2464,8 @@ class Pipeline:
         reference_role = "cover" if title else "page"
         reference = (
             book_design.reference(self.design, reference_role)
+            if self.design and (title or spread)
+            else book_design.page_reference(self.design)
             if self.design
             else visual_reference.load(reference_role, self.project.style, self.reference_theme)
         )
@@ -2495,6 +2516,7 @@ class Pipeline:
             prompt += (
                 "ONE flat square print-ready interior page, full bleed, no book mockup, spine, "
                 "frame or cover title. Render only the literal passage assigned to this page. "
+                + FLAT_PAGE_RULE
             )
             if role == "reading_page":
                 prompt += "This catalog uses a quiet reading page with discreet thematic edge details; no people or narrative scene inside its reading area. "
@@ -2572,7 +2594,8 @@ class Pipeline:
                 "The selected catalog controls the interior role: illustration-only pages have "
                 "no text; quiet reading pages need no narrative scene. For an open book, verify "
                 "two equal square pages, coherent binding and the correct passage on each side. "
-                "Literal text and role: "
+                + ("" if spread else FLAT_PAGE_REVIEW)
+                + "Literal text and role: "
                 + self.integrated_lettering_contract()
                 + json.dumps(
                     {

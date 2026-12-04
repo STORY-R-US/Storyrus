@@ -365,6 +365,15 @@ async def test_complete_integrated_preview_and_print_pages(reference_studio, mon
     db.commit()
     monkeypatch.setattr(Pipeline, "integrated_editorial_available", INTEGRATED_WORKFLOW)
     monkeypatch.setattr(Pipeline, "integrated_reading_available", INTEGRATED_READING)
+    reviews = []
+    text_class = type(handlers.get_text_provider())
+    validate = text_class.validate_editorial_preview
+
+    async def observed_review(self, **kwargs):
+        reviews.append(kwargs)
+        return await validate(self, **kwargs)
+
+    monkeypatch.setattr(text_class, "validate_editorial_preview", observed_review)
     await _run(studio, "preview", key="all-integrated")
     assert len(calls) == 3  # cover, complete open book, reading photograph
     assert "INTEGRATED ART AND LETTERING" in calls[0]["prompt"]
@@ -389,6 +398,23 @@ async def test_complete_integrated_preview_and_print_pages(reference_studio, mon
     for number in range(1, page_count + 1):
         await _run(studio, "pages/next", {"page": number}, key=f"integrated-page-{number}")
     assert len(calls) == 3 + page_count + (1 if page_count == 16 else 0)  # back cover
+    # 04/12/2026: página plana nunca recebe a foto do livro aberto e a revisão reprova
+    # página desenhada como livro (capa, vinco, mesa).
+    design = book_design.resolve(project.book_profile)
+    spread_photo = book_design.reference(design, "page")
+    flat_reference = book_design.page_reference(design)
+    assert spread_photo in calls[1]["extra_refs"]  # a prévia do livro aberto continua
+    assert "THIS IMAGE IS THE PRINTED PAGE ITSELF" not in calls[1]["prompt"]
+    for call in calls[3 : 3 + page_count]:
+        assert "THIS IMAGE IS THE PRINTED PAGE ITSELF" in call["prompt"]
+        assert flat_reference in call["extra_refs"]
+        if flat_reference != spread_photo:
+            assert spread_photo not in call["extra_refs"]
+    page_reviews = [r for r in reviews if "PAGINA_INTERNA:" in r["prompt"]]
+    spread_reviews = [r for r in reviews if "LIVRO_ABERTO:" in r["prompt"]]
+    assert page_reviews and spread_reviews
+    assert all("reject any physical book or mockup" in r["prompt"] for r in page_reviews)
+    assert not any("reject any physical book or mockup" in r["prompt"] for r in spread_reviews)
     pages = client.get(f"/v1/projects/{pid}/assets").json()["page_versions"]
     assert all(p["role"] == "com_texto" for p in pages)
     assert len(pages) == page_count
@@ -994,7 +1020,12 @@ async def test_complete_catalog_design_controls_preview_and_paid_pages(reference
     expected_roles = ["cover", "page", "page", "holding"]
     for call, role in zip(calls, expected_roles, strict=True):
         references = [call["character_ref"], *call.get("extra_refs", [])]
-        assert book_design.reference(design, role) in references
+        expected = (
+            book_design.page_reference(design)
+            if role == "page"
+            else book_design.reference(design, role)
+        )
+        assert expected in references
         assert "COMPLETE CATALOG BOOK DESIGN" in call["prompt"]
         assert "AUTHORIZED CAST" in call["prompt"]
     assert len(calls[0]["extra_refs"]) == 2  # layout guide + selected visual model
@@ -1059,7 +1090,7 @@ async def test_complete_catalog_design_controls_preview_and_paid_pages(reference
     combined = "\n".join(p["layout"]["text"] for p in rendered)
     assert all(combined.count(passage) == 1 for passage in passages[:2])
     for call in calls[before:]:
-        assert book_design.reference(design, "page") in call["extra_refs"]
+        assert book_design.page_reference(design) in call["extra_refs"]
         assert len(call["extra_refs"]) >= 2  # approved project cover + catalog style
     if model == "family":
         from app.workers.handlers.master_book import _assets
@@ -3493,8 +3524,8 @@ async def test_selected_individual_catalog_profile_reaches_cover_and_interior_pr
     await _run(
         studio, "preview", {"approved_cover_sha256": approval}, key="continue-specific-catalog"
     )
-    assert book_design.reference(design, "page") in calls[1]["extra_refs"]
-    assert book_design.reference(design, "page") in calls[2]["extra_refs"]
+    assert book_design.page_reference(design) in calls[1]["extra_refs"]
+    assert book_design.page_reference(design) in calls[2]["extra_refs"]
     assert design["finish"] in calls[1]["prompt"]
     for call in calls[:3]:
         assert "THEMATIC SCENERY CONTRACT" in call["prompt"]
