@@ -96,6 +96,84 @@ def next_page(
     )
 
 
+class PageTextIn(BaseModel):
+    page: int = Field(ge=1, le=20)
+    text: str = Field(min_length=1, max_length=400)
+    language: str | None = Field(default=None, max_length=10)
+    adjustment: str | None = Field(default=None, max_length=500)
+
+
+SAME_SCENE_NEW_TEXT = "Keep the same scene, place and people; only the page text changed."
+
+
+@router.post("/{project_id}/pages/text", response_model=JobAcceptedOut, status_code=202)
+def replace_page_text(
+    project_id: uuid.UUID,
+    body: PageTextIn,
+    user: User = Depends(require_adult_user),
+    db: Session = Depends(get_db),
+):
+    """Troca o verso de uma página já gerada do livro pago e refaz só essa página.
+
+    05/12/2026: o texto só podia mudar antes das imagens. A cena gravada da página fica;
+    o verso anterior fica guardado em page_text_edits.
+    """
+    from app.workers.handlers.common import _parse_pages
+
+    project = _project(db, user, project_id)
+    purchase_flow.require_paid(db, project)
+    if project.book_approved_at:
+        raise HTTPException(409, "O livro ja foi aprovado para impressao")
+    book_profile.require_stage(project, "page_ready", "book_ready")
+    profile = project.book_profile
+    language = body.language or project.language
+    stories = dict(profile.get("stories") or {})
+    if language not in stories:
+        raise HTTPException(422, "Este livro não tem esse idioma")
+    number = body.page
+    if number > min(profile.get("current_page", 0), book_profile.page_count(project)):
+        raise HTTPException(409, "Esta página ainda não foi gerada")
+    if profile.get("dedication_page") == 1 and number == 1:
+        raise HTTPException(409, "A página 1 é a dedicatória")
+    lines = [line.strip() for line in body.text.splitlines() if line.strip()]
+    if not 1 <= len(lines) <= 4:
+        raise HTTPException(422, "Escreva de 1 a 4 versos")
+    pages = _parse_pages(stories[language])
+    if len(pages) < number:
+        raise HTTPException(409, "Esta página não está na história.")
+    previous = pages[number - 1]
+    stories[language] = book_profile.replace_story_page(stories[language], number, "\n".join(lines))
+    edits = list(profile.get("page_text_edits") or [])[-49:]
+    edits.append(
+        {
+            "page": number,
+            "language": language,
+            "previous": previous,
+            "at": purchase_flow.timestamp(),
+        }
+    )
+    book_profile.update(project, stories=stories, page_text_edits=edits)
+    if language == project.language:
+        project.story_text = stories[language]
+    purchase_flow.update(project, full_book_ready_at=None)
+    project.book_approved_at = None
+    invalidate_print(db, project)
+    return accept_job(
+        jobs.enqueue_job(
+            db,
+            user=user,
+            project=project,
+            job_type=JobType.EBOOK,
+            idempotency_key=None,
+            payload={
+                "master_page": True,
+                "page": number,
+                "adjustment": (body.adjustment or "").strip() or SAME_SCENE_NEW_TEXT,
+            },
+        )
+    )
+
+
 @router.get("/{project_id}/preview/package")
 def preview_package(
     project_id: uuid.UUID, user: User = Depends(require_adult_user), db: Session = Depends(get_db)

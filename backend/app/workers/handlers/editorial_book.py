@@ -52,11 +52,20 @@ PAGE_STAGING_RULE = (
     "Nobody sits, lies or stands inside water unless the page text says they swim or "
     "bathe; by a lake, river, sea or pool the people stay on the bank and only a hand or "
     "a toy touches the water. Real scale, gravity and anatomy. "
+    "FACES (05/12/2026): when the action gives expressions and gaze, each person shows "
+    "that feeling of the moment (concentration with lips closed, curiosity, surprise, a "
+    "small worry, pride, tenderness, a soft or a wide smile) and looks where it says. A "
+    "wide open-mouth smile is not the default face. The expression only moves eyes, "
+    "eyebrows, cheeks and mouth: face shape, eye shape and color, nose, teeth, skin, hair "
+    "and apparent age stay exactly as in the original photos. Heads keep the real "
+    "head-to-body proportion of each person's age, never enlarged. "
 )
 PAGE_SENSE_REVIEW = (
     "Reject a scene that makes no physical sense: a person sitting, lying or standing "
     "inside water when the page text does not say they swim or bathe, a body cut by or "
-    "sunk into the ground, floating people or objects, impossible scale. "
+    "sunk into the ground, floating people or objects, impossible scale. Reject a "
+    "protagonist whose face clearly contradicts the page (a wide laugh where the text says "
+    "the child is sad, upset or worried). "
 )
 
 

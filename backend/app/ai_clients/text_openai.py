@@ -122,10 +122,11 @@ _SYSTEM_PT = (
     "~40 palavras, descrevendo UMA cena visual clara (lugar + ação do protagonista).\n\n"
     "REGRA DE OURO DO SENTIDO: cada verso deve ser uma frase NATURAL do português, "
     "na ordem direta (sujeito + verbo + complemento), que faria sentido perfeito lida "
-    "em voz alta como prosa. A rima é um enfeite, nunca o objetivo: use rima (AABB ou "
-    "ABCB) apenas quando ela vier naturalmente; é PROIBIDO inverter a ordem das "
-    "palavras, escolher palavras estranhas ao contexto ou sacrificar a lógica da cena "
-    "só para rimar. Verso solto e claro vale mais que rima forçada e confusa.\n\n"
+    "em voz alta como prosa. A rima é leve e vem depois do sentido: os versos 2 e 4 "
+    "rimam (ABCB), com uma palavra simples da própria cena; é PROIBIDO inverter a "
+    "ordem das palavras, escolher palavras estranhas ao contexto ou sacrificar a "
+    "lógica da cena só para rimar. Se a rima não vier, diga a mesma coisa com outras "
+    "palavras simples até ela aparecer.\n\n"
     "REVISÃO FINAL (obrigatória): antes de responder, releia a história inteira como "
     "se fosse prosa, do título à última página, e reescreva qualquer verso confuso, "
     "incoerente, sem nexo com a cena ou com rima forçada. Confira que: (1) a "
@@ -201,10 +202,10 @@ _SYSTEM_EN = (
     "depicting ONE clear visual scene (place + the hero's action).\n\n"
     "GOLDEN RULE OF MEANING: every line must be a NATURAL English sentence, in "
     "direct order (subject + verb + complement), that would read perfectly as prose "
-    "aloud. Rhyme is decoration, never the goal: rhyme (AABB or ABCB) only when it "
-    "comes naturally; it is FORBIDDEN to invert word order, pick words foreign to the "
-    "scene, or sacrifice the logic of the moment just to rhyme. A clear unrhymed line "
-    "beats a forced, confusing rhyme.\n\n"
+    "aloud. Rhyme is light and comes after meaning: lines 2 and 4 rhyme (ABCB) with a "
+    "plain word of the scene; it is FORBIDDEN to invert word order, pick words foreign "
+    "to the scene, or sacrifice the logic of the moment just to rhyme. If the rhyme "
+    "does not come, say the same thing with other simple words until it does.\n\n"
     "FINAL REVISION (mandatory): before replying, re-read the whole story as prose, "
     "from title to last page, and rewrite any line that is confusing, incoherent, "
     "disconnected from its scene, or forced into rhyme. Check that: (1) events flow "
@@ -343,16 +344,21 @@ STORY_PAGE_FORMAT = (
     "every generated story page is ONE stanza of exactly 4 short lines. Each line has at "
     f"most {STORY_MAX_LINE_CHARS} characters (about 3 to 6 words) and the page has about 15 "
     "to 22 words in total. Simple read-aloud sentences in direct order; a sentence may "
-    "continue on the next line. Short dialogue with an em dash (—) is welcome. Rhyme "
-    "lightly only when natural (usually lines 2 and 4); never force a rhyme, invent words, "
-    "chain adjectives or describe clothes."
+    "continue on the next line. Short dialogue with an em dash (—) is welcome. Never invent "
+    "words, chain adjectives or describe clothes."
+    "\nLIGHT RHYME (mandatory, it overrides any 'rhyme only when natural' guidance above): "
+    "on every story page lines 2 and 4 end in a rhyme, a full rhyme or a vowel rhyme from "
+    "the stressed vowel on ('pegar / esperar', 'Tata / nada', 'mão / chão', 'bola / sola'), "
+    "and that end word is a common word that belongs to the moment. Lines 1 and 3 need no "
+    "rhyme. Never rhyme a word with itself."
     "\nMEANING FIRST (mandatory): every line is a plain, literal sentence or line of dialogue "
-    "that a small child pictures at once. A page with no rhyme at all is correct. A line or "
-    "a line ending written only to rhyme (fillers such as 'sin fin', 'por ahí', 'con razón', "
-    "'sem parar', 'all day long'), a bent word order or a wrong gender or number agreement "
-    "is an error: write the plain sentence instead. Keep ONE narrator voice on every story "
-    "page. The adult shows and encourages; the child does the task: an adult never finishes "
-    "it for the child."
+    "that a small child pictures at once. A line or a line ending written only to rhyme "
+    "(fillers such as 'sin fin', 'por ahí', 'con razón', 'sem parar', 'all day long'), a "
+    "bent word order or a wrong gender or number agreement is an error. When the rhyme does "
+    "not come, keep the meaning and find it another way: end line 2 or 4 with a different "
+    "plain word of the same moment, move a phrase to the other line or say the same thing "
+    "with other simple words. Keep ONE narrator voice on every story page. The adult shows "
+    "and encourages; the child does the task: an adult never finishes it for the child."
 )
 STORY_ARC = (
     "\nSTORY SHAPE: ONE simple, linear story across all pages, never a list of separate "
@@ -754,7 +760,7 @@ class OpenAITextProvider:
                 f"Line 1 => 'Título: <book title featuring the hero's name, e.g. "
                 f'"NAME and the Great Adventure">\'.\n'
                 f"Then exactly {pages} pages, each starting with 'Página N:' followed by "
-                "the stanza (exactly 4 short, natural lines; rhyme only when effortless). "
+                "the stanza (exactly 4 short, natural lines; lines 2 and 4 rhyme lightly). "
                 "No image suggestions." + STORY_PAGE_FORMAT
             )
         else:
@@ -775,8 +781,8 @@ class OpenAITextProvider:
                 "Linha 1 => 'Título: <título do livro com o nome do protagonista, ex.: "
                 '"NOME e a Grande Aventura">\'.\n'
                 f"Depois exatamente {pages} páginas, cada uma iniciada por 'Página N:' "
-                "seguida da estrofe (2 a 4 versos curtos e naturais; rime só quando sair "
-                "sem esforço). Português do Brasil com acentuação correta, sem sugestões "
+                "seguida da estrofe (4 versos curtos e naturais; os versos 2 e 4 rimam de "
+                "leve). Português do Brasil com acentuação correta, sem sugestões "
                 "de imagem." + STORY_PAGE_FORMAT
             )
         if lang == "es":
@@ -818,7 +824,7 @@ class OpenAITextProvider:
             "natural e ligado à aventura. left e right: cada um com 2 a 4 linhas curtas "
             "separadas por \\n, claras para leitura em voz alta e relacionadas a uma ação "
             "específica do tema. Use voz narrativa consistente, afeto, um aprendizado "
-            "concreto vivido pelos personagens e rima leve somente quando soar natural. "
+            "concreto vivido pelos personagens e rima leve entre o 2º e o 4º verso. "
             "Evite moralismo, frases genéricas, repetição do mesmo acontecimento e palavras "
             "escolhidas apenas para rimar. O texto de cada lado precisa corresponder à "
             "cena ilustrada e avançar a experiência do protagonista. "
@@ -983,7 +989,7 @@ class OpenAITextProvider:
                 "Write a personalized editorial book using the supplied policy and brief as data. "
                 "Respect the actual cast and apparent ages; adults remain adults. Never invent "
                 "a child, relative, pet or villain to fill a formula. Warm, concrete, educational "
-                "language with light natural rhyme when appropriate. Each page advances the "
+                "language with a light rhyme on lines 2 and 4 of every page. Each page advances the "
                 "story with one clear action and exactly 4 short lines. Continue the concrete activity, "
                 "learning and setting of the supplied preview. Show successive choices, attempts "
                 "and visible results, not repeated portraits or generic praise. Do not turn basic "
@@ -1025,6 +1031,7 @@ class OpenAITextProvider:
         cast="",
         shorten_pages=None,
         rewrite_pages=None,
+        rhyme_pages=None,
     ):
         """Segunda passada só de língua: corrige o texto sem mudar enredo, páginas ou ordem."""
         rule = STORY_LANGUAGE_RULES.get(language) or STORY_LANGUAGE_RULES["pt-BR"]
@@ -1038,11 +1045,11 @@ class OpenAITextProvider:
             "Keep every character's gender and species consistent on every page. "
             "Never describe clothes or hair accessories as an illustration instruction "
             "(e.g. 'light yellow T-shirt, shiny hair clip'); keep only actions and feelings. "
-            "Rhyme only when natural: replace forced rhymes, invented or misused words and "
-            "nonsense lines with a clear, simple sentence. Read each line alone: a line ending "
-            "that is there only to rhyme, a bent word order or a wrong gender or number "
-            "agreement is rewritten plainly, even if the rhyme is lost. No two pages have the "
-            "same text. No headings, preachy morals or slang; "
+            "Replace forced rhymes, invented or misused words and nonsense lines with a clear, "
+            "simple sentence. Read each line alone: a line ending that is there only to rhyme, "
+            "a bent word order or a wrong gender or number agreement is rewritten plainly, and "
+            "the light rhyme of lines 2 and 4 is kept with another plain word of the same "
+            "moment. No two pages have the same text. No headings, preachy morals or slang; "
             "keep the lesson the story teaches through its actions and dialogue. "
             "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
             "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
@@ -1073,6 +1080,17 @@ class OpenAITextProvider:
                 + " repeat the text of another page. Rewrite only those pages: each one tells a "
                 "new concrete moment that links the page before it to the page after it, in the "
                 "SHORT PAGE FORMAT. Keep every other page exactly as it is."
+            )
+        if rhyme_pages:
+            system += (
+                "\nNO RHYME: on pages "
+                + ", ".join(str(n) for n in rhyme_pages)
+                + " lines 2 and 4 do not rhyme. Rewrite only those pages so that lines 2 and 4 "
+                "rhyme lightly (full or vowel rhyme), keeping what happens on the page, the "
+                "lesson, the speaker of each line and the SHORT PAGE FORMAT. Use a different "
+                "plain end word of the same moment or move a phrase between lines; never add a "
+                "filler, a bent word order or a word chosen only for its sound. Keep every other "
+                "page exactly as it is."
             )
         user = json.dumps(
             {
@@ -1320,7 +1338,8 @@ class OpenAITextProvider:
             "You are the art director of a personalized children's picture book. For every "
             "story page given, write the illustration brief the image model will follow. "
             'Reply ONLY with valid JSON: {"scenes":[{"n":2,"scene":"...","pose":"...",'
-            '"shot":"wide"}]}, one entry per page number given, in English. '
+            '"shot":"wide","expressions":{"<name>":"..."},"gaze":"..."}]}, one entry per page '
+            "number given, in English. "
             "scene: one or two sentences saying exactly where the people are and what each "
             "one is doing with which object, taken literally from the page text and the "
             "theme. pose: the body position of each person (standing, walking, kneeling, "
@@ -1341,8 +1360,19 @@ class OpenAITextProvider:
             "CONTINUITY: only the given cast, never extra people or animals; the same place "
             "unless the text moves; an object that broke or left stays that way later. "
             "Natural, unposed gestures: people look at what they do or at each other, not "
-            "at the camera. Do not describe faces, clothes or lettering and never quote the "
-            "page text."
+            "at the camera. "
+            "expressions: for each person in the scene, by name, the feeling of that moment "
+            "and how it shows on the face (eyes, eyebrows, mouth), taken from the page text: "
+            "concentrating with lips closed, curious with raised eyebrows, surprised with a "
+            "small round mouth, worried or frustrated when something goes wrong, proud, "
+            "tender, a soft closed-mouth smile, laughing together. gaze: where each person "
+            "looks (the object, the other person, the result). "
+            "EXPRESSION VARIETY: the protagonist's wide open-mouth smile appears on at most a "
+            "third of the pages; never the same expression on three pages in a row; the page "
+            "where something goes wrong shows the real small feeling; adults vary too "
+            "(attentive, encouraging, laughing, tender, surprised). An expression only moves "
+            "the face: it never changes face shape, eyes, nose, teeth, hair or age. "
+            "Do not describe face shapes, clothes or lettering and never quote the page text."
         )
         user = json.dumps(
             {

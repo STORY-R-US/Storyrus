@@ -137,9 +137,115 @@ _SCENE_SENSE = (
 )
 
 
+# Expressões (05/12/2026): a medição dos livros de prova achou o mesmo sorriso aberto em 79%
+# a 100% das páginas. Cada página pede o sentimento do momento; sem o roteiro da IA, vale
+# este rodízio, que nunca repete a mesma expressão em páginas seguidas.
+_EXPRESSION_CYCLE = (
+    "concentrating on the task, lips closed, eyes on the object",
+    "curious, eyebrows raised, mouth slightly open",
+    "soft closed-mouth smile, relaxed eyes",
+    "surprised and delighted, eyes wide, small round mouth",
+    "thinking, looking closely, mouth relaxed",
+    "proud, chin up, small closed smile",
+    "laughing together, eyes crinkled",
+)
+_GAZE = "on the activity or on each other, never at the camera"
+_EXPRESSION_LIMIT = (
+    "the expression only moves the face; face shape, eyes, nose, teeth, hair and age stay "
+    "exactly as in the original photos"
+)
+_WIDE_SMILE = re.compile(
+    r"\b(laugh\w*|grin\w*|beam\w*|big smile|wide smile|broad smile|open[- ]mouth\w* smil\w*"
+    r"|smiling widely|toothy)\b",
+    re.IGNORECASE,
+)
+_EXPRESSION_KINDS = (
+    ("wide_smile", _WIDE_SMILE),
+    (
+        "worry",
+        re.compile(
+            r"\b(worr\w*|sad\w*|frustrat\w*|upset|pout\w*|frown\w*|disappoint\w*)",
+            re.IGNORECASE,
+        ),
+    ),
+    ("surprise", re.compile(r"\b(surpris\w*|amaz\w*|astonish\w*|wow)", re.IGNORECASE)),
+    ("curious", re.compile(r"\b(curio\w*|wonder\w*|interest\w*)", re.IGNORECASE)),
+    ("focus", re.compile(r"\b(concentrat\w*|focus\w*|careful\w*|determin\w*)", re.IGNORECASE)),
+    ("proud", re.compile(r"\bproud\w*", re.IGNORECASE)),
+    ("calm", re.compile(r"\b(calm\w*|tender\w*|peace\w*|relax\w*|cozy)", re.IGNORECASE)),
+    ("smile", re.compile(r"\bsmil\w*", re.IGNORECASE)),
+)
+
+
+def _expression_kind(text: str) -> str:
+    for kind, pattern in _EXPRESSION_KINDS:
+        if pattern.search(text or ""):
+            return kind
+    return "other"
+
+
 def _fallback_scene(number: int, stanza: str) -> dict:
     shot, pose = _SCENE_CYCLE[number % len(_SCENE_CYCLE)]
-    return {"scene": stanza, "pose": pose, "shot": shot, "physical_sense": _SCENE_SENSE}
+    return {
+        "scene": stanza,
+        "pose": pose,
+        "shot": shot,
+        "physical_sense": _SCENE_SENSE,
+        "expressions": {"protagonist": _EXPRESSION_CYCLE[number % len(_EXPRESSION_CYCLE)]},
+        "gaze": _GAZE,
+        "expression_limit": _EXPRESSION_LIMIT,
+    }
+
+
+def _protagonist_expression(plan: dict, child_name: str | None) -> str:
+    expressions = plan.get("expressions") or {}
+    name = (child_name or "").strip().casefold()
+    for key, value in expressions.items():
+        if key.strip().casefold() in {name, "protagonist"}:
+            return value
+    return next(iter(expressions.values()), "")
+
+
+_SOFT_SMILE = _EXPRESSION_CYCLE[2]
+_JOYFUL_SCENE = re.compile(
+    r"\b(laugh\w*|hug\w*|celebrat\w*|cheer\w*|joy\w*|happ\w*|giggl\w*)", re.IGNORECASE
+)
+
+
+def _vary_expressions(plans: dict, child_name: str | None) -> dict:
+    """Regra de variedade: sorriso aberto em no máximo 1/3 das páginas e nunca a mesma
+    expressão do protagonista em três páginas seguidas. Só troca o protagonista."""
+    numbers = sorted(plans, key=int)
+    if not numbers:
+        return plans
+    name = (child_name or "").strip().casefold()
+    kinds = {n: _expression_kind(_protagonist_expression(plans[n], child_name)) for n in numbers}
+
+    def replace(number, option):
+        plan = dict(plans[number])
+        expressions = dict(plan.get("expressions") or {})
+        key = next(
+            (k for k in expressions if k.strip().casefold() in {name, "protagonist"}),
+            child_name or "protagonist",
+        )
+        expressions[key] = option
+        plan["expressions"] = expressions
+        plans[number] = plan
+        kinds[number] = _expression_kind(option)
+
+    limit = max(1, len(numbers) // 3)
+    wide = [n for n in numbers if kinds[n] == "wide_smile"]
+    # Ficam com o sorriso aberto o final e as cenas de riso, abraço ou festa.
+    wide.sort(key=lambda n: (n == numbers[-1], bool(_JOYFUL_SCENE.search(plans[n]["scene"]))))
+    for number in wide[: max(0, len(wide) - limit)]:
+        replace(number, _SOFT_SMILE)
+    for index in range(2, len(numbers)):
+        a, b, c = numbers[index - 2 : index + 1]
+        if kinds[a] == kinds[b] == kinds[c] and kinds[c] != "other":
+            avoid = {kinds[b], "wide_smile"}
+            options = _EXPRESSION_CYCLE[int(b) % len(_EXPRESSION_CYCLE) :] + _EXPRESSION_CYCLE
+            replace(b, next(o for o in options if _expression_kind(o) not in avoid))
+    return plans
 
 
 async def _scene_plans(db, job, project, passages: list[str], first_story_page: int) -> dict:
@@ -183,16 +289,28 @@ async def _scene_plans(db, job, project, passages: list[str], first_story_page: 
             if key not in plans or not scene or not pose:
                 continue
             shot = item.get("shot")
+            raw_expressions = item.get("expressions")
+            expressions = {
+                str(name)[:60]: _text(value)[:200]
+                for name, value in (
+                    raw_expressions.items() if isinstance(raw_expressions, dict) else ()
+                )
+                if _text(value)
+            }
             plans[key] = {
                 "scene": scene[:600],
                 "pose": pose[:400],
                 "shot": shot if shot in SCENE_SHOTS else plans[key]["shot"],
                 "physical_sense": _SCENE_SENSE,
+                "expressions": expressions or plans[key]["expressions"],
+                "gaze": _text(item.get("gaze"))[:300] or _GAZE,
+                "expression_limit": _EXPRESSION_LIMIT,
             }
     except (ProviderError, ValueError, TypeError, AttributeError) as exc:
         # O roteiro melhora a cena, mas não pode travar o livro pago: segue com o rodízio.
         logger.warning("scene_plan_fallback project=%s reason=%s", project.id, str(exc)[:200])
-        return plans
+        return _vary_expressions(plans, project.child_name)
+    plans = _vary_expressions(plans, project.child_name)
     contract.update(project, scene_storyboard={"story_sha256": signature, "pages": plans})
     db.commit()
     return plans
@@ -1199,8 +1317,28 @@ def _repeated_pages(project, language, text):
     return sorted(repeated)
 
 
+def _unrhymed_pages(project, language, text):
+    """Páginas livres de 4 versos em que o 2º e o 4º não rimam (pt e es; 05/12/2026)."""
+    from app.services.story_rhyme import unrhymed_pages
+
+    fixed = {1} if project.dedication else set()
+    spread = _preview_spread(project, language)
+    if spread:
+        fixed.update(spread["pages"])
+    return unrhymed_pages(_parse_pages(text), language, fixed)
+
+
 async def _revise_story(
-    job, project, text, *, language, title, total, shorten_pages=None, rewrite_pages=None
+    job,
+    project,
+    text,
+    *,
+    language,
+    title,
+    total,
+    shorten_pages=None,
+    rewrite_pages=None,
+    rhyme_pages=None,
 ):
     """Revisão final de língua (pt-BR, espanhol do Chile, inglês). Na dúvida, fica o original."""
     revise = getattr(_pkg().get_text_provider(), "revise_story", None)
@@ -1209,6 +1347,8 @@ async def _revise_story(
     extra = {"shorten_pages": shorten_pages} if shorten_pages else {}
     if rewrite_pages:
         extra["rewrite_pages"] = rewrite_pages
+    if rhyme_pages:
+        extra["rhyme_pages"] = rhyme_pages
     try:
         revised = await revise(
             text=text,
@@ -1349,6 +1489,28 @@ async def story(db, job, project):
                     rewrite_pages=repeated,
                 )
                 text = _keep_preview_spread(project, language, text, title=title, total=total)
+            unrhymed = _unrhymed_pages(project, language, text)
+            if unrhymed:
+                # André, 05/12/2026: leve rima nos versos 2 e 4. Uma passada só nessas
+                # páginas; fica a versão nova se ela rimar mais sem criar outro defeito.
+                logger.info("story_unrhymed_pages project=%s pages=%s", project.id, unrhymed)
+                revised = await _revise_story(
+                    job,
+                    project,
+                    text,
+                    language=language,
+                    title=title,
+                    total=total,
+                    rhyme_pages=unrhymed,
+                )
+                revised = _keep_preview_spread(project, language, revised, title=title, total=total)
+                if (
+                    len(_unrhymed_pages(project, language, revised)) < len(unrhymed)
+                    and not _repeated_pages(project, language, revised)
+                    and len(_long_pages(project, language, revised))
+                    <= len(_long_pages(project, language, text))
+                ):
+                    text = revised
         pages = _parse_pages(text)
         if len(pages) != total:
             raise ProviderError(

@@ -4780,15 +4780,20 @@ def test_story_prompts_ask_for_the_short_format_and_the_reader_age(monkeypatch):
             pages=20,
             shorten_pages=[5, 10],
             rewrite_pages=[9, 10],
+            rhyme_pages=[4, 7],
         )
     )
     editorial, revision = seen
     assert "MEANING FIRST (mandatory)" in editorial
-    assert "A page with no rhyme at all is correct" in editorial
+    # 05/12/2026: leve rima obrigatória nos versos 2 e 4, sem palavra só para rimar.
+    assert "A page with no rhyme at all is correct" not in editorial
+    assert "LIGHT RHYME (mandatory" in editorial and "lines 2 and 4" in editorial
+    assert "NO RHYME: on pages 4, 7 lines 2 and 4 do not rhyme" in revision
+    assert "even if the rhyme is lost" not in revision
+    assert "the light rhyme of lines 2 and 4 is kept" in revision
     assert "an adult never finishes it for the child" in editorial
     assert "never repeat or paraphrase it on another page" in editorial
     assert "REPEATED: pages 9, 10 repeat the text of another page" in revision
-    assert "even if the rhyme is lost" in revision
     assert STORY_PAGE_FORMAT in editorial and STORY_FORMAT_SAMPLE in editorial
     assert "at most 28 characters" in editorial
     assert "READER AGE: the child is 3 years old" in editorial
@@ -4832,6 +4837,10 @@ def test_scene_planner_asks_for_varied_poses_and_physical_sense(monkeypatch):
     assert [page["n"] for page in seen["user"]["pages"]] == [2, 3]
     for needle in ("VARIETY:", "PHYSICAL SENSE:", "Nobody is inside water", *SCENE_SHOTS):
         assert needle in seen["system"]
+    # 05/12/2026: expressão e olhar por página, sem o mesmo sorriso em todas.
+    for needle in ('"expressions"', '"gaze"', "EXPRESSION VARIETY", "at most a third"):
+        assert needle in seen["system"]
+    assert "never changes face shape" in seen["system"]
 
 
 def test_fallback_scenes_never_repeat_the_shot_on_the_next_page():
@@ -4841,6 +4850,38 @@ def test_fallback_scenes_never_repeat_the_shot_on_the_next_page():
     assert all(a["shot"] != b["shot"] or a["pose"] != b["pose"] for a, b in zip(scenes, scenes[1:]))
     assert len({scene["pose"] for scene in scenes}) >= 6
     assert all("nobody inside water" in scene["physical_sense"] for scene in scenes)
+    faces = [scene["expressions"]["protagonist"] for scene in scenes]
+    assert all(a != b for a, b in zip(faces, faces[1:]))
+    assert len(set(faces)) >= 6
+    assert all("face shape" in scene["expression_limit"] for scene in scenes)
+
+
+def test_expression_variety_limits_the_wide_smile_and_breaks_runs():
+    """Medição de 05/12/2026: o mesmo sorriso aberto em 79% a 100% das páginas."""
+    from app.workers.handlers import master_book
+
+    plans = {
+        str(n): {
+            "scene": "They hug and laugh" if n == 9 else f"Step {n} of the task",
+            "pose": "kneeling",
+            "shot": "medium",
+            "expressions": {"Matteo": "big open-mouth smile", "Tata": "attentive"},
+        }
+        for n in range(2, 21)
+    }
+    plans["5"]["expressions"] = {"MATTEO": "worried, frowning at the torn paper"}
+    varied = master_book._vary_expressions(plans, "Matteo")
+    kinds = [
+        master_book._expression_kind(master_book._protagonist_expression(varied[str(n)], "Matteo"))
+        for n in range(2, 21)
+    ]
+    assert kinds.count("wide_smile") <= 19 // 3
+    assert kinds[-1] == "wide_smile"  # o final feliz
+    assert kinds[9 - 2] == "wide_smile"  # cena de riso e abraço
+    assert kinds[5 - 2] == "worry"  # o problema mostra o sentimento de verdade
+    assert all(not (a == b == c) for a, b, c in zip(kinds, kinds[1:], kinds[2:]))
+    assert varied["2"]["expressions"]["Tata"] == "attentive"  # só o protagonista muda
+    assert "MATTEO" in varied["5"]["expressions"]
 
 
 @pytest.mark.asyncio
@@ -4922,6 +4963,8 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
     assert len(page_calls) == 3
     for number, call in zip((1, 2, 3), page_calls, strict=True):
         assert "STAGING OF THIS PAGE" in call["prompt"]
+        assert "FACES (05/12/2026)" in call["prompt"]
+        assert json.dumps(plans[str(number)]["expressions"]) in call["prompt"]
         assert "Nobody sits, lies or stands inside water" in call["prompt"]
         assert json.dumps(plans[str(number)]["pose"]) in call["prompt"]
     assert "STAGING OF THIS PAGE" not in calls[0]["prompt"]  # capa
@@ -5032,3 +5075,131 @@ async def test_long_story_gets_one_shortening_pass(reference_studio, monkeypatch
     assert calls[0] is None and calls[1]
     story = project.book_profile["stories"][project.language]
     assert master_book._long_pages(project, project.language, story) == []
+
+
+def _rhyming_page(number: int) -> str:
+    return f"Lia rega a planta {number}\ne olha a terra molhada.\nA folha fica verdinha\ne ela fica animada."
+
+
+def _unrhymed_page(number: int) -> str:
+    return f"Lia pega o regador {number}\ne vai até o jardim.\nA terra está seca\ne a flor está triste."
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fixed", [True, False])
+async def test_unrhymed_story_pages_get_one_rhyme_pass(reference_studio, monkeypatch, fixed):
+    """André, 05/12/2026: o texto tem leve rima (versos 2 e 4) e tom educativo."""
+    studio, _, _ = reference_studio
+    client, db, pid, _ = studio
+    await _run(studio, "preview", key=f"rhyme-preview-{fixed}")
+    from app.workers.handlers import master_book
+
+    calls = []
+    original_provider = handlers.get_text_provider()
+
+    def story(pages, title):
+        body = "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+        return TextResult(text=f"Título: {title}\n\n{body}", cost_usd=0)
+
+    class Text:
+        def __getattr__(self, name):
+            return getattr(original_provider, name)
+
+        async def generate_editorial_story(self, **kwargs):
+            total = kwargs["pages"]
+            pages = [_rhyming_page(i) for i in range(1, total + 1)]
+            pages[4] = _unrhymed_page(5)
+            pages[7] = _unrhymed_page(8)
+            return story(pages, kwargs["brief"]["title"])
+
+        async def revise_story(self, **kwargs):
+            calls.append(kwargs.get("rhyme_pages"))
+            if not kwargs.get("rhyme_pages") or not fixed:
+                return TextResult(text=kwargs["text"], cost_usd=0)
+            pages = master_book._parse_pages(kwargs["text"])
+            for number in kwargs["rhyme_pages"]:
+                pages[number - 1] = (
+                    f"Lia pega o regador {number}\ne vai molhar a flor.\n"
+                    "A terra bebe a água\ne a flor ganha cor."
+                )
+            return story(pages, kwargs["title"])
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    monkeypatch.setattr(master_book.settings, "skip_openai", False)
+    monkeypatch.setattr(master_book.settings, "offline_fallback", False)
+    monkeypatch.setattr(master_book.contract, "test_mode", lambda project: False)
+    await _run(studio, "story", key=f"rhyme-story-{fixed}")
+    project = db.get(Project, uuid.UUID(pid))
+    assert project.book_profile["stage"] == "story_ready"
+    assert calls == [None, [5, 8]]
+    text = project.book_profile["stories"][project.language]
+    if fixed:
+        assert master_book._unrhymed_pages(project, project.language, text) == []
+        assert "e a flor ganha cor." in text
+    else:
+        # A passada não melhorou: fica o texto anterior, sem travar a história.
+        assert master_book._unrhymed_pages(project, project.language, text) == [5, 8]
+
+
+@pytest.mark.asyncio
+async def test_page_text_of_a_generated_book_is_replaced_and_only_that_page_is_redone(
+    reference_studio, monkeypatch
+):
+    """05/12/2026: trocar o verso de uma página já pronta sem refazer o livro inteiro."""
+    from app.printkit.service import get_print_order
+    from app.routers.projects.book_flow import SAME_SCENE_NEW_TEXT
+    from app.services import book_design
+
+    studio, calls, _ = reference_studio
+    client, db, pid, store = studio
+    project = db.get(Project, uuid.UUID(pid))
+    book_profile.update(project, book_design=book_design.snapshot("family"))
+    db.commit()
+    monkeypatch.setattr(Pipeline, "integrated_editorial_available", INTEGRATED_WORKFLOW)
+    monkeypatch.setattr(Pipeline, "integrated_reading_available", INTEGRATED_READING)
+    await _run(studio, "preview", key="page-text-preview")
+    await _review_story(studio, key="page-text-story")
+    assert client.post(f"/v1/projects/{pid}/preview/approve").status_code == 200
+    get_print_order(db, project.id).payment_status = "paid"
+    project.character_ref = {"storage_key": "test-avatar"}
+    store["test-avatar"] = _png()
+    project.character_approved_at = project.created_at
+    passages = [f"Lia observa a flor {i:02d}." for i in range(1, 17)]
+    story = "Título: Lia\n\n" + "\n\n".join(
+        f"Página {i}:\n{passage}" for i, passage in enumerate(passages, 1)
+    )
+    book_profile.update(project, stage="avatar_approved", stories={"pt-BR": story})
+    db.commit()
+    for number in (1, 2, 3):
+        await _run(studio, "pages/next", {"page": number}, key=f"page-text-page-{number}")
+    db.refresh(project)
+    scene = project.book_profile["page_plans"]["2"]
+    new_text = "Lia rega a flor\ncom a água do regador.\nA terra fica molhada\ne a flor ganha cor."
+
+    url = f"/v1/projects/{pid}/pages/text"
+    assert client.post(url, json={"page": 4, "text": new_text}).status_code == 409
+    five = new_text + "\nmais um verso"
+    assert client.post(url, json={"page": 2, "text": five}).status_code == 422
+    assert client.post(url, json={"page": 2, "text": new_text, "language": "en"}).status_code == 422
+
+    before = len(calls)
+    job = await _run(studio, "pages/text", {"page": 2, "text": new_text}, key=None)
+    assert job.result["payload"]["adjustment"] == SAME_SCENE_NEW_TEXT
+    db.refresh(project)
+    from app.workers.handlers.common import _parse_pages
+
+    pages = _parse_pages(project.book_profile["stories"]["pt-BR"])
+    assert pages[1] == new_text
+    assert pages[0] == passages[0] and pages[2] == passages[2]
+    assert project.story_text == project.book_profile["stories"]["pt-BR"]
+    edit = project.book_profile["page_text_edits"][-1]
+    assert edit["page"] == 2 and edit["previous"] == passages[1]
+    # Só a página 2 foi refeita, com o verso novo e a mesma cena gravada.
+    page_calls = calls[before:]
+    assert len(page_calls) == 1
+    assert json.dumps(new_text, ensure_ascii=False) in page_calls[0]["prompt"]
+    assert project.book_profile["page_plans"]["2"]["previous_scene"] == scene
+
+    project.book_approved_at = project.created_at
+    db.commit()
+    assert client.post(url, json={"page": 2, "text": new_text}).status_code == 409
