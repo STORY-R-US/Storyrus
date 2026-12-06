@@ -64,6 +64,11 @@ PAGE_STAGING_RULE = (
     "visible eyes, never lids so lowered that the person looks asleep or absent, unless the "
     "page says so (sleeping, blinking, eyes closed in a hug or a song). An adult watching a "
     "child's task is seen in a three-quarter view with the eyes visible. "
+    "OBJECTS (06/12/2026): when the action gives recurring_objects, every object listed "
+    "keeps exactly that color, material, size, pattern and condition on this page (the "
+    "same paper boat, the same star, the same tablecloth as on the other pages). An "
+    "object only changes when the page text says so, and it is never swapped for a "
+    "similar one (wooden for paper, drawing for plain sheet, another color). "
 )
 # Fotos de referência (05/12/2026): o Matteo saía pálido e frio ao lado da Meme e do Tata
 # quentes, e o Tata de olhos baixos em quase todas as páginas, copiando a luz e o olhar
@@ -84,6 +89,8 @@ PAGE_SENSE_REVIEW = (
     "the child is sad, upset or worried). Reject a person who clearly looks pasted in "
     "(paler, cooler, grayer or lit differently from the others in the same light) and a "
     "face whose eyes look closed or absent when the page does not say so. "
+    "Reject an object that contradicts the action's recurring_objects (another color, "
+    "material, pattern or kind of object) when the page text does not change it. "
 )
 
 

@@ -300,6 +300,12 @@ async def _scene_plans(db, job, project, passages: list[str], first_story_page: 
                 )
                 if _text(value)
             }
+            raw_objects = item.get("objects")
+            objects = {
+                str(name)[:60]: _text(value)[:200]
+                for name, value in (raw_objects.items() if isinstance(raw_objects, dict) else ())
+                if _text(value)
+            }
             plans[key] = {
                 "scene": scene[:600],
                 "pose": pose[:400],
@@ -309,6 +315,10 @@ async def _scene_plans(db, job, project, passages: list[str], first_story_page: 
                 "gaze": _text(item.get("gaze"))[:300] or _GAZE,
                 "expression_limit": _EXPRESSION_LIMIT,
             }
+            if objects:
+                # 06/12/2026: papel, estrela e barco trocavam de cor e de material em
+                # cerca de 1/3 das páginas dos livros de prova.
+                plans[key]["recurring_objects"] = dict(list(objects.items())[:8])
     except (ProviderError, ValueError, TypeError, AttributeError) as exc:
         # O roteiro melhora a cena, mas não pode travar o livro pago: segue com o rodízio.
         logger.warning("scene_plan_fallback project=%s reason=%s", project.id, str(exc)[:200])
@@ -1945,8 +1955,13 @@ async def page(db, job, project):
                         if selected_design
                         else contract.art_direction(project.style),
                     )
-                back_bytes = book_render.back_cover(book_render.png(result.image_bytes))
+                raw_back = book_render.png(result.image_bytes)
+                back_bytes = book_render.back_cover(raw_back, language)
                 title = profile["locales"][language]["title"]
+                # A arte sem a marca fica guardada: o PDF da gráfica refaz a marca
+                # no idioma e no acabamento atuais.
+                raw_back_key = f"{storage.new_key(project.id, 'cover', 'png').rsplit('.', 1)[0]}/CONTRACAPA_SEM_MARCA.png"
+                storage.put_bytes(raw_back_key, raw_back, "image/png")
                 _store(
                     db,
                     project,
@@ -1955,6 +1970,7 @@ async def page(db, job, project):
                     language=language,
                     role="04_CONTRACAPA",
                     name=contract.filename(language, "CONTRACAPA", title),
+                    raw_back_key=raw_back_key,
                 )
                 _account(db, job, result, f"Contracapa — {language}")
             title = profile["locales"][language]["title"]
