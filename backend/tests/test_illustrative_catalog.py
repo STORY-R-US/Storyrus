@@ -33,7 +33,7 @@ def test_old_educational_orders_keep_their_approved_model(style, index):
     assert book_design.select(project, key) == book_design.standard_interior(old)
     assert book_design.resolve(project.book_profile) == book_design.standard_interior(old)
     assert project.book_profile["book_design"] == old
-    new = book_design.snapshot(key)
+    new = book_design.snapshot(key, version=8)
     assert new["version"] == 8
     assert new["illustrative_style"] == illustrative_style.VERSION
     assert new["typography"]["titleColor"] == "#061A45"
@@ -65,13 +65,16 @@ def test_initial_personalized_title_keeps_three_distinct_complete_translations(l
     assert len({v["title"] for v in project.book_profile["supplied_locales"].values()}) == 3
 
 
-def test_522_lossless_exports_and_studio_references_match_reviewed_manifest():
+def test_522_educational_exports_and_studio_references_match_reviewed_releases():
     audit = json.loads((ROOT / "docs/catalog-illustrative-20261201.json").read_text("utf-8"))
+    release = json.loads((ROOT / "docs/catalog-approved-20261206.json").read_text("utf-8"))
+    updates = {asset["file"]: asset for asset in release["assets"]}
     assert len(audit["assets"]) == 522
     assert len({a["webp_sha256"] for a in audit["assets"]}) == 522
     for asset in audit["assets"]:
         data = (ROOT / "apps/web" / asset["file"]).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == asset["webp_sha256"]
+        expected = updates.get(asset["file"], {}).get("sha256", asset["webp_sha256"])
+        assert hashlib.sha256(data).hexdigest() == expected
         if asset["file"].endswith("-pt.webp"):
             index, style, filename = asset["file"].split("/")[-3:]
             role = filename.split("-")[0]

@@ -9802,5 +9802,1440 @@
     "pt": "educational-illustrative-20261201/147/cartoon/holding-pt.webp",
     "en": "educational-illustrative-20261201/147/cartoon/holding-en.webp",
     "es": "educational-illustrative-20261201/147/cartoon/holding-es.webp"
+  },
+  "catalog_models/cartoon-0-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-martin-goleiro-v1-pt.webp",
+    "en": "covers/cartoon-capa-martin-goleiro-v1-en.webp",
+    "es": "covers/cartoon-capa-martin-goleiro-v1-es.webp"
+  },
+  "catalog_models/cartoon-0-holding-20261206.webp": {
+    "pt": "cartoon-foto-martin-goleiro-v1-pt.webp",
+    "en": "cartoon-foto-martin-goleiro-v1-en.webp",
+    "es": "cartoon-foto-martin-goleiro-v1-es.webp"
+  },
+  "catalog_models/realistic-0-holding-20261206.jpg": {
+    "pt": "foto-martin-goleiro.jpg",
+    "en": "localized/foto-martin-goleiro-en.webp",
+    "es": "localized/foto-martin-goleiro-es.webp"
+  },
+  "catalog_models/cartoon-1-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-emilia-bailarina-v1-pt.webp",
+    "en": "covers/cartoon-capa-emilia-bailarina-v1-en.webp",
+    "es": "covers/cartoon-capa-emilia-bailarina-v1-es.webp"
+  },
+  "catalog_models/cartoon-1-holding-20261206.webp": {
+    "pt": "cartoon-foto-emilia-bailarina-v1-pt.webp",
+    "en": "cartoon-foto-emilia-bailarina-v1-en.webp",
+    "es": "cartoon-foto-emilia-bailarina-v1-es.webp"
+  },
+  "catalog_models/realistic-1-holding-20261206.jpg": {
+    "pt": "foto-emilia-bailarina.jpg",
+    "en": "localized/foto-emilia-bailarina-en.webp",
+    "es": "localized/foto-emilia-bailarina-es.webp"
+  },
+  "catalog_models/cartoon-2-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-antonio-bicicleta-v1-pt.webp",
+    "en": "covers/cartoon-capa-antonio-bicicleta-v1-en.webp",
+    "es": "covers/cartoon-capa-antonio-bicicleta-v1-es.webp"
+  },
+  "catalog_models/cartoon-2-holding-20261206.webp": {
+    "pt": "cartoon-foto-antonio-bicicleta-v1-pt.webp",
+    "en": "cartoon-foto-antonio-bicicleta-v1-en.webp",
+    "es": "cartoon-foto-antonio-bicicleta-v1-es.webp"
+  },
+  "catalog_models/realistic-2-holding-20261206.jpg": {
+    "pt": "foto-antonio-bicicleta.jpg",
+    "en": "localized/foto-antonio-bicicleta-jpg-en.webp",
+    "es": "localized/foto-antonio-bicicleta-jpg-es.webp"
+  },
+  "catalog_models/cartoon-5-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-nicolas-jpg-pt.webp",
+    "en": "covers/cartoon-capa-nicolas-jpg-en.webp",
+    "es": "covers/cartoon-capa-nicolas-jpg-es.webp"
+  },
+  "catalog_models/cartoon-5-holding-20261206.jpg": {
+    "pt": "cartoon-foto-nicolas.jpg",
+    "en": "localized/cartoon-foto-nicolas-jpg-en.webp",
+    "es": "localized/cartoon-foto-nicolas-jpg-es.webp"
+  },
+  "catalog_models/realistic-5-holding-20261206.jpg": {
+    "pt": "foto-nicolas-maefilho.jpg",
+    "en": "localized/foto-nicolas-maefilho-en.webp",
+    "es": "localized/foto-nicolas-maefilho-es.webp"
+  },
+  "catalog_models/cartoon-7-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-matteo-jpg-pt.webp",
+    "en": "covers/cartoon-capa-matteo-jpg-en.webp",
+    "es": "covers/cartoon-capa-matteo-jpg-es.webp"
+  },
+  "catalog_models/cartoon-7-holding-20261206.jpg": {
+    "pt": "cartoon-foto-matteo.jpg",
+    "en": "localized/cartoon-foto-matteo-jpg-en.webp",
+    "es": "localized/cartoon-foto-matteo-jpg-es.webp"
+  },
+  "catalog_models/realistic-7-holding-20261206.webp": {
+    "pt": "realistic-foto-mamae-papai-matteo-v1-pt.webp",
+    "en": "realistic-foto-mamae-papai-matteo-v1-en.webp",
+    "es": "realistic-foto-mamae-papai-matteo-v1-es.webp"
+  },
+  "catalog_models/cartoon-8-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-bisavo-jpg-pt.webp",
+    "en": "covers/cartoon-capa-bisavo-jpg-en.webp",
+    "es": "covers/cartoon-capa-bisavo-jpg-es.webp"
+  },
+  "catalog_models/cartoon-8-holding-20261206.jpg": {
+    "pt": "cartoon-foto-bisavo.jpg",
+    "en": "localized/cartoon-foto-bisavo-jpg-en.webp",
+    "es": "localized/cartoon-foto-bisavo-jpg-es.webp"
+  },
+  "catalog_models/realistic-8-holding-20261206.jpg": {
+    "pt": "foto-amordebisavo.jpg",
+    "en": "localized/foto-amordebisavo-jpg-en.webp",
+    "es": "localized/foto-amordebisavo-jpg-es.webp"
+  },
+  "catalog_models/cartoon-9-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-natal-v1-pt.webp",
+    "en": "covers/cartoon-capa-natal-v1-en.webp",
+    "es": "covers/cartoon-capa-natal-v1-es.webp"
+  },
+  "catalog_models/cartoon-9-holding-20261206.webp": {
+    "pt": "cartoon-foto-natal-v1-pt.webp",
+    "en": "cartoon-foto-natal-v1-en.webp",
+    "es": "cartoon-foto-natal-v1-es.webp"
+  },
+  "catalog_models/realistic-9-holding-20261206.jpg": {
+    "pt": "foto-natalmemetata.jpg",
+    "en": "localized/foto-natalmemetata-jpg-en.webp",
+    "es": "localized/foto-natalmemetata-jpg-es.webp"
+  },
+  "catalog_models/cartoon-10-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-nano-v1-pt.webp",
+    "en": "covers/cartoon-capa-nano-v1-en.webp",
+    "es": "covers/cartoon-capa-nano-v1-es.webp"
+  },
+  "catalog_models/cartoon-10-holding-20261206.webp": {
+    "pt": "cartoon-foto-nano-v1-pt.webp",
+    "en": "cartoon-foto-nano-v1-en.webp",
+    "es": "cartoon-foto-nano-v1-es.webp"
+  },
+  "catalog_models/realistic-10-holding-20261206.jpg": {
+    "pt": "foto-nanoaventuras.jpg",
+    "en": "localized/foto-nanoaventuras-jpg-en.webp",
+    "es": "localized/foto-nanoaventuras-jpg-es.webp"
+  },
+  "catalog_models/cartoon-11-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-maya-jpg-pt.webp",
+    "en": "covers/cartoon-capa-maya-jpg-en.webp",
+    "es": "covers/cartoon-capa-maya-jpg-es.webp"
+  },
+  "catalog_models/cartoon-11-holding-20261206.jpg": {
+    "pt": "cartoon-foto-maya.jpg",
+    "en": "localized/cartoon-foto-maya-jpg-en.webp",
+    "es": "localized/cartoon-foto-maya-jpg-es.webp"
+  },
+  "catalog_models/realistic-11-holding-20261206.jpg": {
+    "pt": "foto-maya-cachorra-pt.jpg",
+    "en": "foto-maya-cachorra-en.jpg",
+    "es": "foto-maya-cachorra-es.jpg"
+  },
+  "catalog_models/cartoon-12-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-mako-v1-pt.webp",
+    "en": "covers/cartoon-capa-mako-v1-en.webp",
+    "es": "covers/cartoon-capa-mako-v1-es.webp"
+  },
+  "catalog_models/cartoon-12-holding-20261206.webp": {
+    "pt": "cartoon-foto-mako-v1-pt.webp",
+    "en": "cartoon-foto-mako-v1-en.webp",
+    "es": "cartoon-foto-mako-v1-es.webp"
+  },
+  "catalog_models/realistic-12-holding-20261206.jpg": {
+    "pt": "foto-mako-amigofiel.jpg",
+    "en": "localized/foto-mako-amigofiel-jpg-en.webp",
+    "es": "localized/foto-mako-amigofiel-jpg-es.webp"
+  },
+  "catalog_models/cartoon-14-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-raquel-papai-v1-pt.webp",
+    "en": "covers/cartoon-capa-raquel-papai-v1-en.webp",
+    "es": "covers/cartoon-capa-raquel-papai-v1-es.webp"
+  },
+  "catalog_models/cartoon-14-holding-20261206.webp": {
+    "pt": "cartoon-foto-raquel-papai-v1-pt.webp",
+    "en": "cartoon-foto-raquel-papai-v1-en.webp",
+    "es": "cartoon-foto-raquel-papai-v1-es.webp"
+  },
+  "catalog_models/realistic-14-holding-20261206.png": {
+    "pt": "foto-raquel-papai.png",
+    "en": "localized/foto-raquel-papai-png-en.webp",
+    "es": "localized/foto-raquel-papai-png-es.webp"
+  },
+  "catalog_models/cartoon-15-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-rebeca-v1-pt.webp",
+    "en": "covers/cartoon-capa-rebeca-v1-en.webp",
+    "es": "covers/cartoon-capa-rebeca-v1-es.webp"
+  },
+  "catalog_models/cartoon-15-holding-20261206.webp": {
+    "pt": "cartoon-foto-rebeca-v1-pt.webp",
+    "en": "cartoon-foto-rebeca-v1-en.webp",
+    "es": "cartoon-foto-rebeca-v1-es.webp"
+  },
+  "catalog_models/realistic-15-holding-20261206.png": {
+    "pt": "foto-rebeca.png",
+    "en": "localized/foto-rebeca-png-en.webp",
+    "es": "localized/foto-rebeca-png-es.webp"
+  },
+  "catalog_models/cartoon-18-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-noe-v1-pt.webp",
+    "en": "covers/cartoon-capa-noe-v1-en.webp",
+    "es": "covers/cartoon-capa-noe-v1-es.webp"
+  },
+  "catalog_models/cartoon-18-holding-20261206.webp": {
+    "pt": "cartoon-foto-noe-v1-pt.webp",
+    "en": "cartoon-foto-noe-v1-en.webp",
+    "es": "cartoon-foto-noe-v1-es.webp"
+  },
+  "catalog_models/realistic-18-holding-20261206.png": {
+    "pt": "foto-noe.png",
+    "en": "localized/foto-noe-png-en.webp",
+    "es": "localized/foto-noe-png-es.webp"
+  },
+  "catalog_models/cartoon-24-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-esther-higiene-v1-pt.webp",
+    "en": "covers/cartoon-capa-esther-higiene-v1-en.webp",
+    "es": "covers/cartoon-capa-esther-higiene-v1-es.webp"
+  },
+  "catalog_models/cartoon-24-holding-20261206.webp": {
+    "pt": "cartoon-foto-esther-higiene-v1-pt.webp",
+    "en": "cartoon-foto-esther-higiene-v1-en.webp",
+    "es": "cartoon-foto-esther-higiene-v1-es.webp"
+  },
+  "catalog_models/realistic-24-holding-20261206.png": {
+    "pt": "foto-esther-higiene.png",
+    "en": "localized/foto-esther-higiene-png-en.webp",
+    "es": "localized/foto-esther-higiene-png-es.webp"
+  },
+  "catalog_models/cartoon-25-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-construtor-v1-pt.webp",
+    "en": "covers/cartoon-capa-construtor-v1-en.webp",
+    "es": "covers/cartoon-capa-construtor-v1-es.webp"
+  },
+  "catalog_models/cartoon-25-holding-20261206.webp": {
+    "pt": "cartoon-foto-construtor-v1-pt.webp",
+    "en": "cartoon-foto-construtor-v1-en.webp",
+    "es": "cartoon-foto-construtor-v1-es.webp"
+  },
+  "catalog_models/cartoon-29-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-tia-especial-v1-pt.webp",
+    "en": "covers/cartoon-capa-tia-especial-v1-en.webp",
+    "es": "covers/cartoon-capa-tia-especial-v1-es.webp"
+  },
+  "catalog_models/cartoon-29-holding-20261206.webp": {
+    "pt": "cartoon-foto-tia-especial-v1-pt.webp",
+    "en": "cartoon-foto-tia-especial-v1-en.webp",
+    "es": "cartoon-foto-tia-especial-v1-es.webp"
+  },
+  "catalog_models/cartoon-31-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-pascoa-v1-pt.webp",
+    "en": "covers/cartoon-capa-pascoa-v1-en.webp",
+    "es": "covers/cartoon-capa-pascoa-v1-es.webp"
+  },
+  "catalog_models/cartoon-31-holding-20261206.webp": {
+    "pt": "cartoon-foto-pascoa-v1-pt.webp",
+    "en": "cartoon-foto-pascoa-v1-en.webp",
+    "es": "cartoon-foto-pascoa-v1-es.webp"
+  },
+  "catalog_models/cartoon-33-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-aventura-v1-pt.webp",
+    "en": "covers/cartoon-capa-aventura-v1-en.webp",
+    "es": "covers/cartoon-capa-aventura-v1-es.webp"
+  },
+  "catalog_models/cartoon-33-holding-20261206.webp": {
+    "pt": "cartoon-foto-aventura-v1-pt.webp",
+    "en": "cartoon-foto-aventura-v1-en.webp",
+    "es": "cartoon-foto-aventura-v1-es.webp"
+  },
+  "catalog_models/realistic-33-holding-20261206.webp": {
+    "pt": "realistic-foto-aventura-v1-pt.webp",
+    "en": "realistic-foto-aventura-v1-en.webp",
+    "es": "realistic-foto-aventura-v1-es.webp"
+  },
+  "catalog_models/cartoon-34-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-bruno-animais-v1-pt.webp",
+    "en": "covers/cartoon-capa-bruno-animais-v1-en.webp",
+    "es": "covers/cartoon-capa-bruno-animais-v1-es.webp"
+  },
+  "catalog_models/cartoon-34-holding-20261206.webp": {
+    "pt": "cartoon-foto-bruno-animais-v1-pt.webp",
+    "en": "cartoon-foto-bruno-animais-v1-en.webp",
+    "es": "cartoon-foto-bruno-animais-v1-es.webp"
+  },
+  "catalog_models/realistic-34-holding-20261206.webp": {
+    "pt": "realistic-foto-bruno-animais-v1-pt.webp",
+    "en": "realistic-foto-bruno-animais-v1-en.webp",
+    "es": "realistic-foto-bruno-animais-v1-es.webp"
+  },
+  "catalog_models/cartoon-35-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-gael-economia-v1-pt.webp",
+    "en": "covers/cartoon-capa-gael-economia-v1-en.webp",
+    "es": "covers/cartoon-capa-gael-economia-v1-es.webp"
+  },
+  "catalog_models/cartoon-35-holding-20261206.webp": {
+    "pt": "cartoon-foto-gael-economia-v1-pt.webp",
+    "en": "cartoon-foto-gael-economia-v1-en.webp",
+    "es": "cartoon-foto-gael-economia-v1-es.webp"
+  },
+  "catalog_models/realistic-35-holding-20261206.webp": {
+    "pt": "realistic-foto-gael-economia-v1-pt.webp",
+    "en": "realistic-foto-gael-economia-v1-en.webp",
+    "es": "realistic-foto-gael-economia-v1-es.webp"
+  },
+  "catalog_models/cartoon-36-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-mariajesus-hockey-v1-pt.webp",
+    "en": "covers/cartoon-capa-mariajesus-hockey-v1-en.webp",
+    "es": "covers/cartoon-capa-mariajesus-hockey-v1-es.webp"
+  },
+  "catalog_models/cartoon-36-holding-20261206.webp": {
+    "pt": "cartoon-foto-mariajesus-hockey-v1-pt.webp",
+    "en": "cartoon-foto-mariajesus-hockey-v1-en.webp",
+    "es": "cartoon-foto-mariajesus-hockey-v1-es.webp"
+  },
+  "catalog_models/realistic-36-holding-20261206.jpg": {
+    "pt": "foto-mariajesus-hockey.jpg",
+    "en": "localized/foto-mariajesus-hockey-jpg-en.webp",
+    "es": "localized/foto-mariajesus-hockey-jpg-es.webp"
+  },
+  "catalog_models/cartoon-38-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-amem-se-v1-pt.webp",
+    "en": "covers/cartoon-capa-amem-se-v1-en.webp",
+    "es": "covers/cartoon-capa-amem-se-v1-es.webp"
+  },
+  "catalog_models/cartoon-38-holding-20261206.webp": {
+    "pt": "cartoon-foto-amem-se-v1-pt.webp",
+    "en": "cartoon-foto-amem-se-v1-en.webp",
+    "es": "cartoon-foto-amem-se-parity-es.png"
+  },
+  "catalog_models/realistic-38-holding-20261206.jpg": {
+    "pt": "foto-pedro-amem-se.jpg",
+    "en": "localized/foto-pedro-amem-se-jpg-en.webp",
+    "es": "localized/foto-pedro-amem-se-jpg-es.webp"
+  },
+  "catalog_models/cartoon-39-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-meus-sobrinhos-v1-pt.webp",
+    "en": "covers/cartoon-capa-meus-sobrinhos-v1-en.webp",
+    "es": "covers/cartoon-capa-meus-sobrinhos-v1-es.webp"
+  },
+  "catalog_models/cartoon-39-holding-20261206.webp": {
+    "pt": "cartoon-foto-meus-sobrinhos-v1-pt.webp",
+    "en": "cartoon-foto-meus-sobrinhos-v1-en.webp",
+    "es": "cartoon-foto-meus-sobrinhos-v1-es.webp"
+  },
+  "catalog_models/cartoon-40-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-tio-favorito-v1-pt.webp",
+    "en": "covers/cartoon-capa-tio-favorito-v1-en.webp",
+    "es": "covers/cartoon-capa-tio-favorito-v1-es.webp"
+  },
+  "catalog_models/cartoon-40-holding-20261206.webp": {
+    "pt": "cartoon-foto-tio-favorito-v1-pt.webp",
+    "en": "cartoon-foto-tio-favorito-v1-en.webp",
+    "es": "cartoon-foto-tio-favorito-v1-es.webp"
+  },
+  "catalog_models/cartoon-40-page-20261206.webp": {
+    "pt": "cartoon-pagina-tio-favorito-v1-pt.webp",
+    "en": "cartoon-pagina-tio-favorito-v1-en.webp",
+    "es": "cartoon-pagina-tio-favorito-v1-es.webp"
+  },
+  "catalog_models/cartoon-41-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-grace-aniversario-v1-pt.webp",
+    "en": "covers/cartoon-capa-grace-aniversario-v1-en.webp",
+    "es": "covers/cartoon-capa-grace-aniversario-v1-es.webp"
+  },
+  "catalog_models/cartoon-41-holding-20261206.webp": {
+    "pt": "cartoon-foto-grace-aniversario-v1-pt.webp",
+    "en": "cartoon-foto-grace-aniversario-v1-en.webp",
+    "es": "cartoon-foto-grace-aniversario-v1-es.webp"
+  },
+  "catalog_models/cartoon-43-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-maria-mar-v1-pt.webp",
+    "en": "covers/cartoon-capa-maria-mar-v1-en.webp",
+    "es": "covers/cartoon-capa-maria-mar-v1-es.webp"
+  },
+  "catalog_models/cartoon-43-holding-20261206.webp": {
+    "pt": "cartoon-foto-maria-mar-v1-pt.webp",
+    "en": "cartoon-foto-maria-mar-v1-en.webp",
+    "es": "cartoon-foto-maria-mar-v1-es.webp"
+  },
+  "catalog_models/realistic-43-holding-20261206.jpg": {
+    "pt": "foto-maria-fundo-do-mar.jpg",
+    "en": "foto-maria-fundo-do-mar-en.jpg",
+    "es": "foto-maria-fundo-do-mar-es.jpg"
+  },
+  "catalog_models/cartoon-45-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-feliz-natal-v1-pt.webp",
+    "en": "covers/cartoon-capa-feliz-natal-v1-en.webp",
+    "es": "covers/cartoon-capa-feliz-natal-v1-es.webp"
+  },
+  "catalog_models/cartoon-45-holding-20261206.webp": {
+    "pt": "cartoon-foto-feliz-natal-v1-pt.webp",
+    "en": "cartoon-foto-feliz-natal-v1-en.webp",
+    "es": "cartoon-foto-feliz-natal-v1-es.webp"
+  },
+  "catalog_models/realistic-45-holding-20261206.jpg": {
+    "pt": "foto-feliz-natal.jpg",
+    "en": "foto-feliz-natal-en.jpg",
+    "es": "foto-feliz-natal-es.jpg"
+  },
+  "catalog_models/cartoon-46-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-vovo-vida-leve-v1-pt.webp",
+    "en": "covers/cartoon-capa-vovo-vida-leve-v1-en.webp",
+    "es": "covers/cartoon-capa-vovo-vida-leve-v1-es.webp"
+  },
+  "catalog_models/cartoon-46-holding-20261206.webp": {
+    "pt": "cartoon-foto-vovo-vida-leve-v1-pt.webp",
+    "en": "cartoon-foto-vovo-vida-leve-v1-en.webp",
+    "es": "cartoon-foto-vovo-vida-leve-v1-es.webp"
+  },
+  "catalog_models/cartoon-46-page-20261206.webp": {
+    "pt": "cartoon-pagina-vovo-vida-leve-v1-pt.webp",
+    "en": "cartoon-pagina-vovo-vida-leve-v1-en.webp",
+    "es": "cartoon-pagina-vovo-vida-leve-v1-es.webp"
+  },
+  "catalog_models/realistic-46-holding-20261206.jpg": {
+    "pt": "foto-vovo-vida-leve.jpg",
+    "en": "foto-vovo-vida-leve-en.jpg",
+    "es": "foto-vovo-vida-leve-es.jpg"
+  },
+  "catalog_models/cartoon-47-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-tome-jesus-v1-pt.webp",
+    "en": "covers/cartoon-capa-tome-jesus-v1-en.webp",
+    "es": "covers/cartoon-capa-tome-jesus-v1-es.webp"
+  },
+  "catalog_models/cartoon-47-holding-20261206.webp": {
+    "pt": "cartoon-foto-tome-jesus-v1-pt.webp",
+    "en": "cartoon-foto-tome-jesus-v1-en.webp",
+    "es": "cartoon-foto-tome-jesus-v1-es.webp"
+  },
+  "catalog_models/realistic-47-holding-20261206.jpg": {
+    "pt": "foto-tome-jesus.jpg",
+    "en": "foto-tome-jesus-en.jpg",
+    "es": "foto-tome-jesus-es.jpg"
+  },
+  "catalog_models/cartoon-49-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-ana-espaco-v1-pt.webp",
+    "en": "covers/cartoon-capa-ana-espaco-v1-en.webp",
+    "es": "covers/cartoon-capa-ana-espaco-v1-es.webp"
+  },
+  "catalog_models/cartoon-49-holding-20261206.webp": {
+    "pt": "cartoon-foto-ana-espaco-v1-pt.webp",
+    "en": "cartoon-foto-ana-espaco-v1-en.webp",
+    "es": "cartoon-foto-ana-espaco-v1-es.webp"
+  },
+  "catalog_models/cartoon-49-page-20261206.webp": {
+    "pt": "cartoon-pagina-ana-espaco-v1-pt.webp",
+    "en": "cartoon-pagina-ana-espaco-v1-en.webp",
+    "es": "cartoon-pagina-ana-espaco-v1-es.webp"
+  },
+  "catalog_models/realistic-49-holding-20261206.jpg": {
+    "pt": "foto-ana-espaco.jpg",
+    "en": "foto-ana-espaco-en.jpg",
+    "es": "foto-ana-espaco-es.jpg"
+  },
+  "catalog_models/cartoon-51-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-nonna-90-v1-pt.webp",
+    "en": "covers/cartoon-capa-nonna-90-v1-en.webp",
+    "es": "covers/cartoon-capa-nonna-90-v1-es.webp"
+  },
+  "catalog_models/cartoon-51-holding-20261206.webp": {
+    "pt": "cartoon-foto-nonna-90-v1-pt.webp",
+    "en": "cartoon-foto-nonna-90-v1-en.webp",
+    "es": "cartoon-foto-nonna-90-v1-es.webp"
+  },
+  "catalog_models/realistic-51-holding-20261206.jpg": {
+    "pt": "foto-nonna-90-anos.jpg",
+    "en": "foto-nonna-90-anos-parity-en.png",
+    "es": "foto-nonna-90-anos-parity-es.png"
+  },
+  "catalog_models/cartoon-52-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-vovo-motor-v1-pt.webp",
+    "en": "covers/cartoon-capa-vovo-motor-v1-en.webp",
+    "es": "covers/cartoon-capa-vovo-motor-v1-es.webp"
+  },
+  "catalog_models/cartoon-52-holding-20261206.webp": {
+    "pt": "cartoon-foto-vovo-motor-v1-pt.webp",
+    "en": "cartoon-foto-vovo-motor-v1-en.webp",
+    "es": "cartoon-foto-vovo-motor-v1-es.webp"
+  },
+  "catalog_models/cartoon-52-page-20261206.webp": {
+    "pt": "cartoon-pagina-vovo-motor-v1-pt.webp",
+    "en": "cartoon-pagina-vovo-motor-v1-en.webp",
+    "es": "cartoon-pagina-vovo-motor-v1-es.webp"
+  },
+  "catalog_models/realistic-52-holding-20261206.jpg": {
+    "pt": "foto-amor-vovo-motor.jpg",
+    "en": "foto-amor-vovo-motor-parity-en.png",
+    "es": "foto-amor-vovo-motor-parity-es.png"
+  },
+  "catalog_models/cartoon-53-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-brilho-bailarina-v1-pt.webp",
+    "en": "covers/cartoon-capa-brilho-bailarina-v1-en.webp",
+    "es": "covers/cartoon-capa-brilho-bailarina-v1-es.webp"
+  },
+  "catalog_models/cartoon-53-holding-20261206.webp": {
+    "pt": "cartoon-foto-brilho-bailarina-v1-pt.webp",
+    "en": "cartoon-foto-brilho-bailarina-v1-en.webp",
+    "es": "cartoon-foto-brilho-bailarina-v1-es.webp"
+  },
+  "catalog_models/cartoon-53-page-20261206.webp": {
+    "pt": "cartoon-pagina-brilho-bailarina-v1-pt.webp",
+    "en": "cartoon-pagina-brilho-bailarina-v1-en.webp",
+    "es": "cartoon-pagina-brilho-bailarina-v1-es.webp"
+  },
+  "catalog_models/realistic-53-holding-20261206.jpg": {
+    "pt": "foto-brilho-bailarina.jpg",
+    "en": "localized/foto-brilho-bailarina-jpg-en.webp",
+    "es": "localized/foto-brilho-bailarina-jpg-es.webp"
+  },
+  "catalog_models/cartoon-54-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-amor-que-cresce-v1-pt.webp",
+    "en": "covers/cartoon-capa-amor-que-cresce-v1-en.webp",
+    "es": "covers/cartoon-capa-amor-que-cresce-v1-es.webp"
+  },
+  "catalog_models/cartoon-54-holding-20261206.webp": {
+    "pt": "cartoon-foto-amor-que-cresce-v1-pt.webp",
+    "en": "cartoon-foto-amor-que-cresce-v1-en.webp",
+    "es": "cartoon-foto-amor-que-cresce-v1-es.webp"
+  },
+  "catalog_models/cartoon-54-page-20261206.webp": {
+    "pt": "cartoon-pagina-amor-que-cresce-v1-pt.webp",
+    "en": "cartoon-pagina-amor-que-cresce-v1-en.webp",
+    "es": "cartoon-pagina-amor-que-cresce-v1-es.webp"
+  },
+  "catalog_models/realistic-54-holding-20261206.jpg": {
+    "pt": "foto-amor-que-cresce.jpg",
+    "en": "localized/foto-amor-que-cresce-jpg-en.webp",
+    "es": "localized/foto-amor-que-cresce-jpg-es.webp"
+  },
+  "catalog_models/cartoon-55-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-matteo-aniversario-v1-pt.webp",
+    "en": "covers/cartoon-capa-matteo-aniversario-v1-en.webp",
+    "es": "covers/cartoon-capa-matteo-aniversario-v1-es.webp"
+  },
+  "catalog_models/cartoon-55-holding-20261206.webp": {
+    "pt": "cartoon-foto-matteo-aniversario-v1-pt.webp",
+    "en": "cartoon-foto-matteo-aniversario-v1-en.webp",
+    "es": "cartoon-foto-matteo-aniversario-v1-es.webp"
+  },
+  "catalog_models/realistic-55-holding-20261206.jpg": {
+    "pt": "foto-matteo-nas-nuvens.jpg",
+    "en": "foto-matteo-nas-nuvens-parity-en.png",
+    "es": "foto-matteo-nas-nuvens-parity-es.png"
+  },
+  "catalog_models/cartoon-56-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-vovo-docura-v1-pt.webp",
+    "en": "covers/cartoon-capa-vovo-docura-v1-en.webp",
+    "es": "covers/cartoon-capa-vovo-docura-v1-es.webp"
+  },
+  "catalog_models/cartoon-56-holding-20261206.webp": {
+    "pt": "cartoon-foto-vovo-docura-v1-pt.webp",
+    "en": "cartoon-foto-vovo-docura-v1-en.webp",
+    "es": "cartoon-foto-vovo-docura-v1-es.webp"
+  },
+  "catalog_models/cartoon-56-page-20261206.webp": {
+    "pt": "cartoon-pagina-vovo-docura-v1-pt.webp",
+    "en": "cartoon-pagina-vovo-docura-v1-en.webp",
+    "es": "cartoon-pagina-vovo-docura-v1-es.webp"
+  },
+  "catalog_models/realistic-56-holding-20261206.jpg": {
+    "pt": "foto-vovo-docura.jpg",
+    "en": "foto-vovo-docura-en.jpg",
+    "es": "foto-vovo-docura-es.jpg"
+  },
+  "catalog_models/cartoon-57-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-matteo-trator-v1-pt.webp",
+    "en": "covers/cartoon-capa-matteo-trator-v1-en.webp",
+    "es": "covers/cartoon-capa-matteo-trator-v1-es.webp"
+  },
+  "catalog_models/cartoon-57-holding-20261206.webp": {
+    "pt": "cartoon-foto-matteo-trator-v1-pt.webp",
+    "en": "cartoon-foto-matteo-trator-v1-en.webp",
+    "es": "cartoon-foto-matteo-trator-v1-es.webp"
+  },
+  "catalog_models/realistic-57-cover-20261206.webp": {
+    "pt": "covers/capa-matteo-trator-jpg-pt.webp",
+    "en": "covers/capa-matteo-trator-jpg-en.webp",
+    "es": "covers/capa-matteo-trator-jpg-es.webp"
+  },
+  "catalog_models/realistic-57-holding-20261206.jpg": {
+    "pt": "foto-matteo-trator.jpg",
+    "en": "foto-matteo-trator-en.jpg",
+    "es": "foto-matteo-trator-es.jpg"
+  },
+  "catalog_models/cartoon-59-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-natal-familia-v1-pt.webp",
+    "en": "covers/cartoon-capa-natal-familia-v1-en.webp",
+    "es": "covers/cartoon-capa-natal-familia-v1-es.webp"
+  },
+  "catalog_models/cartoon-59-holding-20261206.webp": {
+    "pt": "cartoon-foto-natal-familia-v1-pt.webp",
+    "en": "cartoon-foto-natal-familia-v1-en.webp",
+    "es": "cartoon-foto-natal-familia-v1-es.webp"
+  },
+  "catalog_models/cartoon-59-page-20261206.webp": {
+    "pt": "cartoon-pagina-natal-familia-v1-pt.webp",
+    "en": "cartoon-pagina-natal-familia-v1-en.webp",
+    "es": "cartoon-pagina-natal-familia-v1-es.webp"
+  },
+  "catalog_models/realistic-59-holding-20261206.png": {
+    "pt": "foto-feliz-natal-familia.png",
+    "en": "foto-feliz-natal-familia-en.png",
+    "es": "foto-feliz-natal-familia-es.png"
+  },
+  "catalog_models/cartoon-60-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-enzo-dinossauro-v1-pt.webp",
+    "en": "covers/cartoon-capa-enzo-dinossauro-v1-en.webp",
+    "es": "covers/cartoon-capa-enzo-dinossauro-v1-es.webp"
+  },
+  "catalog_models/cartoon-60-holding-20261206.webp": {
+    "pt": "cartoon-foto-enzo-dinossauro-v1-pt.webp",
+    "en": "cartoon-foto-enzo-dinossauro-v1-en.webp",
+    "es": "cartoon-foto-enzo-dinossauro-v1-es.webp"
+  },
+  "catalog_models/cartoon-60-page-20261206.webp": {
+    "pt": "cartoon-pagina-enzo-dinossauro-v1-pt.webp",
+    "en": "cartoon-pagina-enzo-dinossauro-v1-en.webp",
+    "es": "cartoon-pagina-enzo-dinossauro-v1-es.webp"
+  },
+  "catalog_models/realistic-60-holding-20261206.png": {
+    "pt": "foto-enzo-dinossauro.png",
+    "en": "foto-enzo-dinossauro-en.png",
+    "es": "foto-enzo-dinossauro-es.png"
+  },
+  "catalog_models/cartoon-62-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-sofia-princesa-v1-pt.webp",
+    "en": "covers/cartoon-capa-sofia-princesa-v1-en.webp",
+    "es": "covers/cartoon-capa-sofia-princesa-v1-es.webp"
+  },
+  "catalog_models/cartoon-62-holding-20261206.webp": {
+    "pt": "cartoon-foto-sofia-princesa-v1-pt.webp",
+    "en": "cartoon-foto-sofia-princesa-v1-en.webp",
+    "es": "cartoon-foto-sofia-princesa-v1-es.webp"
+  },
+  "catalog_models/realistic-62-holding-20261206.webp": {
+    "pt": "catalog-20261124/62/holding-pt.webp",
+    "en": "catalog-20261124/62/holding-en.webp",
+    "es": "catalog-20261124/62/holding-es.webp"
+  },
+  "catalog_models/cartoon-63-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-lia-cores-v1-pt.webp",
+    "en": "covers/cartoon-capa-lia-cores-v1-en.webp",
+    "es": "covers/cartoon-capa-lia-cores-v1-es.webp"
+  },
+  "catalog_models/cartoon-63-holding-20261206.webp": {
+    "pt": "cartoon-foto-lia-cores-v1-pt.webp",
+    "en": "cartoon-foto-lia-cores-v1-en.webp",
+    "es": "cartoon-foto-lia-cores-v1-es.webp"
+  },
+  "catalog_models/cartoon-64-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-bento-compartilhar-v1-pt.webp",
+    "en": "covers/cartoon-capa-bento-compartilhar-v1-en.webp",
+    "es": "covers/cartoon-capa-bento-compartilhar-v1-es.webp"
+  },
+  "catalog_models/cartoon-64-holding-20261206.webp": {
+    "pt": "cartoon-foto-bento-compartilhar-v1-pt.webp",
+    "en": "cartoon-foto-bento-compartilhar-v1-en.webp",
+    "es": "cartoon-foto-bento-compartilhar-v1-es.webp"
+  },
+  "catalog_models/cartoon-65-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-nina-boa-noite-v1-pt.webp",
+    "en": "covers/cartoon-capa-nina-boa-noite-v1-en.webp",
+    "es": "covers/cartoon-capa-nina-boa-noite-v1-es.webp"
+  },
+  "catalog_models/cartoon-65-holding-20261206.webp": {
+    "pt": "cartoon-foto-nina-boa-noite-v1-pt.webp",
+    "en": "cartoon-foto-nina-boa-noite-v1-en.webp",
+    "es": "cartoon-foto-nina-boa-noite-v1-es.webp"
+  },
+  "catalog_models/cartoon-66-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-theo-sentimentos-v1-pt.webp",
+    "en": "covers/cartoon-capa-theo-sentimentos-v1-en.webp",
+    "es": "covers/cartoon-capa-theo-sentimentos-v1-es.webp"
+  },
+  "catalog_models/cartoon-66-holding-20261206.webp": {
+    "pt": "cartoon-foto-theo-sentimentos-v1-pt.webp",
+    "en": "cartoon-foto-theo-sentimentos-v1-en.webp",
+    "es": "cartoon-foto-theo-sentimentos-v1-es.webp"
+  },
+  "catalog_models/cartoon-67-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-clara-miguel-casamento-v1-pt.webp",
+    "en": "covers/cartoon-capa-clara-miguel-casamento-v1-en.webp",
+    "es": "covers/cartoon-capa-clara-miguel-casamento-v1-es.webp"
+  },
+  "catalog_models/cartoon-67-holding-20261206.webp": {
+    "pt": "cartoon-foto-clara-miguel-casamento-v1-pt.webp",
+    "en": "cartoon-foto-clara-miguel-casamento-v1-en.webp",
+    "es": "cartoon-foto-clara-miguel-casamento-v1-es.webp"
+  },
+  "catalog_models/cartoon-67-page-20261206.webp": {
+    "pt": "cartoon-pagina-clara-miguel-casamento-v1-pt.webp",
+    "en": "cartoon-pagina-clara-miguel-casamento-v1-en.webp",
+    "es": "cartoon-pagina-clara-miguel-casamento-v1-es.webp"
+  },
+  "catalog_models/realistic-67-cover-20261206.webp": {
+    "pt": "catalog-20261124/67/cover-pt.webp",
+    "en": "catalog-20261124/67/cover-en.webp",
+    "es": "catalog-20261124/67/cover-es.webp"
+  },
+  "catalog_models/realistic-67-holding-20261206.webp": {
+    "pt": "catalog-20261124/67/holding-pt.webp",
+    "en": "catalog-20261124/67/holding-en.webp",
+    "es": "catalog-20261124/67/holding-es.webp"
+  },
+  "catalog_models/realistic-67-page-20261206.webp": {
+    "pt": "catalog-20261124/67/page-pt.webp",
+    "en": "catalog-20261124/67/page-en.webp",
+    "es": "catalog-20261124/67/page-es.webp"
+  },
+  "catalog_models/cartoon-68-cover-20261206.webp": {
+    "pt": "covers/cartoon-capa-davi-brasil-v1-pt.webp",
+    "en": "covers/cartoon-capa-davi-brasil-v1-en.webp",
+    "es": "covers/cartoon-capa-davi-brasil-v1-es.webp"
+  },
+  "catalog_models/cartoon-68-holding-20261206.webp": {
+    "pt": "cartoon-foto-davi-brasil-v1-pt.webp",
+    "en": "cartoon-foto-davi-brasil-v1-en.webp",
+    "es": "cartoon-foto-davi-brasil-v1-es.webp"
+  },
+  "catalog_models/realistic-68-holding-20261206.webp": {
+    "pt": "realistic-foto-davi-brasil-v1-pt.webp",
+    "en": "realistic-foto-davi-brasil-v1-en.webp",
+    "es": "realistic-foto-davi-brasil-v1-es.webp"
+  },
+  "catalog_models/cartoon-69-cover-20261206.webp": {
+    "pt": "cartoon-20261124/69/cover-pt.webp",
+    "en": "cartoon-20261124/69/cover-en.webp",
+    "es": "cartoon-20261124/69/cover-es.webp"
+  },
+  "catalog_models/cartoon-69-holding-20261206.webp": {
+    "pt": "cartoon-20261124/69/holding-pt.webp",
+    "en": "cartoon-20261124/69/holding-en.webp",
+    "es": "cartoon-20261124/69/holding-es.webp"
+  },
+  "catalog_models/realistic-69-cover-20261206.webp": {
+    "pt": "catalog-20261124/69/cover-pt.webp",
+    "en": "catalog-20261124/69/cover-en.webp",
+    "es": "catalog-20261124/69/cover-es.webp"
+  },
+  "catalog_models/realistic-69-holding-20261206.webp": {
+    "pt": "catalog-20261124/69/holding-pt.webp",
+    "en": "catalog-20261124/69/holding-en.webp",
+    "es": "catalog-20261124/69/holding-es.webp"
+  },
+  "catalog_models/cartoon-73-cover-20261206.webp": {
+    "pt": "cartoon-20261124/73/cover-pt.webp",
+    "en": "cartoon-20261124/73/cover-en.webp",
+    "es": "cartoon-20261124/73/cover-es.webp"
+  },
+  "catalog_models/cartoon-73-holding-20261206.webp": {
+    "pt": "cartoon-20261124/73/holding-pt.webp",
+    "en": "cartoon-20261124/73/holding-en.webp",
+    "es": "cartoon-20261124/73/holding-es.webp"
+  },
+  "catalog_models/realistic-73-cover-20261206.webp": {
+    "pt": "catalog-20261124/73/cover-pt.webp",
+    "en": "catalog-20261124/73/cover-en.webp",
+    "es": "catalog-20261124/73/cover-es.webp"
+  },
+  "catalog_models/realistic-73-holding-20261206.webp": {
+    "pt": "catalog-20261124/73/holding-pt.webp",
+    "en": "catalog-20261124/73/holding-en.webp",
+    "es": "catalog-20261124/73/holding-es.webp"
+  },
+  "catalog_models/cartoon-74-cover-20261206.webp": {
+    "pt": "cartoon-20261124/74/cover-pt.webp",
+    "en": "cartoon-20261124/74/cover-en.webp",
+    "es": "cartoon-20261124/74/cover-es.webp"
+  },
+  "catalog_models/cartoon-74-holding-20261206.webp": {
+    "pt": "cartoon-20261124/74/holding-pt.webp",
+    "en": "cartoon-20261124/74/holding-en.webp",
+    "es": "cartoon-20261124/74/holding-es.webp"
+  },
+  "catalog_models/realistic-74-cover-20261206.webp": {
+    "pt": "catalog-20261124/74/cover-pt.webp",
+    "en": "catalog-20261124/74/cover-en.webp",
+    "es": "catalog-20261124/74/cover-es.webp"
+  },
+  "catalog_models/realistic-74-holding-20261206.webp": {
+    "pt": "catalog-20261124/74/holding-pt.webp",
+    "en": "catalog-20261124/74/holding-en.webp",
+    "es": "catalog-20261124/74/holding-es.webp"
+  },
+  "catalog_models/cartoon-83-cover-20261206.webp": {
+    "pt": "cartoon-20261124/83/cover-pt.webp",
+    "en": "cartoon-20261124/83/cover-en.webp",
+    "es": "cartoon-20261124/83/cover-es.webp"
+  },
+  "catalog_models/cartoon-83-holding-20261206.webp": {
+    "pt": "cartoon-20261124/83/holding-pt.webp",
+    "en": "cartoon-20261124/83/holding-en.webp",
+    "es": "cartoon-20261124/83/holding-es.webp"
+  },
+  "catalog_models/cartoon-83-page-20261206.webp": {
+    "pt": "cartoon-20261124/83/page-pt.webp",
+    "en": "cartoon-20261124/83/page-en.webp",
+    "es": "cartoon-20261124/83/page-es.webp"
+  },
+  "catalog_models/realistic-83-cover-20261206.webp": {
+    "pt": "catalog-20261124/83/cover-pt.webp",
+    "en": "catalog-20261124/83/cover-en.webp",
+    "es": "catalog-20261124/83/cover-es.webp"
+  },
+  "catalog_models/realistic-83-holding-20261206.webp": {
+    "pt": "catalog-20261124/83/holding-pt.webp",
+    "en": "catalog-20261124/83/holding-en.webp",
+    "es": "catalog-20261124/83/holding-es.webp"
+  },
+  "catalog_models/realistic-83-page-20261206.webp": {
+    "pt": "catalog-20261124/83/page-pt.webp",
+    "en": "catalog-20261124/83/page-en.webp",
+    "es": "catalog-20261124/83/page-es.webp"
+  },
+  "catalog_models/cartoon-84-cover-20261206.webp": {
+    "pt": "cartoon-20261124/84/cover-pt.webp",
+    "en": "cartoon-20261124/84/cover-en.webp",
+    "es": "cartoon-20261124/84/cover-es.webp"
+  },
+  "catalog_models/cartoon-84-holding-20261206.webp": {
+    "pt": "cartoon-20261124/84/holding-pt.webp",
+    "en": "cartoon-20261124/84/holding-en.webp",
+    "es": "cartoon-20261124/84/holding-es.webp"
+  },
+  "catalog_models/cartoon-84-page-20261206.webp": {
+    "pt": "cartoon-20261124/84/page-pt.webp",
+    "en": "cartoon-20261124/84/page-en.webp",
+    "es": "cartoon-20261124/84/page-es.webp"
+  },
+  "catalog_models/realistic-84-cover-20261206.webp": {
+    "pt": "catalog-20261124/84/cover-pt.webp",
+    "en": "catalog-20261124/84/cover-en.webp",
+    "es": "catalog-20261124/84/cover-es.webp"
+  },
+  "catalog_models/realistic-84-holding-20261206.webp": {
+    "pt": "catalog-20261124/84/holding-pt.webp",
+    "en": "catalog-20261124/84/holding-en.webp",
+    "es": "catalog-20261124/84/holding-es.webp"
+  },
+  "catalog_models/realistic-84-page-20261206.webp": {
+    "pt": "catalog-20261124/84/page-pt.webp",
+    "en": "catalog-20261124/84/page-en.webp",
+    "es": "catalog-20261124/84/page-es.webp"
+  },
+  "catalog_models/cartoon-85-cover-20261206.webp": {
+    "pt": "cartoon-20261124/85/cover-pt.webp",
+    "en": "cartoon-20261124/85/cover-en.webp",
+    "es": "cartoon-20261124/85/cover-es.webp"
+  },
+  "catalog_models/cartoon-85-holding-20261206.webp": {
+    "pt": "cartoon-20261124/85/holding-pt.webp",
+    "en": "cartoon-20261124/85/holding-en.webp",
+    "es": "cartoon-20261124/85/holding-es.webp"
+  },
+  "catalog_models/cartoon-85-page-20261206.webp": {
+    "pt": "cartoon-20261124/85/page-pt.webp",
+    "en": "cartoon-20261124/85/page-en.webp",
+    "es": "cartoon-20261124/85/page-es.webp"
+  },
+  "catalog_models/realistic-85-cover-20261206.webp": {
+    "pt": "catalog-20261124/85/cover-pt.webp",
+    "en": "catalog-20261124/85/cover-en.webp",
+    "es": "catalog-20261124/85/cover-es.webp"
+  },
+  "catalog_models/realistic-85-holding-20261206.webp": {
+    "pt": "catalog-20261124/85/holding-pt.webp",
+    "en": "catalog-20261124/85/holding-en.webp",
+    "es": "catalog-20261124/85/holding-es.webp"
+  },
+  "catalog_models/realistic-85-page-20261206.webp": {
+    "pt": "catalog-20261124/85/page-pt.webp",
+    "en": "catalog-20261124/85/page-en.webp",
+    "es": "catalog-20261124/85/page-es.webp"
+  },
+  "catalog_models/cartoon-86-cover-20261206.webp": {
+    "pt": "cartoon-20261124/86/cover-pt.webp",
+    "en": "cartoon-20261124/86/cover-en.webp",
+    "es": "cartoon-20261124/86/cover-es.webp"
+  },
+  "catalog_models/cartoon-86-holding-20261206.webp": {
+    "pt": "cartoon-20261124/86/holding-pt.webp",
+    "en": "cartoon-20261124/86/holding-en.webp",
+    "es": "cartoon-20261124/86/holding-es.webp"
+  },
+  "catalog_models/cartoon-86-page-20261206.webp": {
+    "pt": "cartoon-20261124/86/page-pt.webp",
+    "en": "cartoon-20261124/86/page-en.webp",
+    "es": "cartoon-20261124/86/page-es.webp"
+  },
+  "catalog_models/realistic-86-cover-20261206.webp": {
+    "pt": "catalog-20261124/86/cover-pt.webp",
+    "en": "catalog-20261124/86/cover-en.webp",
+    "es": "catalog-20261124/86/cover-es.webp"
+  },
+  "catalog_models/realistic-86-holding-20261206.webp": {
+    "pt": "catalog-20261124/86/holding-pt.webp",
+    "en": "catalog-20261124/86/holding-en.webp",
+    "es": "catalog-20261124/86/holding-es.webp"
+  },
+  "catalog_models/realistic-86-page-20261206.webp": {
+    "pt": "catalog-20261124/86/page-pt.webp",
+    "en": "catalog-20261124/86/page-en.webp",
+    "es": "catalog-20261124/86/page-es.webp"
+  },
+  "catalog_models/cartoon-87-cover-20261206.webp": {
+    "pt": "cartoon-20261124/87/cover-pt.webp",
+    "en": "cartoon-20261124/87/cover-en.webp",
+    "es": "cartoon-20261124/87/cover-es.webp"
+  },
+  "catalog_models/cartoon-87-holding-20261206.webp": {
+    "pt": "cartoon-20261124/87/holding-pt.webp",
+    "en": "cartoon-20261124/87/holding-en.webp",
+    "es": "cartoon-20261124/87/holding-es.webp"
+  },
+  "catalog_models/cartoon-87-page-20261206.webp": {
+    "pt": "cartoon-20261124/87/page-pt.webp",
+    "en": "cartoon-20261124/87/page-en.webp",
+    "es": "cartoon-20261124/87/page-es.webp"
+  },
+  "catalog_models/realistic-87-cover-20261206.webp": {
+    "pt": "catalog-20261124/87/cover-pt.webp",
+    "en": "catalog-20261124/87/cover-en.webp",
+    "es": "catalog-20261124/87/cover-es.webp"
+  },
+  "catalog_models/realistic-87-holding-20261206.webp": {
+    "pt": "catalog-20261124/87/holding-pt.webp",
+    "en": "catalog-20261124/87/holding-en.webp",
+    "es": "catalog-20261124/87/holding-es.webp"
+  },
+  "catalog_models/realistic-87-page-20261206.webp": {
+    "pt": "catalog-20261124/87/page-pt.webp",
+    "en": "catalog-20261124/87/page-en.webp",
+    "es": "catalog-20261124/87/page-es.webp"
+  },
+  "catalog_models/cartoon-88-cover-20261206.webp": {
+    "pt": "cartoon-20261124/88/cover-pt.webp",
+    "en": "cartoon-20261124/88/cover-en.webp",
+    "es": "cartoon-20261124/88/cover-es.webp"
+  },
+  "catalog_models/cartoon-88-holding-20261206.webp": {
+    "pt": "cartoon-20261124/88/holding-pt.webp",
+    "en": "cartoon-20261124/88/holding-en.webp",
+    "es": "cartoon-20261124/88/holding-es.webp"
+  },
+  "catalog_models/cartoon-88-page-20261206.webp": {
+    "pt": "cartoon-20261124/88/page-pt.webp",
+    "en": "cartoon-20261124/88/page-en.webp",
+    "es": "cartoon-20261124/88/page-es.webp"
+  },
+  "catalog_models/realistic-88-cover-20261206.webp": {
+    "pt": "catalog-20261124/88/cover-pt.webp",
+    "en": "catalog-20261124/88/cover-en.webp",
+    "es": "catalog-20261124/88/cover-es.webp"
+  },
+  "catalog_models/realistic-88-holding-20261206.webp": {
+    "pt": "catalog-20261124/88/holding-pt.webp",
+    "en": "catalog-20261124/88/holding-en.webp",
+    "es": "catalog-20261124/88/holding-es.webp"
+  },
+  "catalog_models/realistic-88-page-20261206.webp": {
+    "pt": "catalog-20261124/88/page-pt.webp",
+    "en": "catalog-20261124/88/page-en.webp",
+    "es": "catalog-20261124/88/page-es.webp"
+  },
+  "catalog_models/cartoon-89-cover-20261206.webp": {
+    "pt": "cartoon-20261124/89/cover-pt.webp",
+    "en": "cartoon-20261124/89/cover-en.webp",
+    "es": "cartoon-20261124/89/cover-es.webp"
+  },
+  "catalog_models/cartoon-89-holding-20261206.webp": {
+    "pt": "cartoon-20261124/89/holding-pt.webp",
+    "en": "cartoon-20261124/89/holding-en.webp",
+    "es": "cartoon-20261124/89/holding-es.webp"
+  },
+  "catalog_models/realistic-89-cover-20261206.webp": {
+    "pt": "catalog-20261124/89/cover-pt.webp",
+    "en": "catalog-20261124/89/cover-en.webp",
+    "es": "catalog-20261124/89/cover-es.webp"
+  },
+  "catalog_models/realistic-89-holding-20261206.webp": {
+    "pt": "catalog-20261124/89/holding-pt.webp",
+    "en": "catalog-20261124/89/holding-en.webp",
+    "es": "catalog-20261124/89/holding-es.webp"
+  },
+  "catalog_models/cartoon-90-cover-20261206.webp": {
+    "pt": "cartoon-20261124/90/cover-pt.webp",
+    "en": "cartoon-20261124/90/cover-en.webp",
+    "es": "cartoon-20261124/90/cover-es.webp"
+  },
+  "catalog_models/cartoon-90-holding-20261206.webp": {
+    "pt": "cartoon-20261124/90/holding-pt.webp",
+    "en": "cartoon-20261124/90/holding-en.webp",
+    "es": "cartoon-20261124/90/holding-es.webp"
+  },
+  "catalog_models/realistic-90-cover-20261206.webp": {
+    "pt": "catalog-20261124/90/cover-pt.webp",
+    "en": "catalog-20261124/90/cover-en.webp",
+    "es": "catalog-20261124/90/cover-es.webp"
+  },
+  "catalog_models/realistic-90-holding-20261206.webp": {
+    "pt": "catalog-20261124/90/holding-pt.webp",
+    "en": "catalog-20261124/90/holding-en.webp",
+    "es": "catalog-20261124/90/holding-es.webp"
+  },
+  "catalog_models/cartoon-93-cover-20261206.webp": {
+    "pt": "cartoon-20261124/93/cover-pt.webp",
+    "en": "cartoon-20261124/93/cover-en.webp",
+    "es": "cartoon-20261124/93/cover-es.webp"
+  },
+  "catalog_models/cartoon-93-holding-20261206.webp": {
+    "pt": "cartoon-20261124/93/holding-pt.webp",
+    "en": "cartoon-20261124/93/holding-en.webp",
+    "es": "cartoon-20261124/93/holding-es.webp"
+  },
+  "catalog_models/realistic-93-cover-20261206.webp": {
+    "pt": "catalog-20261124/93/cover-pt.webp",
+    "en": "catalog-20261124/93/cover-en.webp",
+    "es": "catalog-20261124/93/cover-es.webp"
+  },
+  "catalog_models/realistic-93-holding-20261206.webp": {
+    "pt": "catalog-20261124/93/holding-pt.webp",
+    "en": "catalog-20261124/93/holding-en.webp",
+    "es": "catalog-20261124/93/holding-es.webp"
+  },
+  "catalog_models/cartoon-94-cover-20261206.webp": {
+    "pt": "cartoon-20261124/94/cover-pt.webp",
+    "en": "cartoon-20261124/94/cover-en.webp",
+    "es": "cartoon-20261124/94/cover-es.webp"
+  },
+  "catalog_models/cartoon-94-holding-20261206.webp": {
+    "pt": "cartoon-20261124/94/holding-pt.webp",
+    "en": "cartoon-20261124/94/holding-en.webp",
+    "es": "cartoon-20261124/94/holding-es.webp"
+  },
+  "catalog_models/realistic-94-cover-20261206.webp": {
+    "pt": "catalog-20261124/94/cover-pt.webp",
+    "en": "catalog-20261124/94/cover-en.webp",
+    "es": "catalog-20261124/94/cover-es.webp"
+  },
+  "catalog_models/realistic-94-holding-20261206.webp": {
+    "pt": "catalog-20261124/94/holding-pt.webp",
+    "en": "catalog-20261124/94/holding-en.webp",
+    "es": "catalog-20261124/94/holding-es.webp"
+  },
+  "catalog_models/cartoon-97-cover-20261206.webp": {
+    "pt": "cartoon-20261124/97/cover-pt.webp",
+    "en": "cartoon-20261124/97/cover-en.webp",
+    "es": "cartoon-20261124/97/cover-es.webp"
+  },
+  "catalog_models/cartoon-97-holding-20261206.webp": {
+    "pt": "cartoon-20261124/97/holding-pt.webp",
+    "en": "cartoon-20261124/97/holding-en.webp",
+    "es": "cartoon-20261124/97/holding-es.webp"
+  },
+  "catalog_models/realistic-97-cover-20261206.webp": {
+    "pt": "catalog-20261124/97/cover-pt.webp",
+    "en": "catalog-20261124/97/cover-en.webp",
+    "es": "catalog-20261124/97/cover-es.webp"
+  },
+  "catalog_models/realistic-97-holding-20261206.webp": {
+    "pt": "catalog-20261124/97/holding-pt.webp",
+    "en": "catalog-20261124/97/holding-en.webp",
+    "es": "catalog-20261124/97/holding-es.webp"
+  },
+  "catalog_models/cartoon-98-cover-20261206.webp": {
+    "pt": "cartoon-20261124/98/cover-pt.webp",
+    "en": "cartoon-20261124/98/cover-en.webp",
+    "es": "cartoon-20261124/98/cover-es.webp"
+  },
+  "catalog_models/cartoon-98-holding-20261206.webp": {
+    "pt": "cartoon-20261124/98/holding-pt.webp",
+    "en": "cartoon-20261124/98/holding-en.webp",
+    "es": "cartoon-20261124/98/holding-es.webp"
+  },
+  "catalog_models/realistic-98-cover-20261206.webp": {
+    "pt": "catalog-20261124/98/cover-pt.webp",
+    "en": "catalog-20261124/98/cover-en.webp",
+    "es": "catalog-20261124/98/cover-es.webp"
+  },
+  "catalog_models/realistic-98-holding-20261206.webp": {
+    "pt": "catalog-20261124/98/holding-pt.webp",
+    "en": "catalog-20261124/98/holding-en.webp",
+    "es": "catalog-20261124/98/holding-es.webp"
+  },
+  "catalog_models/cartoon-100-cover-20261206.webp": {
+    "pt": "cartoon-20261124/100/cover-pt.webp",
+    "en": "cartoon-20261124/100/cover-en.webp",
+    "es": "cartoon-20261124/100/cover-es.webp"
+  },
+  "catalog_models/cartoon-100-holding-20261206.webp": {
+    "pt": "cartoon-20261124/100/holding-pt.webp",
+    "en": "cartoon-20261124/100/holding-en.webp",
+    "es": "cartoon-20261124/100/holding-es.webp"
+  },
+  "catalog_models/realistic-100-cover-20261206.webp": {
+    "pt": "catalog-20261124/100/cover-pt.webp",
+    "en": "catalog-20261124/100/cover-en.webp",
+    "es": "catalog-20261124/100/cover-es.webp"
+  },
+  "catalog_models/realistic-100-holding-20261206.webp": {
+    "pt": "catalog-20261124/100/holding-pt.webp",
+    "en": "catalog-20261124/100/holding-en.webp",
+    "es": "catalog-20261124/100/holding-es.webp"
+  },
+  "catalog_models/cartoon-101-cover-20261206.webp": {
+    "pt": "cartoon-20261124/101/cover-pt.webp",
+    "en": "cartoon-20261124/101/cover-en.webp",
+    "es": "cartoon-20261124/101/cover-es.webp"
+  },
+  "catalog_models/cartoon-101-holding-20261206.webp": {
+    "pt": "cartoon-20261124/101/holding-pt.webp",
+    "en": "cartoon-20261124/101/holding-en.webp",
+    "es": "cartoon-20261124/101/holding-es.webp"
+  },
+  "catalog_models/realistic-101-cover-20261206.webp": {
+    "pt": "catalog-20261124/101/cover-pt.webp",
+    "en": "catalog-20261124/101/cover-en.webp",
+    "es": "catalog-20261124/101/cover-es.webp"
+  },
+  "catalog_models/realistic-101-holding-20261206.webp": {
+    "pt": "catalog-20261124/101/holding-pt.webp",
+    "en": "catalog-20261124/101/holding-en.webp",
+    "es": "catalog-20261124/101/holding-es.webp"
+  },
+  "catalog_models/cartoon-102-cover-20261206.webp": {
+    "pt": "cartoon-20261124/102/cover-pt.webp",
+    "en": "cartoon-20261124/102/cover-en.webp",
+    "es": "cartoon-20261124/102/cover-es.webp"
+  },
+  "catalog_models/cartoon-102-holding-20261206.webp": {
+    "pt": "cartoon-20261124/102/holding-pt.webp",
+    "en": "cartoon-20261124/102/holding-en.webp",
+    "es": "cartoon-20261124/102/holding-es.webp"
+  },
+  "catalog_models/realistic-102-cover-20261206.webp": {
+    "pt": "catalog-20261124/102/cover-pt.webp",
+    "en": "catalog-20261124/102/cover-en.webp",
+    "es": "catalog-20261124/102/cover-es.webp"
+  },
+  "catalog_models/realistic-102-holding-20261206.webp": {
+    "pt": "catalog-20261124/102/holding-pt.webp",
+    "en": "catalog-20261124/102/holding-en.webp",
+    "es": "catalog-20261124/102/holding-es.webp"
+  },
+  "catalog_models/cartoon-103-cover-20261206.webp": {
+    "pt": "cartoon-20261124/103/cover-pt.webp",
+    "en": "cartoon-20261124/103/cover-en.webp",
+    "es": "cartoon-20261124/103/cover-es.webp"
+  },
+  "catalog_models/cartoon-103-holding-20261206.webp": {
+    "pt": "cartoon-20261124/103/holding-pt.webp",
+    "en": "cartoon-20261124/103/holding-en.webp",
+    "es": "cartoon-20261124/103/holding-es.webp"
+  },
+  "catalog_models/realistic-103-cover-20261206.webp": {
+    "pt": "catalog-20261124/103/cover-pt.webp",
+    "en": "catalog-20261124/103/cover-en.webp",
+    "es": "catalog-20261124/103/cover-es.webp"
+  },
+  "catalog_models/realistic-103-holding-20261206.webp": {
+    "pt": "catalog-20261124/103/holding-pt.webp",
+    "en": "catalog-20261124/103/holding-en.webp",
+    "es": "catalog-20261124/103/holding-es.webp"
+  },
+  "catalog_models/cartoon-104-cover-20261206.webp": {
+    "pt": "cartoon-20261124/104/cover-pt.webp",
+    "en": "cartoon-20261124/104/cover-en.webp",
+    "es": "cartoon-20261124/104/cover-es.webp"
+  },
+  "catalog_models/cartoon-104-holding-20261206.webp": {
+    "pt": "cartoon-20261124/104/holding-pt.webp",
+    "en": "cartoon-20261124/104/holding-en.webp",
+    "es": "cartoon-20261124/104/holding-es.webp"
+  },
+  "catalog_models/realistic-104-cover-20261206.webp": {
+    "pt": "catalog-20261124/104/cover-pt.webp",
+    "en": "catalog-20261124/104/cover-en.webp",
+    "es": "catalog-20261124/104/cover-es.webp"
+  },
+  "catalog_models/realistic-104-holding-20261206.webp": {
+    "pt": "catalog-20261124/104/holding-pt.webp",
+    "en": "catalog-20261124/104/holding-en.webp",
+    "es": "catalog-20261124/104/holding-es.webp"
+  },
+  "catalog_models/cartoon-105-cover-20261206.webp": {
+    "pt": "cartoon-20261124/105/cover-pt.webp",
+    "en": "cartoon-20261124/105/cover-en.webp",
+    "es": "cartoon-20261124/105/cover-es.webp"
+  },
+  "catalog_models/cartoon-105-holding-20261206.webp": {
+    "pt": "cartoon-20261124/105/holding-pt.webp",
+    "en": "cartoon-20261124/105/holding-en.webp",
+    "es": "cartoon-20261124/105/holding-es.webp"
+  },
+  "catalog_models/realistic-105-cover-20261206.webp": {
+    "pt": "catalog-20261124/105/cover-pt.webp",
+    "en": "catalog-20261124/105/cover-en.webp",
+    "es": "catalog-20261124/105/cover-es.webp"
+  },
+  "catalog_models/realistic-105-holding-20261206.webp": {
+    "pt": "catalog-20261124/105/holding-pt.webp",
+    "en": "catalog-20261124/105/holding-en.webp",
+    "es": "catalog-20261124/105/holding-es.webp"
+  },
+  "catalog_models/cartoon-106-cover-20261206.webp": {
+    "pt": "cartoon-20261124/106/cover-pt.webp",
+    "en": "cartoon-20261124/106/cover-en.webp",
+    "es": "cartoon-20261124/106/cover-es.webp"
+  },
+  "catalog_models/cartoon-106-holding-20261206.webp": {
+    "pt": "cartoon-20261124/106/holding-pt.webp",
+    "en": "cartoon-20261124/106/holding-en.webp",
+    "es": "cartoon-20261124/106/holding-es.webp"
+  },
+  "catalog_models/realistic-106-cover-20261206.webp": {
+    "pt": "catalog-20261124/106/cover-pt.webp",
+    "en": "catalog-20261124/106/cover-en.webp",
+    "es": "catalog-20261124/106/cover-es.webp"
+  },
+  "catalog_models/realistic-106-holding-20261206.webp": {
+    "pt": "catalog-20261124/106/holding-pt.webp",
+    "en": "catalog-20261124/106/holding-en.webp",
+    "es": "catalog-20261124/106/holding-es.webp"
+  },
+  "catalog_models/cartoon-107-cover-20261206.webp": {
+    "pt": "cartoon-20261124/107/cover-pt.webp",
+    "en": "cartoon-20261124/107/cover-en.webp",
+    "es": "cartoon-20261124/107/cover-es.webp"
+  },
+  "catalog_models/cartoon-107-holding-20261206.webp": {
+    "pt": "cartoon-20261124/107/holding-pt.webp",
+    "en": "cartoon-20261124/107/holding-en.webp",
+    "es": "cartoon-20261124/107/holding-es.webp"
+  },
+  "catalog_models/realistic-107-cover-20261206.webp": {
+    "pt": "catalog-20261124/107/cover-pt.webp",
+    "en": "catalog-20261124/107/cover-en.webp",
+    "es": "catalog-20261124/107/cover-es.webp"
+  },
+  "catalog_models/realistic-107-holding-20261206.webp": {
+    "pt": "catalog-20261124/107/holding-pt.webp",
+    "en": "catalog-20261124/107/holding-en.webp",
+    "es": "catalog-20261124/107/holding-es.webp"
+  },
+  "catalog_models/cartoon-108-cover-20261206.webp": {
+    "pt": "cartoon-20261124/108/cover-pt.webp",
+    "en": "cartoon-20261124/108/cover-en.webp",
+    "es": "cartoon-20261124/108/cover-es.webp"
+  },
+  "catalog_models/cartoon-108-holding-20261206.webp": {
+    "pt": "cartoon-20261124/108/holding-pt.webp",
+    "en": "cartoon-20261124/108/holding-en.webp",
+    "es": "cartoon-20261124/108/holding-es.webp"
+  },
+  "catalog_models/realistic-108-cover-20261206.webp": {
+    "pt": "catalog-20261124/108/cover-pt.webp",
+    "en": "catalog-20261124/108/cover-en.webp",
+    "es": "catalog-20261124/108/cover-es.webp"
+  },
+  "catalog_models/realistic-108-holding-20261206.webp": {
+    "pt": "catalog-20261124/108/holding-pt.webp",
+    "en": "catalog-20261124/108/holding-en.webp",
+    "es": "catalog-20261124/108/holding-es.webp"
+  },
+  "catalog_models/cartoon-109-cover-20261206.webp": {
+    "pt": "cartoon-20261124/109/cover-pt.webp",
+    "en": "cartoon-20261124/109/cover-en.webp",
+    "es": "cartoon-20261124/109/cover-es.webp"
+  },
+  "catalog_models/cartoon-109-holding-20261206.webp": {
+    "pt": "cartoon-20261124/109/holding-pt.webp",
+    "en": "cartoon-20261124/109/holding-en.webp",
+    "es": "cartoon-20261124/109/holding-es.webp"
+  },
+  "catalog_models/realistic-109-cover-20261206.webp": {
+    "pt": "catalog-20261124/109/cover-pt.webp",
+    "en": "catalog-20261124/109/cover-en.webp",
+    "es": "catalog-20261124/109/cover-es.webp"
+  },
+  "catalog_models/realistic-109-holding-20261206.webp": {
+    "pt": "catalog-20261124/109/holding-pt.webp",
+    "en": "catalog-20261124/109/holding-en.webp",
+    "es": "catalog-20261124/109/holding-es.webp"
+  },
+  "catalog_models/cartoon-110-cover-20261206.webp": {
+    "pt": "cartoon-20261124/110/cover-pt.webp",
+    "en": "cartoon-20261124/110/cover-en.webp",
+    "es": "cartoon-20261124/110/cover-es.webp"
+  },
+  "catalog_models/cartoon-110-holding-20261206.webp": {
+    "pt": "cartoon-20261124/110/holding-pt.webp",
+    "en": "cartoon-20261124/110/holding-en.webp",
+    "es": "cartoon-20261124/110/holding-es.webp"
+  },
+  "catalog_models/realistic-110-cover-20261206.webp": {
+    "pt": "catalog-20261124/110/cover-pt.webp",
+    "en": "catalog-20261124/110/cover-en.webp",
+    "es": "catalog-20261124/110/cover-es.webp"
+  },
+  "catalog_models/realistic-110-holding-20261206.webp": {
+    "pt": "catalog-20261124/110/holding-pt.webp",
+    "en": "catalog-20261124/110/holding-en.webp",
+    "es": "catalog-20261124/110/holding-es.webp"
+  },
+  "catalog_models/cartoon-111-cover-20261206.webp": {
+    "pt": "cartoon-20261124/111/cover-pt.webp",
+    "en": "cartoon-20261124/111/cover-en.webp",
+    "es": "cartoon-20261124/111/cover-es.webp"
+  },
+  "catalog_models/cartoon-111-holding-20261206.webp": {
+    "pt": "cartoon-20261124/111/holding-pt.webp",
+    "en": "cartoon-20261124/111/holding-en.webp",
+    "es": "cartoon-20261124/111/holding-es.webp"
+  },
+  "catalog_models/realistic-111-cover-20261206.webp": {
+    "pt": "catalog-20261124/111/cover-pt.webp",
+    "en": "catalog-20261124/111/cover-en.webp",
+    "es": "catalog-20261124/111/cover-es.webp"
+  },
+  "catalog_models/realistic-111-holding-20261206.webp": {
+    "pt": "catalog-20261124/111/holding-pt.webp",
+    "en": "catalog-20261124/111/holding-en.webp",
+    "es": "catalog-20261124/111/holding-es.webp"
+  },
+  "catalog_models/cartoon-112-cover-20261206.webp": {
+    "pt": "cartoon-20261124/112/cover-pt.webp",
+    "en": "cartoon-20261124/112/cover-en.webp",
+    "es": "cartoon-20261124/112/cover-es.webp"
+  },
+  "catalog_models/cartoon-112-holding-20261206.webp": {
+    "pt": "cartoon-20261124/112/holding-pt.webp",
+    "en": "cartoon-20261124/112/holding-en.webp",
+    "es": "cartoon-20261124/112/holding-es.webp"
+  },
+  "catalog_models/realistic-112-cover-20261206.webp": {
+    "pt": "catalog-20261124/112/cover-pt.webp",
+    "en": "catalog-20261124/112/cover-en.webp",
+    "es": "catalog-20261124/112/cover-es.webp"
+  },
+  "catalog_models/realistic-112-holding-20261206.webp": {
+    "pt": "catalog-20261124/112/holding-pt.webp",
+    "en": "catalog-20261124/112/holding-en.webp",
+    "es": "catalog-20261124/112/holding-es.webp"
+  },
+  "catalog_models/cartoon-113-cover-20261206.webp": {
+    "pt": "cartoon-20261124/113/cover-pt.webp",
+    "en": "cartoon-20261124/113/cover-en.webp",
+    "es": "cartoon-20261124/113/cover-es.webp"
+  },
+  "catalog_models/cartoon-113-holding-20261206.webp": {
+    "pt": "cartoon-20261124/113/holding-pt.webp",
+    "en": "cartoon-20261124/113/holding-en.webp",
+    "es": "cartoon-20261124/113/holding-es.webp"
+  },
+  "catalog_models/realistic-113-cover-20261206.webp": {
+    "pt": "catalog-20261124/113/cover-pt.webp",
+    "en": "catalog-20261124/113/cover-en.webp",
+    "es": "catalog-20261124/113/cover-es.webp"
+  },
+  "catalog_models/realistic-113-holding-20261206.webp": {
+    "pt": "catalog-20261124/113/holding-pt.webp",
+    "en": "catalog-20261124/113/holding-en.webp",
+    "es": "catalog-20261124/113/holding-es.webp"
+  },
+  "catalog_models/cartoon-114-cover-20261206.webp": {
+    "pt": "cartoon-20261124/114/cover-pt.webp",
+    "en": "cartoon-20261124/114/cover-en.webp",
+    "es": "cartoon-20261124/114/cover-es.webp"
+  },
+  "catalog_models/cartoon-114-holding-20261206.webp": {
+    "pt": "cartoon-20261124/114/holding-pt.webp",
+    "en": "cartoon-20261124/114/holding-en.webp",
+    "es": "cartoon-20261124/114/holding-es.webp"
+  },
+  "catalog_models/realistic-114-cover-20261206.webp": {
+    "pt": "catalog-20261124/114/cover-pt.webp",
+    "en": "catalog-20261124/114/cover-en.webp",
+    "es": "catalog-20261124/114/cover-es.webp"
+  },
+  "catalog_models/realistic-114-holding-20261206.webp": {
+    "pt": "catalog-20261124/114/holding-pt.webp",
+    "en": "catalog-20261124/114/holding-en.webp",
+    "es": "catalog-20261124/114/holding-es.webp"
+  },
+  "catalog_models/cartoon-115-cover-20261206.webp": {
+    "pt": "cartoon-20261124/115/cover-pt.webp",
+    "en": "cartoon-20261124/115/cover-en.webp",
+    "es": "cartoon-20261124/115/cover-es.webp"
+  },
+  "catalog_models/cartoon-115-holding-20261206.webp": {
+    "pt": "cartoon-20261124/115/holding-pt.webp",
+    "en": "cartoon-20261124/115/holding-en.webp",
+    "es": "cartoon-20261124/115/holding-es.webp"
+  },
+  "catalog_models/realistic-115-cover-20261206.webp": {
+    "pt": "catalog-20261124/115/cover-pt.webp",
+    "en": "catalog-20261124/115/cover-en.webp",
+    "es": "catalog-20261124/115/cover-es.webp"
+  },
+  "catalog_models/realistic-115-holding-20261206.webp": {
+    "pt": "catalog-20261124/115/holding-pt.webp",
+    "en": "catalog-20261124/115/holding-en.webp",
+    "es": "catalog-20261124/115/holding-es.webp"
+  },
+  "catalog_models/cartoon-117-cover-20261206.webp": {
+    "pt": "cartoon-20261124/117/cover-pt.webp",
+    "en": "cartoon-20261124/117/cover-en.webp",
+    "es": "cartoon-20261124/117/cover-es.webp"
+  },
+  "catalog_models/cartoon-117-holding-20261206.webp": {
+    "pt": "cartoon-20261124/117/holding-pt.webp",
+    "en": "cartoon-20261124/117/holding-en.webp",
+    "es": "cartoon-20261124/117/holding-es.webp"
+  },
+  "catalog_models/realistic-117-cover-20261206.webp": {
+    "pt": "catalog-20261124/117/cover-pt.webp",
+    "en": "catalog-20261124/117/cover-en.webp",
+    "es": "catalog-20261124/117/cover-es.webp"
+  },
+  "catalog_models/realistic-117-holding-20261206.webp": {
+    "pt": "catalog-20261124/117/holding-pt.webp",
+    "en": "catalog-20261124/117/holding-en.webp",
+    "es": "catalog-20261124/117/holding-es.webp"
+  },
+  "catalog_models/cartoon-118-cover-20261206.webp": {
+    "pt": "cartoon-20261124/118/cover-pt.webp",
+    "en": "cartoon-20261124/118/cover-en.webp",
+    "es": "cartoon-20261124/118/cover-es.webp"
+  },
+  "catalog_models/cartoon-118-holding-20261206.webp": {
+    "pt": "cartoon-20261124/118/holding-pt.webp",
+    "en": "cartoon-20261124/118/holding-en.webp",
+    "es": "cartoon-20261124/118/holding-es.webp"
+  },
+  "catalog_models/cartoon-118-page-20261206.webp": {
+    "pt": "cartoon-20261124/118/page-pt.webp",
+    "en": "cartoon-20261124/118/page-en.webp",
+    "es": "cartoon-20261124/118/page-es.webp"
+  },
+  "catalog_models/realistic-118-cover-20261206.webp": {
+    "pt": "catalog-20261124/118/cover-pt.webp",
+    "en": "catalog-20261124/118/cover-en.webp",
+    "es": "catalog-20261124/118/cover-es.webp"
+  },
+  "catalog_models/realistic-118-holding-20261206.webp": {
+    "pt": "catalog-20261124/118/holding-pt.webp",
+    "en": "catalog-20261124/118/holding-en.webp",
+    "es": "catalog-20261124/118/holding-es.webp"
+  },
+  "catalog_models/realistic-118-page-20261206.webp": {
+    "pt": "catalog-20261124/118/page-pt.webp",
+    "en": "catalog-20261124/118/page-en.webp",
+    "es": "catalog-20261124/118/page-es.webp"
   }
 }

@@ -14,7 +14,7 @@
     "sources": {
       "cover": "capa-martin-goleiro.jpg",
       "page": "pagina-martin-goleiro.jpg",
-      "holding": "foto-martin-goleiro.jpg"
+      "holding": "catalog_models/realistic-0-holding-20261206.jpg"
     }
   },
   "catalog-realistic-1": {
@@ -32,7 +32,7 @@
     "sources": {
       "cover": "capa-emilia-bailarina.jpg",
       "page": "pagina-emilia-bailarina.jpg",
-      "holding": "foto-emilia-bailarina.jpg"
+      "holding": "catalog_models/realistic-1-holding-20261206.jpg"
     }
   },
   "catalog-realistic-2": {
@@ -50,7 +50,7 @@
     "sources": {
       "cover": "capa-antonio-bicicleta.jpg",
       "page": "pagina-antonio-bicicleta.jpg",
-      "holding": "foto-antonio-bicicleta.jpg"
+      "holding": "catalog_models/realistic-2-holding-20261206.jpg"
     }
   },
   "catalog-realistic-5": {
@@ -68,7 +68,7 @@
     "sources": {
       "cover": "capa-nicolas-maefilho.png",
       "page": "pagina-nicolas-maefilho.jpg",
-      "holding": "foto-nicolas-maefilho.jpg"
+      "holding": "catalog_models/realistic-5-holding-20261206.jpg"
     }
   },
   "catalog-cartoon-5": {
@@ -84,9 +84,9 @@
     },
     "example_name": "Nicolas",
     "sources": {
-      "cover": "cartoon-capa-nicolas.jpg",
+      "cover": "catalog_models/cartoon-5-cover-20261206.webp",
       "page": "cartoon-pagina-nicolas-square-v2-pt.webp",
-      "holding": "cartoon-foto-nicolas.jpg"
+      "holding": "catalog_models/cartoon-5-holding-20261206.jpg"
     }
   },
   "catalog-realistic-6": {
@@ -140,7 +140,7 @@
     "sources": {
       "cover": "capa-mamaepapaimatteo.png",
       "page": "pagina-mamaepapaimatteo.jpg",
-      "holding": "realistic-foto-mamae-papai-matteo-v1-pt.webp"
+      "holding": "catalog_models/realistic-7-holding-20261206.webp"
     }
   },
   "catalog-cartoon-7": {
@@ -156,9 +156,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "cartoon-capa-matteo.jpg",
+      "cover": "catalog_models/cartoon-7-cover-20261206.webp",
       "page": "cartoon-pagina-mamae-papai-matteo-square-v2-pt.webp",
-      "holding": "cartoon-foto-matteo.jpg"
+      "holding": "catalog_models/cartoon-7-holding-20261206.jpg"
     }
   },
   "catalog-realistic-8": {
@@ -176,7 +176,7 @@
     "sources": {
       "cover": "capa-amordebisavo.png",
       "page": "pagina-amordebisavo.jpg",
-      "holding": "foto-amordebisavo.jpg"
+      "holding": "catalog_models/realistic-8-holding-20261206.jpg"
     }
   },
   "catalog-cartoon-8": {
@@ -192,9 +192,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "cartoon-capa-bisavo.jpg",
+      "cover": "catalog_models/cartoon-8-cover-20261206.webp",
       "page": "cartoon-pagina-amor-bisavo-square-v2-pt.webp",
-      "holding": "cartoon-foto-bisavo.jpg"
+      "holding": "catalog_models/cartoon-8-holding-20261206.jpg"
     }
   },
   "catalog-realistic-9": {
@@ -212,7 +212,7 @@
     "sources": {
       "cover": "capa-natalmemetata.png",
       "page": "pagina-natalmemetata.jpg",
-      "holding": "foto-natalmemetata.jpg"
+      "holding": "catalog_models/realistic-9-holding-20261206.jpg"
     }
   },
   "catalog-realistic-10": {
@@ -230,7 +230,7 @@
     "sources": {
       "cover": "capa-nanoaventuras.png",
       "page": "pagina-nanoaventuras.jpg",
-      "holding": "foto-nanoaventuras.jpg"
+      "holding": "catalog_models/realistic-10-holding-20261206.jpg"
     }
   },
   "catalog-realistic-11": {
@@ -248,7 +248,7 @@
     "sources": {
       "cover": "capa-maya-cachorra-pt.jpg",
       "page": "pagina-maya-cachorra-pt.jpg",
-      "holding": "foto-maya-cachorra-pt.jpg"
+      "holding": "catalog_models/realistic-11-holding-20261206.jpg"
     }
   },
   "catalog-cartoon-11": {
@@ -264,9 +264,9 @@
     },
     "example_name": "Maya",
     "sources": {
-      "cover": "cartoon-capa-maya.jpg",
+      "cover": "catalog_models/cartoon-11-cover-20261206.webp",
       "page": "cartoon-pagina-maya-square-v2-pt.webp",
-      "holding": "cartoon-foto-maya.jpg"
+      "holding": "catalog_models/cartoon-11-holding-20261206.jpg"
     }
   },
   "catalog-realistic-12": {
@@ -284,7 +284,7 @@
     "sources": {
       "cover": "capa-mako-amigofiel.png",
       "page": "pagina-mako-amigofiel.jpg",
-      "holding": "foto-mako-amigofiel.jpg"
+      "holding": "catalog_models/realistic-12-holding-20261206.jpg"
     }
   },
   "catalog-cartoon-12": {
@@ -300,9 +300,9 @@
     },
     "example_name": "Mako",
     "sources": {
-      "cover": "covers/cartoon-capa-mako-v1-pt.webp",
+      "cover": "catalog_models/cartoon-12-cover-20261206.webp",
       "page": "cartoon-pagina-mako-v1-pt.webp",
-      "holding": "cartoon-foto-mako-v1-pt.webp"
+      "holding": "catalog_models/cartoon-12-holding-20261206.webp"
     }
   },
   "catalog-realistic-14": {
@@ -320,7 +320,7 @@
     "sources": {
       "cover": "capa-raquel-papai.png",
       "page": "pagina-raquel-papai.png",
-      "holding": "foto-raquel-papai.png"
+      "holding": "catalog_models/realistic-14-holding-20261206.png"
     }
   },
   "catalog-realistic-15": {
@@ -338,7 +338,7 @@
     "sources": {
       "cover": "capa-rebeca.png",
       "page": "pagina-rebeca.png",
-      "holding": "foto-rebeca.png"
+      "holding": "catalog_models/realistic-15-holding-20261206.png"
     }
   },
   "catalog-realistic-18": {
@@ -356,7 +356,7 @@
     "sources": {
       "cover": "capa-noe.png",
       "page": "pagina-noe.png",
-      "holding": "foto-noe.png"
+      "holding": "catalog_models/realistic-18-holding-20261206.png"
     }
   },
   "catalog-realistic-19": {
@@ -536,7 +536,7 @@
     "sources": {
       "cover": "capa-esther-higiene.png",
       "page": "pagina-esther-higiene.png",
-      "holding": "foto-esther-higiene.png"
+      "holding": "catalog_models/realistic-24-holding-20261206.png"
     }
   },
   "catalog-realistic-25": {
@@ -698,7 +698,7 @@
     "sources": {
       "cover": "covers/realistic-capa-aventura-v1-pt.webp",
       "page": "realistic-pagina-aventura-v1-pt.webp",
-      "holding": "realistic-foto-aventura-v1-pt.webp"
+      "holding": "catalog_models/realistic-33-holding-20261206.webp"
     }
   },
   "catalog-cartoon-33": {
@@ -714,9 +714,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-aventura-v1-pt.webp",
+      "cover": "catalog_models/cartoon-33-cover-20261206.webp",
       "page": "cartoon-pagina-aventura-v1-pt.webp",
-      "holding": "cartoon-foto-aventura-v1-pt.webp"
+      "holding": "catalog_models/cartoon-33-holding-20261206.webp"
     }
   },
   "catalog-realistic-34": {
@@ -734,7 +734,7 @@
     "sources": {
       "cover": "capa-bruno-animais.png",
       "page": "pagina-bruno-animais.jpg",
-      "holding": "realistic-foto-bruno-animais-v1-pt.webp"
+      "holding": "catalog_models/realistic-34-holding-20261206.webp"
     }
   },
   "catalog-realistic-35": {
@@ -752,7 +752,7 @@
     "sources": {
       "cover": "covers/realistic-capa-gael-economia-v1-pt.webp",
       "page": "realistic-pagina-gael-economia-v1-pt.webp",
-      "holding": "realistic-foto-gael-economia-v1-pt.webp"
+      "holding": "catalog_models/realistic-35-holding-20261206.webp"
     }
   },
   "catalog-realistic-36": {
@@ -770,7 +770,7 @@
     "sources": {
       "cover": "capa-mariajesus-hockey.png",
       "page": "pagina-mariajesus-hockey.png",
-      "holding": "foto-mariajesus-hockey.jpg"
+      "holding": "catalog_models/realistic-36-holding-20261206.jpg"
     }
   },
   "catalog-realistic-37": {
@@ -806,7 +806,7 @@
     "sources": {
       "cover": "capa-pedro-amem-se.png",
       "page": "pagina-pedro-amem-se.jpg",
-      "holding": "foto-pedro-amem-se.jpg"
+      "holding": "catalog_models/realistic-38-holding-20261206.jpg"
     }
   },
   "catalog-cartoon-38": {
@@ -822,9 +822,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-amem-se-v1-pt.webp",
+      "cover": "catalog_models/cartoon-38-cover-20261206.webp",
       "page": "cartoon-pagina-amem-se-v1-pt.webp",
-      "holding": "cartoon-foto-amem-se-v1-pt.webp"
+      "holding": "catalog_models/cartoon-38-holding-20261206.webp"
     }
   },
   "catalog-realistic-39": {
@@ -858,9 +858,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-meus-sobrinhos-v1-pt.webp",
+      "cover": "catalog_models/cartoon-39-cover-20261206.webp",
       "page": "cartoon-pagina-meus-sobrinhos-v1-pt.webp",
-      "holding": "cartoon-foto-meus-sobrinhos-v1-pt.webp"
+      "holding": "catalog_models/cartoon-39-holding-20261206.webp"
     }
   },
   "catalog-realistic-40": {
@@ -894,9 +894,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-tio-favorito-v1-pt.webp",
-      "page": "cartoon-pagina-tio-favorito-v1-pt.webp",
-      "holding": "cartoon-foto-tio-favorito-v1-pt.webp"
+      "cover": "catalog_models/cartoon-40-cover-20261206.webp",
+      "page": "catalog_models/cartoon-40-page-20261206.webp",
+      "holding": "catalog_models/cartoon-40-holding-20261206.webp"
     }
   },
   "catalog-realistic-41": {
@@ -930,9 +930,9 @@
     },
     "example_name": "Grace",
     "sources": {
-      "cover": "covers/cartoon-capa-grace-aniversario-v1-pt.webp",
+      "cover": "catalog_models/cartoon-41-cover-20261206.webp",
       "page": "cartoon-pagina-grace-aniversario-v1-pt.webp",
-      "holding": "cartoon-foto-grace-aniversario-v1-pt.webp"
+      "holding": "catalog_models/cartoon-41-holding-20261206.webp"
     }
   },
   "catalog-realistic-42": {
@@ -986,7 +986,7 @@
     "sources": {
       "cover": "capa-maria-fundo-do-mar.png",
       "page": "pagina-maria-fundo-do-mar.jpg",
-      "holding": "foto-maria-fundo-do-mar.jpg"
+      "holding": "catalog_models/realistic-43-holding-20261206.jpg"
     }
   },
   "catalog-realistic-44": {
@@ -1022,7 +1022,7 @@
     "sources": {
       "cover": "capa-feliz-natal.png",
       "page": "pagina-feliz-natal.jpg",
-      "holding": "foto-feliz-natal.jpg"
+      "holding": "catalog_models/realistic-45-holding-20261206.jpg"
     }
   },
   "catalog-realistic-46": {
@@ -1040,7 +1040,7 @@
     "sources": {
       "cover": "capa-vovo-vida-leve.png",
       "page": "pagina-vovo-vida-leve.jpg",
-      "holding": "foto-vovo-vida-leve.jpg"
+      "holding": "catalog_models/realistic-46-holding-20261206.jpg"
     }
   },
   "catalog-realistic-47": {
@@ -1058,7 +1058,7 @@
     "sources": {
       "cover": "capa-tome-jesus.png",
       "page": "pagina-tome-jesus.jpg",
-      "holding": "foto-tome-jesus.jpg"
+      "holding": "catalog_models/realistic-47-holding-20261206.jpg"
     }
   },
   "catalog-realistic-49": {
@@ -1076,7 +1076,7 @@
     "sources": {
       "cover": "capa-ana-espaco.png",
       "page": "pagina-ana-espaco.jpg",
-      "holding": "foto-ana-espaco.jpg"
+      "holding": "catalog_models/realistic-49-holding-20261206.jpg"
     }
   },
   "catalog-realistic-51": {
@@ -1094,7 +1094,7 @@
     "sources": {
       "cover": "capa-nonna-90-anos.png",
       "page": "pagina-nonna-90-anos.jpg",
-      "holding": "foto-nonna-90-anos.jpg"
+      "holding": "catalog_models/realistic-51-holding-20261206.jpg"
     }
   },
   "catalog-realistic-52": {
@@ -1112,7 +1112,7 @@
     "sources": {
       "cover": "capa-amor-vovo-motor.png",
       "page": "pagina-amor-vovo-motor.jpg",
-      "holding": "foto-amor-vovo-motor.jpg"
+      "holding": "catalog_models/realistic-52-holding-20261206.jpg"
     }
   },
   "catalog-realistic-53": {
@@ -1130,7 +1130,7 @@
     "sources": {
       "cover": "capa-brilho-bailarina.png",
       "page": "pagina-brilho-bailarina.jpg",
-      "holding": "foto-brilho-bailarina.jpg"
+      "holding": "catalog_models/realistic-53-holding-20261206.jpg"
     }
   },
   "catalog-realistic-54": {
@@ -1148,7 +1148,7 @@
     "sources": {
       "cover": "capa-amor-que-cresce.jpg",
       "page": "pagina-amor-que-cresce.jpg",
-      "holding": "foto-amor-que-cresce.jpg"
+      "holding": "catalog_models/realistic-54-holding-20261206.jpg"
     }
   },
   "catalog-realistic-55": {
@@ -1166,7 +1166,7 @@
     "sources": {
       "cover": "capa-matteo-nas-nuvens.png",
       "page": "pagina-matteo-nas-nuvens.jpg",
-      "holding": "foto-matteo-nas-nuvens.jpg"
+      "holding": "catalog_models/realistic-55-holding-20261206.jpg"
     }
   },
   "catalog-realistic-56": {
@@ -1184,7 +1184,7 @@
     "sources": {
       "cover": "capa-vovo-docura.jpg",
       "page": "pagina-vovo-docura.jpg",
-      "holding": "foto-vovo-docura.jpg"
+      "holding": "catalog_models/realistic-56-holding-20261206.jpg"
     }
   },
   "catalog-realistic-57": {
@@ -1200,9 +1200,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "capa-matteo-trator.jpg",
+      "cover": "catalog_models/realistic-57-cover-20261206.webp",
       "page": "pagina-matteo-trator.jpg",
-      "holding": "foto-matteo-trator.jpg"
+      "holding": "catalog_models/realistic-57-holding-20261206.jpg"
     }
   },
   "catalog-realistic-58": {
@@ -1238,7 +1238,7 @@
     "sources": {
       "cover": "capa-feliz-natal-familia.png",
       "page": "pagina-feliz-natal-familia.png",
-      "holding": "foto-feliz-natal-familia.png"
+      "holding": "catalog_models/realistic-59-holding-20261206.png"
     }
   },
   "catalog-realistic-60": {
@@ -1256,7 +1256,7 @@
     "sources": {
       "cover": "capa-enzo-dinossauro.png",
       "page": "pagina-enzo-dinossauro.png",
-      "holding": "foto-enzo-dinossauro.png"
+      "holding": "catalog_models/realistic-60-holding-20261206.png"
     }
   },
   "catalog-cartoon-18": {
@@ -1272,9 +1272,9 @@
     },
     "example_name": "Noé",
     "sources": {
-      "cover": "covers/cartoon-capa-noe-v1-pt.webp",
+      "cover": "catalog_models/cartoon-18-cover-20261206.webp",
       "page": "cartoon-pagina-noe-v1-pt.webp",
-      "holding": "cartoon-foto-noe-v1-pt.webp"
+      "holding": "catalog_models/cartoon-18-holding-20261206.webp"
     }
   },
   "catalog-cartoon-60": {
@@ -1290,9 +1290,9 @@
     },
     "example_name": "Enzo",
     "sources": {
-      "cover": "covers/cartoon-capa-enzo-dinossauro-v1-pt.webp",
-      "page": "cartoon-pagina-enzo-dinossauro-v1-pt.webp",
-      "holding": "cartoon-foto-enzo-dinossauro-v1-pt.webp"
+      "cover": "catalog_models/cartoon-60-cover-20261206.webp",
+      "page": "catalog_models/cartoon-60-page-20261206.webp",
+      "holding": "catalog_models/cartoon-60-holding-20261206.webp"
     }
   },
   "catalog-cartoon-21": {
@@ -1326,9 +1326,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-natal-v1-pt.webp",
+      "cover": "catalog_models/cartoon-9-cover-20261206.webp",
       "page": "cartoon-pagina-natal-v1-pt.webp",
-      "holding": "cartoon-foto-natal-v1-pt.webp"
+      "holding": "catalog_models/cartoon-9-holding-20261206.webp"
     }
   },
   "catalog-cartoon-10": {
@@ -1344,9 +1344,9 @@
     },
     "example_name": "Nano",
     "sources": {
-      "cover": "covers/cartoon-capa-nano-v1-pt.webp",
+      "cover": "catalog_models/cartoon-10-cover-20261206.webp",
       "page": "cartoon-pagina-nano-v1-pt.webp",
-      "holding": "cartoon-foto-nano-v1-pt.webp"
+      "holding": "catalog_models/cartoon-10-holding-20261206.webp"
     }
   },
   "catalog-realistic-62": {
@@ -1364,7 +1364,7 @@
     "sources": {
       "cover": "catalog_models/realistic-62-cover-20261124.webp",
       "page": "catalog_models/realistic-62-page-20261124.webp",
-      "holding": "catalog_models/realistic-62-holding-20261124.webp"
+      "holding": "catalog_models/realistic-62-holding-20261206.webp"
     }
   },
   "catalog-cartoon-62": {
@@ -1380,9 +1380,9 @@
     },
     "example_name": "Sofia",
     "sources": {
-      "cover": "covers/cartoon-capa-sofia-princesa-v1-pt.webp",
+      "cover": "catalog_models/cartoon-62-cover-20261206.webp",
       "page": "cartoon-pagina-sofia-princesa-v1-pt.webp",
-      "holding": "cartoon-foto-sofia-princesa-v1-pt.webp"
+      "holding": "catalog_models/cartoon-62-holding-20261206.webp"
     }
   },
   "catalog-realistic-63": {
@@ -1416,9 +1416,9 @@
     },
     "example_name": "Lia",
     "sources": {
-      "cover": "covers/cartoon-capa-lia-cores-v1-pt.webp",
+      "cover": "catalog_models/cartoon-63-cover-20261206.webp",
       "page": "cartoon-pagina-lia-cores-v1-pt.webp",
-      "holding": "cartoon-foto-lia-cores-v1-pt.webp"
+      "holding": "catalog_models/cartoon-63-holding-20261206.webp"
     }
   },
   "catalog-realistic-64": {
@@ -1452,9 +1452,9 @@
     },
     "example_name": "Bento",
     "sources": {
-      "cover": "covers/cartoon-capa-bento-compartilhar-v1-pt.webp",
+      "cover": "catalog_models/cartoon-64-cover-20261206.webp",
       "page": "cartoon-pagina-bento-compartilhar-v1-pt.webp",
-      "holding": "cartoon-foto-bento-compartilhar-v1-pt.webp"
+      "holding": "catalog_models/cartoon-64-holding-20261206.webp"
     }
   },
   "catalog-realistic-65": {
@@ -1488,9 +1488,9 @@
     },
     "example_name": "Nina",
     "sources": {
-      "cover": "covers/cartoon-capa-nina-boa-noite-v1-pt.webp",
+      "cover": "catalog_models/cartoon-65-cover-20261206.webp",
       "page": "cartoon-pagina-nina-boa-noite-v1-pt.webp",
-      "holding": "cartoon-foto-nina-boa-noite-v1-pt.webp"
+      "holding": "catalog_models/cartoon-65-holding-20261206.webp"
     }
   },
   "catalog-realistic-66": {
@@ -1524,9 +1524,9 @@
     },
     "example_name": "Theo",
     "sources": {
-      "cover": "covers/cartoon-capa-theo-sentimentos-v1-pt.webp",
+      "cover": "catalog_models/cartoon-66-cover-20261206.webp",
       "page": "cartoon-pagina-theo-sentimentos-v1-pt.webp",
-      "holding": "cartoon-foto-theo-sentimentos-v1-pt.webp"
+      "holding": "catalog_models/cartoon-66-holding-20261206.webp"
     }
   },
   "catalog-realistic-67": {
@@ -1542,9 +1542,9 @@
     },
     "example_name": "Clara e Miguel",
     "sources": {
-      "cover": "catalog_models/realistic-67-cover-20261124.webp",
-      "page": "catalog_models/realistic-67-page-20261124.webp",
-      "holding": "catalog_models/realistic-67-holding-20261124.webp"
+      "cover": "catalog_models/realistic-67-cover-20261206.webp",
+      "page": "catalog_models/realistic-67-page-20261206.webp",
+      "holding": "catalog_models/realistic-67-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Clara e Miguel",
@@ -1565,9 +1565,9 @@
     },
     "example_name": "Clara e Miguel",
     "sources": {
-      "cover": "covers/cartoon-capa-clara-miguel-casamento-v1-pt.webp",
-      "page": "cartoon-pagina-clara-miguel-casamento-v1-pt.webp",
-      "holding": "cartoon-foto-clara-miguel-casamento-v1-pt.webp"
+      "cover": "catalog_models/cartoon-67-cover-20261206.webp",
+      "page": "catalog_models/cartoon-67-page-20261206.webp",
+      "holding": "catalog_models/cartoon-67-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Clara e Miguel",
@@ -1588,9 +1588,9 @@
     },
     "example_name": "Martin",
     "sources": {
-      "cover": "covers/cartoon-capa-martin-goleiro-v1-pt.webp",
+      "cover": "catalog_models/cartoon-0-cover-20261206.webp",
       "page": "cartoon-pagina-martin-goleiro-v1-pt.webp",
-      "holding": "cartoon-foto-martin-goleiro-v1-pt.webp"
+      "holding": "catalog_models/cartoon-0-holding-20261206.webp"
     }
   },
   "catalog-cartoon-1": {
@@ -1606,9 +1606,9 @@
     },
     "example_name": "Emilia",
     "sources": {
-      "cover": "covers/cartoon-capa-emilia-bailarina-v1-pt.webp",
+      "cover": "catalog_models/cartoon-1-cover-20261206.webp",
       "page": "cartoon-pagina-emilia-bailarina-v1-pt.webp",
-      "holding": "cartoon-foto-emilia-bailarina-v1-pt.webp"
+      "holding": "catalog_models/cartoon-1-holding-20261206.webp"
     }
   },
   "catalog-cartoon-2": {
@@ -1624,9 +1624,9 @@
     },
     "example_name": "Antonio",
     "sources": {
-      "cover": "covers/cartoon-capa-antonio-bicicleta-v1-pt.webp",
+      "cover": "catalog_models/cartoon-2-cover-20261206.webp",
       "page": "cartoon-pagina-antonio-bicicleta-v1-pt.webp",
-      "holding": "cartoon-foto-antonio-bicicleta-v1-pt.webp"
+      "holding": "catalog_models/cartoon-2-holding-20261206.webp"
     }
   },
   "catalog-cartoon-14": {
@@ -1642,9 +1642,9 @@
     },
     "example_name": "Raquel",
     "sources": {
-      "cover": "covers/cartoon-capa-raquel-papai-v1-pt.webp",
+      "cover": "catalog_models/cartoon-14-cover-20261206.webp",
       "page": "cartoon-pagina-raquel-papai-v1-pt.webp",
-      "holding": "cartoon-foto-raquel-papai-v1-pt.webp"
+      "holding": "catalog_models/cartoon-14-holding-20261206.webp"
     }
   },
   "catalog-cartoon-15": {
@@ -1660,9 +1660,9 @@
     },
     "example_name": "Rebeca",
     "sources": {
-      "cover": "covers/cartoon-capa-rebeca-v1-pt.webp",
+      "cover": "catalog_models/cartoon-15-cover-20261206.webp",
       "page": "cartoon-pagina-rebeca-v1-pt.webp",
-      "holding": "cartoon-foto-rebeca-v1-pt.webp"
+      "holding": "catalog_models/cartoon-15-holding-20261206.webp"
     }
   },
   "catalog-cartoon-24": {
@@ -1678,9 +1678,9 @@
     },
     "example_name": "Esther",
     "sources": {
-      "cover": "covers/cartoon-capa-esther-higiene-v1-pt.webp",
+      "cover": "catalog_models/cartoon-24-cover-20261206.webp",
       "page": "cartoon-pagina-esther-higiene-v1-pt.webp",
-      "holding": "cartoon-foto-esther-higiene-v1-pt.webp"
+      "holding": "catalog_models/cartoon-24-holding-20261206.webp"
     }
   },
   "catalog-cartoon-25": {
@@ -1696,9 +1696,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-construtor-v1-pt.webp",
+      "cover": "catalog_models/cartoon-25-cover-20261206.webp",
       "page": "cartoon-pagina-construtor-v1-pt.webp",
-      "holding": "cartoon-foto-construtor-v1-pt.webp"
+      "holding": "catalog_models/cartoon-25-holding-20261206.webp"
     }
   },
   "catalog-cartoon-26": {
@@ -1768,9 +1768,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-tia-especial-v1-pt.webp",
+      "cover": "catalog_models/cartoon-29-cover-20261206.webp",
       "page": "cartoon-pagina-tia-especial-v1-pt.webp",
-      "holding": "cartoon-foto-tia-especial-v1-pt.webp"
+      "holding": "catalog_models/cartoon-29-holding-20261206.webp"
     }
   },
   "catalog-cartoon-31": {
@@ -1786,9 +1786,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-pascoa-v1-pt.webp",
+      "cover": "catalog_models/cartoon-31-cover-20261206.webp",
       "page": "cartoon-pagina-pascoa-v1-pt.webp",
-      "holding": "cartoon-foto-pascoa-v1-pt.webp"
+      "holding": "catalog_models/cartoon-31-holding-20261206.webp"
     }
   },
   "catalog-cartoon-34": {
@@ -1804,9 +1804,9 @@
     },
     "example_name": "Bruno",
     "sources": {
-      "cover": "covers/cartoon-capa-bruno-animais-v1-pt.webp",
+      "cover": "catalog_models/cartoon-34-cover-20261206.webp",
       "page": "cartoon-pagina-bruno-animais-v1-pt.webp",
-      "holding": "cartoon-foto-bruno-animais-v1-pt.webp"
+      "holding": "catalog_models/cartoon-34-holding-20261206.webp"
     }
   },
   "catalog-cartoon-35": {
@@ -1822,9 +1822,9 @@
     },
     "example_name": "Gael",
     "sources": {
-      "cover": "covers/cartoon-capa-gael-economia-v1-pt.webp",
+      "cover": "catalog_models/cartoon-35-cover-20261206.webp",
       "page": "cartoon-pagina-gael-economia-v1-pt.webp",
-      "holding": "cartoon-foto-gael-economia-v1-pt.webp"
+      "holding": "catalog_models/cartoon-35-holding-20261206.webp"
     }
   },
   "catalog-cartoon-36": {
@@ -1840,9 +1840,9 @@
     },
     "example_name": "Maria Jesus",
     "sources": {
-      "cover": "covers/cartoon-capa-mariajesus-hockey-v1-pt.webp",
+      "cover": "catalog_models/cartoon-36-cover-20261206.webp",
       "page": "cartoon-pagina-mariajesus-hockey-v1-pt.webp",
-      "holding": "cartoon-foto-mariajesus-hockey-v1-pt.webp"
+      "holding": "catalog_models/cartoon-36-holding-20261206.webp"
     }
   },
   "catalog-cartoon-37": {
@@ -1876,9 +1876,9 @@
     },
     "example_name": "Maria",
     "sources": {
-      "cover": "covers/cartoon-capa-maria-mar-v1-pt.webp",
+      "cover": "catalog_models/cartoon-43-cover-20261206.webp",
       "page": "cartoon-pagina-maria-mar-v1-pt.webp",
-      "holding": "cartoon-foto-maria-mar-v1-pt.webp"
+      "holding": "catalog_models/cartoon-43-holding-20261206.webp"
     }
   },
   "catalog-cartoon-44": {
@@ -1912,9 +1912,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-feliz-natal-v1-pt.webp",
+      "cover": "catalog_models/cartoon-45-cover-20261206.webp",
       "page": "cartoon-pagina-feliz-natal-v1-pt.webp",
-      "holding": "cartoon-foto-feliz-natal-v1-pt.webp"
+      "holding": "catalog_models/cartoon-45-holding-20261206.webp"
     }
   },
   "catalog-cartoon-46": {
@@ -1930,9 +1930,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-vovo-vida-leve-v1-pt.webp",
-      "page": "cartoon-pagina-vovo-vida-leve-v1-pt.webp",
-      "holding": "cartoon-foto-vovo-vida-leve-v1-pt.webp"
+      "cover": "catalog_models/cartoon-46-cover-20261206.webp",
+      "page": "catalog_models/cartoon-46-page-20261206.webp",
+      "holding": "catalog_models/cartoon-46-holding-20261206.webp"
     }
   },
   "catalog-cartoon-47": {
@@ -1948,9 +1948,9 @@
     },
     "example_name": "Tomé",
     "sources": {
-      "cover": "covers/cartoon-capa-tome-jesus-v1-pt.webp",
+      "cover": "catalog_models/cartoon-47-cover-20261206.webp",
       "page": "cartoon-pagina-tome-jesus-v1-pt.webp",
-      "holding": "cartoon-foto-tome-jesus-v1-pt.webp"
+      "holding": "catalog_models/cartoon-47-holding-20261206.webp"
     }
   },
   "catalog-cartoon-49": {
@@ -1966,9 +1966,9 @@
     },
     "example_name": "Ana",
     "sources": {
-      "cover": "covers/cartoon-capa-ana-espaco-v1-pt.webp",
-      "page": "cartoon-pagina-ana-espaco-v1-pt.webp",
-      "holding": "cartoon-foto-ana-espaco-v1-pt.webp"
+      "cover": "catalog_models/cartoon-49-cover-20261206.webp",
+      "page": "catalog_models/cartoon-49-page-20261206.webp",
+      "holding": "catalog_models/cartoon-49-holding-20261206.webp"
     }
   },
   "catalog-cartoon-51": {
@@ -1984,9 +1984,9 @@
     },
     "example_name": "Nonna",
     "sources": {
-      "cover": "covers/cartoon-capa-nonna-90-v1-pt.webp",
+      "cover": "catalog_models/cartoon-51-cover-20261206.webp",
       "page": "cartoon-pagina-nonna-90-v1-pt.webp",
-      "holding": "cartoon-foto-nonna-90-v1-pt.webp"
+      "holding": "catalog_models/cartoon-51-holding-20261206.webp"
     }
   },
   "catalog-cartoon-52": {
@@ -2002,9 +2002,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-vovo-motor-v1-pt.webp",
-      "page": "cartoon-pagina-vovo-motor-v1-pt.webp",
-      "holding": "cartoon-foto-vovo-motor-v1-pt.webp"
+      "cover": "catalog_models/cartoon-52-cover-20261206.webp",
+      "page": "catalog_models/cartoon-52-page-20261206.webp",
+      "holding": "catalog_models/cartoon-52-holding-20261206.webp"
     }
   },
   "catalog-cartoon-53": {
@@ -2020,9 +2020,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-brilho-bailarina-v1-pt.webp",
-      "page": "cartoon-pagina-brilho-bailarina-v1-pt.webp",
-      "holding": "cartoon-foto-brilho-bailarina-v1-pt.webp"
+      "cover": "catalog_models/cartoon-53-cover-20261206.webp",
+      "page": "catalog_models/cartoon-53-page-20261206.webp",
+      "holding": "catalog_models/cartoon-53-holding-20261206.webp"
     }
   },
   "catalog-cartoon-54": {
@@ -2038,9 +2038,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-amor-que-cresce-v1-pt.webp",
-      "page": "cartoon-pagina-amor-que-cresce-v1-pt.webp",
-      "holding": "cartoon-foto-amor-que-cresce-v1-pt.webp"
+      "cover": "catalog_models/cartoon-54-cover-20261206.webp",
+      "page": "catalog_models/cartoon-54-page-20261206.webp",
+      "holding": "catalog_models/cartoon-54-holding-20261206.webp"
     }
   },
   "catalog-cartoon-55": {
@@ -2056,9 +2056,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "covers/cartoon-capa-matteo-aniversario-v1-pt.webp",
+      "cover": "catalog_models/cartoon-55-cover-20261206.webp",
       "page": "cartoon-pagina-matteo-aniversario-v1-pt.webp",
-      "holding": "cartoon-foto-matteo-aniversario-v1-pt.webp"
+      "holding": "catalog_models/cartoon-55-holding-20261206.webp"
     }
   },
   "catalog-cartoon-56": {
@@ -2074,9 +2074,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-vovo-docura-v1-pt.webp",
-      "page": "cartoon-pagina-vovo-docura-v1-pt.webp",
-      "holding": "cartoon-foto-vovo-docura-v1-pt.webp"
+      "cover": "catalog_models/cartoon-56-cover-20261206.webp",
+      "page": "catalog_models/cartoon-56-page-20261206.webp",
+      "holding": "catalog_models/cartoon-56-holding-20261206.webp"
     }
   },
   "catalog-cartoon-59": {
@@ -2092,9 +2092,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "covers/cartoon-capa-natal-familia-v1-pt.webp",
-      "page": "cartoon-pagina-natal-familia-v1-pt.webp",
-      "holding": "cartoon-foto-natal-familia-v1-pt.webp"
+      "cover": "catalog_models/cartoon-59-cover-20261206.webp",
+      "page": "catalog_models/cartoon-59-page-20261206.webp",
+      "holding": "catalog_models/cartoon-59-holding-20261206.webp"
     }
   },
   "catalog-realistic-68": {
@@ -2112,7 +2112,7 @@
     "sources": {
       "cover": "covers/realistic-capa-davi-brasil-v1-pt.webp",
       "page": "realistic-pagina-davi-brasil-v1-pt.webp",
-      "holding": "realistic-foto-davi-brasil-v1-pt.webp"
+      "holding": "catalog_models/realistic-68-holding-20261206.webp"
     }
   },
   "catalog-cartoon-57": {
@@ -2128,9 +2128,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "covers/cartoon-capa-matteo-trator-v1-pt.webp",
+      "cover": "catalog_models/cartoon-57-cover-20261206.webp",
       "page": "cartoon-pagina-matteo-trator-v1-pt.webp",
-      "holding": "cartoon-foto-matteo-trator-v1-pt.webp"
+      "holding": "catalog_models/cartoon-57-holding-20261206.webp"
     }
   },
   "catalog-cartoon-68": {
@@ -2146,9 +2146,9 @@
     },
     "example_name": "Davi",
     "sources": {
-      "cover": "covers/cartoon-capa-davi-brasil-v1-pt.webp",
+      "cover": "catalog_models/cartoon-68-cover-20261206.webp",
       "page": "cartoon-pagina-davi-brasil-v1-pt.webp",
-      "holding": "cartoon-foto-davi-brasil-v1-pt.webp"
+      "holding": "catalog_models/cartoon-68-holding-20261206.webp"
     }
   },
   "catalog-realistic-69": {
@@ -2164,9 +2164,9 @@
     },
     "example_name": "Léo",
     "sources": {
-      "cover": "catalog_models/realistic-69-cover-20261124.webp",
+      "cover": "catalog_models/realistic-69-cover-20261206.webp",
       "page": "catalog_models/realistic-69-page-20261124.webp",
-      "holding": "catalog_models/realistic-69-holding-20261124.webp"
+      "holding": "catalog_models/realistic-69-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-leo-pegadas-gigante"
   },
@@ -2240,9 +2240,9 @@
     },
     "example_name": "Clara",
     "sources": {
-      "cover": "catalog_models/realistic-73-cover-20261124.webp",
+      "cover": "catalog_models/realistic-73-cover-20261206.webp",
       "page": "catalog_models/realistic-73-page-20261124.webp",
-      "holding": "catalog_models/realistic-73-holding-20261124.webp"
+      "holding": "catalog_models/realistic-73-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-clara-praia-sorrir"
   },
@@ -2259,9 +2259,9 @@
     },
     "example_name": "Tomás",
     "sources": {
-      "cover": "catalog_models/realistic-74-cover-20261124.webp",
+      "cover": "catalog_models/realistic-74-cover-20261206.webp",
       "page": "catalog_models/realistic-74-page-20261124.webp",
-      "holding": "catalog_models/realistic-74-holding-20261124.webp"
+      "holding": "catalog_models/realistic-74-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-tomas-viagem-planetas"
   },
@@ -2430,9 +2430,9 @@
     },
     "example_name": "Ian",
     "sources": {
-      "cover": "catalog_models/realistic-83-cover-20261124.webp",
-      "page": "catalog_models/realistic-83-page-20261124.webp",
-      "holding": "catalog_models/realistic-83-holding-20261124.webp"
+      "cover": "catalog_models/realistic-83-cover-20261206.webp",
+      "page": "catalog_models/realistic-83-page-20261206.webp",
+      "holding": "catalog_models/realistic-83-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-ian-novo-amor-lar"
   },
@@ -2449,9 +2449,9 @@
     },
     "example_name": "Benjamim",
     "sources": {
-      "cover": "catalog_models/realistic-84-cover-20261124.webp",
-      "page": "catalog_models/realistic-84-page-20261124.webp",
-      "holding": "catalog_models/realistic-84-holding-20261124.webp"
+      "cover": "catalog_models/realistic-84-cover-20261206.webp",
+      "page": "catalog_models/realistic-84-page-20261206.webp",
+      "holding": "catalog_models/realistic-84-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-benjamim-primeiro-sorriso"
   },
@@ -2468,9 +2468,9 @@
     },
     "example_name": "Letícia",
     "sources": {
-      "cover": "catalog_models/realistic-85-cover-20261124.webp",
-      "page": "catalog_models/realistic-85-page-20261124.webp",
-      "holding": "catalog_models/realistic-85-holding-20261124.webp"
+      "cover": "catalog_models/realistic-85-cover-20261206.webp",
+      "page": "catalog_models/realistic-85-page-20261206.webp",
+      "holding": "catalog_models/realistic-85-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-leticia-abracos-primeiros-dias"
   },
@@ -2487,9 +2487,9 @@
     },
     "example_name": "Rosa",
     "sources": {
-      "cover": "catalog_models/realistic-86-cover-20261124.webp",
-      "page": "catalog_models/realistic-86-page-20261124.webp",
-      "holding": "catalog_models/realistic-86-holding-20261124.webp"
+      "cover": "catalog_models/realistic-86-cover-20261206.webp",
+      "page": "catalog_models/realistic-86-page-20261206.webp",
+      "holding": "catalog_models/realistic-86-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-rosa-missao-aliancas"
   },
@@ -2506,9 +2506,9 @@
     },
     "example_name": "Catarina e João",
     "sources": {
-      "cover": "catalog_models/realistic-87-cover-20261124.webp",
-      "page": "catalog_models/realistic-87-page-20261124.webp",
-      "holding": "catalog_models/realistic-87-holding-20261124.webp"
+      "cover": "catalog_models/realistic-87-cover-20261206.webp",
+      "page": "catalog_models/realistic-87-page-20261206.webp",
+      "holding": "catalog_models/realistic-87-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Catarina e João",
@@ -2530,9 +2530,9 @@
     },
     "example_name": "Paula e Ricardo",
     "sources": {
-      "cover": "catalog_models/realistic-88-cover-20261124.webp",
-      "page": "catalog_models/realistic-88-page-20261124.webp",
-      "holding": "catalog_models/realistic-88-holding-20261124.webp"
+      "cover": "catalog_models/realistic-88-cover-20261206.webp",
+      "page": "catalog_models/realistic-88-page-20261206.webp",
+      "holding": "catalog_models/realistic-88-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Paula e Ricardo",
@@ -2554,9 +2554,9 @@
     },
     "example_name": "Luana",
     "sources": {
-      "cover": "catalog_models/realistic-89-cover-20261124.webp",
+      "cover": "catalog_models/realistic-89-cover-20261206.webp",
       "page": "catalog_models/realistic-89-page-20261124.webp",
-      "holding": "catalog_models/realistic-89-holding-20261124.webp"
+      "holding": "catalog_models/realistic-89-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-luana-irmao-amor-multiplicou"
   },
@@ -2573,9 +2573,9 @@
     },
     "example_name": "Gustavo e Renata",
     "sources": {
-      "cover": "catalog_models/realistic-90-cover-20261124.webp",
+      "cover": "catalog_models/realistic-90-cover-20261206.webp",
       "page": "catalog_models/realistic-90-page-20261124.webp",
-      "holding": "catalog_models/realistic-90-holding-20261124.webp"
+      "holding": "catalog_models/realistic-90-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Gustavo e Renata",
@@ -2635,9 +2635,9 @@
     },
     "example_name": "Rute",
     "sources": {
-      "cover": "catalog_models/realistic-93-cover-20261124.webp",
+      "cover": "catalog_models/realistic-93-cover-20261206.webp",
       "page": "catalog_models/realistic-93-page-20261124.webp",
-      "holding": "catalog_models/realistic-93-holding-20261124.webp"
+      "holding": "catalog_models/realistic-93-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-rute-jardim-pascoa"
   },
@@ -2654,9 +2654,9 @@
     },
     "example_name": "Diana",
     "sources": {
-      "cover": "catalog_models/realistic-94-cover-20261124.webp",
+      "cover": "catalog_models/realistic-94-cover-20261206.webp",
       "page": "catalog_models/realistic-94-page-20261124.webp",
-      "holding": "catalog_models/realistic-94-holding-20261124.webp"
+      "holding": "catalog_models/realistic-94-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-diana-alegria-ressurreicao"
   },
@@ -2711,9 +2711,9 @@
     },
     "example_name": "Hugo",
     "sources": {
-      "cover": "catalog_models/realistic-97-cover-20261124.webp",
+      "cover": "catalog_models/realistic-97-cover-20261206.webp",
       "page": "catalog_models/realistic-97-page-20261124.webp",
-      "holding": "catalog_models/realistic-97-holding-20261124.webp"
+      "holding": "catalog_models/realistic-97-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-hugo-mistura-cores-e-descobre-novos-tons"
   },
@@ -2730,9 +2730,9 @@
     },
     "example_name": "Lara",
     "sources": {
-      "cover": "catalog_models/realistic-98-cover-20261124.webp",
+      "cover": "catalog_models/realistic-98-cover-20261206.webp",
       "page": "catalog_models/realistic-98-page-20261124.webp",
-      "holding": "catalog_models/realistic-98-holding-20261124.webp"
+      "holding": "catalog_models/realistic-98-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-lara-e-o-arco-iris-da-arrumacao"
   },
@@ -2768,9 +2768,9 @@
     },
     "example_name": "Caio",
     "sources": {
-      "cover": "catalog_models/realistic-100-cover-20261124.webp",
+      "cover": "catalog_models/realistic-100-cover-20261206.webp",
       "page": "catalog_models/realistic-100-page-20261124.webp",
-      "holding": "catalog_models/realistic-100-holding-20261124.webp"
+      "holding": "catalog_models/realistic-100-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-caio-e-o-sorriso-bem-cuidado"
   },
@@ -2787,9 +2787,9 @@
     },
     "example_name": "Cecília",
     "sources": {
-      "cover": "catalog_models/realistic-101-cover-20261124.webp",
+      "cover": "catalog_models/realistic-101-cover-20261206.webp",
       "page": "catalog_models/realistic-101-page-20261124.webp",
-      "holding": "catalog_models/realistic-101-holding-20261124.webp"
+      "holding": "catalog_models/realistic-101-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-cecilia-e-as-maos-prontas-para-brincar"
   },
@@ -2806,9 +2806,9 @@
     },
     "example_name": "Ravi",
     "sources": {
-      "cover": "catalog_models/realistic-102-cover-20261124.webp",
+      "cover": "catalog_models/realistic-102-cover-20261206.webp",
       "page": "catalog_models/realistic-102-page-20261124.webp",
-      "holding": "catalog_models/realistic-102-holding-20261124.webp"
+      "holding": "catalog_models/realistic-102-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-ravi-e-o-penico-cada-passo-no-seu-tempo"
   },
@@ -2825,9 +2825,9 @@
     },
     "example_name": "Luiza",
     "sources": {
-      "cover": "catalog_models/realistic-103-cover-20261124.webp",
+      "cover": "catalog_models/realistic-103-cover-20261206.webp",
       "page": "catalog_models/realistic-103-page-20261124.webp",
-      "holding": "catalog_models/realistic-103-holding-20261124.webp"
+      "holding": "catalog_models/realistic-103-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-luiza-e-o-dia-em-que-a-raiva-chegou"
   },
@@ -2844,9 +2844,9 @@
     },
     "example_name": "Otto",
     "sources": {
-      "cover": "catalog_models/realistic-104-cover-20261124.webp",
+      "cover": "catalog_models/realistic-104-cover-20261206.webp",
       "page": "catalog_models/realistic-104-page-20261124.webp",
-      "holding": "catalog_models/realistic-104-holding-20261124.webp"
+      "holding": "catalog_models/realistic-104-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-otto-e-o-medo-que-ficou-menor"
   },
@@ -2863,9 +2863,9 @@
     },
     "example_name": "Íris",
     "sources": {
-      "cover": "catalog_models/realistic-105-cover-20261124.webp",
+      "cover": "catalog_models/realistic-105-cover-20261206.webp",
       "page": "catalog_models/realistic-105-page-20261124.webp",
-      "holding": "catalog_models/realistic-105-holding-20261124.webp"
+      "holding": "catalog_models/realistic-105-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-iris-descobre-que-pode-pedir-ajuda"
   },
@@ -2882,9 +2882,9 @@
     },
     "example_name": "Samuel",
     "sources": {
-      "cover": "catalog_models/realistic-106-cover-20261124.webp",
+      "cover": "catalog_models/realistic-106-cover-20261206.webp",
       "page": "catalog_models/realistic-106-page-20261124.webp",
-      "holding": "catalog_models/realistic-106-holding-20261124.webp"
+      "holding": "catalog_models/realistic-106-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-samuel-e-o-caminho-do-boa-noite"
   },
@@ -2901,9 +2901,9 @@
     },
     "example_name": "Amélia",
     "sources": {
-      "cover": "catalog_models/realistic-107-cover-20261124.webp",
+      "cover": "catalog_models/realistic-107-cover-20261206.webp",
       "page": "catalog_models/realistic-107-page-20261124.webp",
-      "holding": "catalog_models/realistic-107-holding-20261124.webp"
+      "holding": "catalog_models/realistic-107-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-amelia-e-o-abraco-antes-de-dormir"
   },
@@ -2920,9 +2920,9 @@
     },
     "example_name": "Valentina",
     "sources": {
-      "cover": "catalog_models/realistic-108-cover-20261124.webp",
+      "cover": "catalog_models/realistic-108-cover-20261206.webp",
       "page": "catalog_models/realistic-108-page-20261124.webp",
-      "holding": "catalog_models/realistic-108-holding-20261124.webp"
+      "holding": "catalog_models/realistic-108-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-valentina-e-os-sons-da-noite"
   },
@@ -2939,9 +2939,9 @@
     },
     "example_name": "Arthur",
     "sources": {
-      "cover": "catalog_models/realistic-109-cover-20261124.webp",
+      "cover": "catalog_models/realistic-109-cover-20261206.webp",
       "page": "catalog_models/realistic-109-page-20261124.webp",
-      "holding": "catalog_models/realistic-109-holding-20261124.webp"
+      "holding": "catalog_models/realistic-109-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-arthur-descobre-a-vez-de-cada-um"
   },
@@ -2958,9 +2958,9 @@
     },
     "example_name": "Melissa",
     "sources": {
-      "cover": "catalog_models/realistic-110-cover-20261124.webp",
+      "cover": "catalog_models/realistic-110-cover-20261206.webp",
       "page": "catalog_models/realistic-110-page-20261124.webp",
-      "holding": "catalog_models/realistic-110-holding-20261124.webp"
+      "holding": "catalog_models/realistic-110-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-melissa-e-os-brinquedos-que-todos-cuidaram"
   },
@@ -2977,9 +2977,9 @@
     },
     "example_name": "Daniel",
     "sources": {
-      "cover": "catalog_models/realistic-111-cover-20261124.webp",
+      "cover": "catalog_models/realistic-111-cover-20261206.webp",
       "page": "catalog_models/realistic-111-page-20261124.webp",
-      "holding": "catalog_models/realistic-111-holding-20261124.webp"
+      "holding": "catalog_models/realistic-111-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-daniel-e-a-construcao-feita-em-uniao"
   },
@@ -2996,9 +2996,9 @@
     },
     "example_name": "Elisa",
     "sources": {
-      "cover": "catalog_models/realistic-112-cover-20261124.webp",
+      "cover": "catalog_models/realistic-112-cover-20261206.webp",
       "page": "catalog_models/realistic-112-page-20261124.webp",
-      "holding": "catalog_models/realistic-112-holding-20261124.webp"
+      "holding": "catalog_models/realistic-112-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-elisa-descobre-o-corpo-da-cabeca-ao-pe"
   },
@@ -3015,9 +3015,9 @@
     },
     "example_name": "Isabel",
     "sources": {
-      "cover": "catalog_models/realistic-113-cover-20261124.webp",
+      "cover": "catalog_models/realistic-113-cover-20261206.webp",
       "page": "catalog_models/realistic-113-page-20261124.webp",
-      "holding": "catalog_models/realistic-113-holding-20261124.webp"
+      "holding": "catalog_models/realistic-113-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-isabel-e-a-festa-dos-cinco-sentidos"
   },
@@ -3034,9 +3034,9 @@
     },
     "example_name": "Victor",
     "sources": {
-      "cover": "catalog_models/realistic-114-cover-20261124.webp",
+      "cover": "catalog_models/realistic-114-cover-20261206.webp",
       "page": "catalog_models/realistic-114-page-20261124.webp",
-      "holding": "catalog_models/realistic-114-holding-20261124.webp"
+      "holding": "catalog_models/realistic-114-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-victor-e-o-corpo-que-merece-respeito"
   },
@@ -3053,9 +3053,9 @@
     },
     "example_name": "Elena",
     "sources": {
-      "cover": "catalog_models/realistic-115-cover-20261124.webp",
+      "cover": "catalog_models/realistic-115-cover-20261206.webp",
       "page": "catalog_models/realistic-115-page-20261124.webp",
-      "holding": "catalog_models/realistic-115-holding-20261124.webp"
+      "holding": "catalog_models/realistic-115-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-elena-e-o-cofrinho-dos-sonhos"
   },
@@ -3091,9 +3091,9 @@
     },
     "example_name": "Marina",
     "sources": {
-      "cover": "catalog_models/realistic-117-cover-20261124.webp",
+      "cover": "catalog_models/realistic-117-cover-20261206.webp",
       "page": "catalog_models/realistic-117-page-20261124.webp",
-      "holding": "catalog_models/realistic-117-holding-20261124.webp"
+      "holding": "catalog_models/realistic-117-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-a-feirinha-de-marina-criar-trocar-e-cuidar"
   },
@@ -3110,9 +3110,9 @@
     },
     "example_name": "Noah",
     "sources": {
-      "cover": "catalog_models/realistic-118-cover-20261124.webp",
-      "page": "catalog_models/realistic-118-page-20261124.webp",
-      "holding": "catalog_models/realistic-118-holding-20261124.webp"
+      "cover": "catalog_models/realistic-118-cover-20261206.webp",
+      "page": "catalog_models/realistic-118-page-20261206.webp",
+      "holding": "catalog_models/realistic-118-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-noah-primeiro-colo"
   },
@@ -3129,9 +3129,9 @@
     },
     "example_name": "Léo",
     "sources": {
-      "cover": "catalog_models/cartoon-69-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-69-cover-20261206.webp",
       "page": "catalog_models/cartoon-69-page-20261124.webp",
-      "holding": "catalog_models/cartoon-69-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-69-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-leo-pegadas-gigante-cartoon"
   },
@@ -3205,9 +3205,9 @@
     },
     "example_name": "Clara",
     "sources": {
-      "cover": "catalog_models/cartoon-73-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-73-cover-20261206.webp",
       "page": "catalog_models/cartoon-73-page-20261124.webp",
-      "holding": "catalog_models/cartoon-73-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-73-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-clara-praia-sorrir-cartoon"
   },
@@ -3224,9 +3224,9 @@
     },
     "example_name": "Tomás",
     "sources": {
-      "cover": "catalog_models/cartoon-74-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-74-cover-20261206.webp",
       "page": "catalog_models/cartoon-74-page-20261124.webp",
-      "holding": "catalog_models/cartoon-74-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-74-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-tomas-viagem-planetas-cartoon"
   },
@@ -3395,9 +3395,9 @@
     },
     "example_name": "Ian",
     "sources": {
-      "cover": "catalog_models/cartoon-83-cover-20261124.webp",
-      "page": "catalog_models/cartoon-83-page-20261124.webp",
-      "holding": "catalog_models/cartoon-83-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-83-cover-20261206.webp",
+      "page": "catalog_models/cartoon-83-page-20261206.webp",
+      "holding": "catalog_models/cartoon-83-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-ian-novo-amor-lar-cartoon"
   },
@@ -3414,9 +3414,9 @@
     },
     "example_name": "Benjamim",
     "sources": {
-      "cover": "catalog_models/cartoon-84-cover-20261124.webp",
-      "page": "catalog_models/cartoon-84-page-20261124.webp",
-      "holding": "catalog_models/cartoon-84-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-84-cover-20261206.webp",
+      "page": "catalog_models/cartoon-84-page-20261206.webp",
+      "holding": "catalog_models/cartoon-84-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-benjamim-primeiro-sorriso-cartoon"
   },
@@ -3433,9 +3433,9 @@
     },
     "example_name": "Letícia",
     "sources": {
-      "cover": "catalog_models/cartoon-85-cover-20261124.webp",
-      "page": "catalog_models/cartoon-85-page-20261124.webp",
-      "holding": "catalog_models/cartoon-85-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-85-cover-20261206.webp",
+      "page": "catalog_models/cartoon-85-page-20261206.webp",
+      "holding": "catalog_models/cartoon-85-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-leticia-abracos-primeiros-dias-cartoon"
   },
@@ -3452,9 +3452,9 @@
     },
     "example_name": "Rosa",
     "sources": {
-      "cover": "catalog_models/cartoon-86-cover-20261124.webp",
-      "page": "catalog_models/cartoon-86-page-20261124.webp",
-      "holding": "catalog_models/cartoon-86-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-86-cover-20261206.webp",
+      "page": "catalog_models/cartoon-86-page-20261206.webp",
+      "holding": "catalog_models/cartoon-86-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-rosa-missao-aliancas-cartoon"
   },
@@ -3471,9 +3471,9 @@
     },
     "example_name": "Catarina e João",
     "sources": {
-      "cover": "catalog_models/cartoon-87-cover-20261124.webp",
-      "page": "catalog_models/cartoon-87-page-20261124.webp",
-      "holding": "catalog_models/cartoon-87-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-87-cover-20261206.webp",
+      "page": "catalog_models/cartoon-87-page-20261206.webp",
+      "holding": "catalog_models/cartoon-87-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Catarina e João",
@@ -3495,9 +3495,9 @@
     },
     "example_name": "Paula e Ricardo",
     "sources": {
-      "cover": "catalog_models/cartoon-88-cover-20261124.webp",
-      "page": "catalog_models/cartoon-88-page-20261124.webp",
-      "holding": "catalog_models/cartoon-88-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-88-cover-20261206.webp",
+      "page": "catalog_models/cartoon-88-page-20261206.webp",
+      "holding": "catalog_models/cartoon-88-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Paula e Ricardo",
@@ -3519,9 +3519,9 @@
     },
     "example_name": "Luana",
     "sources": {
-      "cover": "catalog_models/cartoon-89-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-89-cover-20261206.webp",
       "page": "catalog_models/cartoon-89-page-20261124.webp",
-      "holding": "catalog_models/cartoon-89-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-89-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-luana-irmao-amor-multiplicou-cartoon"
   },
@@ -3538,9 +3538,9 @@
     },
     "example_name": "Gustavo e Renata",
     "sources": {
-      "cover": "catalog_models/cartoon-90-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-90-cover-20261206.webp",
       "page": "catalog_models/cartoon-90-page-20261124.webp",
-      "holding": "catalog_models/cartoon-90-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-90-holding-20261206.webp"
     },
     "example_names": {
       "pt": "Gustavo e Renata",
@@ -3600,9 +3600,9 @@
     },
     "example_name": "Rute",
     "sources": {
-      "cover": "catalog_models/cartoon-93-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-93-cover-20261206.webp",
       "page": "catalog_models/cartoon-93-page-20261124.webp",
-      "holding": "catalog_models/cartoon-93-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-93-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-rute-jardim-pascoa-cartoon"
   },
@@ -3619,9 +3619,9 @@
     },
     "example_name": "Diana",
     "sources": {
-      "cover": "catalog_models/cartoon-94-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-94-cover-20261206.webp",
       "page": "catalog_models/cartoon-94-page-20261124.webp",
-      "holding": "catalog_models/cartoon-94-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-94-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-diana-alegria-ressurreicao-cartoon"
   },
@@ -3676,9 +3676,9 @@
     },
     "example_name": "Hugo",
     "sources": {
-      "cover": "catalog_models/cartoon-97-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-97-cover-20261206.webp",
       "page": "catalog_models/cartoon-97-page-20261124.webp",
-      "holding": "catalog_models/cartoon-97-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-97-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-hugo-mistura-cores-e-descobre-novos-tons-cartoon"
   },
@@ -3695,9 +3695,9 @@
     },
     "example_name": "Lara",
     "sources": {
-      "cover": "catalog_models/cartoon-98-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-98-cover-20261206.webp",
       "page": "catalog_models/cartoon-98-page-20261124.webp",
-      "holding": "catalog_models/cartoon-98-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-98-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-lara-e-o-arco-iris-da-arrumacao-cartoon"
   },
@@ -3733,9 +3733,9 @@
     },
     "example_name": "Caio",
     "sources": {
-      "cover": "catalog_models/cartoon-100-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-100-cover-20261206.webp",
       "page": "catalog_models/cartoon-100-page-20261124.webp",
-      "holding": "catalog_models/cartoon-100-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-100-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-caio-e-o-sorriso-bem-cuidado-cartoon"
   },
@@ -3752,9 +3752,9 @@
     },
     "example_name": "Cecília",
     "sources": {
-      "cover": "catalog_models/cartoon-101-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-101-cover-20261206.webp",
       "page": "catalog_models/cartoon-101-page-20261124.webp",
-      "holding": "catalog_models/cartoon-101-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-101-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-cecilia-e-as-maos-prontas-para-brincar-cartoon"
   },
@@ -3771,9 +3771,9 @@
     },
     "example_name": "Ravi",
     "sources": {
-      "cover": "catalog_models/cartoon-102-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-102-cover-20261206.webp",
       "page": "catalog_models/cartoon-102-page-20261124.webp",
-      "holding": "catalog_models/cartoon-102-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-102-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-ravi-e-o-penico-cada-passo-no-seu-tempo-cartoon"
   },
@@ -3790,9 +3790,9 @@
     },
     "example_name": "Luiza",
     "sources": {
-      "cover": "catalog_models/cartoon-103-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-103-cover-20261206.webp",
       "page": "catalog_models/cartoon-103-page-20261124.webp",
-      "holding": "catalog_models/cartoon-103-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-103-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-luiza-e-o-dia-em-que-a-raiva-chegou-cartoon"
   },
@@ -3809,9 +3809,9 @@
     },
     "example_name": "Otto",
     "sources": {
-      "cover": "catalog_models/cartoon-104-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-104-cover-20261206.webp",
       "page": "catalog_models/cartoon-104-page-20261124.webp",
-      "holding": "catalog_models/cartoon-104-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-104-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-otto-e-o-medo-que-ficou-menor-cartoon"
   },
@@ -3828,9 +3828,9 @@
     },
     "example_name": "Íris",
     "sources": {
-      "cover": "catalog_models/cartoon-105-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-105-cover-20261206.webp",
       "page": "catalog_models/cartoon-105-page-20261124.webp",
-      "holding": "catalog_models/cartoon-105-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-105-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-iris-descobre-que-pode-pedir-ajuda-cartoon"
   },
@@ -3847,9 +3847,9 @@
     },
     "example_name": "Samuel",
     "sources": {
-      "cover": "catalog_models/cartoon-106-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-106-cover-20261206.webp",
       "page": "catalog_models/cartoon-106-page-20261124.webp",
-      "holding": "catalog_models/cartoon-106-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-106-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-samuel-e-o-caminho-do-boa-noite-cartoon"
   },
@@ -3866,9 +3866,9 @@
     },
     "example_name": "Amélia",
     "sources": {
-      "cover": "catalog_models/cartoon-107-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-107-cover-20261206.webp",
       "page": "catalog_models/cartoon-107-page-20261124.webp",
-      "holding": "catalog_models/cartoon-107-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-107-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-amelia-e-o-abraco-antes-de-dormir-cartoon"
   },
@@ -3885,9 +3885,9 @@
     },
     "example_name": "Valentina",
     "sources": {
-      "cover": "catalog_models/cartoon-108-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-108-cover-20261206.webp",
       "page": "catalog_models/cartoon-108-page-20261124.webp",
-      "holding": "catalog_models/cartoon-108-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-108-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-valentina-e-os-sons-da-noite-cartoon"
   },
@@ -3904,9 +3904,9 @@
     },
     "example_name": "Arthur",
     "sources": {
-      "cover": "catalog_models/cartoon-109-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-109-cover-20261206.webp",
       "page": "catalog_models/cartoon-109-page-20261124.webp",
-      "holding": "catalog_models/cartoon-109-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-109-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-arthur-descobre-a-vez-de-cada-um-cartoon"
   },
@@ -3923,9 +3923,9 @@
     },
     "example_name": "Melissa",
     "sources": {
-      "cover": "catalog_models/cartoon-110-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-110-cover-20261206.webp",
       "page": "catalog_models/cartoon-110-page-20261124.webp",
-      "holding": "catalog_models/cartoon-110-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-110-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-melissa-e-os-brinquedos-que-todos-cuidaram-cartoon"
   },
@@ -3942,9 +3942,9 @@
     },
     "example_name": "Daniel",
     "sources": {
-      "cover": "catalog_models/cartoon-111-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-111-cover-20261206.webp",
       "page": "catalog_models/cartoon-111-page-20261124.webp",
-      "holding": "catalog_models/cartoon-111-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-111-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-daniel-e-a-construcao-feita-em-uniao-cartoon"
   },
@@ -3961,9 +3961,9 @@
     },
     "example_name": "Elisa",
     "sources": {
-      "cover": "catalog_models/cartoon-112-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-112-cover-20261206.webp",
       "page": "catalog_models/cartoon-112-page-20261124.webp",
-      "holding": "catalog_models/cartoon-112-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-112-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-elisa-descobre-o-corpo-da-cabeca-ao-pe-cartoon"
   },
@@ -3980,9 +3980,9 @@
     },
     "example_name": "Isabel",
     "sources": {
-      "cover": "catalog_models/cartoon-113-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-113-cover-20261206.webp",
       "page": "catalog_models/cartoon-113-page-20261124.webp",
-      "holding": "catalog_models/cartoon-113-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-113-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-isabel-e-a-festa-dos-cinco-sentidos-cartoon"
   },
@@ -3999,9 +3999,9 @@
     },
     "example_name": "Victor",
     "sources": {
-      "cover": "catalog_models/cartoon-114-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-114-cover-20261206.webp",
       "page": "catalog_models/cartoon-114-page-20261124.webp",
-      "holding": "catalog_models/cartoon-114-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-114-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-victor-e-o-corpo-que-merece-respeito-cartoon"
   },
@@ -4018,9 +4018,9 @@
     },
     "example_name": "Elena",
     "sources": {
-      "cover": "catalog_models/cartoon-115-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-115-cover-20261206.webp",
       "page": "catalog_models/cartoon-115-page-20261124.webp",
-      "holding": "catalog_models/cartoon-115-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-115-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-elena-e-o-cofrinho-dos-sonhos-cartoon"
   },
@@ -4056,9 +4056,9 @@
     },
     "example_name": "Marina",
     "sources": {
-      "cover": "catalog_models/cartoon-117-cover-20261124.webp",
+      "cover": "catalog_models/cartoon-117-cover-20261206.webp",
       "page": "catalog_models/cartoon-117-page-20261124.webp",
-      "holding": "catalog_models/cartoon-117-holding-20261124.webp"
+      "holding": "catalog_models/cartoon-117-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-a-feirinha-de-marina-criar-trocar-e-cuidar-cartoon"
   },
@@ -4075,9 +4075,9 @@
     },
     "example_name": "Noah",
     "sources": {
-      "cover": "catalog_models/cartoon-118-cover-20261124.webp",
-      "page": "catalog_models/cartoon-118-page-20261124.webp",
-      "holding": "catalog_models/cartoon-118-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-118-cover-20261206.webp",
+      "page": "catalog_models/cartoon-118-page-20261206.webp",
+      "holding": "catalog_models/cartoon-118-holding-20261206.webp"
     },
     "stable_slug": "sr-demo-noah-primeiro-colo-cartoon"
   },

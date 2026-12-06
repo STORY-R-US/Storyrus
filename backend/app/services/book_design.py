@@ -10,8 +10,8 @@ from fastapi import HTTPException
 from app.services import book_profile, cartoon_style, illustrative_style
 
 ROOT = Path(__file__).resolve().parents[1] / "assets/composition_examples"
-CURRENT_CATALOG_VERSION = 8
-CATALOG_VERSIONS = frozenset({4, 5, 6, 7, 8})
+CURRENT_CATALOG_VERSION = 9
+CATALOG_VERSIONS = frozenset({4, 5, 6, 7, 8, 9})
 
 
 def _signature(value):
