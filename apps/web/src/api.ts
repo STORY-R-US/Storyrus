@@ -847,7 +847,9 @@ export const api = {
     fd.append("consent_version", PRIVACY_NOTICE_VERSION);
     const headers = new Headers();
     if (token) headers.set("Authorization", `Bearer ${token}`);
-    const resp = await backendFetch(`${BASE}/v1/projects/${id}/extra-character`, {
+    // A API lê o nome na URL (query); no corpo ele era ignorado e virava "Personagem 1".
+    const query = new URLSearchParams({ name });
+    const resp = await backendFetch(`${BASE}/v1/projects/${id}/extra-character?${query}`, {
       method: "POST",
       body: fd,
       headers,
