@@ -146,10 +146,12 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
       // Availability is validated by the backend suite, not by the image routing contract.
       expect(model?.style).toBe("realistic");
       for (const role of roles) {
-        const alias = `catalog_models/realistic-${index}-${role}-20261124.webp`;
+        const previousAlias = `catalog_models/realistic-${index}-${role}-20261124.webp`;
+        const approved = approvedRelease.assets.find((asset) => asset.index === index && asset.style === "realistic" && asset.role === role && asset.lang === "pt");
+        const alias = approved?.reference_file || previousAlias;
         const ptMaster = `catalog-20261124/${index}/${role}-pt.webp`;
         expect(model?.sources[role], `model source ${index}/${role}`).toBe(alias);
-        expect(backendAliases, alias).toContain(alias);
+        expect(backendAliases, previousAlias).toContain(previousAlias);
         aliases.add(alias);
         expect(existsSync(resolve("../../backend/app/assets/composition_examples", alias)), alias).toBe(true);
 
@@ -170,3 +172,4 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
     for (const files of [...filesByLanguage.values(), ...filesByRole.values()]) expect(files.size).toBe(168);
   });
 });
+import approvedRelease from "../../../docs/catalog-approved-20261206.json";

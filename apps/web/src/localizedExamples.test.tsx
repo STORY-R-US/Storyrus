@@ -22,7 +22,7 @@ beforeAll(() => {
 const canonical = (src: string) => {
   const displayed = src.split("/exemplos/")[1];
   const file = Object.entries(coverFormats).find(([, value]) => value === displayed)?.[0] ?? displayed;
-  return entries.find(([, versions]) => Object.values(versions).includes(file))?.[0] ?? file;
+  return entries.find(([master, versions]) => master === file || Object.values(versions).includes(file))?.[0] ?? file;
 };
 
 describe("approved PT images in all languages", () => {
