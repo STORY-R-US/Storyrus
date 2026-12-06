@@ -1338,7 +1338,8 @@ class OpenAITextProvider:
             "You are the art director of a personalized children's picture book. For every "
             "story page given, write the illustration brief the image model will follow. "
             'Reply ONLY with valid JSON: {"scenes":[{"n":2,"scene":"...","pose":"...",'
-            '"shot":"wide","expressions":{"<name>":"..."},"gaze":"..."}]}, one entry per page '
+            '"shot":"wide","expressions":{"<name>":"..."},"gaze":"...",'
+            '"objects":{"<object>":"..."}}]}, one entry per page '
             "number given, in English. "
             "scene: one or two sentences saying exactly where the people are and what each "
             "one is doing with which object, taken literally from the page text and the "
@@ -1374,6 +1375,13 @@ class OpenAITextProvider:
             "where something goes wrong shows the real small feeling; adults vary too "
             "(attentive, encouraging, laughing, tender, surprised). An expression only moves "
             "the face: it never changes face shape, eyes, nose, teeth, hair or age. "
+            "OBJECT CONTINUITY: objects: every story object visible on that page (the paper "
+            "boat, the sheet of paper, the star, the tablecloth, the toy), by a short fixed "
+            "name, with its exact look: color, material, size, pattern and condition. Decide "
+            "each object's look once and repeat the SAME words on every page where it appears; "
+            "change it only on the page where the text changes it (folded, broken, glued, "
+            "painted) and keep the new look afterwards. A paper boat stays paper, a plain "
+            "sheet never becomes a drawing, a color never changes by itself. "
             "Do not describe face shapes, clothes or lettering and never quote the page text."
         )
         user = json.dumps(
