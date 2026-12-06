@@ -192,10 +192,45 @@ def front_cover(data: bytes, title: str) -> bytes:
     return out.getvalue()
 
 
-def back_cover(data: bytes) -> bytes:
-    """Marca, QR e storyrus.ai no céu da contracapa. A foto de baixo permanece."""
+BACK_COVER_TEXT = {
+    "pt": ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE"),
+    "es": ("LIBROS PERSONALIZADOS", "VISITA NUESTRO SITIO"),
+    "en": ("PERSONALIZED BOOKS", "VISIT OUR WEBSITE"),
+}
+
+
+def back_cover_text(language: str | None) -> tuple[str, str]:
+    code = (language or "pt").split("-")[0].lower()
+    return BACK_COVER_TEXT.get(code, BACK_COVER_TEXT["pt"])
+
+
+def _outline(width: int) -> int:
+    """Contorno branco fino (≈0,4 mm na página de 20 cm) que separa a marca do céu."""
+    return max(1, round(width / 650))
+
+
+def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
+    """Mesma figura com um contorno branco de `stroke` px ao redor da parte visível."""
+    from PIL import ImageFilter
+
+    alpha = layer.getchannel("A").point(lambda value: 255 if value > 40 else 0)
+    grown = alpha.filter(ImageFilter.MaxFilter(stroke * 2 + 1))
+    framed = Image.new("RGBA", layer.size, (255, 255, 255, 0))
+    framed.putalpha(grown)
+    framed.alpha_composite(layer)
+    return framed
+
+
+def back_cover(data: bytes, language: str | None = None) -> bytes:
+    """Marca, QR e storyrus.ai no céu da contracapa, no idioma do livro.
+
+    Cada peça (logo, QR e textos) leva um contorno branco fino para não se
+    confundir com o fundo da arte (pedido do André em 06/12/2026).
+    """
     image = Image.open(io.BytesIO(data)).convert("RGB")
     width, height = image.size
+    stroke = _outline(width)
+    tagline, visit = back_cover_text(language)
     logo = _logo()
     logo_h = int(height * 0.18)
     logo_w = max(1, int(logo.width * logo_h / logo.height))
@@ -203,22 +238,31 @@ def back_cover(data: bytes) -> bytes:
         logo_w = int(width * 0.62)
         logo_h = max(1, int(logo.height * logo_w / logo.width))
     logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
+    pad = stroke + 1
+    padded = Image.new("RGBA", (logo_w + pad * 2, logo_h + pad * 2), (0, 0, 0, 0))
+    padded.paste(logo, (pad, pad))
+    logo = _outlined(padded, stroke)
     y = int(height * 0.045)
-    image.paste(logo, ((width - logo_w) // 2, y), logo)
+    image.paste(logo, ((width - logo.width) // 2, y - pad), logo)
     y += logo_h + int(height * 0.012)
     draw = ImageDraw.Draw(image)
     tag = ImageFont.truetype(str(FONT), max(14, width // 30))
-    _centered(draw, "LIVROS PERSONALIZADOS", tag, y, width)
+    _centered(draw, tagline, tag, y, width, stroke=stroke)
     y += tag.size + int(height * 0.016)
     qr = Image.open(QR).convert("RGBA")
     qr_side = int(width * 0.16)
     qr = qr.resize((qr_side, qr_side), Image.Resampling.NEAREST)
-    image.paste(qr, ((width - qr_side) // 2, y), qr)
+    qr_x = (width - qr_side) // 2
+    draw.rectangle(
+        (qr_x - stroke, y - stroke, qr_x + qr_side - 1 + stroke, y + qr_side - 1 + stroke),
+        fill=(255, 255, 255),
+    )
+    image.paste(qr, (qr_x, y), qr)
     y += qr_side + int(height * 0.012)
     small = ImageFont.truetype(str(FONT), max(13, width // 34))
     site = ImageFont.truetype(str(FONT), max(16, width // 24))
-    _centered(draw, "VISITE NOSSO SITE", small, y, width)
-    _centered(draw, "storyrus.ai", site, y + small.size + 2, width)
+    _centered(draw, visit, small, y, width, stroke=stroke)
+    _centered(draw, "storyrus.ai", site, y + small.size + 2, width, stroke=stroke)
     out = io.BytesIO()
     image.save(out, "PNG")
     return out.getvalue()
@@ -418,10 +462,23 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, ma
 
 
 def _centered(
-    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, y: int, width: int
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    y: int,
+    width: int,
+    *,
+    stroke: int = 0,
 ):
     drawn = draw.textlength(text, font=font)
-    draw.text(((width - drawn) / 2, y), text, font=font, fill=NAVY)
+    draw.text(
+        ((width - drawn) / 2, y),
+        text,
+        font=font,
+        fill=NAVY,
+        stroke_width=stroke,
+        stroke_fill=(255, 255, 255),
+    )
 
 
 def _star(draw: ImageDraw.ImageDraw, cx: int, cy: int, radius: int) -> None:
