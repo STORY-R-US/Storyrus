@@ -4841,6 +4841,7 @@ def test_scene_planner_asks_for_varied_poses_and_physical_sense(monkeypatch):
     for needle in ('"expressions"', '"gaze"', "EXPRESSION VARIETY", "at most a third"):
         assert needle in seen["system"]
     assert "never changes face shape" in seen["system"]
+    assert "whoever speaks in the page text looks at the person spoken to" in seen["system"]
 
 
 def test_fallback_scenes_never_repeat_the_shot_on_the_next_page():
@@ -4964,6 +4965,10 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
     for number, call in zip((1, 2, 3), page_calls, strict=True):
         assert "STAGING OF THIS PAGE" in call["prompt"]
         assert "FACES (05/12/2026)" in call["prompt"]
+        # 05/12/2026 (noite): mesma luz e cor para todos e olhar de quem fala.
+        assert "GAZE (05/12/2026)" in call["prompt"]
+        assert "COLOR HARMONY" in call["prompt"] and "pasted in" in call["prompt"]
+        assert "Copy identity, not the moment of the photo" in call["prompt"]
         assert json.dumps(plans[str(number)]["expressions"]) in call["prompt"]
         assert "Nobody sits, lies or stands inside water" in call["prompt"]
         assert json.dumps(plans[str(number)]["pose"]) in call["prompt"]

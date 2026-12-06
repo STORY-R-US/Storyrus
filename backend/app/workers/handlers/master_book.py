@@ -149,7 +149,10 @@ _EXPRESSION_CYCLE = (
     "proud, chin up, small closed smile",
     "laughing together, eyes crinkled",
 )
-_GAZE = "on the activity or on each other, never at the camera"
+_GAZE = (
+    "on the activity or on each other, never at the camera; whoever speaks looks at the "
+    "person spoken to; eyes open"
+)
 _EXPRESSION_LIMIT = (
     "the expression only moves the face; face shape, eyes, nose, teeth, hair and age stay "
     "exactly as in the original photos"
