@@ -53,6 +53,9 @@ export type StudioCopy = {
   photoDropHint: string;
   photoRemove: string;
   photoSelected: (n: number) => string;
+  photoWho: string;
+  photoWhoHint: string;
+  errPhotoHero: (name: string) => string;
   dedication: string;
   dedicationPh: string;
   suggestDedication: string;
@@ -427,7 +430,10 @@ const pt: StudioCopy = {
   photoDropHint: "Pode incluir outras pessoas do livro, como a mãe ou o irmão.",
   photoRemove: "Remover",
   photoSelected: (n) => (n === 1 ? "1 foto selecionada. Envie mais fotos da mesma pessoa, em outros ângulos: o personagem fica mais parecido." : `${n} fotos selecionadas. Usamos todas para deixar o personagem mais parecido.`),
-  dedication: "Dedicatória (2ª página do livro)",
+  dedication: "Dedicatória (1ª página do livro)",
+  photoWho: "Quem é?",
+  photoWhoHint: "Marque quem aparece em cada foto. Para ficar mais parecido, mande de 3 a 5 fotos de cada pessoa: de frente, sorrindo, de lado e de corpo inteiro.",
+  errPhotoHero: (name) => `Marque pelo menos uma foto de ${name}.`,
   dedicationPh: "Ex.: Para a Lila, com todo o amor da mamãe.",
   suggestDedication: "Sugerir dedicatória com IA",
   improveDedication: "Melhorar dedicatória",
@@ -723,7 +729,10 @@ const en: StudioCopy = {
   photoDropHint: "You can add other people from the book, like mom or a brother.",
   photoRemove: "Remove",
   photoSelected: (n) => (n === 1 ? "1 photo selected. Add more photos of the same person from other angles: the character will look more like them." : `${n} photos selected. We use all of them to make the character look more like the real person.`),
-  dedication: "Dedication (book page 2)",
+  dedication: "Dedication (book page 1)",
+  photoWho: "Who is it?",
+  photoWhoHint: "Mark who appears in each photo. For a closer likeness, send 3 to 5 photos of each person: facing the camera, smiling, in profile and full body.",
+  errPhotoHero: (name) => `Mark at least one photo of ${name}.`,
   dedicationPh: "e.g. For Lila, with all of Mom's love.",
   suggestDedication: "Suggest Dedication with AI",
   improveDedication: "Improve Dedication",
@@ -1019,7 +1028,10 @@ const es: StudioCopy = {
   photoDropHint: "Puedes incluir a otras personas del libro, como mamá o un hermano.",
   photoRemove: "Quitar",
   photoSelected: (n) => (n === 1 ? "1 foto seleccionada. Envía más fotos de la misma persona, desde otros ángulos: el personaje se parecerá más." : `${n} fotos seleccionadas. Usamos todas para que el personaje se parezca más.`),
-  dedication: "Dedicatoria (2.ª página del libro)",
+  dedication: "Dedicatoria (1.ª página del libro)",
+  photoWho: "¿Quién es?",
+  photoWhoHint: "Marca quién aparece en cada foto. Para que se parezca más, envía de 3 a 5 fotos de cada persona: de frente, sonriendo, de perfil y de cuerpo entero.",
+  errPhotoHero: (name) => `Marca al menos una foto de ${name}.`,
   dedicationPh: "Ej.: Para Lila, con todo el amor de mamá.",
   suggestDedication: "Sugerir dedicatoria con IA",
   improveDedication: "Mejorar dedicatoria",
