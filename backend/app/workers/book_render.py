@@ -221,48 +221,90 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
     return framed
 
 
-def back_cover(data: bytes, language: str | None = None) -> bytes:
-    """Marca, QR e storyrus.ai no céu da contracapa, no idioma do livro.
+# Faixa da marca na contracapa (frações da página com 5 mm de sangria).
+# 06/12/2026 (Ana): logo e QR code descem para baixo, fora dos personagens.
+BACK_BRAND_HEIGHT = 0.15
+BACK_BRAND_BOTTOM = 0.075  # ~1 cm dentro do corte
 
-    Cada peça (logo, QR e textos) leva um contorno branco fino para não se
-    confundir com o fundo da arte (pedido do André em 06/12/2026).
+
+def _left(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    x: int,
+    y: int,
+    *,
+    stroke: int = 0,
+):
+    draw.text(
+        (x, y),
+        text,
+        font=font,
+        fill=NAVY,
+        stroke_width=stroke,
+        stroke_fill=(255, 255, 255),
+    )
+
+
+def back_cover(data: bytes, language: str | None = None) -> bytes:
+    """Marca, textos e QR numa faixa baixa da contracapa, no idioma do livro.
+
+    06/12/2026: a Ana pediu o logo e o QR code embaixo, sem cobrir os
+    personagens. A faixa fica centrada: logo à esquerda, textos no meio e QR à
+    direita, a ~1 cm do corte de baixo. Cada peça leva um contorno branco fino
+    para não se confundir com o fundo da arte (pedido do André).
     """
     image = Image.open(io.BytesIO(data)).convert("RGB")
     width, height = image.size
     stroke = _outline(width)
     tagline, visit = back_cover_text(language)
+    band = max(1, int(height * BACK_BRAND_HEIGHT))
+    bottom = height - int(height * BACK_BRAND_BOTTOM)
+    top = bottom - band
+    gap = int(width * 0.03)
+
     logo = _logo()
-    logo_h = int(height * 0.18)
+    logo_h = band
     logo_w = max(1, int(logo.width * logo_h / logo.height))
-    if logo_w > int(width * 0.62):
-        logo_w = int(width * 0.62)
-        logo_h = max(1, int(logo.height * logo_w / logo.width))
     logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
     pad = stroke + 1
     padded = Image.new("RGBA", (logo_w + pad * 2, logo_h + pad * 2), (0, 0, 0, 0))
     padded.paste(logo, (pad, pad))
     logo = _outlined(padded, stroke)
-    y = int(height * 0.045)
-    image.paste(logo, ((width - logo.width) // 2, y - pad), logo)
-    y += logo_h + int(height * 0.012)
+
+    qr_side = int(band * 0.92)
+    qr = Image.open(QR).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
+
     draw = ImageDraw.Draw(image)
-    tag = ImageFont.truetype(str(FONT), max(14, width // 30))
-    _centered(draw, tagline, tag, y, width, stroke=stroke)
-    y += tag.size + int(height * 0.016)
-    qr = Image.open(QR).convert("RGBA")
-    qr_side = int(width * 0.16)
-    qr = qr.resize((qr_side, qr_side), Image.Resampling.NEAREST)
-    qr_x = (width - qr_side) // 2
+    tag = ImageFont.truetype(str(FONT), max(12, width // 36))
+    small = ImageFont.truetype(str(FONT), max(11, width // 42))
+    site = ImageFont.truetype(str(FONT), max(14, width // 26))
+    text_w = int(
+        max(
+            draw.textlength(tagline, font=tag),
+            draw.textlength(visit, font=small),
+            draw.textlength("storyrus.ai", font=site),
+        )
+    )
+    total = logo_w + gap + text_w + gap + qr_side
+    x = (width - total) // 2
+
+    image.paste(logo, (x - pad, top - pad), logo)
+    x += logo_w + gap
+    line_gap = int(height * 0.012)
+    block = tag.size + line_gap + small.size + 2 + site.size
+    y = top + max(0, (band - block) // 2)
+    _left(draw, tagline, tag, x, y, stroke=stroke)
+    y += tag.size + line_gap
+    _left(draw, visit, small, x, y, stroke=stroke)
+    _left(draw, "storyrus.ai", site, x, y + small.size + 2, stroke=stroke)
+    x += text_w + gap
+    qr_y = top + (band - qr_side) // 2
     draw.rectangle(
-        (qr_x - stroke, y - stroke, qr_x + qr_side - 1 + stroke, y + qr_side - 1 + stroke),
+        (x - stroke, qr_y - stroke, x + qr_side - 1 + stroke, qr_y + qr_side - 1 + stroke),
         fill=(255, 255, 255),
     )
-    image.paste(qr, (qr_x, y), qr)
-    y += qr_side + int(height * 0.012)
-    small = ImageFont.truetype(str(FONT), max(13, width // 34))
-    site = ImageFont.truetype(str(FONT), max(16, width // 24))
-    _centered(draw, visit, small, y, width, stroke=stroke)
-    _centered(draw, "storyrus.ai", site, y + small.size + 2, width, stroke=stroke)
+    image.paste(qr, (x, qr_y), qr)
     out = io.BytesIO()
     image.save(out, "PNG")
     return out.getvalue()

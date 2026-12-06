@@ -1928,9 +1928,33 @@ async def page(db, job, project):
                 (cover.meta or {}).get("flat_cover_key") or cover.storage_key
             )
             backs = _assets(db, project, workflow=1, language=language, role="04_CONTRACAPA")
-            if backs:
-                back_bytes = storage.get_bytes(backs[-1].storage_key)
-            else:
+            back_bytes = None
+            raw_key = (backs[-1].meta or {}).get("raw_back_key") if backs else None
+            if raw_key:
+                # A marca é refeita sobre a arte limpa a cada montagem: a contracapa
+                # segue o padrão atual (06/12/2026: logo e QR embaixo).
+                saved_back = storage.get_bytes(backs[-1].storage_key)
+                try:
+                    back_bytes = book_render.back_cover(storage.get_bytes(raw_key), language)
+                except Exception:  # noqa: BLE001 - sem a arte limpa, fica a contracapa salva
+                    logger.warning("raw_back_missing project=%s key=%s", project.id, raw_key)
+                    back_bytes = saved_back
+                if back_bytes != saved_back:
+                    _store(
+                        db,
+                        project,
+                        "cover",
+                        back_bytes,
+                        language=language,
+                        role="04_CONTRACAPA",
+                        name=contract.filename(
+                            language, "CONTRACAPA", profile["locales"][language]["title"]
+                        ),
+                        raw_back_key=raw_key,
+                    )
+            if back_bytes is None:
+                # Sem contracapa, ou contracapa antiga com a marca gravada na arte
+                # (antes de 06/12/2026): gera a arte limpa e aplica a marca atual.
                 if contract.test_mode(project) or settings.offline_fallback or settings.skip_openai:
                     result = ImageResult(
                         _offline_png("Contracapa DEMO", palette=((235, 243, 250), (255, 250, 242))),
@@ -1944,7 +1968,9 @@ async def page(db, job, project):
                         prompt=book_design.prompt(
                             selected_design,
                             "back_cover",
-                            "Continue the approved project cover environment, with the same cast seen from behind. No letters, logos or QR code.",
+                            "Continue the approved project cover environment, with the same cast seen from behind. "
+                            "Keep the lowest fifth of the image calm (floor, table, grass, sand or water) with no faces, "
+                            "hands or key objects, because the brand band is added there later. No letters, logos or QR code.",
                         )
                         if selected_design
                         else contract.back_cover_prompt(project, language),
