@@ -59,13 +59,31 @@ PAGE_STAGING_RULE = (
     "eyebrows, cheeks and mouth: face shape, eye shape and color, nose, teeth, skin, hair "
     "and apparent age stay exactly as in the original photos. Heads keep the real "
     "head-to-body proportion of each person's age, never enlarged. "
+    "GAZE (05/12/2026): whoever speaks in the page text turns to the person spoken to and "
+    "looks at them; listeners look at the speaker or at the action. Every face shows open, "
+    "visible eyes, never lids so lowered that the person looks asleep or absent, unless the "
+    "page says so (sleeping, blinking, eyes closed in a hug or a song). An adult watching a "
+    "child's task is seen in a three-quarter view with the eyes visible. "
+)
+# Fotos de referência (05/12/2026): o Matteo saía pálido e frio ao lado da Meme e do Tata
+# quentes, e o Tata de olhos baixos em quase todas as páginas, copiando a luz e o olhar
+# das fotos. A foto dá a identidade; luz, cor e olhar são da cena.
+PHOTO_HARMONY_RULE = (
+    "Copy identity, not the moment of the photo: each photo's light, white balance, color "
+    "cast, filter, expression, gaze and eye opening are not identity and are never copied. "
+    "COLOR HARMONY: every person shares the scene's one light, white balance, color "
+    "grading, saturation and rendering finish. Each person keeps their real skin tone "
+    "relative to the others (a fair child stays fairer), lit by that same light, so nobody "
+    "looks paler, cooler, grayer, flatter or pasted in. "
 )
 PAGE_SENSE_REVIEW = (
     "Reject a scene that makes no physical sense: a person sitting, lying or standing "
     "inside water when the page text does not say they swim or bathe, a body cut by or "
     "sunk into the ground, floating people or objects, impossible scale. Reject a "
     "protagonist whose face clearly contradicts the page (a wide laugh where the text says "
-    "the child is sad, upset or worried). "
+    "the child is sad, upset or worried). Reject a person who clearly looks pasted in "
+    "(paler, cooler, grayer or lit differently from the others in the same light) and a "
+    "face whose eyes look closed or absent when the page does not say so. "
 )
 
 
@@ -1361,6 +1379,8 @@ class Pipeline:
                     + json.dumps(self.base["reference_manifest"], ensure_ascii=False)
                     + "\nPROJECT CONTINUITY: "
                     + json.dumps(self.base["continuity"], ensure_ascii=False)
+                    + "\n"
+                    + PHOTO_HARMONY_RULE
                     + ("" if title else "\n" + PAGE_STAGING_RULE)
                 )
                 revision = self.revision_for(name)
@@ -2513,7 +2533,8 @@ class Pipeline:
             "EXACT literal text together. Lettering belongs to the scene from the start. "
             "Original photographs define facial identity, age, skin, hair and headwear only; "
             "preserve eye spacing, eyebrows, nose, mouth, smile, jaw shape and hairline. "
-            "Photo identity outranks any stylized face in a cover or catalog reference. "
+            + PHOTO_HARMONY_RULE
+            + "Photo identity outranks any stylized face in a cover or catalog reference. "
             "Never replace the person with a generic beautiful child or smooth away their features. "
             "create a new rich illustrated setting for the requested theme, not the photo backdrop. "
             "Preserve every authorized person's identity, natural anatomy and the approved story "
@@ -2718,7 +2739,8 @@ class Pipeline:
             "hair and headwear; never substitute a catalog face or the painted face on the book. "
             "Match eye spacing, eyebrows, nose, mouth, smile, jaw and hairline from the photo, "
             "without beauty filters, aging or generic replacement features. "
-            f"Reference {len(self.photos) + 1} is the EXACT FINISHED PROJECT COVER. Print that "
+            + PHOTO_HARMONY_RULE
+            + f"Reference {len(self.photos) + 1} is the EXACT FINISHED PROJECT COVER. Print that "
             "cover ONLY on ONE FRONT BOARD, preserving its artwork, title, spelling, accents, "
             "line breaks, lettering and proportions. Do not redesign, translate or add text. "
             "The entire square cover fits within the four corners of that single front board. "
