@@ -2,7 +2,6 @@
 
 import re
 from functools import lru_cache
-from pathlib import Path
 
 MARKER = "STORYRUS_CARTOON_BISAVO_V1"
 DIRECTION = (
@@ -32,10 +31,13 @@ def applies(style: str | None) -> bool:
 
 @lru_cache(maxsize=1)
 def reference() -> bytes:
-    return (
-        Path(__file__).resolve().parents[1]
-        / "assets/composition_examples/catalog_models/cartoon-8-cover.jpg"
-    ).read_bytes()
+    # Import lazily: book_design also uses the shared Cartoon direction.
+    from app.services import book_design
+
+    model = book_design.definitions(book_design.CURRENT_CATALOG_VERSION)["models"][
+        "catalog-cartoon-8"
+    ]
+    return book_design.reference(model, "cover")
 
 
 def inputs(prompt: str, images: list[bytes], style: str) -> tuple[str, list[bytes]]:

@@ -1,5 +1,6 @@
 """Cartoon references must guide rendering without replacing customer identity."""
 
+import hashlib
 from types import SimpleNamespace
 
 import pytest
@@ -41,7 +42,11 @@ def test_character_and_catalog_policy_use_same_direction_without_changing_saved_
     project = SimpleNamespace(style="cartoon", child_name="Lia", child_age=6)
     assert cartoon_style.MARKER in book_profile.avatar_prompt(project)
     design = book_design.snapshot("catalog-cartoon-8")
-    assert cartoon_style.reference() == book_design.reference(design, "cover")
+    # Binary image diffs can stall pytest's failure formatter. Compare digests
+    # while still verifying the exact approved reference bytes.
+    assert (
+        hashlib.sha256(cartoon_style.reference()).hexdigest() == design["reference_sha256"]["cover"]
+    )
     policy = {"visual": {}, "typography": {}, "referenceComposition": {}}
     book_design.apply_policy(design, policy)
     assert cartoon_style.MARKER in policy["visual"]["artDirection"]

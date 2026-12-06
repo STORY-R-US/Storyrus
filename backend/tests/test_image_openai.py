@@ -167,7 +167,7 @@ async def test_multiple_reference_files_use_matching_mime_types():
     )
     files = _FakeAsyncClient.calls[0]["files"]
     assert [field for field, _ in files] == ["image[]", "image[]", "image[]"]
-    assert [value[2] for _, value in files] == ["image/jpeg", "image/png", "image/jpeg"]
+    assert [value[2] for _, value in files] == ["image/jpeg", "image/png", "image/webp"]
     assert files[-1][1][1] == oai.cartoon_style.reference()
 
 
