@@ -98,7 +98,7 @@ def next_page(
 
 class PageTextIn(BaseModel):
     page: int = Field(ge=1, le=20)
-    text: str = Field(min_length=1, max_length=400)
+    text: str = Field(min_length=1, max_length=500)
     language: str | None = Field(default=None, max_length=10)
     adjustment: str | None = Field(default=None, max_length=500)
 
@@ -133,10 +133,14 @@ def replace_page_text(
     number = body.page
     if number > min(profile.get("current_page", 0), book_profile.page_count(project)):
         raise HTTPException(409, "Esta página ainda não foi gerada")
-    if profile.get("dedication_page") == 1 and number == 1:
-        raise HTTPException(409, "A página 1 é a dedicatória")
+    dedication = profile.get("dedication_page") == 1 and number == 1
     lines = [line.strip() for line in body.text.splitlines() if line.strip()]
-    if not 1 <= len(lines) <= 4:
+    if dedication:
+        # 06/12/2026: a dedicatória também muda com o livro pronto. A página 1 é
+        # só a moldura com o texto (sem IA), refeita na mesma hora pelo worker.
+        if not 1 <= len(lines) <= 12:
+            raise HTTPException(422, "Escreva a dedicatória em até 12 linhas")
+    elif not 1 <= len(lines) <= 4:
         raise HTTPException(422, "Escreva de 1 a 4 versos")
     pages = _parse_pages(stories[language])
     if len(pages) < number:
@@ -155,6 +159,8 @@ def replace_page_text(
     book_profile.update(project, stories=stories, page_text_edits=edits)
     if language == project.language:
         project.story_text = stories[language]
+        if dedication:
+            project.dedication = "\n".join(lines)
     purchase_flow.update(project, full_book_ready_at=None)
     project.book_approved_at = None
     invalidate_print(db, project)

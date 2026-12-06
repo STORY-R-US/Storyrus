@@ -2,8 +2,8 @@
 
 Mesmo formato dos livros de prova do Chile (06/12/2026):
 - capa e contracapa: corte + sangria de capa (2 cm na capa dura, que dobra no
-  papelão). A arte vem com 5 mm de sangria; o resto é a borda espelhada e
-  suavizada, para não aparecer faixa branca nem gente cortada na dobra;
+  papelão). A arte vem com 5 mm de sangria; o resto é a última faixa da
+  borda esticada, sem espelhar nem desfocar (o título não se repete na dobra);
 - miolo: corte + 5 mm, dedicatória na primeira página, sem espelhar;
 - com a lombada informada (`PRINT_SPINE_MM`), a capa dura sai numa lâmina só:
   contracapa + lombada + capa.
@@ -51,29 +51,37 @@ def _upscale(raw: bytes, side_px: int) -> Image.Image:
 
 
 def _extend(art: Image.Image, margin: int) -> Image.Image:
-    """Aumenta a arte `margin` px por lado com a borda espelhada e desfocada."""
+    """Aumenta a arte `margin` px por lado esticando a última faixa da borda.
+
+    06/12/2026 (Ana): a borda espelhada repetia o título de cabeça para baixo
+    na dobra da capa dura ("MATTEO" invertido em cima). Agora só a faixa mais
+    externa da arte (~0,6 mm) é esticada para fora, sem desfocar (pedido do
+    André): continua a cor do fundo, sem repetir nome, rosto ou objeto.
+    """
     if margin <= 0:
         return art
     width, height = art.size
+    edge = max(2, margin // 24)
     full = Image.new("RGB", (width + margin * 2, height + margin * 2))
-    mirrored = ImageOps.mirror(art)
-    flipped = ImageOps.flip(art)
-    both = ImageOps.flip(mirrored)
-    # Moldura espelhada nas 8 direções (como dobrar a foto para fora).
-    for dx, dy, tile in (
-        (-1, 0, mirrored),
-        (1, 0, mirrored),
-        (0, -1, flipped),
-        (0, 1, flipped),
-        (-1, -1, both),
-        (1, -1, both),
-        (-1, 1, both),
-        (1, 1, both),
-    ):
-        full.paste(tile, (margin + dx * width, margin + dy * height))
-    blurred = full.filter(ImageFilter.GaussianBlur(radius=max(2, margin // 6)))
-    blurred.paste(art, (margin, margin))
-    return blurred
+    full.paste(art, (margin, margin))
+    stretch = Image.Resampling.BILINEAR
+    sides = (
+        ((0, 0, width, edge), (width, margin), (margin, 0)),
+        ((0, height - edge, width, height), (width, margin), (margin, margin + height)),
+        ((0, 0, edge, height), (margin, height), (0, margin)),
+        ((width - edge, 0, width, height), (margin, height), (margin + width, margin)),
+        ((0, 0, edge, edge), (margin, margin), (0, 0)),
+        ((width - edge, 0, width, edge), (margin, margin), (margin + width, 0)),
+        ((0, height - edge, edge, height), (margin, margin), (0, margin + height)),
+        (
+            (width - edge, height - edge, width, height),
+            (margin, margin),
+            (margin + width, margin + height),
+        ),
+    )
+    for box, size, where in sides:
+        full.paste(art.crop(box).resize(size, stretch), where)
+    return full
 
 
 def cover_bleed_mm(cover_type: str | None) -> float:
@@ -109,11 +117,13 @@ def _spread(
     # Lombada: continua a borda de dentro de cada face, desfocada.
     strip = Image.new("RGB", (max(1, spine), height))
     half = max(1, spine // 2)
-    left = ImageOps.mirror(back_face.crop((bleed + trim - half, 0, bleed + trim, height)))
-    right = ImageOps.mirror(front_face.crop((bleed, 0, bleed + spine - half, height)))
-    strip.paste(left.resize((half, height)), (0, 0))
+    # Só a coluna da borda de cada face é esticada (sem espelhar o conteúdo).
+    edge = max(2, px(1))
+    left = back_face.crop((bleed + trim - edge, 0, bleed + trim, height))
+    right = front_face.crop((bleed, 0, bleed + edge, height))
+    strip.paste(left.resize((half, height), Image.Resampling.BILINEAR), (0, 0))
     if spine - half > 0:
-        strip.paste(right.resize((spine - half, height)), (half, 0))
+        strip.paste(right.resize((spine - half, height), Image.Resampling.BILINEAR), (half, 0))
     strip = strip.filter(ImageFilter.GaussianBlur(radius=max(2, spine // 4)))
     sheet.paste(back_face.crop((0, 0, bleed + trim, height)), (0, 0))
     sheet.paste(strip, (bleed + trim, 0))

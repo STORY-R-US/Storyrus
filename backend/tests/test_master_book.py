@@ -1197,6 +1197,25 @@ async def test_complete_flow_requires_each_approval_and_keeps_16_paired_pages(st
     pdf = PdfReader(io.BytesIO(store[p.ebook_url]))
     assert len(pdf.pages) == 18  # cover + 16 interior + back
     assert round(float(pdf.pages[1].mediabox.width) * 2.54 / 72) == 21
+    # 06/12/2026: a marca da contracapa sai da arte limpa no padrão atual, e a
+    # contracapa antiga (marca gravada na arte) é refeita na próxima montagem.
+    from app.workers.handlers.master_book import _assets
+
+    language = p.book_profile["languages"][0]
+    back = _assets(db, p, workflow=1, language=language, role="04_CONTRACAPA")[-1]
+    raw_key = back.meta["raw_back_key"]
+    assert store[back.storage_key] == book_render.back_cover(store[raw_key], language)
+    back.meta = {key: value for key, value in back.meta.items() if key != "raw_back_key"}
+    db.commit()
+    await _run(studio, "pages/next", {"page": 16}, key="legacy-back-cover")
+    db.expire_all()
+    p = db.get(Project, uuid.UUID(pid))
+    renewed = _assets(db, p, workflow=1, language=language, role="04_CONTRACAPA")[-1]
+    assert renewed.id != back.id
+    assert renewed.meta["raw_back_key"] != raw_key
+    assert store[renewed.storage_key] == book_render.back_cover(
+        store[renewed.meta["raw_back_key"]], language
+    )
     assert client.post(f"/v1/projects/{pid}/book/approve").status_code == 200
     assert client.post(f"/v1/projects/{pid}/pages/next").status_code == 409
 
@@ -1221,8 +1240,10 @@ def test_cover_title_and_back_brand_sit_in_the_sky():
     titled = Image.open(io.BytesIO(front))
     branded = Image.open(io.BytesIO(back))
     bottom = (0, 700, 1024, 1024)
+    top = (0, 0, 1024, 700)
     assert ImageChops.difference(original.crop(bottom), titled.crop(bottom)).getbbox() is None
-    assert ImageChops.difference(original.crop(bottom), branded.crop(bottom)).getbbox() is None
+    # 06/12/2026: a marca da contracapa fica embaixo; o resto da arte fica intacto.
+    assert ImageChops.difference(original.crop(top), branded.crop(top)).getbbox() is None
     assert (23, 42, 58) in list(titled.getdata())
     assert (23, 42, 58) in list(branded.getdata())
     covers = PdfReader(io.BytesIO(book_render.covers_pdf(back, front, size_cm=20)))
@@ -4507,6 +4528,22 @@ async def test_first_page_dedication_uses_the_frame_without_image_ai(composed_st
     )
     await _run(studio, "pages/next", {"page": 2})
     assert len(calls) == before + 1  # a história começa na página 2, com a arte da IA
+    # 06/12/2026: a dedicatória muda com o livro pronto, sem IA e com mais linhas.
+    url = f"/v1/projects/{pid}/pages/text"
+    long_text = "\n".join(f"Linha {i}" for i in range(13))
+    assert client.post(url, json={"page": 1, "text": long_text}).status_code == 422
+    new_dedication = "Para Lia,\ncom todo o carinho\nda vovó e do vovô.\nFeliz Natal!\nTe amamos."
+    before = len(calls)
+    await _run(studio, "pages/text", {"page": 1, "text": new_dedication}, key=None)
+    assert len(calls) == before
+    db.refresh(project)
+    assert project.dedication == new_dedication
+    pages = client.get(f"/v1/projects/{pid}/assets").json()["page_versions"]
+    rendered = [p for p in pages if p["role"] == "com_texto" and p["page"] == 1][-1]
+    assert rendered["layout"] == {"kind": "dedication", "text": new_dedication}
+    assert store[rendered["url"].removeprefix("https://test/")] == book_render.dedication_page(
+        new_dedication, "pt-BR"
+    )
 
 
 def test_preview_mark_follows_the_preview_language():
