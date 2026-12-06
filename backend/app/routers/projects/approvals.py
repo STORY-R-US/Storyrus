@@ -18,6 +18,28 @@ from .common import get_owned_project
 router = APIRouter()
 
 
+def _notify_print_shop_later(project_id: uuid.UUID, order_id: uuid.UUID, code: str) -> None:
+    """Monta os PDFs da gráfica e manda o e-mail numa thread, com sessão própria."""
+    import logging
+    import threading
+
+    def run() -> None:
+        from app.database import SessionLocal
+        from app.models import PrintOrder
+        from app.services.transactional_email import notify_print_shop
+
+        try:
+            with SessionLocal() as session:
+                project = session.get(Project, project_id)
+                order = session.get(PrintOrder, order_id)
+                if project is not None and order is not None:
+                    notify_print_shop(session, project, order)
+        except Exception:
+            logging.getLogger(__name__).exception("print_shop_email_failed code=%s", code)
+
+    threading.Thread(target=run, name=f"print-shop-{code}", daemon=True).start()
+
+
 @router.post("/{project_id}/avatar/approve", response_model=ProjectOut)
 def approve_avatar(
     project_id: uuid.UUID,
@@ -76,12 +98,21 @@ def approve_book(
         from app.printkit.pricing import is_digital
 
         if not is_digital(project):
-            try:
-                from app.services.transactional_email import notify_print_shop
+            from app.config import settings
 
-                notify_print_shop(db, project, order)
-            except Exception:
-                logging.getLogger(__name__).exception("print_shop_email_failed code=%s", order.code)
+            if settings.app_env == "prod":
+                # Os PDFs de 300 dpi levam dezenas de segundos na instância de 0,5 CPU:
+                # a família não espera por eles.
+                _notify_print_shop_later(project.id, order.id, order.code)
+            else:
+                try:
+                    from app.services.transactional_email import notify_print_shop
+
+                    notify_print_shop(db, project, order)
+                except Exception:
+                    logging.getLogger(__name__).exception(
+                        "print_shop_email_failed code=%s", order.code
+                    )
         try:
             # A aprovação vale mesmo se a história animada não entrar na fila agora:
             # a família pode pedir de novo pelo Estúdio.
