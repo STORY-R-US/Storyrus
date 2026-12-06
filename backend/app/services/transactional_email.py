@@ -518,6 +518,26 @@ def _cover_label(cover_type: str | None) -> str:
     return {"soft": "Capa flexível", "hard": "Capa dura"}.get(cover_type or "", cover_type or "—")
 
 
+# Resend aceita até 40 MB por e-mail depois do base64 (+33%).
+SHOP_ATTACHMENTS_MAX_BYTES = 28 * 1024 * 1024
+
+
+def _shop_back(back, front_bytes: bytes, language: str) -> bytes:
+    """Contracapa da gráfica. Com a arte limpa guardada, a marca é refeita no idioma do livro."""
+    from app import storage
+    from app.workers import book_render
+
+    if back is None:
+        return book_render.back_cover(front_bytes, language)
+    raw_key = (back.meta or {}).get("raw_back_key")
+    if raw_key:
+        try:
+            return book_render.back_cover(storage.get_bytes(raw_key), language)
+        except Exception:  # noqa: BLE001
+            logger.warning("print_shop_raw_back_missing key=%s", raw_key)
+    return storage.get_bytes(back.storage_key)
+
+
 def _shop_attachments(db, project, order) -> list[tuple[str, bytes]]:
     """Capa/contracapa separadas e miolo espelhado. Sem as páginas, usa o PDF do livro."""
     built = _shop_pdfs(db, project, order)
@@ -578,12 +598,37 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
             return None
         pages.append(storage.get_bytes(asset.storage_key))
     front_bytes = storage.get_bytes(cover.meta.get("flat_cover_key") or cover.storage_key)
-    back_bytes = (
-        storage.get_bytes(back.storage_key)
-        if back is not None
-        else book_render.back_cover(front_bytes)
-    )
+    back_bytes = _shop_back(back, front_bytes, language)
     size_cm = 15 if (order.book_size or project.book_size) == "P" else 20
+    cover_type = order.cover_type or project.cover_type
+    from app.config import settings
+    from app.workers import print_shop
+
+    spine = settings.print_spine_mm if cover_type == "hard" else None
+    try:
+        covers, interior = print_shop.shop_pdfs(
+            front_bytes,
+            back_bytes,
+            pages,
+            dedication=project.dedication,
+            dedication_included=(project.book_profile or {}).get("dedication_page") == 1,
+            size_cm=size_cm,
+            cover_type=cover_type,
+            spine_mm=spine,
+            title=_book_title(project),
+            language=language,
+        )
+        if len(covers) + len(interior) <= SHOP_ATTACHMENTS_MAX_BYTES:
+            cover_name, interior_name = print_shop.file_names(
+                order.code, cover_type=cover_type, spine_mm=spine
+            )
+            return [(cover_name, covers), (interior_name, interior)]
+        logger.warning(
+            "print_shop_hd_too_large code=%s bytes=%s", order.code, len(covers) + len(interior)
+        )
+    except Exception:  # noqa: BLE001
+        logger.exception("print_shop_hd_failed code=%s", order.code)
+    # Sem os de 300 dpi, seguem os de antes (5 mm, arte original) para a gráfica não ficar sem nada.
     covers, interior = book_render.shop_pdfs(
         front_bytes,
         back_bytes,
@@ -599,6 +644,30 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
         (f"{code}_01_Capa_e_Contracapa_Separadas_Sangria_5mm.pdf", covers),
         (f"{code}_02_Miolo_Dedicatoria_Sangria_5mm.pdf", interior),
     ]
+
+
+def _shop_files_note(cover_name: str) -> str:
+    if "300dpi" not in cover_name:
+        return (
+            "O primeiro anexo traz a contracapa e a capa em páginas separadas, com sangria de 5 mm. "
+            "O segundo é o miolo: dedicatória na primeira página, sem espelhar as páginas, e a mesma sangria."
+        )
+    bleed = cover_name.split("_Sangria_")[1].split("_")[0].replace("cm", " cm").replace("mm", " mm")
+    if "_Lombada_" in cover_name:
+        spine = cover_name.split("_Lombada_")[1].split("_")[0].replace("mm", " mm")
+        first = (
+            f"O primeiro anexo é a capa numa lâmina só (contracapa, lombada de {spine} e capa), "
+            f"com sangria de {bleed}, em 300 dpi. "
+        )
+    else:
+        first = (
+            "O primeiro anexo traz a contracapa e a capa em páginas separadas, "
+            f"com sangria de {bleed}, em 300 dpi. "
+        )
+    return first + (
+        "O segundo é o miolo: dedicatória na primeira página, sem espelhar as páginas, "
+        "sangria de 5 mm, em 300 dpi."
+    )
 
 
 def notify_print_shop(_db, project, order) -> bool:
@@ -647,8 +716,7 @@ def notify_print_shop(_db, project, order) -> bool:
     paired = len(attachments) == 2
     intro = (
         "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "
-        "O primeiro anexo traz a contracapa e a capa em páginas separadas, com sangria de 5 mm. "
-        "O segundo é o miolo: dedicatória na primeira página, sem espelhar as páginas, e a mesma sangria."
+        + _shop_files_note(attachments[0][0])
         if paired
         else (
             "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "

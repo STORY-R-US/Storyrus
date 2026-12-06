@@ -684,6 +684,67 @@ describe("Prévia automática", () => {
     expect(document.title).toBe("Story R Us - Projeto criado");
   });
 
+  it("envia a foto marcada como outra pessoa como personagem com nome (quem é quem)", async () => {
+    state.credits = 20;
+    const upload = vi.spyOn(api, "uploadPhoto");
+    const extra = vi.spyOn(api, "uploadExtraCharacter").mockResolvedValue({});
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+
+    await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
+    await user.type(screen.getByLabelText(/^idade$/i), "5");
+    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByTestId("studio-extra-names"), "Tata e Meme");
+    await user.upload(screen.getByTestId("studio-photo-input"), [
+      new File(["a"], "lila.jpg", { type: "image/jpeg" }),
+      new File(["b"], "tata.jpg", { type: "image/jpeg" }),
+    ]);
+    expect(screen.getByTestId("studio-photo-who-hint")).toHaveTextContent(/3 a 5 fotos/i);
+    const selects = screen.getAllByTestId("studio-photo-who");
+    expect(selects).toHaveLength(2);
+    expect(Array.from((selects[0] as HTMLSelectElement).options).map((o) => o.text)).toEqual([
+      "Lila",
+      "Tata",
+      "Meme",
+    ]);
+    await user.selectOptions(selects[1], "Tata");
+    await user.click(screen.getByRole("button", { name: /^feminino$/i }));
+    await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    await screen.findByTestId("studio-order-sent");
+
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect((upload.mock.calls[0][1] as File).name).toBe("lila.jpg");
+    expect(extra).toHaveBeenCalledTimes(1);
+    expect(extra.mock.calls[0][1].name).toBe("tata.jpg");
+    expect(extra.mock.calls[0][2]).toBe("Tata");
+  });
+
+  it("pede ao menos uma foto do protagonista quando todas são de outra pessoa", async () => {
+    state.credits = 20;
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+
+    await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
+    await user.type(screen.getByLabelText(/^idade$/i), "5");
+    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByTestId("studio-extra-names"), "Tata");
+    await user.upload(
+      screen.getByTestId("studio-photo-input"),
+      new File(["b"], "tata.jpg", { type: "image/jpeg" }),
+    );
+    await user.selectOptions(screen.getByTestId("studio-photo-who"), "Tata");
+    await user.click(screen.getByRole("button", { name: /^feminino$/i }));
+    await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    expect(await screen.findByText(/marque pelo menos uma foto de lila/i)).toBeInTheDocument();
+    expect(screen.queryByTestId("studio-order-sent")).not.toBeInTheDocument();
+  });
+
   it("mantém falha interna 500 em revisão sem pedir repetição", async () => {
     state.credits = 20;
     vi.spyOn(api, "startPreview").mockRejectedValue(new Error("500: Erro interno"));

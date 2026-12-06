@@ -220,6 +220,18 @@
   white-space: nowrap;
 }
 
+.studio-app .studio-photo-list .studio-photo-who {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--studio-input-border);
+  background: var(--studio-input-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
 .studio-app .studio-photo-list button {
   justify-self: start;
   border: 0;

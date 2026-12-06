@@ -52,6 +52,7 @@ import {
 import "./landing.css";
 import "./studio.css";
 
+import { peopleNames } from "./studio/photoPeople";
 export { ProgressList } from "./studio/ProgressList";
 
 const PHOTO_LIMIT = 8;
@@ -291,6 +292,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [project, setProject] = useState<Project | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [photos, setPhotos] = useState<{ key: string; file: File; url: string }[]>([]);
+  /** Quem aparece em cada foto (06/12/2026). Vazio = protagonista. */
+  const [photoWho, setPhotoWho] = useState<Record<string, string>>({});
   const [dragOver, setDragOver] = useState(false);
   const [childName, setChildName] = useState("");
   const [childAge, setChildAge] = useState<string>("");
@@ -346,7 +349,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [mediaConsent, setMediaConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const startLock = useRef(false);
-  const draftRef = useRef<{ project: Project; fingerprint: string; signature: string; uploaded: number } | null>(null);
+  const draftRef = useRef<{ project: Project; fingerprint: string; signature: string; uploaded: number; extras?: string[] } | null>(null);
   const [colorTheme, setColorTheme] = useState<"light" | "dark">(() => {
     try {
       const s = localStorage.getItem("theme");
@@ -651,6 +654,14 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       setError(t.errPhotoFormat);
       return;
     }
+    const heroPhotos = photos.filter((item) => !otherPeople.includes(photoWho[item.key] ?? ""));
+    const extraPhotos = photos
+      .filter((item) => otherPeople.includes(photoWho[item.key] ?? ""))
+      .map((item) => ({ ...item, who: photoWho[item.key] }));
+    if (photos.length > 0 && heroPhotos.length === 0) {
+      setError(t.errPhotoHero(childName.trim() || t.photoField));
+      return;
+    }
     const buyer = buyerInfo();
     const buyerNotes = oneLine(clientNotes);
     startLock.current = true;
@@ -681,7 +692,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         coverType,
         language,
       });
-      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}`).join("|");
+      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}:${photoWho[item.key] ?? ""}`).join("|");
       const serverHasPhoto = (assets?.photo_count ?? 0) > 0 && project?.book_profile?.stage === "ficha";
       const draft = draftRef.current;
       const sameDraft =
@@ -735,16 +746,24 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         clientAddress: buyer.address,
         clientNotes: buyerNotes || undefined,
       };
-      const skipUpload = serverHasPhoto && photos.length === 0;
+      const skipUpload = serverHasPhoto && heroPhotos.length === 0;
       if (skipUpload) await api.authorizeBookMedia(p.id, agreed);
       const uploaded = draftRef.current?.project.id === p.id ? draftRef.current.uploaded : 0;
       if (!skipUpload) {
-        for (let i = uploaded; i < photos.length; i += 1) {
-          await api.uploadPhoto(p.id, photos[i].file, {
+        for (let i = uploaded; i < heroPhotos.length; i += 1) {
+          await api.uploadPhoto(p.id, heroPhotos[i].file, {
             ...uploadMeta,
-            finalize: i === photos.length - 1,
+            finalize: i === heroPhotos.length - 1,
           });
           if (draftRef.current?.project.id === p.id) draftRef.current.uploaded = i + 1;
+        }
+      }
+      // Fotos de outra pessoa entram como personagem com nome e foto própria.
+      for (const item of extraPhotos) {
+        if (draftRef.current?.project.id === p.id && draftRef.current.extras?.includes(item.key)) continue;
+        await api.uploadExtraCharacter(p.id, item.file, item.who, agreed);
+        if (draftRef.current?.project.id === p.id) {
+          draftRef.current.extras = [...(draftRef.current.extras ?? []), item.key];
         }
       }
       accepted = true;
@@ -920,6 +939,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       cur.forEach((item) => releasePreview(item.url));
       return [];
     });
+    setPhotoWho({});
     setOrderSent(false);
     setReviewDirty(false); setReviewOpen(false);
     window.history.replaceState({}, "", "/app");
@@ -972,6 +992,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   }
 
   const fieldsLocked = !!project && (orderSent || project.book_profile?.stage !== "ficha");
+  /** Outras pessoas do livro, pelos nomes dos campos acima, para marcar "Quem é?" em cada foto. */
+  const otherPeople = peopleNames([alsoName, extraNames], childName);
   const sitePrimary = lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR";
   const primaryLanguage = bookPrimary ?? sitePrimary;
   const selectedBookLanguages = [primaryLanguage, ...bookLanguages.filter((code) => code !== primaryLanguage)];
@@ -1788,11 +1810,28 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               {photos.length > 0 ? (
                 <>
                   <p className="muted field-hint">{t.photoSelected(photos.length)}</p>
+                  {otherPeople.length > 0 ? (
+                    <p className="muted field-hint" data-testid="studio-photo-who-hint">{t.photoWhoHint}</p>
+                  ) : null}
                   <ul className="studio-photo-list">
                     {photos.map((item) => (
                       <li key={item.key}>
                         <img src={item.url} alt="" />
                         <span>{item.file.name}</span>
+                        {otherPeople.length > 0 ? (
+                          <select
+                            className="studio-photo-who"
+                            aria-label={`${t.photoWho} ${item.file.name}`}
+                            data-testid="studio-photo-who"
+                            value={otherPeople.includes(photoWho[item.key] ?? "") ? photoWho[item.key] : ""}
+                            onChange={(e) => setPhotoWho((cur) => ({ ...cur, [item.key]: e.target.value }))}
+                          >
+                            <option value="">{childName.trim() || t.photoField}</option>
+                            {otherPeople.map((name) => (
+                              <option key={name} value={name}>{name}</option>
+                            ))}
+                          </select>
+                        ) : null}
                         <button type="button" onClick={() => removePhoto(item.key)}>
                           {t.photoRemove}
                         </button>

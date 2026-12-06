@@ -4842,6 +4842,9 @@ def test_scene_planner_asks_for_varied_poses_and_physical_sense(monkeypatch):
         assert needle in seen["system"]
     assert "never changes face shape" in seen["system"]
     assert "whoever speaks in the page text looks at the person spoken to" in seen["system"]
+    # 06/12/2026: o mesmo objeto com a mesma cor e o mesmo material em todas as páginas.
+    for needle in ('"objects"', "OBJECT CONTINUITY", "repeat the SAME words"):
+        assert needle in seen["system"]
 
 
 def test_fallback_scenes_never_repeat_the_shot_on_the_next_page():
@@ -4916,7 +4919,13 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
             text=json.dumps(
                 {
                     "scenes": [
-                        {"n": 1, "scene": "On the pier", "pose": "kneeling", "shot": "wide"},
+                        {
+                            "n": 1,
+                            "scene": "On the pier",
+                            "pose": "kneeling",
+                            "shot": "wide",
+                            "objects": {"paper boat": "small boat of plain white paper", "x": ""},
+                        },
                         {"n": 2, "scene": "At the table", "pose": "sitting", "shot": "voando"},
                         {"n": 3, "scene": "", "pose": "", "shot": "close"},
                         {"n": 99, "scene": "x", "pose": "y", "shot": "close"},
@@ -4951,6 +4960,8 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
     if planner == "ok":
         assert planned == [list(range(1, 17))]  # um pedido para o livro inteiro
         assert plans["1"]["scene"] == "On the pier" and plans["1"]["shot"] == "wide"
+        assert plans["1"]["recurring_objects"] == {"paper boat": "small boat of plain white paper"}
+        assert "recurring_objects" not in plans["2"]
         assert plans["2"]["pose"] == "sitting"
         assert plans["2"]["shot"] == fallback["2"]["shot"]  # enquadramento inválido
         assert plans["3"] == fallback["3"]  # cena vazia fica com o rodízio
@@ -4967,6 +4978,7 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
         assert "FACES (05/12/2026)" in call["prompt"]
         # 05/12/2026 (noite): mesma luz e cor para todos e olhar de quem fala.
         assert "GAZE (05/12/2026)" in call["prompt"]
+        assert "OBJECTS (06/12/2026)" in call["prompt"]
         assert "COLOR HARMONY" in call["prompt"] and "pasted in" in call["prompt"]
         assert "Copy identity, not the moment of the photo" in call["prompt"]
         assert json.dumps(plans[str(number)]["expressions"]) in call["prompt"]

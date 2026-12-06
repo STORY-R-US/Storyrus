@@ -160,6 +160,8 @@ class Settings(BaseSettings):
     # Miolo de referência: sangria 5 mm e margem interna de 5 mm.
     print_bleed_mm: float | None = 5
     print_safety_mm: float | None = 5
+    # Capa dura: a arte dobra no papelão; a gráfica de capa dura pede 2 cm (01/12/2026).
+    print_hard_cover_bleed_mm: float | None = 20
     print_spine_mm: float | None = None
     print_score_mm: float | None = None
     print_pdf_x: str | None = None
