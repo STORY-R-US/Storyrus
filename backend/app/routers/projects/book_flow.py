@@ -180,6 +180,77 @@ def replace_page_text(
     )
 
 
+class CoverRedoIn(BaseModel):
+    adjustment: str = Field(min_length=3, max_length=800)
+    # Imagem a copiar (composição, poses, roupas e cenário), em base64. Opcional.
+    composition: str | None = Field(default=None, max_length=8_000_000)
+
+
+@router.post("/{project_id}/cover/redo", response_model=JobAcceptedOut, status_code=202)
+def redo_cover(
+    project_id: uuid.UUID,
+    body: CoverRedoIn,
+    user: User = Depends(require_adult_user),
+    db: Session = Depends(get_db),
+):
+    """Refaz só a capa do livro pago, antes da aprovação para impressão.
+
+    07/12/2026 (André): a capa pode copiar uma imagem enviada (mesma composição,
+    poses, roupas e cenário), trocando só os rostos pelos do livro. O livro é
+    remontado com a capa nova (e a sangria da capa dura refeita), sem mexer nas
+    páginas.
+    """
+    import base64
+    import binascii
+    import io
+
+    from PIL import Image, UnidentifiedImageError
+
+    from app import storage
+
+    project = _project(db, user, project_id)
+    purchase_flow.require_paid(db, project)
+    if project.book_approved_at:
+        raise HTTPException(409, "O livro ja foi aprovado para impressao")
+    book_profile.require_stage(project, "book_ready")
+    request = {"adjustment": body.adjustment.strip()}
+    if body.composition:
+        raw = body.composition.split(",", 1)[-1]
+        try:
+            data = base64.b64decode(raw, validate=True)
+            image = Image.open(io.BytesIO(data))
+            image.load()
+        except (binascii.Error, ValueError, UnidentifiedImageError, OSError) as exc:
+            raise HTTPException(422, "Envie a imagem da capa em PNG ou JPG") from exc
+        if min(image.size) < 256:
+            raise HTTPException(422, "A imagem da capa é pequena demais")
+        out = io.BytesIO()
+        image.convert("RGB").save(out, "PNG")
+        key = f"projects/{project.id}/cover-reference/{uuid.uuid4()}.png"
+        storage.put_bytes(key, out.getvalue(), "image/png")
+        request["composition_key"] = key
+    edits = list((project.book_profile or {}).get("cover_redo_requests") or [])[-19:]
+    edits.append({**request, "at": purchase_flow.timestamp()})
+    book_profile.update(project, cover_redo_requests=edits)
+    purchase_flow.update(project, full_book_ready_at=None)
+    invalidate_print(db, project)
+    return accept_job(
+        jobs.enqueue_job(
+            db,
+            user=user,
+            project=project,
+            job_type=JobType.EBOOK,
+            idempotency_key=None,
+            payload={
+                "master_page": True,
+                "page": 1,
+                "cover_redo": request,
+                "skip_page": True,
+            },
+        )
+    )
+
+
 @router.get("/{project_id}/preview/package")
 def preview_package(
     project_id: uuid.UUID, user: User = Depends(require_adult_user), db: Session = Depends(get_db)

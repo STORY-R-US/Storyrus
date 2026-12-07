@@ -118,21 +118,23 @@ async def _print_extension(db, job, project, provider, language, role, source, s
         return
     canvas, mask = print_shop.extension_canvas(source, trim_mm=size_cm * 10.0)
     result = None
-    for _attempt in range(2):
+    for attempt in range(2):
+        # A segunda tentativa muda o pedido: o diário de chamadas devolveria a mesma imagem.
+        prompt = print_shop.EXTENSION_PROMPT + (
+            " Keep every painted pixel exactly where it is." if attempt else ""
+        )
         try:
-            candidate = await provider.expand_scene(
-                canvas=canvas, mask=mask, prompt=print_shop.EXTENSION_PROMPT
-            )
+            candidate = await provider.expand_scene(canvas=canvas, mask=mask, prompt=prompt)
         except ProviderError as exc:
             logger.warning(
                 "print_extension_failed project=%s role=%s error=%s", project.id, role, exc
             )
             return
         _account(db, job, candidate, f"Sangria da capa dura — {language}")
-        mismatch = print_shop.extension_mismatch(
-            candidate.image_bytes, source, trim_mm=size_cm * 10.0
-        )
+        aligned = print_shop.align_extension(candidate.image_bytes, canvas)
+        mismatch = print_shop.extension_mismatch(aligned, source, trim_mm=size_cm * 10.0)
         if mismatch <= print_shop.EXTENSION_MAX_DIFF:
+            candidate.image_bytes = aligned
             result = candidate
             break
         logger.warning(
@@ -1677,8 +1679,19 @@ async def page(db, job, project):
     dedication_first = profile.get("dedication_page") == 1
     first_story_page = 2 if dedication_first else 1
     scene_plans: dict = {}
+    # 07/12/2026: "refazer a capa" refaz só a capa (copiando a imagem enviada,
+    # se houver) e remonta o livro, sem gerar página nenhuma.
+    skip_page = bool(_payload(job).get("skip_page")) and current == total
+    if _payload(job).get("cover_redo"):
+        if not editorial_profile.composed(profile):
+            raise ProviderError("Este livro não permite refazer a capa", transient=False)
+        from .editorial_book import redo_cover
+
+        await redo_cover(db, job, project, photos, _payload(job)["cover_redo"])
+        profile = project.book_profile
     if (
-        editorial_profile.composed(profile)
+        not skip_page
+        and editorial_profile.composed(profile)
         and number >= first_story_page
         and str(number) not in profile.get("page_plans", {})
     ):
@@ -1690,7 +1703,7 @@ async def page(db, job, project):
             first_story_page,
         )
         profile = project.book_profile
-    for language in profile["languages"]:
+    for language in [] if skip_page else profile["languages"]:
         stanza = _parse_pages(profile["stories"][language])[number - 1]
         if dedication_first and number == 1:
             title = profile["locales"][language]["title"]
