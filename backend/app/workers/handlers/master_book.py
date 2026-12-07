@@ -97,6 +97,67 @@ def _store(db, project, kind, data: bytes, *, language: str, role: str, name: st
     return key
 
 
+async def _print_extension(db, job, project, provider, language, role, source, size_cm):
+    """Guarda a arte continuada em volta (sangria da capa dura), uma vez por arte.
+
+    Sem o provedor de expansão (modo teste, offline) ou com erro, nada é salvo:
+    a gráfica estica a última faixa da borda, como antes.
+    """
+    from app.workers import print_shop
+
+    digest = hashlib.sha256(source).hexdigest()
+    found = _assets(db, project, workflow=1, language=language, role=role)
+    if any((asset.meta or {}).get("source_sha256") == digest for asset in found):
+        return
+    if (
+        contract.test_mode(project)
+        or settings.offline_fallback
+        or settings.skip_openai
+        or not hasattr(provider, "expand_scene")
+    ):
+        return
+    canvas, mask = print_shop.extension_canvas(source, trim_mm=size_cm * 10.0)
+    result = None
+    for _attempt in range(2):
+        try:
+            candidate = await provider.expand_scene(
+                canvas=canvas, mask=mask, prompt=print_shop.EXTENSION_PROMPT
+            )
+        except ProviderError as exc:
+            logger.warning(
+                "print_extension_failed project=%s role=%s error=%s", project.id, role, exc
+            )
+            return
+        _account(db, job, candidate, f"Sangria da capa dura — {language}")
+        mismatch = print_shop.extension_mismatch(
+            candidate.image_bytes, source, trim_mm=size_cm * 10.0
+        )
+        if mismatch <= print_shop.EXTENSION_MAX_DIFF:
+            result = candidate
+            break
+        logger.warning(
+            "print_extension_moved project=%s role=%s mismatch=%.1f", project.id, role, mismatch
+        )
+    if result is None:
+        return
+    _store(
+        db,
+        project,
+        "cover",
+        book_render.png(result.image_bytes),
+        language=language,
+        role=role,
+        name=contract.filename(language, role, profile_title(project, language)),
+        source_sha256=digest,
+        extension_mm=print_shop.EXTENSION_MM,
+    )
+
+
+def profile_title(project, language) -> str:
+    locales = (project.book_profile or {}).get("locales") or {}
+    return (locales.get(language) or {}).get("title") or ""
+
+
 def _store_thumbnail(key: str, data: bytes) -> str | None:
     """Miniatura da página ao lado do PNG. Falha aqui não derruba a página."""
     try:
@@ -1929,16 +1990,19 @@ async def page(db, job, project):
             )
             backs = _assets(db, project, workflow=1, language=language, role="04_CONTRACAPA")
             back_bytes = None
+            raw_back = None
             raw_key = (backs[-1].meta or {}).get("raw_back_key") if backs else None
             if raw_key:
                 # A marca é refeita sobre a arte limpa a cada montagem: a contracapa
                 # segue o padrão atual (06/12/2026: logo e QR embaixo).
                 saved_back = storage.get_bytes(backs[-1].storage_key)
                 try:
-                    back_bytes = book_render.back_cover(storage.get_bytes(raw_key), language)
+                    raw_back = storage.get_bytes(raw_key)
+                    back_bytes = book_render.back_cover(raw_back, language)
                 except Exception:  # noqa: BLE001 - sem a arte limpa, fica a contracapa salva
                     logger.warning("raw_back_missing project=%s key=%s", project.id, raw_key)
                     back_bytes = saved_back
+                    raw_back = None
                 if back_bytes != saved_back:
                     _store(
                         db,
@@ -1969,8 +2033,8 @@ async def page(db, job, project):
                             selected_design,
                             "back_cover",
                             "Continue the approved project cover environment, with the same cast seen from behind. "
-                            "Keep the lowest fifth of the image calm (floor, table, grass, sand or water) with no faces, "
-                            "hands or key objects, because the brand band is added there later. No letters, logos or QR code.",
+                            "Keep the lowest third of the image calm (floor, table, sofa back, grass, sand or water) with no faces, "
+                            "hands or key objects, because the logo and QR code are added there later. No letters, logos or QR code.",
                         )
                         if selected_design
                         else contract.back_cover_prompt(project, language),
@@ -1999,6 +2063,23 @@ async def page(db, job, project):
                     raw_back_key=raw_back_key,
                 )
                 _account(db, job, result, f"Contracapa — {language}")
+            if project.cover_type == "hard":
+                # 07/12/2026 (Ana): a sangria de 2 cm da capa dura é a própria
+                # imagem continuada. Uma expansão por arte, guardada para a gráfica.
+                await _print_extension(
+                    db, job, project, provider, language, "01_CAPA_GRAFICA", cover_bytes, size_cm
+                )
+                if raw_back:
+                    await _print_extension(
+                        db,
+                        job,
+                        project,
+                        provider,
+                        language,
+                        "04_CONTRACAPA_GRAFICA",
+                        raw_back,
+                        size_cm,
+                    )
             title = profile["locales"][language]["title"]
             blob = book_render.pdf(
                 cover_bytes,

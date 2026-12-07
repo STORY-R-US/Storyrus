@@ -192,14 +192,15 @@ def front_cover(data: bytes, title: str) -> bytes:
     return out.getvalue()
 
 
+# 07/12/2026 (Ana): na contracapa só logo, QR e uma linha com o site, no idioma.
 BACK_COVER_TEXT = {
-    "pt": ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE"),
-    "es": ("LIBROS PERSONALIZADOS", "VISITA NUESTRO SITIO"),
-    "en": ("PERSONALIZED BOOKS", "VISIT OUR WEBSITE"),
+    "pt": "VISITE-NOS EM STORYRUS.AI",
+    "es": "VISÍTANOS EN STORYRUS.AI",
+    "en": "VISIT US AT STORYRUS.AI",
 }
 
 
-def back_cover_text(language: str | None) -> tuple[str, str]:
+def back_cover_text(language: str | None) -> str:
     code = (language or "pt").split("-")[0].lower()
     return BACK_COVER_TEXT.get(code, BACK_COVER_TEXT["pt"])
 
@@ -221,92 +222,61 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
     return framed
 
 
-# Faixa da marca na contracapa (frações da página com 5 mm de sangria).
-# 06/12/2026 (Ana): logo e QR code descem para baixo, fora dos personagens.
-BACK_BRAND_HEIGHT = 0.15
-BACK_BRAND_BOTTOM = 0.075  # ~1 cm dentro do corte
-
-
-def _left(
-    draw: ImageDraw.ImageDraw,
-    text: str,
-    font: ImageFont.FreeTypeFont,
-    x: int,
-    y: int,
-    *,
-    stroke: int = 0,
-):
-    draw.text(
-        (x, y),
-        text,
-        font=font,
-        fill=NAVY,
-        stroke_width=stroke,
-        stroke_fill=(255, 255, 255),
-    )
+# Marca da contracapa (frações da altura da arte, que tem 5 mm de sangria).
+# 07/12/2026 (Ana): logo, QR code embaixo dele e "visítanos en storyrus.ai",
+# empilhados no centro da parte de baixo, a ~1 cm do corte.
+BACK_BRAND_BOTTOM = 0.075
+BACK_LOGO_HEIGHT = 0.10
+BACK_QR_SIDE = 0.11
+BACK_GAP = 0.012
 
 
 def back_cover(data: bytes, language: str | None = None) -> bytes:
-    """Marca, textos e QR numa faixa baixa da contracapa, no idioma do livro.
+    """Logo, QR e a linha do site empilhados no centro da parte de baixo.
 
-    06/12/2026: a Ana pediu o logo e o QR code embaixo, sem cobrir os
-    personagens. A faixa fica centrada: logo à esquerda, textos no meio e QR à
-    direita, a ~1 cm do corte de baixo. Cada peça leva um contorno branco fino
-    para não se confundir com o fundo da arte (pedido do André).
+    Cada peça leva um contorno branco fino para não se confundir com o fundo
+    da arte (pedido do André); a linha do site sai no idioma do livro.
     """
-    image = Image.open(io.BytesIO(data)).convert("RGB")
+    image = Image.open(io.BytesIO(data)).convert("RGBA")
     width, height = image.size
     stroke = _outline(width)
-    tagline, visit = back_cover_text(language)
-    band = max(1, int(height * BACK_BRAND_HEIGHT))
-    bottom = height - int(height * BACK_BRAND_BOTTOM)
-    top = bottom - band
-    gap = int(width * 0.03)
+    line = back_cover_text(language)
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype(str(FONT), max(12, width // 34))
+    while draw.textlength(line, font=font) > width * 0.6 and font.size > 10:
+        font = ImageFont.truetype(str(FONT), font.size - 1)
+    gap = int(height * BACK_GAP)
+    qr_side = int(height * BACK_QR_SIDE)
+    logo_h = int(height * BACK_LOGO_HEIGHT)
+    text_top = height - int(height * BACK_BRAND_BOTTOM) - font.size
+    qr_top = text_top - gap - qr_side
+    logo_top = qr_top - gap - logo_h
 
     logo = _logo()
-    logo_h = band
     logo_w = max(1, int(logo.width * logo_h / logo.height))
     logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
     pad = stroke + 1
     padded = Image.new("RGBA", (logo_w + pad * 2, logo_h + pad * 2), (0, 0, 0, 0))
     padded.paste(logo, (pad, pad))
     logo = _outlined(padded, stroke)
+    image.alpha_composite(logo, ((width - logo.width) // 2, logo_top - pad))
 
-    qr_side = int(band * 0.92)
     qr = Image.open(QR).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
-
+    qr_x = (width - qr_side) // 2
     draw = ImageDraw.Draw(image)
-    tag = ImageFont.truetype(str(FONT), max(12, width // 36))
-    small = ImageFont.truetype(str(FONT), max(11, width // 42))
-    site = ImageFont.truetype(str(FONT), max(14, width // 26))
-    text_w = int(
-        max(
-            draw.textlength(tagline, font=tag),
-            draw.textlength(visit, font=small),
-            draw.textlength("storyrus.ai", font=site),
-        )
-    )
-    total = logo_w + gap + text_w + gap + qr_side
-    x = (width - total) // 2
-
-    image.paste(logo, (x - pad, top - pad), logo)
-    x += logo_w + gap
-    line_gap = int(height * 0.012)
-    block = tag.size + line_gap + small.size + 2 + site.size
-    y = top + max(0, (band - block) // 2)
-    _left(draw, tagline, tag, x, y, stroke=stroke)
-    y += tag.size + line_gap
-    _left(draw, visit, small, x, y, stroke=stroke)
-    _left(draw, "storyrus.ai", site, x, y + small.size + 2, stroke=stroke)
-    x += text_w + gap
-    qr_y = top + (band - qr_side) // 2
     draw.rectangle(
-        (x - stroke, qr_y - stroke, x + qr_side - 1 + stroke, qr_y + qr_side - 1 + stroke),
-        fill=(255, 255, 255),
+        (
+            qr_x - stroke,
+            qr_top - stroke,
+            qr_x + qr_side - 1 + stroke,
+            qr_top + qr_side - 1 + stroke,
+        ),
+        fill=(255, 255, 255, 255),
     )
-    image.paste(qr, (x, qr_y), qr)
+    image.alpha_composite(qr, (qr_x, qr_top))
+    _centered(draw, line, font, text_top, width, stroke=stroke)
     out = io.BytesIO()
-    image.save(out, "PNG")
+    image.convert("RGB").save(out, "PNG")
     return out.getvalue()
 
 

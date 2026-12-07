@@ -385,9 +385,9 @@ def back_cover_prompt(project, language: str) -> str:
     return (
         "CONTRACAPA quadrada, fotografia real em sangria total, corte reto. "
         f"As mesmas pessoas da capa, {project.child_name}, vistas de costas, olhando a paisagem. "
-        "Preservar figurino definido na ficha. Faixa de baixo (um quinto da altura) calma: chao, "
-        "mesa, grama, areia ou agua, sem rosto, sem mao e sem objeto importante, porque a marca "
-        f"entra ali depois. Sem letras, sem logo e sem QR. Idioma {language}. "
+        "Preservar figurino definido na ficha. Terco de baixo calmo: chao, mesa, encosto do sofa, "
+        "grama, areia ou agua, sem rosto, sem mao e sem objeto importante, porque o logo e o QR "
+        f"entram ali depois. Sem letras, sem logo e sem QR. Idioma {language}. "
         f"Tema: {p.get('theme_description') or project.theme}. "
         + format_directive(project)
         + " "

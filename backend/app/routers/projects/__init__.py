@@ -403,6 +403,18 @@ def project_assets(
             for photo in sorted(photos, key=lambda item: (str(item.created_at), str(item.id)))
         ],
         "photos_authorized": photos_authorized(db, project.id),
+        # 07/12/2026: artes continuadas para a sangria da capa dura (gráfica).
+        "print_extensions": {
+            (a.meta or {}).get("role"): url_for(a.storage_key)
+            for a in db.scalars(
+                select(Asset)
+                .where(Asset.project_id == project.id)
+                .order_by(Asset.created_at, Asset.id)
+            ).all()
+            if (a.meta or {}).get("role") in {"01_CAPA_GRAFICA", "04_CONTRACAPA_GRAFICA"}
+            and (a.meta or {}).get("language") == language
+            and paid_book
+        },
     }
 
 

@@ -828,6 +828,12 @@ def _png():
     return out.getvalue()
 
 
+def _png_color(color):
+    out = io.BytesIO()
+    Image.new("RGB", (1024, 1024), color).save(out, "PNG")
+    return out.getvalue()
+
+
 @pytest.fixture
 def studio(auth_client, monkeypatch):
     store = {}
@@ -874,6 +880,66 @@ def studio(auth_client, monkeypatch):
     db.commit()
     yield auth_client, db, pid, store
     generator.close()
+
+
+@pytest.mark.asyncio
+async def test_hard_cover_bleed_extension_is_made_once_per_art(studio, monkeypatch):
+    """07/12/2026 (Ana): a sangria de 2 cm é a própria imagem continuada pela IA."""
+    import hashlib
+
+    from app.workers.handlers import master_book
+
+    _, db, pid, store = studio
+    project = db.get(Project, uuid.UUID(pid))
+    monkeypatch.setattr(settings, "offline_fallback", False)
+    monkeypatch.setattr(settings, "skip_openai", False)
+    monkeypatch.setattr(master_book, "_account", lambda *args: None)
+    calls = []
+
+    class Provider:
+        async def expand_scene(self, *, canvas, mask, prompt):
+            calls.append((canvas, mask, prompt))
+            filled = Image.open(io.BytesIO(canvas)).convert("RGB")  # cena alinhada
+            out = io.BytesIO()
+            filled.save(out, "PNG")
+            return ImageResult(out.getvalue(), cost_usd=0.04)
+
+    source = _png()
+    for _ in range(2):
+        await master_book._print_extension(
+            db, None, project, Provider(), "pt-BR", "01_CAPA_GRAFICA", source, 20
+        )
+    assert len(calls) == 1
+    assert "transparent border" in calls[0][2]
+    saved = master_book._assets(db, project, workflow=1, language="pt-BR", role="01_CAPA_GRAFICA")
+    assert len(saved) == 1
+    assert saved[0].meta["source_sha256"] == hashlib.sha256(source).hexdigest()
+    assert saved[0].storage_key in store
+    assets = studio[0].get(f"/v1/projects/{pid}/assets").json()
+    assert "print_extensions" in assets
+
+    # Expansão que moveu a cena: tenta de novo uma vez e, se continuar, não guarda.
+    class Moved:
+        async def expand_scene(self, *, canvas, mask, prompt):
+            calls.append(prompt)
+            return ImageResult(_png_color((250, 20, 200)), cost_usd=0.04)
+
+    before = len(calls)
+    await master_book._print_extension(
+        db, None, project, Moved(), "pt-BR", "04_CONTRACAPA_GRAFICA", source, 20
+    )
+    assert len(calls) == before + 2
+    assert not master_book._assets(
+        db, project, workflow=1, language="pt-BR", role="04_CONTRACAPA_GRAFICA"
+    )
+
+    # Provedor sem expansão: nada salvo, a gráfica estica a borda.
+    await master_book._print_extension(
+        db, None, project, object(), "pt-BR", "04_CONTRACAPA_GRAFICA", source, 20
+    )
+    assert not master_book._assets(
+        db, project, workflow=1, language="pt-BR", role="04_CONTRACAPA_GRAFICA"
+    )
 
 
 async def _run(studio, path, body=None, key=None, expected="DONE"):
@@ -1240,9 +1306,9 @@ def test_cover_title_and_back_brand_sit_in_the_sky():
     titled = Image.open(io.BytesIO(front))
     branded = Image.open(io.BytesIO(back))
     bottom = (0, 700, 1024, 1024)
-    top = (0, 0, 1024, 700)
+    top = (0, 0, 1024, 600)
     assert ImageChops.difference(original.crop(bottom), titled.crop(bottom)).getbbox() is None
-    # 06/12/2026: a marca da contracapa fica embaixo; o resto da arte fica intacto.
+    # 07/12/2026: logo, QR e site embaixo, no centro; o resto da arte fica intacto.
     assert ImageChops.difference(original.crop(top), branded.crop(top)).getbbox() is None
     assert (23, 42, 58) in list(titled.getdata())
     assert (23, 42, 58) in list(branded.getdata())

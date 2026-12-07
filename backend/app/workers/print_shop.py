@@ -2,8 +2,9 @@
 
 Mesmo formato dos livros de prova do Chile (06/12/2026):
 - capa e contracapa: corte + sangria de capa (2 cm na capa dura, que dobra no
-  papelão). A arte vem com 5 mm de sangria; o resto é a última faixa da
-  borda esticada, sem espelhar nem desfocar (o título não se repete na dobra);
+  papelão). A arte vem com 5 mm de sangria. 07/12/2026 (Ana): o resto é a
+  própria imagem continuada, como se ela fosse maior (expansão por IA feita na
+  montagem do livro). Sem a expansão, estica a última faixa da borda;
 - miolo: corte + 5 mm, dedicatória na primeira página, sem espelhar;
 - com a lombada informada (`PRINT_SPINE_MM`), a capa dura sai numa lâmina só:
   contracapa + lombada + capa.
@@ -92,25 +93,100 @@ def cover_bleed_mm(cover_type: str | None) -> float:
     return float(settings.print_bleed_mm or ART_BLEED_MM)
 
 
-def cover_face(raw: bytes, *, trim_mm: float, bleed_mm: float) -> Image.Image:
-    """Uma face da capa (capa ou contracapa) com a sangria pedida, em 300 dpi."""
+# Expansão da capa: a IA continua a cena em volta da arte até `EXTENSION_MM`
+# além do corte (2 cm da capa dura + 5 mm de folga), como se a imagem fosse maior.
+EXTENSION_MM = 25.0
+EXTENSION_SIDE = 1024
+EXTENSION_PROMPT = (
+    "Extend this picture outward: fill ONLY the transparent border so the image looks as if it "
+    "had been painted larger from the start. Continue the same scene, objects, walls, sky, "
+    "furniture, light, perspective, colors and illustration style seamlessly past every edge. "
+    "Do not change, move or redraw anything already painted. No new people, faces, letters, "
+    "logos, frames, borders, blurred strips, mirrored copies or repeated edges."
+)
+
+
+def extension_canvas(raw: bytes, *, trim_mm: float) -> tuple[bytes, bytes]:
+    """Arte no centro de uma tela maior com a borda transparente (imagem e máscara)."""
+    art = Image.open(io.BytesIO(raw)).convert("RGB")
+    span = trim_mm + EXTENSION_MM * 2
+    inner = round(EXTENSION_SIDE * (trim_mm + ART_BLEED_MM * 2) / span)
+    canvas = Image.new("RGBA", (EXTENSION_SIDE, EXTENSION_SIDE), (0, 0, 0, 0))
+    offset = (EXTENSION_SIDE - inner) // 2
+    canvas.paste(art.resize((inner, inner), Image.Resampling.LANCZOS), (offset, offset))
+    out = io.BytesIO()
+    canvas.save(out, "PNG")
+    data = out.getvalue()
+    return data, data
+
+
+# Diferença média (0–255, imagens suavizadas) aceita entre a arte e o miolo da
+# expansão, na faixa da emenda. Acima disso a IA moveu a cena: fica a borda esticada.
+EXTENSION_MAX_DIFF = 22.0
+
+
+def extension_mismatch(extended: bytes, raw: bytes, *, trim_mm: float) -> float:
+    """Quanto a expansão se afastou da arte na faixa onde as duas se encontram."""
+    from PIL import ImageChops, ImageStat
+
+    span = trim_mm + EXTENSION_MM * 2
+    base = Image.open(io.BytesIO(extended)).convert("RGB").resize((512, 512))
+    inner = round(512 * (trim_mm + ART_BLEED_MM * 2) / span)
+    offset = (512 - inner) // 2
+    middle = base.crop((offset, offset, offset + inner, offset + inner))
+    art = Image.open(io.BytesIO(raw)).convert("RGB").resize((inner, inner))
+    blur = ImageFilter.GaussianBlur(radius=3)
+    diff = ImageChops.difference(middle.filter(blur), art.filter(blur)).convert("L")
+    ring = Image.new("L", (inner, inner), 255)
+    band = max(4, inner // 8)
+    ring.paste(0, (band, band, inner - band, inner - band))
+    return float(ImageStat.Stat(diff, mask=ring).mean[0])
+
+
+def cover_face(
+    raw: bytes, *, trim_mm: float, bleed_mm: float, extended: bytes | None = None
+) -> Image.Image:
+    """Uma face da capa (capa ou contracapa) com a sangria pedida, em 300 dpi.
+
+    Com `extended` (a mesma cena continuada pela IA até EXTENSION_MM além do
+    corte), a sangria é a própria imagem; a arte original fica por cima, com a
+    emenda suavizada dentro dos 5 mm da sangria dela.
+    """
     art_mm = trim_mm + ART_BLEED_MM * 2
     art = _upscale(raw, px(art_mm))
     target = px(trim_mm + bleed_mm * 2)
     extra = target - art.width
     if extra <= 0:
         return ImageOps.fit(art, (target, target), Image.Resampling.LANCZOS)
+    if extended:
+        span = px(trim_mm + EXTENSION_MM * 2)
+        base = _upscale(extended, span)
+        cut = (span - target) // 2
+        face = base.crop((cut, cut, cut + target, cut + target))
+        feather = max(2, px(2))
+        alpha = Image.new("L", art.size, 0)
+        alpha.paste(255, (feather, feather, art.width - feather, art.height - feather))
+        alpha = alpha.filter(ImageFilter.GaussianBlur(radius=feather / 2))
+        face.paste(art, ((target - art.width) // 2, (target - art.height) // 2), alpha)
+        return face
     full = _extend(art, (extra + 1) // 2)
     cut = (full.width - target) // 2
     return full.crop((cut, cut, cut + target, cut + target))
 
 
 def _spread(
-    back: bytes, front: bytes, *, trim_mm: float, bleed_mm: float, spine_mm: float
+    back: bytes,
+    front: bytes,
+    *,
+    trim_mm: float,
+    bleed_mm: float,
+    spine_mm: float,
+    back_extended: bytes | None = None,
+    front_extended: bytes | None = None,
 ) -> Image.Image:
     """Contracapa + lombada + capa numa lâmina só (capa dura com lombada informada)."""
-    back_face = cover_face(back, trim_mm=trim_mm, bleed_mm=bleed_mm)
-    front_face = cover_face(front, trim_mm=trim_mm, bleed_mm=bleed_mm)
+    back_face = cover_face(back, trim_mm=trim_mm, bleed_mm=bleed_mm, extended=back_extended)
+    front_face = cover_face(front, trim_mm=trim_mm, bleed_mm=bleed_mm, extended=front_extended)
     bleed, trim, spine = px(bleed_mm), px(trim_mm), px(spine_mm)
     height = back_face.height
     sheet = Image.new("RGB", (bleed * 2 + trim * 2 + spine, height))
@@ -164,15 +240,28 @@ def covers_pdf(
     cover_type: str | None,
     spine_mm: float | None = None,
     title: str = "",
+    back_extended: bytes | None = None,
+    front_extended: bytes | None = None,
 ) -> bytes:
     trim = size_cm * 10.0
     bleed = cover_bleed_mm(cover_type)
     if cover_type == "hard" and spine_mm and spine_mm > 0:
-        sheet = _spread(back, front, trim_mm=trim, bleed_mm=bleed, spine_mm=spine_mm)
+        sheet = _spread(
+            back,
+            front,
+            trim_mm=trim,
+            bleed_mm=bleed,
+            spine_mm=spine_mm,
+            back_extended=back_extended,
+            front_extended=front_extended,
+        )
         return _pdf(
             [sheet], title=title, size_mm=(trim * 2 + spine_mm + bleed * 2, trim + bleed * 2)
         )
-    faces = (cover_face(raw, trim_mm=trim, bleed_mm=bleed) for raw in (back, front))
+    faces = (
+        cover_face(raw, trim_mm=trim, bleed_mm=bleed, extended=extended)
+        for raw, extended in ((back, back_extended), (front, front_extended))
+    )
     side = trim + bleed * 2
     return _pdf(faces, title=title, size_mm=(side, side))
 
@@ -219,9 +308,18 @@ def shop_pdfs(
     spine_mm: float | None = None,
     title: str = "",
     language: str | None = None,
+    back_extended: bytes | None = None,
+    front_extended: bytes | None = None,
 ) -> tuple[bytes, bytes]:
     covers = covers_pdf(
-        back, front, size_cm=size_cm, cover_type=cover_type, spine_mm=spine_mm, title=title
+        back,
+        front,
+        size_cm=size_cm,
+        cover_type=cover_type,
+        spine_mm=spine_mm,
+        title=title,
+        back_extended=back_extended,
+        front_extended=front_extended,
     )
     interior = interior_pdf(
         pages,
