@@ -5323,3 +5323,78 @@ async def test_page_text_of_a_generated_book_is_replaced_and_only_that_page_is_r
     project.book_approved_at = project.created_at
     db.commit()
     assert client.post(url, json={"page": 2, "text": new_text}).status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_cover_of_a_ready_book_is_redone_from_a_supplied_image(reference_studio, monkeypatch):
+    """07/12/2026 (André): "gere igual a esta, só substituir os rostos" — a capa do
+    livro pronto copia a imagem enviada e o livro é remontado sem refazer páginas."""
+    import base64
+
+    from app.printkit.service import get_print_order
+    from app.services import book_design
+    from app.workers.handlers import master_book
+
+    studio, calls, _ = reference_studio
+    client, db, pid, store = studio
+    project = db.get(Project, uuid.UUID(pid))
+    book_profile.update(project, book_design=book_design.snapshot("family"))
+    db.commit()
+    monkeypatch.setattr(Pipeline, "integrated_editorial_available", INTEGRATED_WORKFLOW)
+    monkeypatch.setattr(Pipeline, "integrated_reading_available", INTEGRATED_READING)
+    await _run(studio, "preview", key="cover-redo-preview")
+    await _review_story(studio, key="cover-redo-story")
+    assert client.post(f"/v1/projects/{pid}/preview/approve").status_code == 200
+    get_print_order(db, project.id).payment_status = "paid"
+    project.character_ref = {"storage_key": "test-avatar"}
+    store["test-avatar"] = _png()
+    project.character_approved_at = project.created_at
+    total = book_profile.page_count(project)
+    story = "Título: Lia\n\n" + "\n\n".join(
+        f"Página {i}:\nLia observa a flor {i:02d}." for i in range(1, total + 1)
+    )
+    book_profile.update(project, stage="avatar_approved", stories={"pt-BR": story})
+    db.commit()
+    url = f"/v1/projects/{pid}/cover/redo"
+    composition = base64.b64encode(_png_color((200, 30, 40))).decode()
+    body = {"adjustment": "A mulher é a Meme, o homem é o Tata.", "composition": composition}
+    assert client.post(url, json=body).status_code == 409  # livro ainda não está pronto
+    for number in range(1, total + 1):
+        await _run(studio, "pages/next", {"page": number}, key=f"cover-redo-page-{number}")
+    db.refresh(project)
+    assert project.book_profile["stage"] == "book_ready"
+    old_cover = master_book._assets(db, project, workflow=1, language="pt-BR", role="01_CAPA")[-1]
+    pages_before = {
+        a.storage_key
+        for a in master_book._assets(db, project, workflow=1, language="pt-BR", role="com_texto")
+    }
+    bad = {"adjustment": "trocar", "composition": "isto não é imagem"}
+    assert client.post(url, json=bad).status_code == 422
+
+    before = len(calls)
+    job = await _run(studio, "cover/redo", body, key=None)
+    assert job.result["payload"]["skip_page"] is True
+    db.refresh(project)
+    # Uma só imagem nova: a capa, com a imagem enviada como referência a copiar.
+    new_calls = calls[before:]
+    cover_calls = [c for c in new_calls if "EXACT cover to recreate" in c.get("prompt", "")]
+    assert len(cover_calls) == 1
+    reference = project.book_profile["cover_redo_requests"][-1]["composition_key"]
+    assert store[reference] in cover_calls[0]["extra_refs"]
+    assert "Meme" in cover_calls[0]["prompt"]
+    cover = master_book._assets(db, project, workflow=1, language="pt-BR", role="01_CAPA")[-1]
+    assert cover.id != old_cover.id
+    assert cover.meta["cover_redo"]["composition_key"] == reference
+    assert cover.meta["flat_cover_key"] in store
+    # As páginas ficaram como estavam e o livro foi remontado.
+    pages_after = {
+        a.storage_key
+        for a in master_book._assets(db, project, workflow=1, language="pt-BR", role="com_texto")
+    }
+    assert pages_after == pages_before
+    assert project.book_profile["stage"] == "book_ready"
+    assert master_book._assets(db, project, workflow=1, language="pt-BR", role="ebook")
+
+    project.book_approved_at = project.created_at
+    db.commit()
+    assert client.post(url, json=body).status_code == 409

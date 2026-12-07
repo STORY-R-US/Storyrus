@@ -125,6 +125,53 @@ def extension_canvas(raw: bytes, *, trim_mm: float) -> tuple[bytes, bytes]:
 EXTENSION_MAX_DIFF = 22.0
 
 
+def align_extension(extended: bytes, canvas: bytes) -> bytes:
+    """Recoloca a expansão no enquadramento da tela enviada.
+
+    A IA às vezes devolve a cena um pouco ampliada ou deslocada. Pelos pontos
+    em comum entre a arte da tela e a resposta, a resposta é trazida de volta
+    para o mesmo lugar (escala, giro e posição). Sem pontos suficientes, volta
+    como veio.
+    """
+    import cv2
+    import numpy as np
+
+    result = np.array(Image.open(io.BytesIO(extended)).convert("RGB"))
+    seed_rgba = Image.open(io.BytesIO(canvas)).convert("RGBA")
+    seed = np.array(seed_rgba.convert("RGB"))
+    alpha = np.array(seed_rgba.getchannel("A"))
+    if result.shape[:2] != seed.shape[:2]:
+        result = cv2.resize(result, (seed.shape[1], seed.shape[0]), interpolation=cv2.INTER_AREA)
+    orb = cv2.ORB_create(nfeatures=4000)
+    mask = (alpha > 0).astype("uint8") * 255
+    kp_seed, des_seed = orb.detectAndCompute(cv2.cvtColor(seed, cv2.COLOR_RGB2GRAY), mask)
+    kp_res, des_res = orb.detectAndCompute(cv2.cvtColor(result, cv2.COLOR_RGB2GRAY), None)
+    if des_seed is None or des_res is None or len(kp_seed) < 30 or len(kp_res) < 30:
+        return extended
+    pairs = cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(des_seed, des_res, k=2)
+    good = [m for m, *rest in pairs if rest and m.distance < 0.75 * rest[0].distance]
+    if len(good) < 25:
+        return extended
+    src = np.float32([kp_seed[m.queryIdx].pt for m in good])
+    dst = np.float32([kp_res[m.trainIdx].pt for m in good])
+    transform, inliers = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC)
+    if transform is None or inliers is None or int(inliers.sum()) < 20:
+        return extended
+    scale = float(np.hypot(transform[0, 0], transform[1, 0]))
+    if not 0.75 <= scale <= 1.35:
+        return extended
+    aligned = cv2.warpAffine(
+        result,
+        transform,
+        (seed.shape[1], seed.shape[0]),
+        flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+    out = io.BytesIO()
+    Image.fromarray(aligned).save(out, "PNG")
+    return out.getvalue()
+
+
 def extension_mismatch(extended: bytes, raw: bytes, *, trim_mm: float) -> float:
     """Quanto a expansão se afastou da arte na faixa onde as duas se encontram."""
     from PIL import ImageChops, ImageStat

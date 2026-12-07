@@ -2495,8 +2495,14 @@ class Pipeline:
                 self.db.commit()
             return repaired, repaired_source, qa
 
-    async def integrated_editorial_scene(self, name, action, *, role, text, passages=None):
-        """One finished image with literal copy, saved before mandatory review."""
+    async def integrated_editorial_scene(
+        self, name, action, *, role, text, passages=None, composition=None
+    ):
+        """One finished image with literal copy, saved before mandatory review.
+
+        `composition` (só capa): imagem enviada para copiar — composição, poses,
+        roupas e cenário — trocando só os rostos e o texto (07/12/2026).
+        """
         spread = role == "open_book"
         title = role == "cover"
         if spread and self.design:
@@ -2525,6 +2531,8 @@ class Pipeline:
             else visual_reference.load(reference_role, self.project.style, self.reference_theme)
         )
         continuity = self.cover_continuity if not title else None
+        if composition is not None and title:
+            reference = composition
         references = (
             self.photos[1:]
             + ([continuity] if continuity else [])
@@ -2585,7 +2593,16 @@ class Pipeline:
         prompt += f"References 1 through {len(self.photos)} are ORIGINAL identity photos. "
         if continuity:
             prompt += f"Reference {len(self.photos) + 1} is this project's approved cover, defining character and story continuity, not text, pose or framing to copy onto pages. "
-        if reference:
+        if reference and composition is not None and title:
+            prompt += (
+                f"Reference {len(self.photos) + int(bool(continuity)) + 1} is the EXACT cover to "
+                "recreate: copy its composition, camera framing, poses, hugs and gestures, "
+                "clothing and hats, toys, gifts, background, lighting, colors, and the style and "
+                "placement of its lettering. Change ONLY the faces, hair and identities, which "
+                "come from the ORIGINAL identity photos with natural adult and child proportions, "
+                "and replace its words with the literal title. "
+            )
+        elif reference:
             prompt += f"Reference {len(self.photos) + int(bool(continuity)) + 1} is ONLY the catalog finish/layout: never copy its cast, title, story props or words. "
         prompt += json.dumps(
             {
@@ -2605,6 +2622,7 @@ class Pipeline:
             "text": text,
             "cover": render.digest(continuity) if continuity else None,
             "scene_contract": 1,
+            **({"composition": render.digest(composition)} if composition is not None else {}),
         }
 
         async def generate(_attempt):
@@ -3427,3 +3445,74 @@ async def preview(db, job, project):
     )
     job.result = {**(job.result or {}), "scenes": all_meta, "preview_complete": True}
     master._set_status(db, project, ProjectStatus.EBOOK_READY)
+
+
+async def redo_cover(db, job, project, photos, request):
+    """Refaz a capa do livro pronto e grava como a capa atual (07/12/2026).
+
+    Com `composition_key`, a capa copia a imagem enviada e troca só os rostos e o
+    título; sem ela, segue o pedido escrito. As páginas não mudam: a montagem do
+    livro que vem em seguida usa a capa nova.
+    """
+    from . import master_book as master
+
+    profile = project.book_profile
+    if len(profile.get("languages") or []) != 1:
+        raise ProviderError("Refazer a capa só vale para livro de um idioma", transient=False)
+    composition = (
+        storage.get_bytes(request["composition_key"]) if request.get("composition_key") else None
+    )
+    adjustment = (request.get("adjustment") or "").strip()
+    revisions = dict(profile.get("editorial_revisions", {}))
+    revisions["01_CAPA"] = {
+        "id": str(job.id),
+        "adjustment": adjustment,
+        "art_revision": str(job.id),
+        "art_adjustment": adjustment,
+    }
+    contract.update(project, editorial_revisions=revisions)
+    pipe = Pipeline(db, job, project, photos)
+    locale = project.book_profile["locales"][pipe.language]
+    action = {
+        "theme": project.book_profile.get("theme_description") or project.theme,
+        "instruction": (
+            "Recreate the supplied cover image exactly, changing only faces, hair, identities "
+            "and the title words."
+            if composition is not None
+            else "Redo this project's front cover following the requested adjustment."
+        ),
+        "requested_adjustment": adjustment,
+    }
+    flat, flat_meta = await pipe.integrated_editorial_scene(
+        "cover", action, role="cover", text=locale["title"], composition=composition
+    )
+    cover = render.front(flat, profile=project.book_profile)
+    meta = {k: v for k, v in flat_meta.items() if k != "art_bytes"}
+    meta["flat_cover_sha256"] = render.digest(flat)
+    meta["flat_cover_key"] = flat_meta["storage_key"]
+    meta = {
+        **meta,
+        "editorial": project.book_profile["editorial"],
+        "texts": locale,
+        "cover_redo": {
+            "job_id": str(job.id),
+            **({"composition_key": request["composition_key"]} if composition is not None else {}),
+        },
+        **(
+            {"book_design": {"id": pipe.design["id"], "sha256": pipe.design["sha256"]}}
+            if pipe.design
+            else {}
+        ),
+    }
+    meta.pop("workflow", None)
+    master._store(
+        db,
+        project,
+        "cover",
+        cover,
+        language=pipe.language,
+        role="01_CAPA",
+        name=contract.filename(pipe.language, "01_CAPA", locale["title"]),
+        **meta,
+    )
+    db.commit()

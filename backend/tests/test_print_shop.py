@@ -84,6 +84,30 @@ def test_extension_canvas_keeps_the_art_in_the_middle_with_a_clear_border():
     assert mask == canvas
 
 
+def test_extension_moved_by_the_ai_is_put_back_in_place():
+    """A IA às vezes devolve a cena ampliada e deslocada: ela volta para o lugar."""
+    from pathlib import Path
+
+    raw = (
+        Path(__file__).resolve().parents[1]
+        / "app/assets/composition_examples/catalog/family-cover.jpg"
+    ).read_bytes()
+    canvas, _ = print_shop.extension_canvas(raw, trim_mm=200)
+    seed = Image.open(io.BytesIO(canvas)).convert("RGB")
+    big = seed.resize((int(1024 * 1.12),) * 2, Image.Resampling.LANCZOS)
+    x, y = (big.width - 1024) // 2 - 18, (big.height - 1024) // 2 + 12
+    moved = io.BytesIO()
+    big.crop((x, y, x + 1024, y + 1024)).save(moved, "PNG")
+    before = print_shop.extension_mismatch(moved.getvalue(), raw, trim_mm=200)
+    aligned = print_shop.align_extension(moved.getvalue(), canvas)
+    after = print_shop.extension_mismatch(aligned, raw, trim_mm=200)
+    assert before > print_shop.EXTENSION_MAX_DIFF
+    assert after < 5
+    # Imagem lisa (sem pontos para casar): volta como veio.
+    flat = _art((90, 90, 90), side=1024)
+    assert print_shop.align_extension(flat, canvas) == flat
+
+
 def test_hard_cover_bleed_is_the_picture_extended_when_available():
     """07/12/2026 (Ana): a sangria é a imagem maior, não a borda esticada."""
     art = Image.new("RGB", (1316, 1316), (240, 200, 60))
@@ -169,19 +193,22 @@ def test_back_cover_text_follows_the_book_language(language, words):
 
 
 def test_back_cover_brand_follows_the_reference_book_at_the_bottom():
-    """07/12/2026 (André): padrão do "Meu pai, meu herói" (STORY ★R US, QR no
-    cartão branco com o site), empilhado no centro da parte de baixo."""
+    """07/12/2026 (André): logo copiado do "Meu pai, meu herói" (estrelas e rastros
+    da própria referência, STORY ★R US e o QR no cartão branco), no centro de baixo."""
     sky = _art((120, 170, 220), side=1024)
     back = Image.open(io.BytesIO(book_render.back_cover(sky, "es"))).convert("RGB")
     original = Image.open(io.BytesIO(sky)).convert("RGB")
-    bbox = ImageChops.difference(original, back).getbbox()
-    # Só a parte de baixo muda, no centro, a ~1 cm do corte.
-    assert bbox[1] > 460 and bbox[3] < 1024 - 65
+    # Mudança visível (o brilho claro some aos poucos e não conta).
+    diff = ImageChops.difference(original, back).convert("L").point(lambda v: 255 if v > 24 else 0)
+    bbox = diff.getbbox()
+    # Só a parte de baixo muda, no centro, a ~1,4 cm do corte.
+    assert bbox[1] > 430 and bbox[3] < 1024 - 65
     assert bbox[0] > 150 and bbox[2] < 1024 - 150
     colors = set(back.crop(bbox).getdata())
     assert book_render.BRAND_INK in colors  # STORY / US, QR e textos
     assert (255, 255, 255) in colors  # cartão do QR e R da estrela
-    assert any(abs(r - 247) < 6 and abs(g - 202) < 8 and b < 110 for r, g, b in colors)
+    # Amarelo das estrelas da referência.
+    assert any(r > 225 and 185 < g < 225 and b < 160 for r, g, b in colors)
 
 
 def test_back_cover_qr_still_reads_with_the_star_in_the_middle():
