@@ -156,39 +156,43 @@ def test_shop_email_note_describes_the_files():
 
 
 @pytest.mark.parametrize(
-    "language,line",
+    "language,words",
     [
-        ("es", "VISÍTANOS EN STORYRUS.AI"),
-        ("en", "VISIT US AT STORYRUS.AI"),
-        ("pt-BR", "VISITE-NOS EM STORYRUS.AI"),
-        (None, "VISITE-NOS EM STORYRUS.AI"),
+        ("es", ("LIBROS PERSONALIZADOS", "VISÍTANOS EN")),
+        ("en", ("PERSONALIZED BOOKS", "VISIT US AT")),
+        ("pt-BR", ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE")),
+        (None, ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE")),
     ],
 )
-def test_back_cover_text_follows_the_book_language(language, line):
-    assert book_render.back_cover_text(language) == line
+def test_back_cover_text_follows_the_book_language(language, words):
+    assert book_render.back_cover_text(language) == words
 
 
-def test_back_cover_brand_is_stacked_low_in_the_center():
-    """07/12/2026 (Ana): logo, QR code embaixo dele e o site, no centro de baixo."""
-    sky = _art((40, 120, 200), side=1024)
+def test_back_cover_brand_follows_the_reference_book_at_the_bottom():
+    """07/12/2026 (André): padrão do "Meu pai, meu herói" (STORY ★R US, QR no
+    cartão branco com o site), empilhado no centro da parte de baixo."""
+    sky = _art((120, 170, 220), side=1024)
     back = Image.open(io.BytesIO(book_render.back_cover(sky, "es"))).convert("RGB")
     original = Image.open(io.BytesIO(sky)).convert("RGB")
-    # Em cima e nas laterais, a arte fica intacta.
-    top = (0, 0, 1024, 600)
-    assert ImageChops.difference(original.crop(top), back.crop(top)).getbbox() is None
-    for side in ((0, 600, 150, 1024), (874, 600, 1024, 1024)):
-        assert ImageChops.difference(original.crop(side), back.crop(side)).getbbox() is None
-    # A ~1 cm do corte de baixo também.
-    floor = (0, 1024 - 70, 1024, 1024)
-    assert ImageChops.difference(original.crop(floor), back.crop(floor)).getbbox() is None
-    stack = back.crop((300, 600, 724, 954))
-    colors = set(stack.getdata())
-    assert (255, 255, 255) in colors and (23, 42, 58) in colors
-    # Ordem: logo em cima, QR (quadrado branco e preto) no meio, linha do site embaixo.
     bbox = ImageChops.difference(original, back).getbbox()
-    assert bbox[1] > 600 and bbox[3] < 1024 - 70
-    whites = sum(1 for pixel in stack.getdata() if pixel == (255, 255, 255))
-    assert whites < 424 * 354 * 0.25
+    # Só a parte de baixo muda, no centro, a ~1 cm do corte.
+    assert bbox[1] > 460 and bbox[3] < 1024 - 65
+    assert bbox[0] > 150 and bbox[2] < 1024 - 150
+    colors = set(back.crop(bbox).getdata())
+    assert book_render.BRAND_INK in colors  # STORY / US, QR e textos
+    assert (255, 255, 255) in colors  # cartão do QR e R da estrela
+    assert any(abs(r - 247) < 6 and abs(g - 202) < 8 and b < 110 for r, g, b in colors)
+
+
+def test_back_cover_qr_still_reads_with_the_star_in_the_middle():
+    import cv2
+    import numpy as np
+
+    card = book_render._qr_card(1316, "VISÍTANOS EN")
+    flat = Image.new("RGB", (card.width + 80, card.height + 80), (255, 255, 255))
+    flat.paste(card, (40, 40), card)
+    image = cv2.cvtColor(np.array(flat), cv2.COLOR_RGB2BGR)
+    assert cv2.QRCodeDetector().detectAndDecode(image)[0] == "https://storyrus.ai"
 
 
 def test_back_cover_language_changes_only_the_words():

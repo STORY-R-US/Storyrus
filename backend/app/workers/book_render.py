@@ -192,15 +192,15 @@ def front_cover(data: bytes, title: str) -> bytes:
     return out.getvalue()
 
 
-# 07/12/2026 (Ana): na contracapa só logo, QR e uma linha com o site, no idioma.
+# 07/12/2026: contracapa no padrão do "Meu pai, meu herói" (André), embaixo.
 BACK_COVER_TEXT = {
-    "pt": "VISITE-NOS EM STORYRUS.AI",
-    "es": "VISÍTANOS EN STORYRUS.AI",
-    "en": "VISIT US AT STORYRUS.AI",
+    "pt": ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE"),
+    "es": ("LIBROS PERSONALIZADOS", "VISÍTANOS EN"),
+    "en": ("PERSONALIZED BOOKS", "VISIT US AT"),
 }
 
 
-def back_cover_text(language: str | None) -> str:
+def back_cover_text(language: str | None) -> tuple[str, str]:
     code = (language or "pt").split("-")[0].lower()
     return BACK_COVER_TEXT.get(code, BACK_COVER_TEXT["pt"])
 
@@ -222,59 +222,196 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
     return framed
 
 
-# Marca da contracapa (frações da altura da arte, que tem 5 mm de sangria).
-# 07/12/2026 (Ana): logo, QR code embaixo dele e "visítanos en storyrus.ai",
-# empilhados no centro da parte de baixo, a ~1 cm do corte.
-BACK_BRAND_BOTTOM = 0.075
-BACK_LOGO_HEIGHT = 0.10
-BACK_QR_SIDE = 0.11
-BACK_GAP = 0.012
+# Marca da contracapa (frações da largura da arte, que tem 5 mm de sangria).
+# 07/12/2026 (André): padrão do livro "Meu pai, meu herói" — STORY ★R US com
+# estrelas, "livros personalizados", e o QR com a estrela num cartão branco com
+# "visite nosso site / storyrus.ai" — tudo empilhado no centro, embaixo.
+BRAND_INK = (33, 37, 61)
+BRAND_STAR = (247, 202, 88)
+BRAND_FONT = _ASSETS / "editorial/2026-11-05.3/fonts/Nunito-Black.ttf"
+QR_H = _ASSETS / "brand/qr-storyrus-h.png"
+BACK_BRAND_BOTTOM = 0.07
+BACK_QR_SIDE = 0.13
+BACK_WORD_SIZE = 0.052
+
+
+def _star_mask(side: int, *, points: int = 5, inner: float = 0.5, round_px: int = 0):
+    """Estrela de pontas arredondadas (máscara L, suavizada)."""
+    import math
+
+    from PIL import ImageFilter
+
+    scale = 4
+    big = side * scale
+    mask = Image.new("L", (big, big), 0)
+    radius = big / 2 * 0.98
+    pts = []
+    for index in range(points * 2):
+        r = radius if index % 2 == 0 else radius * inner
+        angle = -math.pi / 2 + index * math.pi / points
+        pts.append((big / 2 + r * math.cos(angle), big / 2 + r * math.sin(angle) + big * 0.03))
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    if round_px:
+        # Arredonda as pontas sem afinar a estrela: fecha (cresce e encolhe) e suaviza.
+        mask = mask.filter(ImageFilter.GaussianBlur(round_px * scale)).point(
+            lambda value: 255 if value > 70 else 0
+        )
+    return mask.resize((side, side), Image.Resampling.LANCZOS)
+
+
+def _star_r(side: int) -> Image.Image:
+    """Estrela amarela com o R branco (o R da marca)."""
+    layer = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    layer.paste(
+        BRAND_STAR + (255,), (0, 0), _star_mask(side, inner=0.62, round_px=max(1, side // 12))
+    )
+    font = ImageFont.truetype(str(BRAND_FONT), max(8, int(side * 0.52)))
+    draw = ImageDraw.Draw(layer)
+    box = draw.textbbox((0, 0), "R", font=font)
+    x = (side - (box[2] - box[0])) / 2 - box[0]
+    y = (side - (box[3] - box[1])) / 2 - box[1] + side * 0.03
+    draw.text((x, y), "R", font=font, fill=(255, 255, 255))
+    return layer
+
+
+def _spaced(draw, text, font, letter: float) -> float:
+    return sum(draw.textlength(char, font=font) for char in text) + letter * (len(text) - 1)
+
+
+def _draw_spaced(draw, text, font, x: float, y: float, letter: float, fill, stroke=0):
+    for char in text:
+        draw.text(
+            (x, y), char, font=font, fill=fill, stroke_width=stroke, stroke_fill=(255, 255, 255)
+        )
+        x += draw.textlength(char, font=font) + letter
+
+
+def _wordmark(width: int, tagline: str) -> Image.Image:
+    """STORY ★R US com "livros personalizados" embaixo e estrelinhas em volta."""
+    size = max(14, int(width * BACK_WORD_SIZE))
+    font = ImageFont.truetype(str(BRAND_FONT), size)
+    tag_font = ImageFont.truetype(str(BRAND_FONT), max(9, int(size * 0.3)))
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    star = int(size * 1.5)
+    gap = int(size * 0.02)
+    story = probe.textlength("STORY", font=font)
+    us = probe.textlength("US", font=font)
+    word_w = int(story + gap + star + gap + us)
+    letter = size * 0.05
+    tag_w = int(_spaced(probe, tagline, tag_font, letter))
+    stroke = _outline(width)
+    margin = int(size * 0.9)
+    w = max(word_w, tag_w) + margin * 2
+    h = int(star + size * 0.25 + tag_font.size * 1.4) + margin
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    x0 = (w - word_w) / 2
+    top = margin // 2
+    cap = probe.textbbox((0, 0), "S", font=font)
+    text_y = top + (star - (cap[3] - cap[1])) / 2 - cap[1]
+    draw.text(
+        (x0, text_y),
+        "STORY",
+        font=font,
+        fill=BRAND_INK,
+        stroke_width=stroke,
+        stroke_fill=(255, 255, 255),
+    )
+    layer.alpha_composite(_star_r(star), (int(x0 + story + gap), top))
+    draw.text(
+        (x0 + story + gap + star + gap, text_y),
+        "US",
+        font=font,
+        fill=BRAND_INK,
+        stroke_width=stroke,
+        stroke_fill=(255, 255, 255),
+    )
+    tag_y = top + star + size * 0.12
+    _draw_spaced(draw, tagline, tag_font, (w - tag_w) / 2, tag_y, letter, BRAND_INK, stroke)
+    # Estrelinhas em volta, como no livro de referência.
+    for fx, fy, fs in (
+        (0.07, 0.22, 0.62),
+        (0.93, 0.16, 0.5),
+        (0.12, 0.8, 0.36),
+        (0.88, 0.76, 0.42),
+    ):
+        side = max(6, int(size * fs))
+        small = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        small.paste(
+            BRAND_STAR + (235,), (0, 0), _star_mask(side, inner=0.5, round_px=max(1, side // 14))
+        )
+        layer.alpha_composite(small, (int(w * fx - side / 2), int(h * fy - side / 2)))
+    return layer
+
+
+def _qr_card(width: int, visit: str) -> Image.Image:
+    """QR com a estrela do R no centro, num cartão branco com o site embaixo."""
+    qr_side = max(40, int(width * BACK_QR_SIDE))
+    pad = max(6, int(qr_side * 0.11))
+    small = ImageFont.truetype(str(FONT), max(8, int(qr_side * 0.105)))
+    site = ImageFont.truetype(str(BRAND_FONT), max(10, int(qr_side * 0.2)))
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    letter = small.size * 0.12
+    small_w = _spaced(probe, visit, small, letter)
+    site_w = probe.textlength("storyrus.ai", font=site)
+    card_w = int(max(qr_side, small_w, site_w) + pad * 2)
+    card_h = int(pad + qr_side + pad * 0.7 + small.size * 1.25 + site.size * 1.15 + pad * 0.6)
+    card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(card)
+    draw.rounded_rectangle(
+        (0, 0, card_w - 1, card_h - 1), radius=int(pad * 1.4), fill=(255, 255, 255, 250)
+    )
+    qr = Image.open(QR_H).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
+    qx = (card_w - qr_side) // 2
+    card.alpha_composite(qr, (qx, pad))
+    # Estrela com o R no centro do QR (QR com correção alta: aguenta o miolo coberto).
+    star = int(qr_side * 0.27)
+    plate = Image.new("RGBA", (star, star), (0, 0, 0, 0))
+    plate.paste(
+        (255, 255, 255, 255), (0, 0), _star_mask(star, inner=0.62, round_px=max(1, star // 12))
+    )
+    center = (qx + (qr_side - star) // 2, pad + (qr_side - star) // 2)
+    grown = plate.resize((int(star * 1.18),) * 2, Image.Resampling.LANCZOS)
+    card.alpha_composite(grown, (center[0] - int(star * 0.09), center[1] - int(star * 0.09)))
+    card.alpha_composite(_star_r(star), center)
+    y = pad + qr_side + pad * 0.7
+    _draw_spaced(draw, visit, small, (card_w - small_w) / 2, y, letter, BRAND_INK)
+    y += small.size * 1.25
+    draw.text(((card_w - site_w) / 2, y), "storyrus.ai", font=site, fill=BRAND_INK)
+    return card
 
 
 def back_cover(data: bytes, language: str | None = None) -> bytes:
-    """Logo, QR e a linha do site empilhados no centro da parte de baixo.
+    """Marca da contracapa no padrão do "Meu pai, meu herói", no centro de baixo.
 
-    Cada peça leva um contorno branco fino para não se confundir com o fundo
-    da arte (pedido do André); a linha do site sai no idioma do livro.
+    De cima para baixo: STORY ★R US com estrelinhas e "livros personalizados",
+    e o cartão branco com o QR (estrela do R no meio) e "visite nosso site /
+    storyrus.ai", no idioma do livro, a ~1 cm do corte de baixo.
     """
     image = Image.open(io.BytesIO(data)).convert("RGBA")
     width, height = image.size
-    stroke = _outline(width)
-    line = back_cover_text(language)
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype(str(FONT), max(12, width // 34))
-    while draw.textlength(line, font=font) > width * 0.6 and font.size > 10:
-        font = ImageFont.truetype(str(FONT), font.size - 1)
-    gap = int(height * BACK_GAP)
-    qr_side = int(height * BACK_QR_SIDE)
-    logo_h = int(height * BACK_LOGO_HEIGHT)
-    text_top = height - int(height * BACK_BRAND_BOTTOM) - font.size
-    qr_top = text_top - gap - qr_side
-    logo_top = qr_top - gap - logo_h
+    tagline, visit = back_cover_text(language)
+    card = _qr_card(width, visit)
+    mark = _wordmark(width, tagline)
+    card_top = height - int(height * BACK_BRAND_BOTTOM) - card.height
+    mark_top = card_top - mark.height + int(mark.height * 0.12)
+    # Halo claro e suave atrás da marca, para ler sobre fundo escuro.
+    from PIL import ImageFilter
 
-    logo = _logo()
-    logo_w = max(1, int(logo.width * logo_h / logo.height))
-    logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
-    pad = stroke + 1
-    padded = Image.new("RGBA", (logo_w + pad * 2, logo_h + pad * 2), (0, 0, 0, 0))
-    padded.paste(logo, (pad, pad))
-    logo = _outlined(padded, stroke)
-    image.alpha_composite(logo, ((width - logo.width) // 2, logo_top - pad))
-
-    qr = Image.open(QR).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
-    qr_x = (width - qr_side) // 2
-    draw = ImageDraw.Draw(image)
-    draw.rectangle(
-        (
-            qr_x - stroke,
-            qr_top - stroke,
-            qr_x + qr_side - 1 + stroke,
-            qr_top + qr_side - 1 + stroke,
-        ),
-        fill=(255, 255, 255, 255),
+    halo = Image.new("L", (width, height), 0)
+    word_box = (
+        (width - mark.width) // 2 + mark.width // 8,
+        mark_top + mark.height // 6,
+        (width + mark.width) // 2 - mark.width // 8,
+        mark_top + mark.height - mark.height // 6,
     )
-    image.alpha_composite(qr, (qr_x, qr_top))
-    _centered(draw, line, font, text_top, width, stroke=stroke)
+    ImageDraw.Draw(halo).rounded_rectangle(word_box, radius=mark.height // 3, fill=165)
+    halo = halo.filter(ImageFilter.GaussianBlur(max(4, mark.height // 4)))
+    glow = Image.new("RGBA", (width, height), (255, 255, 255, 0))
+    glow.putalpha(halo)
+    image.alpha_composite(glow)
+    image.alpha_composite(mark, ((width - mark.width) // 2, mark_top))
+    image.alpha_composite(card, ((width - card.width) // 2, card_top))
     out = io.BytesIO()
     image.convert("RGB").save(out, "PNG")
     return out.getvalue()

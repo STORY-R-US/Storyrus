@@ -1306,12 +1306,12 @@ def test_cover_title_and_back_brand_sit_in_the_sky():
     titled = Image.open(io.BytesIO(front))
     branded = Image.open(io.BytesIO(back))
     bottom = (0, 700, 1024, 1024)
-    top = (0, 0, 1024, 600)
+    top = (0, 0, 1024, 460)
     assert ImageChops.difference(original.crop(bottom), titled.crop(bottom)).getbbox() is None
-    # 07/12/2026: logo, QR e site embaixo, no centro; o resto da arte fica intacto.
+    # 07/12/2026: marca no padrão do "Meu pai, meu herói", embaixo; o resto fica intacto.
     assert ImageChops.difference(original.crop(top), branded.crop(top)).getbbox() is None
     assert (23, 42, 58) in list(titled.getdata())
-    assert (23, 42, 58) in list(branded.getdata())
+    assert book_render.BRAND_INK in list(branded.getdata())
     covers = PdfReader(io.BytesIO(book_render.covers_pdf(back, front, size_cm=20)))
     assert len(covers.pages) == 2
     assert round(float(covers.pages[0].mediabox.width) * 2.54 / 72) == 21
