@@ -68,6 +68,43 @@ def test_cover_face_keeps_the_art_and_extends_the_edges():
     assert abs(face.getpixel((margin + 50, margin + 400))[2] - 200) < 25
 
 
+def test_extension_canvas_keeps_the_art_in_the_middle_with_a_clear_border():
+    art = Image.new("RGB", (1316, 1316), (240, 200, 60))
+    raw = io.BytesIO()
+    art.save(raw, "PNG")
+    canvas, mask = print_shop.extension_canvas(raw.getvalue(), trim_mm=200)
+    image = Image.open(io.BytesIO(canvas))
+    assert image.mode == "RGBA" and image.size == (1024, 1024)
+    inner = round(1024 * 210 / 250)
+    offset = (1024 - inner) // 2
+    assert image.getpixel((512, 512))[3] == 255
+    assert image.getpixel((offset + 2, offset + 2))[3] == 255
+    assert image.getpixel((offset - 3, 512))[3] == 0
+    assert image.getpixel((5, 5))[3] == 0
+    assert mask == canvas
+
+
+def test_hard_cover_bleed_is_the_picture_extended_when_available():
+    """07/12/2026 (Ana): a sangria é a imagem maior, não a borda esticada."""
+    art = Image.new("RGB", (1316, 1316), (240, 200, 60))
+    raw = io.BytesIO()
+    art.save(raw, "PNG")
+    extended = Image.new("RGB", (1024, 1024), (30, 140, 90))  # cena continuada (verde)
+    ext = io.BytesIO()
+    extended.save(ext, "PNG")
+    face = print_shop.cover_face(raw.getvalue(), trim_mm=200, bleed_mm=20, extended=ext.getvalue())
+    assert face.size == (print_shop.px(240), print_shop.px(240))
+    corner = face.getpixel((10, 10))
+    assert corner[1] > 100 and corner[0] < 100  # verde da expansão, não o amarelo esticado
+    middle = face.getpixel((face.width // 2, face.height // 2))
+    assert middle[0] > 200 and middle[2] < 120  # a arte original no centro
+    trim_edge = print_shop.px(20) + 2
+    assert face.getpixel((trim_edge, face.height // 2))[0] > 200  # dentro do corte, a arte
+    # Sem expansão, continua a borda esticada (sem espelho).
+    plain = print_shop.cover_face(raw.getvalue(), trim_mm=200, bleed_mm=20)
+    assert plain.getpixel((10, 10))[0] > 200
+
+
 def test_cover_bleed_never_mirrors_the_title():
     """06/12/2026 (Ana): o nome não pode aparecer de cabeça para baixo na dobra."""
     art = Image.new("RGB", (1316, 1316), (240, 200, 60))
@@ -119,34 +156,39 @@ def test_shop_email_note_describes_the_files():
 
 
 @pytest.mark.parametrize(
-    "language,words",
+    "language,line",
     [
-        ("es", ("LIBROS PERSONALIZADOS", "VISITA NUESTRO SITIO")),
-        ("en", ("PERSONALIZED BOOKS", "VISIT OUR WEBSITE")),
-        ("pt-BR", ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE")),
-        (None, ("LIVROS PERSONALIZADOS", "VISITE NOSSO SITE")),
+        ("es", "VISÍTANOS EN STORYRUS.AI"),
+        ("en", "VISIT US AT STORYRUS.AI"),
+        ("pt-BR", "VISITE-NOS EM STORYRUS.AI"),
+        (None, "VISITE-NOS EM STORYRUS.AI"),
     ],
 )
-def test_back_cover_text_follows_the_book_language(language, words):
-    assert book_render.back_cover_text(language) == words
+def test_back_cover_text_follows_the_book_language(language, line):
+    assert book_render.back_cover_text(language) == line
 
 
-def test_back_cover_brand_sits_low_with_a_thin_white_outline():
-    """06/12/2026 (Ana): logo e QR code embaixo, fora dos personagens."""
+def test_back_cover_brand_is_stacked_low_in_the_center():
+    """07/12/2026 (Ana): logo, QR code embaixo dele e o site, no centro de baixo."""
     sky = _art((40, 120, 200), side=1024)
     back = Image.open(io.BytesIO(book_render.back_cover(sky, "es"))).convert("RGB")
-    band = back.crop((0, 760, 1024, 1024))
-    assert (255, 255, 255) in set(band.getdata())
-    assert (23, 42, 58) in set(band.getdata())
-    # O contorno é fino: o branco não vira uma faixa sobre a arte.
-    whites = sum(1 for pixel in band.getdata() if pixel == (255, 255, 255))
-    assert whites < 1024 * 264 * 0.12
-    # A marca fica a ~1 cm do corte de baixo e o resto da arte fica intacto.
     original = Image.open(io.BytesIO(sky)).convert("RGB")
-    top = (0, 0, 1024, 760)
+    # Em cima e nas laterais, a arte fica intacta.
+    top = (0, 0, 1024, 600)
     assert ImageChops.difference(original.crop(top), back.crop(top)).getbbox() is None
+    for side in ((0, 600, 150, 1024), (874, 600, 1024, 1024)):
+        assert ImageChops.difference(original.crop(side), back.crop(side)).getbbox() is None
+    # A ~1 cm do corte de baixo também.
     floor = (0, 1024 - 70, 1024, 1024)
     assert ImageChops.difference(original.crop(floor), back.crop(floor)).getbbox() is None
+    stack = back.crop((300, 600, 724, 954))
+    colors = set(stack.getdata())
+    assert (255, 255, 255) in colors and (23, 42, 58) in colors
+    # Ordem: logo em cima, QR (quadrado branco e preto) no meio, linha do site embaixo.
+    bbox = ImageChops.difference(original, back).getbbox()
+    assert bbox[1] > 600 and bbox[3] < 1024 - 70
+    whites = sum(1 for pixel in stack.getdata() if pixel == (255, 255, 255))
+    assert whites < 424 * 354 * 0.25
 
 
 def test_back_cover_language_changes_only_the_words():

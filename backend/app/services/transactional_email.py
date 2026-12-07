@@ -599,6 +599,33 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
         pages.append(storage.get_bytes(asset.storage_key))
     front_bytes = storage.get_bytes(cover.meta.get("flat_cover_key") or cover.storage_key)
     back_bytes = _shop_back(back, front_bytes, language)
+
+    def extension(role: str, source_key: str | None) -> bytes | None:
+        """Arte continuada em volta (sangria da capa dura), se for da mesma arte."""
+        import hashlib
+
+        if not source_key:
+            return None
+        try:
+            digest = hashlib.sha256(storage.get_bytes(source_key)).hexdigest()
+            found = [
+                asset
+                for asset in rows
+                if (asset.meta or {}).get("role") == role
+                and (asset.meta or {}).get("language") == language
+                and (asset.meta or {}).get("source_sha256") == digest
+            ]
+            return storage.get_bytes(found[-1].storage_key) if found else None
+        except Exception:  # noqa: BLE001 - sem a expansão, a borda é esticada
+            logger.warning("print_shop_extension_missing role=%s", role)
+            return None
+
+    front_extended = extension(
+        "01_CAPA_GRAFICA", cover.meta.get("flat_cover_key") or cover.storage_key
+    )
+    back_extended = extension(
+        "04_CONTRACAPA_GRAFICA", (back.meta or {}).get("raw_back_key") if back else None
+    )
     size_cm = 15 if (order.book_size or project.book_size) == "P" else 20
     cover_type = order.cover_type or project.cover_type
     from app.config import settings
@@ -617,6 +644,8 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
             spine_mm=spine,
             title=_book_title(project),
             language=language,
+            back_extended=back_extended,
+            front_extended=front_extended,
         )
         if len(covers) + len(interior) <= SHOP_ATTACHMENTS_MAX_BYTES:
             cover_name, interior_name = print_shop.file_names(
