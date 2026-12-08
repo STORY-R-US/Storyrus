@@ -5086,6 +5086,10 @@ async def test_each_book_page_gets_its_own_scene_pose_and_shot(
         assert "Copy identity, not the moment of the photo" in call["prompt"]
         assert json.dumps(plans[str(number)]["expressions"]) in call["prompt"]
         assert "Nobody sits, lies or stands inside water" in call["prompt"]
+        # 08/12/2026: roupa igual à da capa, pés secos no píer e luzes na árvore.
+        assert "WARDROBE (08/12/2026" in call["prompt"]
+        assert "DRY FEET (08/12/2026" in call["prompt"]
+        assert "LIGHTS AND CABLES (08/12/2026" in call["prompt"]
         assert json.dumps(plans[str(number)]["pose"]) in call["prompt"]
     assert "STAGING OF THIS PAGE" not in calls[0]["prompt"]  # capa
     # Refazer uma página pronta não troca a cena já gravada nem chama o roteiro de novo.
@@ -5445,6 +5449,20 @@ async def test_cover_of_a_ready_book_is_redone_from_a_supplied_image(reference_s
     reference = project.book_profile["cover_redo_requests"][-1]["composition_key"]
     assert store[reference] in cover_calls[0]["extra_refs"]
     assert "Meme" in cover_calls[0]["prompt"]
+    # 08/12/2026: as roupas vêm de uma página do livro, não da imagem enviada; senão
+    # as páginas refeitas depois trocam a roupa da criança no meio do livro.
+    assert "defines the story wardrobe" in cover_calls[0]["prompt"]
+    first_page = min(
+        (
+            a
+            for a in master_book._assets(db, project, workflow=1, language="pt-BR")
+            if (a.meta or {}).get("role") in {"sem_texto", "com_texto"}
+            and isinstance((a.meta or {}).get("page"), int)
+            and a.meta["page"] != project.book_profile.get("dedication_page")
+        ),
+        key=lambda a: a.meta["page"],
+    )
+    assert cover_calls[0]["extra_refs"][-1] == store[first_page.storage_key]
     cover = master_book._assets(db, project, workflow=1, language="pt-BR", role="01_CAPA")[-1]
     assert cover.id != old_cover.id
     assert cover.meta["cover_redo"]["composition_key"] == reference

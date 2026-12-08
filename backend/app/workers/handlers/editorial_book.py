@@ -74,6 +74,15 @@ PAGE_STAGING_RULE = (
     "that points, touches, switches or holds something is on a real, visible object of "
     "the scene (the lamp switch under the shade, the box, the tree), never in empty air. "
     "Lamps, furniture and trees stand straight and upright on their base. "
+    "WARDROBE (08/12/2026, Natal: o Matteo trocava de roupa entre as páginas): every person "
+    "wears exactly the clothes they wear on the approved cover, on every page: the same "
+    "garments, colors and patterns, unless the page text says they change clothes. "
+    "DRY FEET (08/12/2026, Abuelo p. 16): on a pier, dock, bank or boat edge, feet, shoes "
+    "and trousers stay dry and clearly above the water; people sit on the boards with legs "
+    "crossed or tucked, never with shod feet dangling into the water. "
+    "LIGHTS AND CABLES (08/12/2026, Natal p. 14): string lights are on the tree or the object "
+    "they decorate, with the cord going neatly to the outlet; no cable or string of lights "
+    "hangs loose or floats without purpose. "
 )
 # Fotos de referência (05/12/2026): o Matteo saía pálido e frio ao lado da Meme e do Tata
 # quentes, e o Tata de olhos baixos em quase todas as páginas, copiando a luz e o olhar
@@ -96,6 +105,9 @@ PAGE_SENSE_REVIEW = (
     "face whose eyes look closed or absent when the page does not say so. "
     "Reject an object that contradicts the action's recurring_objects (another color, "
     "material, pattern or kind of object) when the page text does not change it. "
+    "Reject a person whose clothes differ from the approved cover (another garment, color "
+    "or pattern) when the page text does not change them. Reject feet, shoes or clothes "
+    "touching or inside water when the page text does not say so. "
 )
 
 
@@ -105,6 +117,8 @@ BODY_SENSE_REVIEW = (
     "Reject an adult drawn child-sized or with a shrunken body next to the child, a hand "
     "pointing at or reaching into empty air when it should touch, open, switch or hold "
     "something, and a lamp, piece of furniture or tree that is bent or tilted. "
+    "Reject string lights or cables hanging loose, floating or plugged into nothing: lights "
+    "glow on the tree or object they decorate. "
 )
 
 
@@ -2510,12 +2524,14 @@ class Pipeline:
             return repaired, repaired_source, qa
 
     async def integrated_editorial_scene(
-        self, name, action, *, role, text, passages=None, composition=None
+        self, name, action, *, role, text, passages=None, composition=None, wardrobe=None
     ):
         """One finished image with literal copy, saved before mandatory review.
 
         `composition` (só capa): imagem enviada para copiar — composição, poses,
         roupas e cenário — trocando só os rostos e o texto (07/12/2026).
+        `wardrobe` (só capa refeita, 08/12/2026): uma página do livro; as roupas vêm
+        dela, para a capa nova não mudar o figurino do livro inteiro.
         """
         spread = role == "open_book"
         title = role == "cover"
@@ -2547,10 +2563,13 @@ class Pipeline:
         continuity = self.cover_continuity if not title else None
         if composition is not None and title:
             reference = composition
+        if not title:
+            wardrobe = None
         references = (
             self.photos[1:]
             + ([continuity] if continuity else [])
             + ([reference] if reference else [])
+            + ([wardrobe] if wardrobe else [])
         )
         prompt = (
             book_design.prompt(self.design, design_role, action, integrated=True)
@@ -2618,6 +2637,14 @@ class Pipeline:
             )
         elif reference:
             prompt += f"Reference {len(self.photos) + int(bool(continuity)) + 1} is ONLY the catalog finish/layout: never copy its cast, title, story props or words. "
+        if wardrobe:
+            prompt += (
+                f"Reference {len(self.photos) + int(bool(continuity)) + int(bool(reference)) + 1} "
+                "is a page of this book and defines the story wardrobe: dress every person "
+                "exactly as on that page (same garments, colors and patterns), instead of the "
+                "clothes of any other reference, unless requested_adjustment asks for other "
+                "clothes. Hats and props of the cover to recreate may stay. "
+            )
         prompt += json.dumps(
             {
                 "literal_text": text,
@@ -2637,6 +2664,7 @@ class Pipeline:
             "cover": render.digest(continuity) if continuity else None,
             "scene_contract": 1,
             **({"composition": render.digest(composition)} if composition is not None else {}),
+            **({"wardrobe": render.digest(wardrobe)} if wardrobe else {}),
         }
 
         async def generate(_attempt):
@@ -3462,6 +3490,35 @@ async def preview(db, job, project):
     master._set_status(db, project, ProjectStatus.EBOOK_READY)
 
 
+def _book_page_image(db, project, language):
+    """A primeira página com pessoas do livro, para manter o figurino na capa refeita.
+
+    08/12/2026: a capa do Natal copiou a roupa de uma imagem enviada, e as páginas
+    refeitas depois passaram a usar essa roupa; o Matteo trocava de roupa no livro.
+    """
+    dedication = (project.book_profile or {}).get("dedication_page")
+    latest = {}
+    for asset in db.scalars(
+        select(Asset).where(Asset.project_id == project.id).order_by(Asset.created_at, Asset.id)
+    ).all():
+        meta = asset.meta or {}
+        page = meta.get("page")
+        if (
+            meta.get("workflow") == 1
+            and meta.get("role") in {"sem_texto", "com_texto"}
+            and meta.get("language", language) == language
+            and isinstance(page, int)
+            and page != dedication
+        ):
+            latest[page] = asset
+    if not latest:
+        return None
+    try:
+        return storage.get_bytes(latest[min(latest)].storage_key)
+    except Exception:  # noqa: BLE001 — sem a página, a capa segue a imagem enviada
+        return None
+
+
 async def redo_cover(db, job, project, photos, request):
     """Refaz a capa do livro pronto e grava como a capa atual (07/12/2026).
 
@@ -3499,7 +3556,12 @@ async def redo_cover(db, job, project, photos, request):
         "requested_adjustment": adjustment,
     }
     flat, flat_meta = await pipe.integrated_editorial_scene(
-        "cover", action, role="cover", text=locale["title"], composition=composition
+        "cover",
+        action,
+        role="cover",
+        text=locale["title"],
+        composition=composition,
+        wardrobe=_book_page_image(db, project, pipe.language),
     )
     cover = render.front(flat, profile=project.book_profile)
     meta = {k: v for k, v in flat_meta.items() if k != "art_bytes"}
