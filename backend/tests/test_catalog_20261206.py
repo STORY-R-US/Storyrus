@@ -41,7 +41,9 @@ def test_approved_release_matches_all_locales_and_current_studio_references():
 def test_v9_changes_only_approved_references_and_preserves_existing_v8_orders():
     old = book_design.definitions(8)
     current = book_design.definitions(9)
-    assert set(old["models"]) == set(current["models"])
+    # Cristobal was restored to its existing storefront URL in both styles.
+    restored = {"catalog-realistic-4", "catalog-cartoon-4"}
+    assert set(old["models"]) | restored == set(current["models"])
     assert old["unavailable"] == current["unavailable"]
     updated = {
         f"catalog-{asset['style']}-{asset['index']}"
