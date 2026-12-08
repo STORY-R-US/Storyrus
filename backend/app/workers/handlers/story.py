@@ -660,7 +660,7 @@ async def handle_story(db: Session, job: Job) -> None:
                 brief += f" Setting: {espaco}."
             brief += (
                 " Weave 2 or 3 REAL, simple, age-appropriate facts about the theme into "
-                "the action or dialogue (never lecture-like). MANDATORY LOGICAL SEQUENCE "
+                "the action and narration, with no character dialogue (never lecture-like). MANDATORY LOGICAL SEQUENCE "
                 "of the journey, adapted creatively: "
                 + sequence
                 + ". At the end, the hero happily realizes what they learned."
@@ -675,7 +675,7 @@ async def handle_story(db: Session, job: Job) -> None:
                 brief += f" Cenário: {espaco}."
             brief += (
                 " Insira 2 ou 3 curiosidades REAIS, simples e adequadas à idade sobre "
-                "o tema dentro da ação ou das falas (nunca em tom de aula). SEQUÊNCIA "
+                "o tema dentro da ação e da narração, sem falas de personagens (nunca em tom de aula). SEQUÊNCIA "
                 "LÓGICA obrigatória da jornada, adaptada com criatividade: "
                 + sequence
                 + ". No final, o protagonista percebe com alegria o que aprendeu."
@@ -688,7 +688,7 @@ async def handle_story(db: Session, job: Job) -> None:
                 " LEARNING (essential): the story must playfully TEACH — "
                 + focus
                 + ". Weave 2 or 3 REAL, simple, age-appropriate facts about the theme into "
-                "the action or dialogue (never lecture-like). MANDATORY LOGICAL SEQUENCE "
+                "the action and narration, with no character dialogue (never lecture-like). MANDATORY LOGICAL SEQUENCE "
                 "of the journey, adapted creatively: "
                 + sequence
                 + ". At the end, the hero happily realizes what they learned."
@@ -698,7 +698,7 @@ async def handle_story(db: Session, job: Job) -> None:
                 " APRENDIZADO (essencial): a história deve ENSINAR de forma lúdica — "
                 + focus
                 + ". Insira 2 ou 3 curiosidades REAIS, simples e adequadas à idade sobre "
-                "o tema dentro da ação ou das falas (nunca em tom de aula). SEQUÊNCIA "
+                "o tema dentro da ação e da narração, sem falas de personagens (nunca em tom de aula). SEQUÊNCIA "
                 "LÓGICA obrigatória da jornada, adaptada com criatividade: "
                 + sequence
                 + ". No final, o protagonista percebe com alegria o que aprendeu."

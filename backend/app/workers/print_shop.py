@@ -190,8 +190,20 @@ def extension_mismatch(extended: bytes, raw: bytes, *, trim_mm: float) -> float:
     return float(ImageStat.Stat(diff, mask=ring).mean[0])
 
 
+# Área segura da capa (07/12/2026, livro do Natal): o título desenhado pela IA
+# chegou a ficar 3 mm fora do corte. Com a cena continuada pela IA, a capa sai
+# a 95% e 3 mm mais baixa: nada do que aparecia some, e o topo ganha ~8 mm.
+COVER_SAFE_SCALE = 0.95
+COVER_SAFE_DOWN_MM = 3.0
+
+
 def cover_face(
-    raw: bytes, *, trim_mm: float, bleed_mm: float, extended: bytes | None = None
+    raw: bytes,
+    *,
+    trim_mm: float,
+    bleed_mm: float,
+    extended: bytes | None = None,
+    safe_area: bool = False,
 ) -> Image.Image:
     """Uma face da capa (capa ou contracapa) com a sangria pedida, em 300 dpi.
 
@@ -214,8 +226,30 @@ def cover_face(
         alpha = Image.new("L", art.size, 0)
         alpha.paste(255, (feather, feather, art.width - feather, art.height - feather))
         alpha = alpha.filter(ImageFilter.GaussianBlur(radius=feather / 2))
-        face.paste(art, ((target - art.width) // 2, (target - art.height) // 2), alpha)
-        return face
+        if not safe_area:
+            face.paste(art, ((target - art.width) // 2, (target - art.height) // 2), alpha)
+            return face
+        import cv2
+        import numpy as np
+
+        # Capa: monta a cena inteira (IA + arte original por cima) e recorta uma
+        # janela um pouco maior e mais alta, reduzida ao tamanho final.
+        base.paste(art, ((span - art.width) // 2, (span - art.height) // 2), alpha)
+        scene = np.array(base.convert("RGB"))
+        pad = px(10)
+        scene = cv2.copyMakeBorder(scene, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
+        center = scene.shape[0] / 2
+        half = target / 2 / COVER_SAFE_SCALE
+        down = px(COVER_SAFE_DOWN_MM) / COVER_SAFE_SCALE
+        window = Image.fromarray(scene).crop(
+            (
+                round(center - half),
+                round(center - half - down),
+                round(center + half),
+                round(center + half - down),
+            )
+        )
+        return window.resize((target, target), Image.Resampling.LANCZOS)
     full = _extend(art, (extra + 1) // 2)
     cut = (full.width - target) // 2
     return full.crop((cut, cut, cut + target, cut + target))
@@ -233,7 +267,9 @@ def _spread(
 ) -> Image.Image:
     """Contracapa + lombada + capa numa lâmina só (capa dura com lombada informada)."""
     back_face = cover_face(back, trim_mm=trim_mm, bleed_mm=bleed_mm, extended=back_extended)
-    front_face = cover_face(front, trim_mm=trim_mm, bleed_mm=bleed_mm, extended=front_extended)
+    front_face = cover_face(
+        front, trim_mm=trim_mm, bleed_mm=bleed_mm, extended=front_extended, safe_area=True
+    )
     bleed, trim, spine = px(bleed_mm), px(trim_mm), px(spine_mm)
     height = back_face.height
     sheet = Image.new("RGB", (bleed * 2 + trim * 2 + spine, height))
@@ -306,8 +342,8 @@ def covers_pdf(
             [sheet], title=title, size_mm=(trim * 2 + spine_mm + bleed * 2, trim + bleed * 2)
         )
     faces = (
-        cover_face(raw, trim_mm=trim, bleed_mm=bleed, extended=extended)
-        for raw, extended in ((back, back_extended), (front, front_extended))
+        cover_face(raw, trim_mm=trim, bleed_mm=bleed, extended=extended, safe_area=safe)
+        for raw, extended, safe in ((back, back_extended, False), (front, front_extended, True))
     )
     side = trim + bleed * 2
     return _pdf(faces, title=title, size_mm=(side, side))

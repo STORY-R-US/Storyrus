@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 
 import pytest
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 from pypdf import PdfReader
 
 from app.workers import book_render, print_shop
@@ -227,3 +227,55 @@ def test_back_cover_language_changes_only_the_words():
     es = Image.open(io.BytesIO(book_render.back_cover(sky, "es")))
     pt = Image.open(io.BytesIO(book_render.back_cover(sky, "pt-BR")))
     assert ImageChops.difference(es, pt).getbbox() is not None
+
+
+def test_dedication_is_centered_bigger_and_signed():
+    """08/12/2026 (Ana): texto maior, centrado na moldura e com assinatura."""
+    text = "Para los mejores abuelos del mundo,\ncon un cariño inmenso.\n— Matteo"
+    body, signature = book_render._dedication_signature(text)
+    assert body == "Para los mejores abuelos del mundo,\ncon un cariño inmenso."
+    assert signature == "Matteo"
+    # Sem travessão, nada vira assinatura.
+    assert book_render._dedication_signature("Para a Lila,\ncom amor da mamãe.")[1] == ""
+    frame = Image.open(io.BytesIO(book_render.dedication_frame("es"))).convert("RGB")
+    signed = Image.open(io.BytesIO(book_render.dedication_page(text, "es"))).convert("RGB")
+    plain = Image.open(io.BytesIO(book_render.dedication_page(body, "es"))).convert("RGB")
+    side = signed.width
+    box = ImageChops.difference(frame, signed).getbbox()
+    # O bloco (texto + assinatura) fica centrado no espaço livre da moldura.
+    x0, y0, x1, y1 = (side * v for v in book_render.DEDICATION_TEXT_BOX)
+    middle = (box[1] + box[3]) / 2
+    assert abs(middle - (y0 + y1) / 2) < side * 0.02
+    assert box[1] >= y0 and box[3] <= y1
+    # A assinatura acrescenta uma linha embaixo do texto.
+    assert box[3] > ImageChops.difference(frame, plain).getbbox()[3]
+
+
+def test_front_cover_keeps_the_title_inside_the_safe_area():
+    """07/12/2026: o título do Natal ficava 3 mm fora do corte. Com a cena continuada,
+    a capa sai a 95% e 3 mm mais baixa; a contracapa não muda."""
+    trim, bleed = 200.0, 20.0
+    art = Image.new("RGB", (1024, 1024), (120, 170, 220))
+    ImageDraw.Draw(art).rectangle((0, 0, 1023, 20), fill=(200, 20, 20))  # "título" no topo
+    raw = io.BytesIO()
+    art.save(raw, "PNG")
+    canvas, _ = print_shop.extension_canvas(raw.getvalue(), trim_mm=trim)
+    plain = print_shop.cover_face(raw.getvalue(), trim_mm=trim, bleed_mm=bleed, extended=canvas)
+    safe = print_shop.cover_face(
+        raw.getvalue(), trim_mm=trim, bleed_mm=bleed, extended=canvas, safe_area=True
+    )
+    assert safe.size == plain.size
+
+    def red_top(face):
+        rows = [
+            y
+            for y in range(face.height)
+            if face.getpixel((face.width // 2, y))[0] > 150
+            and face.getpixel((face.width // 2, y))[2] < 100
+        ]
+        return min(rows)
+
+    cut_top = print_shop.px(bleed)
+    # Sem a área segura o "título" começa 5 mm antes do corte; com ela, dentro.
+    assert red_top(plain) < cut_top
+    assert red_top(safe) > cut_top + print_shop.px(2)

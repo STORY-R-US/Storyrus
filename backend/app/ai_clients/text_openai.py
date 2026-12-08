@@ -112,7 +112,7 @@ _SYSTEM_PT = (
     "imagens vívidas e inesperadas, palavras sonoras (plim!, zup!, splash!), um toque "
     "de humor ou magia, vocabulário rico e ideias ORIGINAIS — nada de clichês nem "
     "histórias repetidas. Cada livro deve ser único, emocionante e inesquecível.\n\n"
-    "EDUCATIVO: cada história também ENSINA. Entrelace à ação e às falas as "
+    "EDUCATIVO: cada história também ENSINA. Entrelace à ação e à narração (sem falas de personagens) as "
     "curiosidades verdadeiras pedidas no brief — a criança aprende brincando, sem "
     "tom de aula. Use o nome certo das coisas (animais, plantas, planetas, "
     "instrumentos) com uma explicação simples de 1 frase, e faça o final retomar "
@@ -194,7 +194,7 @@ _SYSTEM_EN = (
     "humor or magic, rich vocabulary and ORIGINAL ideas — no clichés or repeated "
     "plots. Every book must be unique, exciting and unforgettable.\n\n"
     "EDUCATIONAL: every story also TEACHES. Weave the true facts requested in the "
-    "brief into the action and dialogue — the child learns while playing, never "
+    "brief into the action and narration (no character dialogue) — the child learns while playing, never "
     "lectured. Name things correctly (animals, plants, planets, tools) with a simple "
     "one-sentence explanation, and let the ending lightly revisit what the hero "
     'discovered and felt — not just "learned", but felt firsthand.\n\n'
@@ -256,7 +256,7 @@ def _age_rules(age: int | None, lang: str) -> str:
         else:
             rules = (
                 "Preteen (11-12): confident, adventurous tone with a real challenge, "
-                "dilemma and agency. Witty dialogue, no cutesy language at all, richer "
+                "dilemma and agency. Witty narration, no cutesy language at all, richer "
                 "vocabulary and imagery. The lesson stays implicit in the action, never spelled out."
             )
         return (
@@ -339,19 +339,28 @@ STORY_LANGUAGE_RULES = {
 # "Natal" de 20 páginas: 4 versos curtos (~5 palavras, até ~28 letras), ~19 palavras por
 # página, uma história linear com um probleminha, ajuda da família e final feliz.
 STORY_MAX_LINE_CHARS = 28
+# André (08/12/2026): "quando se fala em texto educativo, tem que ser educativo e sem
+# diálogo". Um narrador só; ninguém fala em travessão ou entre aspas.
+STORY_NO_DIALOGUE = (
+    "\nNO DIALOGUE (mandatory; this is an educational book): ONE narrator tells every "
+    "page. Never write a spoken line or a quote: no em dash (—) or hyphen opening a line, "
+    "no quotation marks or «», and no words said aloud by a character after 'dice', "
+    "'says', 'diz', 'pregunta' or 'asks'. Tell what someone shows, asks or explains in the "
+    "narrator's own words (for example 'El abuelo me enseña a doblar el papel')."
+)
 STORY_PAGE_FORMAT = (
     "\nSHORT PAGE FORMAT (mandatory; it overrides any longer line or word guidance above): "
     "every generated story page is ONE stanza of exactly 4 short lines. Each line has at "
     f"most {STORY_MAX_LINE_CHARS} characters (about 3 to 6 words) and the page has about 15 "
     "to 22 words in total. Simple read-aloud sentences in direct order; a sentence may "
-    "continue on the next line. Short dialogue with an em dash (—) is welcome. Never invent "
-    "words, chain adjectives or describe clothes."
-    "\nLIGHT RHYME (mandatory, it overrides any 'rhyme only when natural' guidance above): "
+    "continue on the next line. Never invent words, chain adjectives or describe clothes."
+    + STORY_NO_DIALOGUE
+    + "\nLIGHT RHYME (mandatory, it overrides any 'rhyme only when natural' guidance above): "
     "on every story page lines 2 and 4 end in a rhyme, a full rhyme or a vowel rhyme from "
     "the stressed vowel on ('pegar / esperar', 'Tata / nada', 'mão / chão', 'bola / sola'), "
     "and that end word is a common word that belongs to the moment. Lines 1 and 3 need no "
     "rhyme. Never rhyme a word with itself."
-    "\nMEANING FIRST (mandatory): every line is a plain, literal sentence or line of dialogue "
+    "\nMEANING FIRST (mandatory): every line is a plain, literal narrated sentence "
     "that a small child pictures at once. A line or a line ending written only to rhyme "
     "(fillers such as 'sin fin', 'por ahí', 'con razón', 'sem parar', 'all day long'), a "
     "bent word order or a wrong gender or number agreement is an error. When the rhyme does "
@@ -369,7 +378,7 @@ STORY_ARC = (
     "\nEDUCATIONAL TONE (mandatory): the story gently teaches ONE clear lesson that fits "
     "the age and the theme (for example trying again with patience, asking for help, "
     "sharing, caring for nature or animals, tidying up, naming a feeling, gratitude). The "
-    "child learns it by doing, guided by one or two short lines of an adult in dialogue, "
+    "child learns it by doing, guided by an adult who shows how, told by the narrator, "
     "and also learns one concrete thing along the way (a step, a name, a count or why "
     "something happens). The last pages show the child using what was learned. Warm and "
     "natural: never a lecture, a heading or a moral stated to the reader."
@@ -380,20 +389,20 @@ STORY_ARC = (
     "scenery, and no two pages in a row with the same action. Everything that happens is "
     "physically possible and safe for the age."
     "\nLEARNING PATH (spread over the pages that follow the approved preview pages): "
-    "1) the child notices or asks something (why? how?); 2) an adult shows or explains ONE "
-    "simple idea in a short line of dialogue; 3) the child tries, it goes wrong once and "
+    "1) the child notices or wonders about something (why? how?); 2) an adult shows ONE "
+    "simple idea, told by the narrator; 3) the child tries, it goes wrong once and "
     "the reason is named simply; 4) the child tries again step by step, counting or "
     "naming the steps; 5) it works and the child does it alone or helps someone with it; "
-    "6) near the end the child says in their own words what they learned. At least four "
+    "6) near the end the child shows what was learned, told by the narrator. At least four "
     "pages carry a concrete piece of knowledge (a step, a number, a name or a cause)."
 )
 STORY_LESSON_SAMPLE = (
     "\nLESSON SAMPLE (two pages; copy only HOW the learning appears, never the words, "
     "objects or plot; write in the requested language):\n"
-    "—Primero un doblez, y otro\n—dice el abuelo al enseñar.\nCuento despacio: uno, dos,\n"
-    "y el barco empieza a asomar.\n\n"
-    "Se moja el papel y se hunde.\n—El agua lo ablanda, ¿ves?\nProbamos con hoja más firme\n"
-    "y el barco navega otra vez.\n"
+    "El abuelo dobla el papel\ny me enseña cómo hacer.\nCuento despacio: uno, dos,\n"
+    "¡un barco empieza a nacer!\n\n"
+    "Se moja el papel y se hunde:\nel agua lo ablanda al pasar.\nProbamos con hoja más firme\n"
+    "y el barco vuelve a flotar.\n"
 )
 SCENE_SHOTS = (
     "wide",
@@ -411,7 +420,7 @@ STORY_FORMAT_SAMPLE = (
     "El sol entra por mi cuarto.\n¡Qué alegría al despertar!\nTengo lista mi sonrisa\n"
     "y mil ganas de jugar.\n\n"
     "La otra punta se me escapa.\n¡No se quiere quedar!\nSe me arruga la carita:\n"
-    "—¡Yo quería terminar!\n"
+    "yo quería terminar.\n"
 )
 
 
@@ -995,7 +1004,8 @@ class OpenAITextProvider:
                 "and visible results, not repeated portraits or generic praise. Do not turn basic "
                 "computer learning into coding unless explicitly requested. Only the approved title on "
                 "the cover; page text has NO section headings, subtitles or moral sentences addressed "
-                "to the reader: the lesson is shown in what the characters do and say. "
+                "to the reader: the lesson is shown in what the characters do, told by the narrator, "
+                "never in dialogue. "
                 "Preserve literal approved passages, names, punctuation and capitalization. "
                 "When a dedication is supplied, page 1 of the interior is exclusively that "
                 "exact dedication, immediately after the cover; the story starts on page 2. "
@@ -1032,6 +1042,7 @@ class OpenAITextProvider:
         shorten_pages=None,
         rewrite_pages=None,
         rhyme_pages=None,
+        dialogue_pages=None,
     ):
         """Segunda passada só de língua: corrige o texto sem mudar enredo, páginas ou ordem."""
         rule = STORY_LANGUAGE_RULES.get(language) or STORY_LANGUAGE_RULES["pt-BR"]
@@ -1050,15 +1061,16 @@ class OpenAITextProvider:
             "a bent word order or a wrong gender or number agreement is rewritten plainly, and "
             "the light rhyme of lines 2 and 4 is kept with another plain word of the same "
             "moment. No two pages have the same text. No headings, preachy morals or slang; "
-            "keep the lesson the story teaches through its actions and dialogue. "
+            "keep the lesson the story teaches through its actions, told by one narrator with no "
+            "dialogue. "
             "Keep the title exactly as given. When a dedication is given, page 1 is exactly "
             "that dedication, unchanged. Return only 'Título: <title>' followed by exactly "
             f"{pages} blocks 'Página N:' with the stanza." + STORY_PAGE_FORMAT
         )
         system += (
             "\nEDUCATIONAL CHECK: this is an educational picture book. The story must show "
-            "the child learning ONE concrete thing by doing it, with an adult's short "
-            "guidance in dialogue, at least one page that names a step, a number, a name "
+            "the child learning ONE concrete thing by doing it, with an adult's "
+            "guidance told by the narrator (never in dialogue), at least one page that names a step, a number, a name "
             "or a cause, and the child using what was learned near the end. If that is "
             "missing, rewrite at most four story pages (never the dedication) so it is "
             "there, keeping the plot, the cast, the page order and the short format. If it "
@@ -1091,6 +1103,15 @@ class OpenAITextProvider:
                 "plain end word of the same moment or move a phrase between lines; never add a "
                 "filler, a bent word order or a word chosen only for its sound. Keep every other "
                 "page exactly as it is."
+            )
+        if dialogue_pages:
+            system += (
+                "\nDIALOGUE: pages "
+                + ", ".join(str(n) for n in dialogue_pages)
+                + " have a spoken line (em dash, quotation marks or words said aloud). Rewrite "
+                "only those pages as narration by the single narrator, keeping what happens, the "
+                "lesson, the light rhyme of lines 2 and 4 and the SHORT PAGE FORMAT. Keep every "
+                "other page exactly as it is."
             )
         user = json.dumps(
             {
