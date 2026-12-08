@@ -58,6 +58,7 @@ export type StudioCopy = {
   errPhotoHero: (name: string) => string;
   dedication: string;
   dedicationPh: string;
+  dedicationSignHint: string;
   suggestDedication: string;
   improveDedication: string;
   dedicationUse: string;
@@ -435,6 +436,7 @@ const pt: StudioCopy = {
   photoWhoHint: "Marque quem aparece em cada foto. Para ficar mais parecido, mande de 3 a 5 fotos de cada pessoa: de frente, sorrindo, de lado e de corpo inteiro.",
   errPhotoHero: (name) => `Marque pelo menos uma foto de ${name}.`,
   dedicationPh: "Ex.: Para a Lila, com todo o amor da mamãe.",
+  dedicationSignHint: "Para assinar, termine com uma linha começando com travessão. Ex.: — Matteo",
   suggestDedication: "Sugerir dedicatória com IA",
   improveDedication: "Melhorar dedicatória",
   dedicationUse: "Usar esta",
@@ -734,6 +736,7 @@ const en: StudioCopy = {
   photoWhoHint: "Mark who appears in each photo. For a closer likeness, send 3 to 5 photos of each person: facing the camera, smiling, in profile and full body.",
   errPhotoHero: (name) => `Mark at least one photo of ${name}.`,
   dedicationPh: "e.g. For Lila, with all of Mom's love.",
+  dedicationSignHint: "To sign it, end with a line starting with a dash. E.g. — Matteo",
   suggestDedication: "Suggest Dedication with AI",
   improveDedication: "Improve Dedication",
   dedicationUse: "Use this one",
@@ -1033,6 +1036,7 @@ const es: StudioCopy = {
   photoWhoHint: "Marca quién aparece en cada foto. Para que se parezca más, envía de 3 a 5 fotos de cada persona: de frente, sonriendo, de perfil y de cuerpo entero.",
   errPhotoHero: (name) => `Marca al menos una foto de ${name}.`,
   dedicationPh: "Ej.: Para Lila, con todo el amor de mamá.",
+  dedicationSignHint: "Para firmarla, termina con una línea que empiece con raya. Ej.: — Matteo",
   suggestDedication: "Sugerir dedicatoria con IA",
   improveDedication: "Mejorar dedicatoria",
   dedicationUse: "Usar esta",

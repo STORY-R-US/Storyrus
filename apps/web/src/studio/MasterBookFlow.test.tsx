@@ -499,6 +499,64 @@ describe("Studio approval stages", () => {
     }));
   });
 
+  it("troca o texto de uma página e refaz a capa com uma imagem (08/12/2026)", async () => {
+    const ready = {
+      ...project,
+      book_profile: {
+        ...project.book_profile!,
+        stage: "book_ready",
+        current_page: 2,
+        dedication_page: 1,
+        stories: { "pt-BR": "Título: Lia\n\nPágina 1:\nPara a Lia.\n\nPágina 2:\nLia olhou o céu." },
+      },
+      purchase_flow: { stage: "book_ready", preview_approved_at: "2026-10-15", full_book_ready_at: "2026-10-15" },
+    };
+    const text = vi.spyOn(api, "pageText").mockResolvedValue(accepted);
+    const cover = vi.spyOn(api, "redoCover").mockResolvedValue(accepted);
+    vi.spyOn(api, "getProject").mockResolvedValue(ready);
+    vi.spyOn(api, "listJobs").mockResolvedValue([]);
+    vi.spyOn(api, "getAssets").mockResolvedValue(assets);
+    render(
+      <MasterBookFlow
+        project={ready}
+        assets={{
+          ...assets,
+          page_versions: [
+            { role: "com_texto", language: "pt-BR", page: 1, url: "/p1.png", filename: "p1.png" },
+            { role: "com_texto", language: "pt-BR", page: 2, url: "/p2.png", filename: "p2.png" },
+          ],
+        }}
+        jobs={[]}
+        setProject={vi.fn()}
+        setJobs={vi.fn()}
+        setAssets={vi.fn()}
+      />,
+    );
+    const dedication = screen.getByTestId("master-dedication-page");
+    const field = within(dedication).getByLabelText("Texto desta página");
+    expect(field).toHaveValue("Para a Lia.");
+    expect(within(dedication).getByText(/termine com uma linha começando com travessão/)).toBeInTheDocument();
+    await userEvent.type(field, "\n— Matteo");
+    await userEvent.click(within(dedication).getByRole("button", { name: "Trocar o texto" }));
+    await waitFor(() => expect(text).toHaveBeenCalledWith("master", {
+      page: 1,
+      language: "pt-BR",
+      text: "Para a Lia.\n— Matteo",
+    }));
+
+    const panel = screen.getByTestId("master-cover-redo");
+    await userEvent.type(within(panel).getByLabelText("O que mudar na capa"), "Igual à imagem");
+    const image = new File(["png"], "capa.png", { type: "image/png" });
+    await userEvent.upload(within(panel).getByTestId("master-cover-image"), image);
+    await waitFor(() => expect(within(panel).getByRole("button", { name: "Refazer capa" })).toBeEnabled());
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await userEvent.click(within(panel).getByRole("button", { name: "Refazer capa" }));
+    await waitFor(() => expect(cover).toHaveBeenCalled());
+    const body = cover.mock.calls[0][1];
+    expect(body.adjustment).toBe("Igual à imagem");
+    expect(body.composition).toMatch(/^data:image\/png;base64,/);
+  });
+
   it("mostra a dedicatória na página 1 sem pedir melhoria de imagem", async () => {
     const ready = {
       ...project,

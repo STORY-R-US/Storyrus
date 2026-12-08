@@ -369,6 +369,12 @@ def project_assets(
             {
                 **{key: value for key, value in (a.meta or {}).items() if key != "watermark_key"},
                 "url": url_for(a.storage_key) if paid_book else shown(a),
+                # 07/12/2026: a arte limpa da capa (sem a apresentação), para a gráfica.
+                **(
+                    {"flat_url": url_for((a.meta or {}).get("flat_cover_key"))}
+                    if paid_book and (a.meta or {}).get("flat_cover_key")
+                    else {}
+                ),
             }
             for a in preview_assets
         ],

@@ -103,6 +103,15 @@ const COPY = {
     dedicationPage: "Dedicatória",
     improve: "O que melhorar nesta página",
     improveSend: "Melhorar esta página",
+    pageTextLabel: "Texto desta página",
+    pageTextSend: "Trocar o texto",
+    pageTextHint: "Refaz a ilustração com o texto novo, na mesma cena.",
+    dedicationTextHint: "Para assinar, termine com uma linha começando com travessão. Ex.: — Matteo",
+    coverHeading: "Capa",
+    coverNote: "O que mudar na capa",
+    coverImage: "Imagem para copiar (opcional)",
+    coverImageHint: "A capa fica igual a esta imagem, com os rostos e o título do livro.",
+    coverSend: "Refazer capa",
     previewAdjustTitle: "Ajustar minha prévia",
     previewAdjustHint: "Descreva o que deseja melhorar. Ao aplicar, a IA refaz a prévia e a história para uma nova revisão.",
     themeLabel: "Tema da história",
@@ -207,6 +216,15 @@ const COPY = {
     dedicationPage: "Dedication",
     improve: "What to improve on this page",
     improveSend: "Improve this page",
+    pageTextLabel: "Text on this page",
+    pageTextSend: "Change the text",
+    pageTextHint: "Redraws the illustration with the new text, in the same scene.",
+    dedicationTextHint: "To sign it, end with a line starting with a dash. E.g. — Matteo",
+    coverHeading: "Cover",
+    coverNote: "What to change on the cover",
+    coverImage: "Image to copy (optional)",
+    coverImageHint: "The cover will look like this image, with the book's faces and title.",
+    coverSend: "Redo cover",
     previewAdjustTitle: "Adjust My Preview",
     previewAdjustHint: "Describe what you would like to improve. Applying changes asks AI to recreate the preview and story for a new review.",
     themeLabel: "Story theme",
@@ -311,6 +329,15 @@ const COPY = {
     dedicationPage: "Dedicatoria",
     improve: "Qué mejorar en esta página",
     improveSend: "Mejorar esta página",
+    pageTextLabel: "Texto de esta página",
+    pageTextSend: "Cambiar el texto",
+    pageTextHint: "Rehace la ilustración con el texto nuevo, en la misma escena.",
+    dedicationTextHint: "Para firmarla, termina con una línea que empiece con raya. Ej.: — Matteo",
+    coverHeading: "Portada",
+    coverNote: "Qué cambiar en la portada",
+    coverImage: "Imagen para copiar (opcional)",
+    coverImageHint: "La portada queda igual a esta imagen, con las caras y el título del libro.",
+    coverSend: "Rehacer portada",
     previewAdjustTitle: "Ajustar mi vista previa",
     previewAdjustHint: "Describe qué te gustaría mejorar. Al aplicar, la IA vuelve a crear la vista previa y la historia para una nueva revisión.",
     themeLabel: "Tema de la historia",
@@ -348,6 +375,15 @@ function titleProtagonist(childName: string, title: string) {
   const first = title.trim().split(/\s+/)[0]?.replace(/[,:.]+$/g, "") || "";
   if (!first || TITLE_ARTICLES.has(first.toLocaleLowerCase())) return "";
   return first;
+}
+
+// Texto de uma página da história gravada ("Página N:" / "Page N:" / "Página N:").
+export function storyPage(story: string | undefined, page: number): string {
+  for (const block of (story || "").split(/\n\s*\n/)) {
+    const match = block.match(/^\s*(?:P[áa]gina|Page)\s*(\d+)\s*:\s*\n?([\s\S]*)$/i);
+    if (match && Number(match[1]) === page) return match[2].trim();
+  }
+  return "";
 }
 
 export function extraTitleOptions(lang: "pt" | "en" | "es", childName: string, title: string, theme: string) {
@@ -516,6 +552,9 @@ export function MasterBookFlow({
   );
   const [pageToAdjust, setPageToAdjust] = useState<number | null>(null);
   const [pageNotes, setPageNotes] = useState<Record<number, string>>({});
+  const [pageTexts, setPageTexts] = useState<Record<string, string>>({});
+  const [coverNote, setCoverNote] = useState("");
+  const [coverImage, setCoverImage] = useState("");
   const p = project.book_profile!;
   const pageCount = p.page_count === 20 ? 20 : 16;
   const testMode = Boolean(project.test_mode || p.test_mode);
@@ -553,6 +592,9 @@ export function MasterBookFlow({
       setPhotosChanged(false);
       setAlteringPage("");
       setPageCorrections({});
+      setPageTexts({});
+      setCoverNote("");
+      setCoverImage("");
       setAdjustment("");
       setPageToAdjust(null);
     } catch (e) {
@@ -1083,6 +1125,37 @@ export function MasterBookFlow({
       )}
       {reviewing && (
         <section className="master-pages" aria-labelledby="master-pages-heading">
+          {!project.book_approved_at && stage === "book_ready" && (
+            <div className="master-cover-redo master-adjustment-panel" data-testid="master-cover-redo">
+              <h3 className="master-section">{t.coverHeading}</h3>
+              <label className="studio-field">
+                {t.coverNote}
+                <textarea value={coverNote} maxLength={800}
+                  onChange={(event) => setCoverNote(event.target.value)} />
+              </label>
+              <label className="studio-field">
+                {t.coverImage}
+                <input type="file" accept="image/png,image/jpeg,image/webp"
+                  data-testid="master-cover-image"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (!file) { setCoverImage(""); return; }
+                    const reader = new FileReader();
+                    reader.onload = () => setCoverImage(String(reader.result || ""));
+                    reader.readAsDataURL(file);
+                  }} />
+              </label>
+              <p className="master-title-hint">{t.coverImageHint}</p>
+              <button type="button" className="kbtn kbtn-soft"
+                disabled={active || coverNote.trim().length < 3}
+                onClick={() => void run(() => api.redoCover(project.id, {
+                  adjustment: coverNote.trim(),
+                  ...(coverImage ? { composition: coverImage } : {}),
+                }))}>
+                {t.coverSend}
+              </button>
+            </div>
+          )}
           <h3 id="master-pages-heading" className="master-section">{t.pagesHeading}</h3>
           <div className="master-page-grid">
             {finishedPages.map((image) => {
@@ -1098,6 +1171,32 @@ export function MasterBookFlow({
                   <a href={image.url} download={image.filename} target="_blank" rel="noreferrer">
                     {t.save}
                   </a>
+                  {!project.book_approved_at && (() => {
+                    const key = `${image.language}-${page}`;
+                    const current = storyPage(p.stories?.[image.language], page);
+                    const text = pageTexts[key] ?? current;
+                    return (
+                      <>
+                        <label className="studio-field">
+                          {t.pageTextLabel}
+                          <textarea value={text} maxLength={500} rows={4}
+                            onChange={(event) =>
+                              setPageTexts((all) => ({ ...all, [key]: event.target.value }))
+                            } />
+                        </label>
+                        <p className="master-title-hint">
+                          {isDedication ? t.dedicationTextHint : t.pageTextHint}
+                        </p>
+                        <button type="button" className="kbtn kbtn-soft"
+                          disabled={active || !text.trim() || text.trim() === current.trim()}
+                          onClick={() => void run(() => api.pageText(project.id, {
+                            page, language: image.language, text: text.trim(),
+                          }))}>
+                          {t.pageTextSend}
+                        </button>
+                      </>
+                    );
+                  })()}
                   {!project.book_approved_at && !isDedication && (
                     <>
                       <label className="studio-field">

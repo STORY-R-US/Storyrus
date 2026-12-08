@@ -246,6 +246,9 @@ def test_dedication_is_centered_bigger_and_signed():
     x0, y0, x1, y1 = (side * v for v in book_render.DEDICATION_TEXT_BOX)
     middle = (box[1] + box[3]) / 2
     assert abs(middle - (y0 + y1) / 2) < side * 0.02
+    # André, 08/12: totalmente centralizada, na vertical e na horizontal da página.
+    assert abs(middle - side / 2) < side * 0.02
+    assert abs((box[0] + box[2]) / 2 - side / 2) < side * 0.01
     assert box[1] >= y0 and box[3] <= y1
     # A assinatura acrescenta uma linha embaixo do texto.
     assert box[3] > ImageChops.difference(frame, plain).getbbox()[3]

@@ -5457,6 +5457,14 @@ async def test_cover_of_a_ready_book_is_redone_from_a_supplied_image(reference_s
     assert pages_after == pages_before
     assert project.book_profile["stage"] == "book_ready"
     assert master_book._assets(db, project, workflow=1, language="pt-BR", role="ebook")
+    # A arte limpa da capa nova tem link próprio para a gráfica.
+    from app.services import purchase_flow
+
+    purchase_flow.update(project, stage="book_ready")
+    db.commit()
+    previews = client.get(f"/v1/projects/{pid}/assets").json()["previews"]
+    covers = [p for p in previews if p.get("role") == "01_CAPA"]
+    assert covers and covers[-1].get("flat_url")
 
     project.book_approved_at = project.created_at
     db.commit()
