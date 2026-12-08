@@ -69,6 +69,11 @@ PAGE_STAGING_RULE = (
     "same paper boat, the same star, the same tablecloth as on the other pages). An "
     "object only changes when the page text says so, and it is never swapped for a "
     "similar one (wooden for paper, drawing for plain sheet, another color). "
+    "BODIES AND HANDS (07/12/2026, Natal cover and page 14): adults keep full adult "
+    "height and body proportions next to the child, never shrunk or child-sized. A hand "
+    "that points, touches, switches or holds something is on a real, visible object of "
+    "the scene (the lamp switch under the shade, the box, the tree), never in empty air. "
+    "Lamps, furniture and trees stand straight and upright on their base. "
 )
 # Fotos de referência (05/12/2026): o Matteo saía pálido e frio ao lado da Meme e do Tata
 # quentes, e o Tata de olhos baixos em quase todas as páginas, copiando a luz e o olhar
@@ -91,6 +96,15 @@ PAGE_SENSE_REVIEW = (
     "face whose eyes look closed or absent when the page does not say so. "
     "Reject an object that contradicts the action's recurring_objects (another color, "
     "material, pattern or kind of object) when the page text does not change it. "
+)
+
+
+# 07/12/2026: na capa do Natal a avó parecia "uma anã" e apontava para o nada; na
+# pág. 14 o abajur estava torto. Vale para capa e páginas.
+BODY_SENSE_REVIEW = (
+    "Reject an adult drawn child-sized or with a shrunken body next to the child, a hand "
+    "pointing at or reaching into empty air when it should touch, open, switch or hold "
+    "something, and a lamp, piece of furniture or tree that is bent or tilted. "
 )
 
 
@@ -2671,6 +2685,7 @@ class Pipeline:
                 "two equal square pages, coherent binding and the correct passage on each side. "
                 + ("" if spread else FLAT_PAGE_REVIEW)
                 + ("" if spread or title else PAGE_SENSE_REVIEW)
+                + ("" if spread else BODY_SENSE_REVIEW)
                 + "Literal text and role: "
                 + self.integrated_lettering_contract()
                 + json.dumps(

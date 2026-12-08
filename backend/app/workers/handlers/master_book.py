@@ -1404,6 +1404,27 @@ def _unrhymed_pages(project, language, text):
     return unrhymed_pages(_parse_pages(text), language, fixed)
 
 
+# Travessão em qualquer lugar, hífen abrindo a linha ou aspas: sinal de fala.
+_DIALOGUE_MARK = re.compile(r'^\s*-|[—–“”"«»]')
+
+
+def _dialogue_pages(project, language, text):
+    """Páginas livres com fala de personagem (travessão ou aspas).
+
+    André, 08/12/2026: "quando se fala em texto educativo, tem que ser educativo e sem
+    diálogo". A dedicatória e os versos já aprovados da prévia ficam como estão.
+    """
+    fixed = {1} if project.dedication else set()
+    spread = _preview_spread(project, language)
+    if spread:
+        fixed.update(spread["pages"])
+    return [
+        number
+        for number, page in enumerate(_parse_pages(text), 1)
+        if number not in fixed and any(_DIALOGUE_MARK.search(line) for line in page.splitlines())
+    ]
+
+
 async def _revise_story(
     job,
     project,
@@ -1415,6 +1436,7 @@ async def _revise_story(
     shorten_pages=None,
     rewrite_pages=None,
     rhyme_pages=None,
+    dialogue_pages=None,
 ):
     """Revisão final de língua (pt-BR, espanhol do Chile, inglês). Na dúvida, fica o original."""
     revise = getattr(_pkg().get_text_provider(), "revise_story", None)
@@ -1425,6 +1447,8 @@ async def _revise_story(
         extra["rewrite_pages"] = rewrite_pages
     if rhyme_pages:
         extra["rhyme_pages"] = rhyme_pages
+    if dialogue_pages:
+        extra["dialogue_pages"] = dialogue_pages
     try:
         revised = await revise(
             text=text,
@@ -1582,6 +1606,27 @@ async def story(db, job, project):
                 revised = _keep_preview_spread(project, language, revised, title=title, total=total)
                 if (
                     len(_unrhymed_pages(project, language, revised)) < len(unrhymed)
+                    and not _repeated_pages(project, language, revised)
+                    and len(_long_pages(project, language, revised))
+                    <= len(_long_pages(project, language, text))
+                ):
+                    text = revised
+            spoken = _dialogue_pages(project, language, text)
+            if spoken:
+                # André, 08/12/2026: livro educativo, um narrador só, sem diálogo.
+                logger.info("story_dialogue_pages project=%s pages=%s", project.id, spoken)
+                revised = await _revise_story(
+                    job,
+                    project,
+                    text,
+                    language=language,
+                    title=title,
+                    total=total,
+                    dialogue_pages=spoken,
+                )
+                revised = _keep_preview_spread(project, language, revised, title=title, total=total)
+                if (
+                    len(_dialogue_pages(project, language, revised)) < len(spoken)
                     and not _repeated_pages(project, language, revised)
                     and len(_long_pages(project, language, revised))
                     <= len(_long_pages(project, language, text))

@@ -15,7 +15,11 @@ FONT = _ASSETS / "fonts/Nunito-SemiBold.ttf"
 COVER_FONT = _ASSETS / "fonts/Fredoka-Bold.ttf"
 DEDICATION_FRAMES = _ASSETS / "dedication"
 # Área livre da arte, entre o título e os enfeites de baixo (frações da página).
-DEDICATION_TEXT_BOX = (0.21, 0.31, 0.79, 0.645)
+# 08/12/2026 (Ana): texto maior, centrado no espaço livre da moldura (entre o
+# título "Dedicatória" e os enfeites de baixo) e com assinatura.
+DEDICATION_TEXT_BOX = (0.2, 0.275, 0.8, 0.8)
+SIGNATURE_FONT = _ASSETS / "fonts/DancingScript-Bold.ttf"
+SIGNATURE_MARKS = ("—", "–", "-")
 DEDICATION_INK = (34, 66, 96)
 LOGO = _ASSETS / "brand/logo.png"
 QR = _ASSETS / "brand/qr-storyrus.png"
@@ -570,27 +574,76 @@ def dedication_frame(language: str | None = None) -> bytes:
         return out.getvalue()
 
 
+def _dedication_signature(text: str) -> tuple[str, str]:
+    """Separa a assinatura: última linha começando com travessão ("— Matteo")."""
+    lines = [line.rstrip() for line in (text or "").strip().splitlines()]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if len(lines) >= 2:
+        last = lines[-1].strip()
+        if last[:1] in SIGNATURE_MARKS and last[1:].strip():
+            return "\n".join(lines[:-1]).strip(), last[1:].strip()
+    return "\n".join(lines).strip(), ""
+
+
 def dedication_page(text: str, language: str | None = None) -> bytes:
-    """Página 1 do miolo: a arte da dedicatória com o texto do cliente no meio."""
+    """Página 1 do miolo: a arte da dedicatória com o texto do cliente no meio.
+
+    O texto fica o maior possível e centrado no espaço livre da moldura. Uma
+    última linha com travessão ("— Matteo") vira a assinatura, manuscrita,
+    embaixo do texto.
+    """
     image = Image.open(io.BytesIO(dedication_frame(language))).convert("RGB")
     draw = ImageDraw.Draw(image)
-    body = (text or "").strip()
-    if body:
+    body, signature = _dedication_signature(text)
+    if body or signature:
         x0, y0, x1, y1 = (int(TARGET_PX * v) for v in DEDICATION_TEXT_BOX)
         column, room = x1 - x0, y1 - y0
-        largest, smallest = int(TARGET_PX * 0.036), int(TARGET_PX * 0.022)
-        for size in range(largest, smallest - 1, -1):
+        largest, smallest = int(TARGET_PX * 0.048), int(TARGET_PX * 0.024)
+        verses = [v.strip() for v in body.splitlines() if v.strip()]
+        # Prefere o maior tamanho em que cada verso cabe numa linha só (sem
+        # palavra sozinha na linha de baixo); se não der, quebra os versos.
+        whole = max(
+            (
+                size
+                for size in range(largest, smallest - 1, -1)
+                if all(
+                    draw.textlength(v, font=ImageFont.truetype(str(FONT), size)) <= column
+                    for v in verses
+                )
+            ),
+            default=largest,
+        )
+        for size in range(min(largest, whole), smallest - 1, -1):
             font = ImageFont.truetype(str(FONT), size)
-            lines = _wrap(draw, body, font, column)
+            lines = _wrap(draw, body, font, column) if body else []
             ascent, descent = font.getmetrics()
-            step = int(size * 1.45)
-            block = step * (len(lines) - 1) + ascent + descent
-            if block <= room and all(draw.textlength(line, font=font) <= column for line in lines):
+            step = int(size * 1.42)
+            block = step * (len(lines) - 1) + ascent + descent if lines else 0
+            sign_font = ImageFont.truetype(str(SIGNATURE_FONT), int(size * 1.55))
+            sign_h = 0
+            if signature:
+                box = draw.textbbox((0, 0), signature, font=sign_font)
+                sign_h = (box[3] - box[1]) + (int(size * 0.9) if lines else 0)
+            fits = all(draw.textlength(line, font=font) <= column for line in lines)
+            if signature:
+                fits = fits and draw.textlength(signature, font=sign_font) <= column
+            if block + sign_h <= room and fits:
                 break
-        y = y0 + max(0, (room - block) // 2)
+        y = y0 + max(0, (room - block - sign_h) // 2)
         for line in lines:
             draw.text((TARGET_PX / 2, y), line, font=font, fill=DEDICATION_INK, anchor="ma")
             y += step
+        if signature:
+            if lines:
+                y += ascent + descent - step + int(size * 0.9)
+            box = draw.textbbox((0, 0), signature, font=sign_font)
+            draw.text(
+                (TARGET_PX / 2 - (box[0] + box[2]) / 2, y - box[1]),
+                signature,
+                font=sign_font,
+                fill=DEDICATION_INK,
+            )
     out = io.BytesIO()
     image.save(out, "PNG")
     return out.getvalue()

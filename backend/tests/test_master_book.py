@@ -5262,6 +5262,69 @@ async def test_unrhymed_story_pages_get_one_rhyme_pass(reference_studio, monkeyp
 
 
 @pytest.mark.asyncio
+async def test_educational_story_pages_with_dialogue_are_rewritten_as_narration(
+    reference_studio, monkeypatch
+):
+    """André, 08/12/2026: texto educativo tem que ser educativo e sem diálogo."""
+    studio, _, _ = reference_studio
+    client, db, pid, _ = studio
+    await _run(studio, "preview", key="dialogue-preview")
+    from app.workers.handlers import master_book
+
+    calls = []
+    original_provider = handlers.get_text_provider()
+
+    def story(pages, title):
+        body = "\n\n".join(f"Página {i}:\n{p}" for i, p in enumerate(pages, 1))
+        return TextResult(text=f"Título: {title}\n\n{body}", cost_usd=0)
+
+    class Text:
+        def __getattr__(self, name):
+            return getattr(original_provider, name)
+
+        async def generate_editorial_story(self, **kwargs):
+            total = kwargs["pages"]
+            pages = [_rhyming_page(i) for i in range(1, total + 1)]
+            pages[5] = (
+                "Lia rega a planta 6\n—Devagar —diz a vovó.\nA folha fica verdinha\ne bebe a água do pó."
+            )
+            pages[9] = (
+                'Lia rega a planta 10\ne pergunta: "Por quê?"\nA folha fica verdinha\ne cresce, você vê.'
+            )
+            return story(pages, kwargs["brief"]["title"])
+
+        async def revise_story(self, **kwargs):
+            calls.append(kwargs.get("dialogue_pages"))
+            if not kwargs.get("dialogue_pages"):
+                return TextResult(text=kwargs["text"], cost_usd=0)
+            pages = master_book._parse_pages(kwargs["text"])
+            for number in kwargs["dialogue_pages"]:
+                pages[number - 1] = _rhyming_page(number)
+            return story(pages, kwargs["title"])
+
+    monkeypatch.setattr(handlers, "get_text_provider", lambda: Text())
+    monkeypatch.setattr(master_book.settings, "skip_openai", False)
+    monkeypatch.setattr(master_book.settings, "offline_fallback", False)
+    monkeypatch.setattr(master_book.contract, "test_mode", lambda project: False)
+    await _run(studio, "story", key="dialogue-story")
+    project = db.get(Project, uuid.UUID(pid))
+    assert project.book_profile["stage"] == "story_ready"
+    assert calls[-1] == [6, 10]
+    text = project.book_profile["stories"][project.language]
+    assert master_book._dialogue_pages(project, project.language, text) == []
+    assert "—" not in text and '"' not in text
+
+
+def test_story_prompts_ask_for_narration_without_dialogue():
+    from app.ai_clients import text_openai
+
+    for sample in (text_openai.STORY_FORMAT_SAMPLE, text_openai.STORY_LESSON_SAMPLE):
+        assert "—" not in sample and '"' not in sample
+    assert "NO DIALOGUE" in text_openai.STORY_PAGE_FORMAT
+    assert "in dialogue" not in text_openai.STORY_ARC
+
+
+@pytest.mark.asyncio
 async def test_page_text_of_a_generated_book_is_replaced_and_only_that_page_is_redone(
     reference_studio, monkeypatch
 ):
