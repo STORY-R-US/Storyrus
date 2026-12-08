@@ -11,7 +11,7 @@ describe("29 approved educational books", () => {
   it("adds 29 stable URLs to search indexing without replacing any previous book", () => {
     expect(books.map(b => b.catalog_index)).toEqual(Array.from({ length: 29 }, (_, i) => i + 119));
     const seo = parsePtCatalog(readFileSync(resolve("src/Landing.tsx"), "utf8"));
-    expect(seo).toHaveLength(138);
+    expect(seo).toHaveLength(139);
     for (const book of books) expect(seo.find(b => b.index === book.catalog_index)?.title).toBe(book.locales.pt.t);
   });
 

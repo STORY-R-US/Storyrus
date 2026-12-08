@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const [route, count] of [["/", 138], ["/cartoon", 138], ["/catalogo", 138]] as const) {
+for (const [route, count] of [["/", 139], ["/cartoon", 139], ["/catalogo", 139]] as const) {
 for (const lang of ["pt", "en", "es"]) {
   test(`visible cover artwork fills the frame in ${lang} on ${route}`, async ({ page }) => {
     test.setTimeout(120_000);
@@ -59,7 +59,7 @@ for (const lang of ["pt", "en", "es"]) {
 }
 
 for (const width of [390, 1280]) {
-for (const [route, count] of [["/", 138], ["/cartoon", 138], ["/catalogo", 138]] as const) {
+for (const [route, count] of [["/", 139], ["/cartoon", 139], ["/catalogo", 139]] as const) {
 for (const lang of ["pt", "en", "es"]) {
   test(`uniform covers and only 20 x 20 in ${lang} on ${route} at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

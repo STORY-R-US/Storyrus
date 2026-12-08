@@ -54,8 +54,9 @@ function catalogShelves(sections: Sections, subSections: Sections, nextLabel: st
 }
 
 /** One inventory, shared by all locales; pagination never repeats a book. */
-export function CatalogBrowser({ books, sections = [], subSections, aliases = [], hash = "", showAll = false, lang, renderBook }: {
+export function CatalogBrowser({ books, sections = [], subSections, aliases = [], hash = "", showAll = false, featuredShelf, lang, renderBook }: {
   books: CatalogCardBook[];
+  featuredShelf?: { id: string; name: string; indexes: number[] };
   sections?: Sections;
   /** Subcategorias mostradas dentro de cada faixa (as do menu); sem isso, usa as de `sections`. */
   subSections?: Sections;
@@ -85,6 +86,9 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
   const matches = shelves.length ? shelves.flatMap((shelf) => shelf.books) : unique;
   const shownKeys = new Set(matches.slice(0, limit).map(bookKey));
   const card = (book: CatalogCardBook) => <div className="catalog-result" key={bookKey(book)}>{renderBook(book)}</div>;
+  const visibleBooks = matches.slice(0, limit);
+  const featuredBooks = featuredShelf?.indexes.flatMap((index) => visibleBooks.filter((book) => book.catalogI === index)) ?? [];
+  const featuredKeys = new Set(featuredBooks.map(bookKey));
   return <div className="catalog-browser">
     {selected && <h2 className="catalog-sub-title catalog-bar" id={selected.id} style={{ "--group": selected.color } as CSSProperties}>
       <span className="catalog-bar-name">{selected.name}</span>
@@ -106,7 +110,14 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
           </div>)}
         </div>
       </section>;
-    }) : matches.length ? <div className="cat-grid">{matches.slice(0, limit).map(card)}</div> : <p className="kcat-empty">{t.empty}</p>}
+    }) : matches.length ? <div className="cat-grid">{visibleBooks.map((book) => {
+      if (!featuredShelf || !featuredKeys.has(bookKey(book))) return card(book);
+      if (bookKey(book) !== bookKey(featuredBooks[0])) return null;
+      return <section className="catalog-featured" key={featuredShelf.id} data-shelf={featuredShelf.id} aria-labelledby={`shelf-${featuredShelf.id}`}>
+        <h3 className="catalog-bar" id={`shelf-${featuredShelf.id}`}><span className="catalog-bar-name">{featuredShelf.name}</span></h3>
+        <div className="cat-grid">{featuredBooks.map(card)}</div>
+      </section>;
+    })}</div> : <p className="kcat-empty">{t.empty}</p>}
     <div className="catalog-actions">
       {matches.length > limit && <button type="button" className="kbtn" data-testid="catalog-more" onClick={() => setLimit((value) => value + 12)}>{t.more}</button>}
       {selected && <button type="button" className="kbtn" onClick={() => { setGroup(""); setLimit(12); }}>{t.reset}</button>}

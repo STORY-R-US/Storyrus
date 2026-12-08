@@ -2,8 +2,9 @@ import { expect, test } from "./fixtures";
 import { TEST_SESSION_TOKEN } from "./session";
 import catalogModels from "../src/catalogModels.json" with { type: "json" };
 
-for (const index of [0, 1, 6]) {
+for (const index of [0, 1, 4, 6]) {
   test(`catalog model ${index} survives navigation and permits another theme`, async ({ page }) => {
+    test.setTimeout(60000);
     await page.addInitScript((token) => { localStorage.setItem('lang','pt'); localStorage.setItem('storyrus_token',token); }, TEST_SESSION_TOKEN);
     await page.route('**/v1/**', route => {
       const path=new URL(route.request().url()).pathname;
@@ -13,6 +14,7 @@ for (const index of [0, 1, 6]) {
     });
     if(index===0) await page.setViewportSize({width:390,height:844});
     await page.goto(`/livro/${index}`);
+    await expect(page.getByTestId('book-series-cover')).toBeVisible({ timeout: 15000 });
     const personalize=page.getByTestId('landing-personalize');
     await expect(personalize).toHaveAttribute('href',new RegExp(`modelo=catalog-realistic-${index}`));
     await personalize.click();

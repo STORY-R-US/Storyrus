@@ -20297,6 +20297,163 @@
       },
       "stable_slug": "sr-edu-29-educativo-cartoon",
       "illustrative_style": "illustrative-2026-11-30"
+    },
+    "catalog-realistic-4": {
+      "name": "Cristobal e Seu Esporte Favorito",
+      "style": "realistic",
+      "reference_set": "catalog",
+      "sources": {
+        "cover": "catalog_models/realistic-148-cover-20261130.webp",
+        "page": "catalog_models/realistic-148-page-20261130.webp",
+        "holding": "catalog_models/realistic-148-holding-20261130.webp"
+      },
+      "cover": {
+        "region": [
+          0.06,
+          0.045,
+          0.94,
+          0.29
+        ],
+        "alignment": "center",
+        "placement": "upper_center",
+        "font_ratio": 0.095,
+        "long_font_ratio": 0.065,
+        "composition": "medium_wide_continuous_scene",
+        "scene_direction": "Follow this selected photographic cover's composition, subject scale and rounded navy title hierarchy. Preserve complete faces, hair, hands and meaningful activity outside the measured title reserve, using a continuous natural setting. Adapt the setting and props to the actual project theme; never import sample identities. No portrait inset, collage, stretched edges, mirrored fill or artificial blank band. At the art stage do not draw sample lettering, titles or ornaments; the server composes the literal approved title and restrained gold accents afterward."
+      },
+      "interior": {
+        "mode": "two_scenes",
+        "region": [
+          0.09,
+          0.055,
+          0.91,
+          0.31
+        ],
+        "alignment": "center",
+        "font_ratio": 0.038,
+        "description": "Two equally sized square 20 x 20 cm pages form a physical open spread of 2:1. Each printed page contains a distinct natural photographic story moment with the approved cast, ages and wardrobe. Compact rounded Medium navy narrative sits in quiet upper scenery with comfortable outer and gutter margins; preserve faces, hands and actions. Prefer two short lines, at most four, with photographs occupying about 75-80 percent of useful page area. Never an illustration-only or text-only page, duplicated passage or illustrated photographic substitute."
+      },
+      "finish": "MEU PAI, MEU HEROI TYPOGRAPHY AND PHOTOGRAPHIC STANDARD, approved 2026-11-24: natural refined photographic editorial realism throughout the cover, interior and reading portrait. Lifelike recognizable faces at their real ages, delicate natural skin texture, individual irregular hair strands, proportional non-glassy eyes, spontaneous expressions, plausible hands and anatomy. Real environmental light appropriate to the story's time and place, gentle contact shadows, natural optical depth and tactile materials. Heavy rounded solid navy cover title with restrained small golden ornaments; compact rounded navy Medium narrative, never headline-sized. No painted or illustrated people/scenery, plastic CGI, HDR, skin smoothing, oversized eyes or invented cast. Original project photos alone define identity; the selected catalog supplies composition and finish, not its sample people, names or objects. The user may change the story theme: adapt actions and setting to that theme. The three languages preserve the approved scene and identity while changing text.",
+      "visual": {
+        "finish": "premium_photographic_editorial_realism",
+        "lighting": "natural_environmental_light_appropriate_to_story_time_and_place",
+        "background": "continuous_detailed_narrative_setting_no_stretched_mirrored_or_blurred_edge_fills",
+        "color": "theme_appropriate_balanced_color_and_natural_skin"
+      },
+      "typography": {
+        "titleFontFile": "Nunito-Black.ttf",
+        "bodyFontFile": "Nunito-Medium.ttf",
+        "titleWeight": 900,
+        "baseWeight": 500,
+        "titleColor": "#061A45",
+        "color": "#071337",
+        "titleLineHeight": 1.05,
+        "lineHeight": 1.2,
+        "titleBalancedLines": 3,
+        "titleGoldOrnaments": true,
+        "longTitleMinCharacters": 42
+      },
+      "holding": {
+        "pose": "A candid photographic reading moment with only the project's authorized cast, at their correct ages. The appropriate reader naturally supports the complete square 20 x 20 cm hardback below the face; preserve hands, realistic binding, paper block and contact shadows. The exact approved cover and literal title appear on one front board, with a separate plain complementary blue rear board. Use an adult reader for a newborn, with the infant's head and neck fully supported; never make a newborn hold a book. Adult couple stories retain their adult cast. Do not copy the example reader's identity or redraw a different cover.",
+        "camera": "eye_level_natural_three_quarter",
+        "binding": "cover_derived_hardback"
+      },
+      "catalog_index": 4,
+      "title_templates": {
+        "pt-BR": "Cristobal e Seu Esporte Favorito",
+        "en": "Cristobal and His Favorite Sport",
+        "es": "Cristóbal y Su Deporte Favorito"
+      },
+      "example_name": "Cristobal",
+      "reference_files": {
+        "cover": "catalog_models/realistic-148-cover-20261130.webp",
+        "page": "catalog_models/realistic-148-page-20261130.webp",
+        "holding": "catalog_models/realistic-148-holding-20261130.webp"
+      },
+      "stable_slug": "sr-cristobal-recuperado-realistic",
+      "example_names": {
+        "pt-BR": "Cristobal",
+        "en": "Cristobal",
+        "es": "Cristóbal"
+      }
+    },
+    "catalog-cartoon-4": {
+      "name": "Cristobal e Seu Esporte Favorito",
+      "style": "cartoon",
+      "reference_set": "catalog",
+      "sources": {
+        "cover": "catalog_models/cartoon-148-cover-20261130.webp",
+        "page": "catalog_models/cartoon-148-page-20261130.webp",
+        "holding": "catalog_models/cartoon-148-holding-20261130.webp"
+      },
+      "cover": {
+        "region": [
+          0.06,
+          0.045,
+          0.94,
+          0.29
+        ],
+        "alignment": "center",
+        "placement": "upper_center",
+        "font_ratio": 0.095,
+        "long_font_ratio": 0.065,
+        "composition": "medium_wide_continuous_scene",
+        "scene_direction": "Follow this exact Cartoon cover composition and the Amor de Bisavo rendering style. Preserve recognizable project faces, correct ages, clothing and scene actions. Keep faces, hair and hands clear of the upper title reserve. Use continuous detailed scenery, square full-bleed hardback format and a slim left spine, without collage, stretched edges or artificial bands. Do not import sample people or names. The server composes the literal rounded navy title and restrained gold accents."
+      },
+      "interior": {
+        "mode": "two_scenes",
+        "region": [
+          0.09,
+          0.055,
+          0.91,
+          0.31
+        ],
+        "alignment": "center",
+        "font_ratio": 0.038,
+        "description": "Two equally sized square 20 x 20 cm pages form a physical 2:1 open spread. Each page contains its own approved story moment in the Amor de Bisavo Cartoon style. Preserve the cover cast, faces, ages and wardrobe. Compact rounded navy narrative sits in quiet upper scenery with outer and gutter margins, clear of faces and hands. Keep exactly the same scenes across PT, EN and ES, changing only the words."
+      },
+      "finish": "Premium illustrated cartoon matching the selected reference: soft expressive recognizable faces, coordinated luminous colors, carefully shaded rounded forms and detailed illustrated scenery. Match the sample rendering depth and line treatment; do not impose generic plastic 3D, photographic skin, anime or chibi. Original project photos alone define cast and likeness. The user-selected theme defines actions and props; preserve this exact catalog visual treatment and page structure while adapting the story. Never copy reference names, people or paragraphs. AMOR DE BISAVO is the shared Cartoon character and rendering standard. Keep the approved cast, ages, wardrobe and story moments identical in PT, EN and ES. Only the printing inside the held book is Cartoon; readers and room remain photographic.",
+      "visual": {
+        "finish": "amor_de_bisavo_cartoon",
+        "background": "continuous_detailed_narrative_setting_no_stretched_mirrored_or_blurred_edge_fills",
+        "color": "match_selected_reference_palette_adapt_props_to_user_theme"
+      },
+      "typography": {
+        "titleFontFile": "Nunito-Black.ttf",
+        "bodyFontFile": "Nunito-Medium.ttf",
+        "titleWeight": 900,
+        "baseWeight": 500,
+        "titleColor": "#061A45",
+        "color": "#071337",
+        "titleLineHeight": 1.05,
+        "lineHeight": 1.2,
+        "titleBalancedLines": 3,
+        "titleGoldOrnaments": true,
+        "longTitleMinCharacters": 42
+      },
+      "holding": {
+        "pose": "A candid photographic reading moment with only the project's authorized cast, at their correct ages. The appropriate reader naturally supports the complete square 20 x 20 cm hardback below the face; preserve hands, realistic binding, paper block and contact shadows. The exact approved cover and literal title appear on one front board, with a separate plain complementary blue rear board. Use an adult reader for a newborn, with the infant's head and neck fully supported; never make a newborn hold a book. Adult couple stories retain their adult cast. Do not copy the example reader's identity or redraw a different cover.",
+        "camera": "eye_level_natural_three_quarter",
+        "binding": "cover_derived_hardback"
+      },
+      "catalog_index": 4,
+      "title_templates": {
+        "pt-BR": "Cristobal e Seu Esporte Favorito",
+        "en": "Cristobal and His Favorite Sport",
+        "es": "Cristóbal y Su Deporte Favorito"
+      },
+      "example_name": "Cristobal",
+      "reference_files": {
+        "cover": "catalog_models/cartoon-148-cover-20261130.webp",
+        "page": "catalog_models/cartoon-148-page-20261130.webp",
+        "holding": "catalog_models/cartoon-148-holding-20261130.webp"
+      },
+      "stable_slug": "sr-cristobal-recuperado-cartoon",
+      "example_names": {
+        "pt-BR": "Cristobal",
+        "en": "Cristobal",
+        "es": "Cristóbal"
+      }
     }
   },
   "unavailable": {

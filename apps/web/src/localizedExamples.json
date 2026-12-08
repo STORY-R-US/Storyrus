@@ -11237,5 +11237,165 @@
     "pt": "catalog-20261124/118/page-pt.webp",
     "en": "catalog-20261124/118/page-en.webp",
     "es": "catalog-20261124/118/page-es.webp"
+  },
+  "catalog_models/realistic-148-cover-20261130.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-pt.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-en.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/realistic/cover-es.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "catalog_models/realistic-148-page-20261130.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-pt.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-en.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "recovered-20261130/148/realistic/page-es.webp": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "catalog_models/realistic-148-holding-20261130.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-pt.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-en.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "recovered-20261130/148/realistic/holding-es.webp": {
+    "pt": "recovered-20261130/148/realistic/holding-pt.webp",
+    "en": "recovered-20261130/148/realistic/holding-en.webp",
+    "es": "recovered-20261130/148/realistic/holding-es.webp"
+  },
+  "catalog_models/cartoon-148-cover-20261130.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-pt.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-en.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "recovered-20261130/148/cartoon/cover-es.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "catalog_models/cartoon-148-page-20261130.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-pt.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-en.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "recovered-20261130/148/cartoon/page-es.webp": {
+    "pt": "recovered-20261130/148/cartoon/page-pt.webp",
+    "en": "recovered-20261130/148/cartoon/page-en.webp",
+    "es": "recovered-20261130/148/cartoon/page-es.webp"
+  },
+  "catalog_models/cartoon-148-holding-20261130.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-pt.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-en.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "recovered-20261130/148/cartoon/holding-es.webp": {
+    "pt": "recovered-20261130/148/cartoon/holding-pt.webp",
+    "en": "recovered-20261130/148/cartoon/holding-en.webp",
+    "es": "recovered-20261130/148/cartoon/holding-es.webp"
+  },
+  "capa-cristobal-esporte.png": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "pagina-cristobal-esporte.jpg": {
+    "pt": "recovered-20261130/148/realistic/page-pt.webp",
+    "en": "recovered-20261130/148/realistic/page-en.webp",
+    "es": "recovered-20261130/148/realistic/page-es.webp"
+  },
+  "covers/realistic-cristobal-sport-pt.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "covers/realistic-cristobal-sport-en.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "covers/realistic-cristobal-sport-es.webp": {
+    "pt": "covers/realistic-cristobal-sport-pt.webp",
+    "en": "covers/realistic-cristobal-sport-en.webp",
+    "es": "covers/realistic-cristobal-sport-es.webp"
+  },
+  "covers/cartoon-cristobal-sport-pt.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "covers/cartoon-cristobal-sport-en.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
+  },
+  "covers/cartoon-cristobal-sport-es.webp": {
+    "pt": "covers/cartoon-cristobal-sport-pt.webp",
+    "en": "covers/cartoon-cristobal-sport-en.webp",
+    "es": "covers/cartoon-cristobal-sport-es.webp"
   }
 }
