@@ -1976,11 +1976,12 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                   value={dedication}
                   onChange={(e) => setDedication(e.target.value)}
                   placeholder={t.dedicationPh}
-                  maxLength={200}
+                  maxLength={500}
                   rows={4}
                   data-testid="studio-dedication"
                 />
               </label>
+              <p className="master-title-hint">{t.dedicationSignHint}</p>
               <button
                 type="button"
                 className="kbtn kbtn-soft studio-suggest-dedication"

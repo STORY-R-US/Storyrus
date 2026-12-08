@@ -15,9 +15,10 @@ FONT = _ASSETS / "fonts/Nunito-SemiBold.ttf"
 COVER_FONT = _ASSETS / "fonts/Fredoka-Bold.ttf"
 DEDICATION_FRAMES = _ASSETS / "dedication"
 # Área livre da arte, entre o título e os enfeites de baixo (frações da página).
-# 08/12/2026 (Ana): texto maior, centrado no espaço livre da moldura (entre o
-# título "Dedicatória" e os enfeites de baixo) e com assinatura.
-DEDICATION_TEXT_BOX = (0.2, 0.275, 0.8, 0.8)
+# 08/12/2026 (Ana e André): texto maior, totalmente centralizado na página (na
+# vertical e na horizontal, entre o título "Dedicatória" e os enfeites de baixo) e
+# com assinatura.
+DEDICATION_TEXT_BOX = (0.2, 0.26, 0.8, 0.74)
 SIGNATURE_FONT = _ASSETS / "fonts/DancingScript-Bold.ttf"
 SIGNATURE_MARKS = ("—", "–", "-")
 DEDICATION_INK = (34, 66, 96)

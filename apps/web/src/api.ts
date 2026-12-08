@@ -693,6 +693,20 @@ export const api = {
       body: JSON.stringify(body),
     }).then((result) => { releaseStepIdempotencyKey(id, "page"); return result; });
   },
+  // 08/12/2026: trocar o texto de uma página do livro pronto (a dedicatória não usa IA).
+  pageText(id: string, body: { page: number; text: string; language?: string; adjustment?: string }) {
+    return req<JobAccepted>(`/v1/projects/${id}/pages/text`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
+  // 08/12/2026: refazer só a capa do livro pronto, copiando uma imagem enviada (opcional).
+  redoCover(id: string, body: { adjustment: string; composition?: string }) {
+    return req<JobAccepted>(`/v1/projects/${id}/cover/redo`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
   async downloadPreviewPackage(id: string) {
     await resolveToken();
     const headers = new Headers();
