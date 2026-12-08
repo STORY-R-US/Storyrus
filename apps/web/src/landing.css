@@ -3588,6 +3588,7 @@ img.ex-tab-cover {
 
 /* ---------- Catálogo: nome da categoria numa faixa da largura da página ---------- */
 .catalog-shelf { margin: 36px 0 0; text-align: left; scroll-margin-top: 160px; }
+.catalog-featured { grid-column: 1 / -1; min-width: 0; text-align: left; }
 .catalog-browser > .catalog-shelf:first-child { margin-top: 22px; }
 .kid .catalog-bar {
   display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 14px;

@@ -5,10 +5,10 @@ const catalogPublication = [...previousPublication, ...educationalPublication];
 
 /**
  * Índice fora da página de livro: `toCatalogCard` devolve null para o 3
- * (alfabeto da Sofia), o 4 (Cristobal), o 13 (aniversário da Ester), o 16
+ * (alfabeto da Sofia), o 13 (aniversário da Ester), o 16
  * (Abigail), o 17 (Miriam), o 32 (Nossa Família) e o 48 (Mãos Que Consertam Motores).
  */
-export const SKIP_BOOK_INDEXES = new Set([3, 4, 13, 16, 17, 32, 48, 50, 58, 61]);
+export const SKIP_BOOK_INDEXES = new Set([3, 13, 16, 17, 32, 48, 50, 58, 61]);
 
 /** Lê as posições existentes e acrescenta a publicação compartilhada com a vitrine. */
 export function parsePtCatalog(source: string): CatalogBookSeo[] {

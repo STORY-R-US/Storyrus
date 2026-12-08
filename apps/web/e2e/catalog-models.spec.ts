@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 import { TEST_SESSION_TOKEN } from "./session";
 import catalogModels from "../src/catalogModels.json" with { type: "json" };
 
-for (const index of [0, 1, 6]) {
+for (const index of [0, 1, 4, 6]) {
   test(`catalog model ${index} survives navigation and permits another theme`, async ({ page }) => {
     await page.addInitScript((token) => { localStorage.setItem('lang','pt'); localStorage.setItem('storyrus_token',token); }, TEST_SESSION_TOKEN);
     await page.route('**/v1/**', route => {

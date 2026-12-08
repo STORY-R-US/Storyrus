@@ -38,9 +38,9 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
       await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.continue());
       const query = style === "cartoon" ? "?modo=cartoon" : "";
       await page.goto(`/catalogo${query}`);
-      await expect(page.getByTestId("landing-catalog-card")).toHaveCount(138);
+      await expect(page.getByTestId("landing-catalog-card")).toHaveCount(139);
       const inventory = await page.locator(".cat-book-link").evaluateAll(items => items.map(item => Number(item.getAttribute("href")!.match(/livro\/(\d+)/)![1])));
-      expect(new Set(inventory).size).toBe(138);
+      expect(new Set(inventory).size).toBe(139);
       for (const book of books) expect(inventory).toContain(book.catalog_index);
       const frames = await page.locator(".cat-book").evaluateAll(items => items.map(item => {
         const r = item.getBoundingClientRect(); return { w: r.width, h: r.height };

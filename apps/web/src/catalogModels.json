@@ -5124,5 +5124,51 @@
       "page": "catalog_models/cartoon-147-page-20261201.webp",
       "holding": "catalog_models/cartoon-147-holding-20261201.webp"
     }
+  },
+  "catalog-realistic-4": {
+    "id": "catalog-realistic-4",
+    "catalog_index": 4,
+    "style": "realistic",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Cristobal e Seu Esporte Favorito",
+      "en": "Cristobal and His Favorite Sport",
+      "es": "Cristóbal y Su Deporte Favorito"
+    },
+    "example_name": "Cristobal",
+    "sources": {
+      "cover": "catalog_models/realistic-148-cover-20261130.webp",
+      "page": "catalog_models/realistic-148-page-20261130.webp",
+      "holding": "catalog_models/realistic-148-holding-20261130.webp"
+    },
+    "example_names": {
+      "pt": "Cristobal",
+      "en": "Cristobal",
+      "es": "Cristóbal"
+    }
+  },
+  "catalog-cartoon-4": {
+    "id": "catalog-cartoon-4",
+    "catalog_index": 4,
+    "style": "cartoon",
+    "available": true,
+    "reason": null,
+    "titles": {
+      "pt": "Cristobal e Seu Esporte Favorito",
+      "en": "Cristobal and His Favorite Sport",
+      "es": "Cristóbal y Su Deporte Favorito"
+    },
+    "example_name": "Cristobal",
+    "sources": {
+      "cover": "catalog_models/cartoon-148-cover-20261130.webp",
+      "page": "catalog_models/cartoon-148-page-20261130.webp",
+      "holding": "catalog_models/cartoon-148-holding-20261130.webp"
+    },
+    "example_names": {
+      "pt": "Cristobal",
+      "en": "Cristobal",
+      "es": "Cristóbal"
+    }
   }
 }

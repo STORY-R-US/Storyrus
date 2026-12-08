@@ -193,6 +193,7 @@ const CARTOON_HERO: Record<string, { cover?: string; page?: string; photo?: stri
   "Enzo, Meu Primo Predileto": { cover: "cartoon-capa-enzo.jpg", page: "cartoon-pagina-enzo.jpg", photo: "cartoon-foto-enzo.jpg" },
 };
 const CARTOON_COVER: Record<number, string | Record<Lang, string>> = {
+  4: "recovered-20261130/148/cartoon/cover-pt.webp",
   ...Object.fromEntries(catalogPublication.map(({ catalog_index }) =>
     [catalog_index, catalog_index >= 119
       ? `educational-illustrative-20261201/${catalog_index}/cartoon/cover-pt.webp`
@@ -394,7 +395,7 @@ const CATALOG_SERIES: Record<number, CatalogSeriesShot> = {
   1: { cover: "capa-emilia-bailarina.jpg", page: "pagina-emilia-bailarina.jpg", photo: "foto-emilia-bailarina.jpg" },
   2: { cover: "capa-antonio-bicicleta.jpg", page: "pagina-antonio-bicicleta.jpg", photo: "foto-antonio-bicicleta.jpg" },
   3: { cover: "capa-sofia-alfabeto.png", page: "pagina-sofia-alfabeto.jpg", photo: "foto-sofia.png" },
-  4: { cover: "capa-cristobal-esporte.png", page: "pagina-cristobal-esporte.jpg" },
+  4: { cover: "capa-cristobal-esporte.png", page: "pagina-cristobal-esporte.jpg", photo: "catalog_models/realistic-148-holding-20261130.webp" },
   5: { cover: "capa-nicolas-maefilho.png", page: "pagina-nicolas-maefilho.jpg", photo: "foto-nicolas-maefilho.jpg" },
   6: {
     cover: { pt: "capa-amordemae.png", en: "capa-amordemae-en.png", es: "capa-amordemae-es.png" },
@@ -711,12 +712,12 @@ const CATALOG_THEMES = [
   ...catalogPublication.map((book) => book.theme_id),
 ];
 /** Fora do site. O índice permanece no catálogo para não deslocar /livro dos demais. */
-const HIDDEN_BOOK_INDEXES = new Set([3, 4, 13, 16, 17, 32, 48, 50, 58, 61]);
+const HIDDEN_BOOK_INDEXES = new Set([3, 13, 16, 17, 32, 48, 50, 58, 61]);
 /** Vitrine em linhas de 3: família, fé e esportes; depois capas da mesma família de cor. */
 const HOME_CATALOG_ORDER = [
   21, 30, 22,
   20, 38, 47,
-  68, 0, 36,
+  68, 4, 36,
   28, 34, 57,
   11, 12, 23,
   29, 46, 31,
@@ -733,7 +734,7 @@ const HOME_CATALOG_ORDER = [
   63,
   64,
   65,
-  66,
+  66, 0,
   67,
 ];
 /** Última linha da vitrine: construtor, bombeiro e policial (antes era a primeira). */
@@ -3722,7 +3723,9 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
       <section className="ksection" id="catalogo">
         <h2 className="ktitle reveal">{t.cat_title}</h2>
         <p className="ksub reveal">{t.cat_sub}</p>
-        <CatalogBrowser books={catalogBooks} lang={lang} renderBook={(book) => (
+        <CatalogBrowser books={catalogBooks} lang={lang}
+          featuredShelf={{ id: "esportes", name: { pt: "Esportes", en: "Sports", es: "Deportes" }[lang], indexes: [68, 4, 36] }}
+          renderBook={(book) => (
           <CatalogBookCard book={book} lang={lang} personalize={t.personalize}
             modo={variant === "cartoon" ? "cartoon" : "realista"} />
         )} />
