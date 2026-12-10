@@ -108,9 +108,51 @@ async def test_title_suggestions_do_not_return_demo_titles(client, monkeypatch):
 async def test_title_suggestions_reject_bad_ai_output_without_inventing_replacements(
     client, titles
 ):
-    client.script = [(200, _ok(json.dumps({"titles": titles})))]
+    # 09/12/2026: com menos de cinco títulos bons, pede mais uma rodada e desiste.
+    client.script = [(200, _ok(json.dumps({"titles": titles})))] * 2
     with pytest.raises(ProviderError):
         await oai.OpenAITextProvider().suggest_titles(context={"title": "Lia"})
+    assert len(client.calls) == 2
+
+
+@pytest.mark.asyncio
+async def test_title_suggestions_drop_theme_copies_and_loose_endings(client):
+    """Pedido do André (09/12): títulos curtos, com o nome, sem copiar a frase do tema."""
+    first = [
+        "Lia comemora 5 anos com alegria e piquenique no dia",
+        "Aniversário de 5 anos com piquenique no parque da Lia",
+        "Lia e o Piquenique dos Cinco Anos",
+        "O Piquenique Mais Doce",
+        "Lia, Cinco Anos de Sol",
+        "Lia e a Festa Sob as Árvores",
+        "Lia e a Toalha Xadrez",
+        "Lia Faz Cinco Anos com",
+    ]
+    second = ["Lia e o Bolo no Gramado", "Lia, a Rainha do Piquenique"]
+    client.script = [
+        (200, _ok(json.dumps({"titles": first}))),
+        (200, _ok(json.dumps({"titles": second}))),
+    ]
+    result = await oai.OpenAITextProvider().suggest_titles(
+        context={
+            "title": "",
+            "theme": "Aniversário de 5 anos com piquenique no parque",
+            "protagonist": "Lia",
+            "language": "pt-BR",
+        }
+    )
+    assert result == [
+        "Lia e o Piquenique dos Cinco Anos",
+        "Lia, Cinco Anos de Sol",
+        "Lia e a Festa Sob as Árvores",
+        "Lia e a Toalha Xadrez",
+        "Lia e o Bolo no Gramado",
+    ]
+    system = client.calls[0]["json"]["messages"][0]["content"]
+    assert "eight distinct candidate titles" in system
+    assert "Start with the protagonist's first name" in system
+    retry = json.loads(client.calls[1]["json"]["messages"][1]["content"])
+    assert "Lia Faz Cinco Anos com" in retry["already_rejected"]
 
 
 class _FakeResponse:
@@ -482,3 +524,15 @@ async def test_repair_planner_requests_full_head_and_entire_hat_geometry(client)
     system = client.calls[0]["json"]["messages"][0]["content"]
     assert "ENTIRE hat" in system and "protection_complete" in system
     assert "ATTACHED FULL SCENE" in system
+
+
+@pytest.mark.asyncio
+async def test_no_credits_error_is_tagged_and_not_retried(client):
+    """09/12/2026: o código AI_CREDITS_EXHAUSTED vai para o erro do job."""
+    body = {"error": {"code": "insufficient_quota", "message": "You exceeded your current quota"}}
+    client.script = [(429, body)]
+    with pytest.raises(ProviderError) as caught:
+        await oai.OpenAITextProvider().suggest_titles(context={"title": "Lia"})
+    assert str(caught.value).startswith("AI_CREDITS_EXHAUSTED: OpenAI 429:")
+    assert caught.value.transient is False
+    assert len(client.calls) == 1

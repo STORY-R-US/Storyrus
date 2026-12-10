@@ -133,3 +133,19 @@ async def test_provider_validates_three_dedications(monkeypatch):
     assert len(await provider.write_dedications(context={"child_name": "Lia"})) == 3
     with pytest.raises(ProviderError):
         await provider.write_dedications(context={"child_name": "Lia"})
+
+
+def test_studio_title_suggestions_say_service_unavailable_without_credits(auth_client, monkeypatch):
+    """09/12/2026: sem crédito na OpenAI, aviso de serviço temporariamente indisponível."""
+
+    async def no_credits(self, **kwargs):
+        raise ProviderError('AI_CREDITS_EXHAUSTED: OpenAI 429: {"code":"insufficient_quota"}')
+
+    monkeypatch.setattr(oai.OpenAITextProvider, "suggest_titles", no_credits)
+    response = auth_client.post(
+        "/v1/studio/title/suggest",
+        json={"theme": "Lia no fundo do mar", "name": "Lia", "language": "pt-BR"},
+    )
+    assert response.status_code == 503
+    assert "temporariamente indisponível" in response.json()["detail"]
+    assert "insufficient_quota" not in response.text
