@@ -242,6 +242,161 @@
   padding: 0;
 }
 
+/* Passo 2: quem vai aparecer no livro e foto com várias pessoas (09/12/2026). */
+.studio-app .studio-people-lead {
+  margin: 0 0 0.6rem;
+  color: var(--studio-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.studio-app .studio-photo-list li.is-group {
+  grid-column: 1 / -1;
+}
+
+.studio-app .studio-photo-tagger {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.studio-app .studio-photo-tagger-lead {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.studio-app .studio-photo-tagger-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.studio-app .studio-photo-list .studio-photo-tagger-tap {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--yellow);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: crosshair;
+  background: transparent;
+}
+
+.studio-app .studio-photo-list .studio-photo-tagger-tap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.studio-app .studio-photo-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translate(-0.55rem, -0.55rem);
+  pointer-events: none;
+}
+
+.studio-app .studio-photo-list .studio-photo-tag span {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.studio-app .studio-photo-tag-dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--coral);
+  box-shadow: 0 0 0 2px rgba(41, 58, 86, 0.6);
+}
+
+.studio-app .studio-photo-tag.is-pending .studio-photo-tag-dot {
+  background: var(--yellow);
+}
+
+.studio-app .studio-photo-list .studio-photo-tag-name {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(41, 58, 86, 0.88);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.studio-app .studio-photo-list .studio-photo-tag button {
+  pointer-events: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #293a56;
+  text-align: center;
+  line-height: 1;
+}
+
+.studio-app .studio-photo-tag-chooser {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--yellow);
+  background: var(--studio-input-bg);
+}
+
+.studio-app .studio-photo-tag-chooser p {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.studio-app .studio-photo-tag-chooser div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.studio-app .studio-photo-list .studio-photo-tag-cancel {
+  align-self: center;
+  color: var(--studio-muted);
+  font-weight: 700;
+}
+
+.studio-app .studio-photo-list .studio-photo-tag-chooser .kbtn {
+  justify-self: auto;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--yellow);
+  border-radius: 999px;
+  background: rgba(244, 183, 64, 0.16);
+  color: var(--ink);
+}
+
+.studio-app .studio-people-summary {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: var(--studio-input-bg);
+}
+
+.studio-app .studio-people-summary p {
+  margin: 0 0 0.3rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.studio-app .studio-people-summary ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink);
+}
+
+.studio-app .studio-people-summary li.is-missing {
+  color: var(--studio-muted);
+}
+
 .studio-app .studio-upload-row input[type="file"] {
   flex: 1 1 100%;
   min-width: 0;
@@ -1383,6 +1538,29 @@
 .studio-app .master-flow figure:not(.master-shot),
 .studio-master-flow figure:not(.master-shot) {
   margin: 1.15rem 0;
+}
+
+/* Título trocado e ainda não aplicado: aviso para clicar em Atualizar título (09/12/2026). */
+.studio-app .master-title-pending {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  border: 1.5px solid #f3c26a;
+  background: rgba(246, 198, 107, 0.18);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.studio-app .master-title-pending-actions {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  margin-top: 0.9rem;
+}
+
+.studio-app .master-title-pending-actions .master-title-pending {
+  margin: 0;
 }
 
 .studio-app .master-title-hint {

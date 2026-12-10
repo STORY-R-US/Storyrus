@@ -398,9 +398,9 @@ describe("Studio — tema do banner", () => {
     expect(screen.getByRole("button", { name: /^cartoon$/i, pressed: true })).toBeInTheDocument();
     expect(screen.queryByLabelText(/^quantidade de livros$/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/selecionar foto do protagonista/i)).toBeInTheDocument();
-    expect(screen.getByText(/envie as fotos do herói/i)).toBeInTheDocument();
-    expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/envie fotos nítidas do protagonista/i);
-    expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/como a mãe ou o irmão/i);
+    expect(screen.getByText(/quem vai aparecer no livro\?/i)).toBeInTheDocument();
+    expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/envie as fotos/i);
+    expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/várias pessoas juntas/i);
     expect(screen.getByTestId("studio-extra-names")).toBeInTheDocument();
   });
 
@@ -525,7 +525,7 @@ describe("Studio — tema do banner", () => {
     expect(screen.getByLabelText(/idade do pet/i)).toBeInTheDocument();
     expect(screen.queryByLabelText(/nome do protagonista/i)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^feminino$/i, pressed: true })).toBeInTheDocument();
-    expect(screen.getByText(/envie as fotos do herói/i)).toBeInTheDocument();
+    expect(screen.getByText(/quem vai aparecer no livro\?/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^masculino$/i }));
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
@@ -708,8 +708,11 @@ describe("Prévia automática", () => {
       "Lila",
       "Tata",
       "Meme",
+      "Várias pessoas (marcar na foto)",
     ]);
     await user.selectOptions(selects[1], "Tata");
+    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Lila \(protagonista\): 1 foto/);
+    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Meme: sem foto/);
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
     await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
@@ -720,6 +723,45 @@ describe("Prévia automática", () => {
     expect(extra).toHaveBeenCalledTimes(1);
     expect(extra.mock.calls[0][1].name).toBe("tata.jpg");
     expect(extra.mock.calls[0][2]).toBe("Tata");
+  });
+
+  it("foto com várias pessoas: marca quem é quem com um toque e envia junto (09/12)", async () => {
+    state.credits = 20;
+    const upload = vi.spyOn(api, "uploadPhoto");
+    const extra = vi.spyOn(api, "uploadExtraCharacter").mockResolvedValue({});
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+
+    await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
+    await user.type(screen.getByLabelText(/^idade$/i), "5");
+    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByTestId("studio-extra-names"), "Tata");
+    await user.upload(screen.getByTestId("studio-photo-input"), new File(["g"], "grupo.jpg", { type: "image/jpeg" }));
+    await user.selectOptions(screen.getByTestId("studio-photo-who"), "__group__");
+    await user.click(screen.getByRole("button", { name: /^feminino$/i }));
+    await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
+
+    // Sem marcar ninguém, não deixa seguir.
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    expect(await screen.findByText(/toque em cada pessoa e diga quem é/i)).toBeInTheDocument();
+    expect(upload).not.toHaveBeenCalled();
+
+    const area = screen.getByTestId("studio-photo-tag-area");
+    await user.click(area);
+    await user.click(within(screen.getByTestId("studio-photo-tag-chooser")).getByRole("button", { name: "Lila" }));
+    await user.click(area);
+    await user.click(within(screen.getByTestId("studio-photo-tag-chooser")).getByRole("button", { name: "Tata" }));
+    expect(screen.getByTestId("studio-photo-tagger")).toHaveTextContent("Marcados: Lila, Tata.");
+    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Tata: 1 foto/);
+
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    await screen.findByTestId("studio-order-sent");
+    expect(upload).toHaveBeenCalledTimes(1);
+    const people = (upload.mock.calls[0][2] as { people?: { name: string }[] }).people ?? [];
+    expect(people.map((tag) => tag.name)).toEqual(["Lila", "Tata"]);
+    expect(extra).not.toHaveBeenCalled();
   });
 
   it("pede ao menos uma foto do protagonista quando todas são de outra pessoa", async () => {
