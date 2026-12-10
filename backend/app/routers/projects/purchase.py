@@ -211,6 +211,7 @@ async def suggest_titles(
         "title": profile.get("title", ""),
         "theme": profile.get("theme_description") or project.theme,
         "protagonist": project.child_name,
+        "other_characters": profile.get("characters", ""),
         "age": project.child_age,
         "language": language,
         "story": story[:12000],
@@ -220,6 +221,10 @@ async def suggest_titles(
             context=context, guidance=body.guidance.strip()
         )
     except ProviderError as exc:
+        from app.ai_clients.openai_quota import UNAVAILABLE_MESSAGE, is_credits_error
+
+        if is_credits_error(exc):
+            raise HTTPException(503, UNAVAILABLE_MESSAGE) from exc
         raise HTTPException(
             502, "Não foi possível gerar os títulos com IA. Tente novamente."
         ) from exc

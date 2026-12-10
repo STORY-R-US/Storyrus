@@ -31,7 +31,7 @@ import { PreviewTrio } from "./studio/PreviewTrio";
 import { MasterBookFlow } from "./studio/MasterBookFlow";
 import { PreviewCopyRecovery } from "./studio/PreviewCopyRecovery";
 import { capitalizeChildName } from "./studio/childName";
-import { generationError as formatGenerationError, uncertainGeneration, internalGenerationIssue } from "./studio/generationError";
+import { generationError as formatGenerationError, uncertainGeneration, internalGenerationIssue, serviceUnavailable } from "./studio/generationError";
 import { resumeWherePaused } from "./studio/resumeScroll";
 import {
   masterPreviewEta,
@@ -53,6 +53,7 @@ import "./landing.css";
 import "./studio.css";
 
 import { peopleNames } from "./studio/photoPeople";
+import { PhotoTagger, type PhotoTag } from "./studio/PhotoTagger";
 export { ProgressList } from "./studio/ProgressList";
 
 const PHOTO_LIMIT = 8;
@@ -249,10 +250,58 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Dados do protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do pedido", step: ["Quem é o herói da história?", "Envie as fotos do herói", "Sobre o que é a história?", "Qual vai ser o título?", "Quer escrever uma dedicatória?", "Confira e gere a prévia"], sumHero: "Protagonista", sumSuggest: "Vamos sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", format: "20 × 20 cm · 20 pages", dados: "Main character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order summary", step: ["Who is the hero of the story?", "Send photos of the hero", "What is the story about?", "What will the title be?", "Would you like to write a dedication?", "Check and generate the preview"], sumHero: "Main character", sumSuggest: "We will suggest one", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Datos del protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del pedido", step: ["¿Quién es el héroe de la historia?", "Envía las fotos del héroe", "¿De qué trata la historia?", "¿Cuál será el título?", "¿Quieres escribir una dedicatoria?", "Revisa y genera la vista previa"], sumHero: "Protagonista", sumSuggest: "Te sugerimos uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Dados do protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do pedido", step: ["Quem é o herói da história?", "Quem vai aparecer no livro?", "Sobre o que é a história?", "Qual vai ser o título?", "Quer escrever uma dedicatória?", "Confira e gere a prévia"], sumHero: "Protagonista", sumSuggest: "Vamos sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", format: "20 × 20 cm · 20 pages", dados: "Main character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order summary", step: ["Who is the hero of the story?", "Who will be in the book?", "What is the story about?", "What will the title be?", "Would you like to write a dedication?", "Check and generate the preview"], sumHero: "Main character", sumSuggest: "We will suggest one", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Datos del protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del pedido", step: ["¿Quién es el héroe de la historia?", "¿Quién aparecerá en el libro?", "¿De qué trata la historia?", "¿Cuál será el título?", "¿Quieres escribir una dedicatoria?", "Revisa y genera la vista previa"], sumHero: "Protagonista", sumSuggest: "Te sugerimos uno", sumPhotos: "Fotos" },
 } as const;
+
+/** Passo 2: quem vai aparecer no livro e as fotos de cada um (09/12/2026). */
+const PEOPLE = {
+  pt: {
+    lead: "Envie fotos de cada personagem da história. Para ficar parecido, mande de 3 a 5 fotos de cada um, com o rosto bem visível.",
+    others: "Quem mais vai aparecer? (opcional)",
+    othersPh: "Ex.: Vovó Ana, irmão Theo",
+    othersHint: "Separe os nomes por vírgula. Depois, marque nas fotos quem é quem.",
+    drop: "Envie as fotos",
+    dropHint: "Pode ser uma foto de cada pessoa ou uma foto com várias pessoas juntas.",
+    group: "Várias pessoas (marcar na foto)",
+    hero: "protagonista",
+    count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
+    noPhoto: "sem foto: o rosto será inventado",
+    summary: "Fotos de cada pessoa",
+    errGroup: "Na foto com várias pessoas, toque em cada pessoa e diga quem é.",
+  },
+  en: {
+    lead: "Send photos of each character in the story. For a closer likeness, send 3 to 5 photos of each one, with the face clearly visible.",
+    others: "Who else will appear? (optional)",
+    othersPh: "e.g. Grandma Ann, brother Theo",
+    othersHint: "Separate names with commas. Then mark who is who in the photos.",
+    drop: "Send the photos",
+    dropHint: "One photo per person or one photo with several people together.",
+    group: "Several people (tag in the photo)",
+    hero: "main character",
+    count: (n: number) => (n === 1 ? "1 photo" : `${n} photos`),
+    noPhoto: "no photo: the face will be invented",
+    summary: "Photos of each person",
+    errGroup: "In the photo with several people, tap each person and say who it is.",
+  },
+  es: {
+    lead: "Envía fotos de cada personaje de la historia. Para que se parezca, manda de 3 a 5 fotos de cada uno, con la cara bien visible.",
+    others: "¿Quién más aparecerá? (opcional)",
+    othersPh: "Ej.: Abuela Ana, hermano Theo",
+    othersHint: "Separa los nombres con comas. Después, marca en las fotos quién es quién.",
+    drop: "Envía las fotos",
+    dropHint: "Puede ser una foto de cada persona o una foto con varias personas juntas.",
+    group: "Varias personas (marcar en la foto)",
+    hero: "protagonista",
+    count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
+    noPhoto: "sin foto: la cara será inventada",
+    summary: "Fotos de cada persona",
+    errGroup: "En la foto con varias personas, toca a cada persona y di quién es.",
+  },
+} as const;
+/** Valor do "Quem é?" para foto com várias pessoas. */
+const GROUP_PHOTO = "__group__";
 
 const AI_HELP = {
   pt: { titleAi: "Sugerir título com IA", titleAiAgain: "Outras 5 ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema no passo anterior para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num título para usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
@@ -294,6 +343,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [photos, setPhotos] = useState<{ key: string; file: File; url: string }[]>([]);
   /** Quem aparece em cada foto (06/12/2026). Vazio = protagonista. */
   const [photoWho, setPhotoWho] = useState<Record<string, string>>({});
+  /** Foto com várias pessoas: quem é quem, marcado com um toque (09/12/2026). */
+  const [photoTags, setPhotoTags] = useState<Record<string, PhotoTag[]>>({});
   const [dragOver, setDragOver] = useState(false);
   const [childName, setChildName] = useState("");
   const [childAge, setChildAge] = useState<string>("");
@@ -654,12 +705,25 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       setError(t.errPhotoFormat);
       return;
     }
-    const heroPhotos = photos.filter((item) => !otherPeople.includes(photoWho[item.key] ?? ""));
+    const heroName = childName.trim();
+    const everyone = [heroName, ...otherPeople].filter(Boolean);
+    const isGroup = (key: string) => otherPeople.length > 0 && photoWho[key] === GROUP_PHOTO;
+    const tagsOf = (key: string) => (photoTags[key] ?? []).filter((tag) => everyone.includes(tag.name));
+    // Fotos do protagonista e fotos com várias pessoas sobem como fotos principais;
+    // na foto em grupo vai junto quem é quem (09/12/2026).
+    const heroPhotos = photos
+      .filter((item) => isGroup(item.key) || !otherPeople.includes(photoWho[item.key] ?? ""))
+      .map((item) => ({ ...item, people: isGroup(item.key) ? tagsOf(item.key) : undefined }));
     const extraPhotos = photos
-      .filter((item) => otherPeople.includes(photoWho[item.key] ?? ""))
+      .filter((item) => !isGroup(item.key) && otherPeople.includes(photoWho[item.key] ?? ""))
       .map((item) => ({ ...item, who: photoWho[item.key] }));
-    if (photos.length > 0 && heroPhotos.length === 0) {
-      setError(t.errPhotoHero(childName.trim() || t.photoField));
+    if (heroPhotos.some((item) => item.people && item.people.length === 0)) {
+      setError(PEOPLE[lang].errGroup);
+      return;
+    }
+    const heroShown = heroPhotos.some((item) => !item.people || item.people.some((tag) => tag.name === heroName));
+    if (photos.length > 0 && !heroShown) {
+      setError(t.errPhotoHero(heroName || t.photoField));
       return;
     }
     const buyer = buyerInfo();
@@ -692,7 +756,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         coverType,
         language,
       });
-      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}:${photoWho[item.key] ?? ""}`).join("|");
+      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}:${photoWho[item.key] ?? ""}:${JSON.stringify(photoTags[item.key] ?? [])}`).join("|");
       const serverHasPhoto = (assets?.photo_count ?? 0) > 0 && project?.book_profile?.stage === "ficha";
       const draft = draftRef.current;
       const sameDraft =
@@ -753,6 +817,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         for (let i = uploaded; i < heroPhotos.length; i += 1) {
           await api.uploadPhoto(p.id, heroPhotos[i].file, {
             ...uploadMeta,
+            people: heroPhotos[i].people,
             finalize: i === heroPhotos.length - 1,
           });
           if (draftRef.current?.project.id === p.id) draftRef.current.uploaded = i + 1;
@@ -787,7 +852,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         // A prévia já foi aceita. O polling busca os jobs sem mostrar 500.
       }
     } catch (e) {
-      setError((e as Error).message);
+      const message = (e as Error).message;
+      setError(serviceUnavailable(message) ? t.serviceUnavailable : message);
       if (!accepted) {
         window.setTimeout(() => {
           const el = document.getElementById("studio-form-error");
@@ -890,7 +956,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         /* polling */
       }
     } catch (e) {
-      setError((e as Error).message);
+      const message = (e as Error).message;
+      setError(serviceUnavailable(message) ? t.serviceUnavailable : message);
     } finally {
       setBusy(false);
     }
@@ -912,7 +979,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       void api.getProject(project.id).then(setProject).catch(() => {});
       setChangesSent(true);
     } catch (e) {
-      setError((e as Error).message);
+      const message = (e as Error).message;
+      setError(serviceUnavailable(message) ? t.serviceUnavailable : message);
     } finally {
       setBusy(false);
     }
@@ -994,6 +1062,16 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const fieldsLocked = !!project && (orderSent || project.book_profile?.stage !== "ficha");
   /** Outras pessoas do livro, pelos nomes dos campos acima, para marcar "Quem é?" em cada foto. */
   const otherPeople = peopleNames([alsoName, extraNames], childName);
+  /** Quantas fotos mostram esta pessoa (sozinha ou marcada numa foto em grupo). */
+  function photosOf(name: string, hero: boolean) {
+    return photos.filter((item) => {
+      const who = photoWho[item.key] ?? "";
+      if (otherPeople.length > 0 && who === GROUP_PHOTO) {
+        return (photoTags[item.key] ?? []).some((tag) => tag.name === name);
+      }
+      return hero ? !otherPeople.includes(who) : who === name;
+    }).length;
+  }
   const sitePrimary = lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR";
   const primaryLanguage = bookPrimary ?? sitePrimary;
   const selectedBookLanguages = [primaryLanguage, ...bookLanguages.filter((code) => code !== primaryLanguage)];
@@ -1744,27 +1822,25 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             </>
           ) : null}
 
-          {!fieldsLocked && (
-            <>
-              <label className="studio-field">
-                {t.otherCharacters}
-                <input
-                  disabled={isDemo}
-                  value={extraNames}
-                  onChange={(e) => setExtraNames(e.target.value)}
-                  placeholder={t.otherCharactersPh}
-                  maxLength={300}
-                  data-testid="studio-extra-names"
-                />
-              </label>
-            </>
-          )}
             </div>
           </div>
           </div>
             {!fieldsLocked && (
               <div className="studio-step" id="studio-step-photos">
               <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[1]}</h3>
+              <p className="studio-people-lead">{PEOPLE[lang].lead}</p>
+              <label className="studio-field">
+                {PEOPLE[lang].others}
+                <input
+                  disabled={isDemo}
+                  value={extraNames}
+                  onChange={(e) => setExtraNames(e.target.value)}
+                  placeholder={PEOPLE[lang].othersPh}
+                  maxLength={300}
+                  data-testid="studio-extra-names"
+                />
+                <span className="muted">{PEOPLE[lang].othersHint}</span>
+              </label>
               <div className="studio-block-photo">
               <div
                 id="studio-field-photo"
@@ -1803,8 +1879,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                     e.target.value = "";
                   }}
                 />
-                <span className="studio-drop-title">{t.photoDrop}</span>
-                <span className="studio-drop-hint">{t.photoDropHint}</span>
+                <span className="studio-drop-title">{PEOPLE[lang].drop}</span>
+                <span className="studio-drop-hint">{PEOPLE[lang].dropHint}</span>
               </div>
               {fieldAlert("photo", t.errPhotoRequired)}
               {photos.length > 0 ? (
@@ -1814,30 +1890,62 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                     <p className="muted field-hint" data-testid="studio-photo-who-hint">{t.photoWhoHint}</p>
                   ) : null}
                   <ul className="studio-photo-list">
-                    {photos.map((item) => (
-                      <li key={item.key}>
-                        <img src={item.url} alt="" />
-                        <span>{item.file.name}</span>
-                        {otherPeople.length > 0 ? (
-                          <select
-                            className="studio-photo-who"
-                            aria-label={`${t.photoWho} ${item.file.name}`}
-                            data-testid="studio-photo-who"
-                            value={otherPeople.includes(photoWho[item.key] ?? "") ? photoWho[item.key] : ""}
-                            onChange={(e) => setPhotoWho((cur) => ({ ...cur, [item.key]: e.target.value }))}
-                          >
-                            <option value="">{childName.trim() || t.photoField}</option>
-                            {otherPeople.map((name) => (
-                              <option key={name} value={name}>{name}</option>
-                            ))}
-                          </select>
-                        ) : null}
-                        <button type="button" onClick={() => removePhoto(item.key)}>
-                          {t.photoRemove}
-                        </button>
-                      </li>
-                    ))}
+                    {photos.map((item) => {
+                      const group = otherPeople.length > 0 && photoWho[item.key] === GROUP_PHOTO;
+                      return (
+                        <li key={item.key} className={group ? "is-group" : undefined}>
+                          {group ? (
+                            <PhotoTagger
+                              url={item.url}
+                              names={[childName.trim(), ...otherPeople].filter(Boolean)}
+                              tags={photoTags[item.key] ?? []}
+                              onChange={(tags) => setPhotoTags((cur) => ({ ...cur, [item.key]: tags }))}
+                              lang={lang}
+                            />
+                          ) : (
+                            <img src={item.url} alt="" />
+                          )}
+                          <span>{item.file.name}</span>
+                          {otherPeople.length > 0 ? (
+                            <select
+                              className="studio-photo-who"
+                              aria-label={`${t.photoWho} ${item.file.name}`}
+                              data-testid="studio-photo-who"
+                              value={group ? GROUP_PHOTO : otherPeople.includes(photoWho[item.key] ?? "") ? photoWho[item.key] : ""}
+                              onChange={(e) => setPhotoWho((cur) => ({ ...cur, [item.key]: e.target.value }))}
+                            >
+                              <option value="">{childName.trim() || t.photoField}</option>
+                              {otherPeople.map((name) => (
+                                <option key={name} value={name}>{name}</option>
+                              ))}
+                              <option value={GROUP_PHOTO}>{PEOPLE[lang].group}</option>
+                            </select>
+                          ) : null}
+                          <button type="button" onClick={() => removePhoto(item.key)}>
+                            {t.photoRemove}
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
+                  {otherPeople.length > 0 ? (
+                    <div className="studio-people-summary" data-testid="studio-people-summary">
+                      <p>{PEOPLE[lang].summary}</p>
+                      <ul>
+                        {[childName.trim(), ...otherPeople].filter(Boolean).map((name, index) => {
+                          const count = photosOf(name, index === 0 && name === childName.trim());
+                          return (
+                            <li key={name} className={count ? undefined : "is-missing"}>
+                              <b>{name}</b>
+                              {index === 0 && name === childName.trim() ? ` (${PEOPLE[lang].hero})` : ""}
+                              {": "}
+                              {count ? PEOPLE[lang].count(count) : PEOPLE[lang].noPhoto}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ) : null}
                 </>
               ) : null}
               <details className="studio-privacy-notice">
@@ -1928,9 +2036,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                       name: childName.trim(),
                       age: childAge.trim() !== "" && !Number.isNaN(age) ? age : undefined,
                       language: primaryLanguage,
+                      companion: alsoName.trim() || undefined,
+                      characters: extraNames.trim() || undefined,
                     })
                     .then((res) => setTitleIdeas(res.titles.map(tidyTitleCase)))
-                    .catch(() => setTitleIdeasError(AI_HELP[lang].titleAiFail))
+                    .catch((e: Error) => setTitleIdeasError(serviceUnavailable(e?.message) ? t.serviceUnavailable : AI_HELP[lang].titleAiFail))
                     .finally(() => setTitleIdeasLoading(false));
                 }}
               >

@@ -196,8 +196,29 @@ describe("Studio approval stages", () => {
     await userEvent.click(screen.getByRole("button", { name: "Lia na Lua Escolher" }));
     expect(screen.getByTestId("studio-preview-title")).toHaveValue("Lia na Lua");
     expect(save).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole("button", { name: "Atualizar título" }));
+    await userEvent.click(screen.getByTestId("studio-title-save"));
     await waitFor(() => expect(save).toHaveBeenCalledWith("master", "Lia na Lua"));
+  });
+
+  it("avisa que o título escolhido só muda ao clicar em Atualizar título (09/12)", async () => {
+    const titles = ["Lia na Lua", "Lia e o cometa", "Lia astronauta", "As estrelas de Lia", "Lia e o universo"];
+    vi.spyOn(api, "suggestPreviewTitles").mockResolvedValue({ titles });
+    const save = vi.spyOn(api, "updatePreviewTitle").mockResolvedValue(accepted);
+    vi.spyOn(api, "getProject").mockResolvedValue(project);
+    vi.spyOn(api, "listJobs").mockResolvedValue([]);
+    render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
+    expect(screen.queryByTestId("studio-title-pending")).not.toBeInTheDocument();
+    expect(screen.getByTestId("studio-title-save")).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 títulos com IA" }));
+    await screen.findByRole("list", { name: "Sugestões geradas pela IA" });
+    await userEvent.click(screen.getByRole("button", { name: "Lia e o cometa Escolher" }));
+    expect(screen.getByTestId("studio-title-pending")).toHaveTextContent(
+      /Você escolheu “Lia e o cometa”\. Para trocar, clique em Atualizar título\./,
+    );
+    expect(screen.getByTestId("studio-title-save")).toHaveClass("kbtn-primary");
+    expect(save).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByTestId("studio-title-save-near"));
+    await waitFor(() => expect(save).toHaveBeenCalledWith("master", "Lia e o cometa"));
   });
 
   it("exibe falha da IA e permite tentar novamente sem trocar o título", async () => {
@@ -352,7 +373,7 @@ describe("Studio approval stages", () => {
     await userEvent.click(screen.getByRole("button", { name: "As estrelas com Lia Usar este título" }));
     expect(screen.getByTestId("studio-preview-title")).toHaveValue("As estrelas com Lia");
     expect(save).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole("button", { name: "Atualizar título" }));
+    await userEvent.click(screen.getByTestId("studio-title-save"));
     await waitFor(() => expect(save).toHaveBeenCalledWith("master", "As estrelas com Lia"));
   });
 
@@ -447,7 +468,7 @@ describe("Studio approval stages", () => {
     expect(screen.getByText("Lia olhou o céu.")).toBeInTheDocument();
     await userEvent.clear(title);
     await userEvent.type(title, "Lia e o mar");
-    await userEvent.click(screen.getByRole("button", { name: "Atualizar título" }));
+    await userEvent.click(screen.getByTestId("studio-title-save"));
     await waitFor(() => expect(update).toHaveBeenCalledWith("master", "Lia e o mar"));
   });
 

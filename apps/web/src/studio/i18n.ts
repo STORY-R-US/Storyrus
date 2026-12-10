@@ -167,6 +167,8 @@ export type StudioCopy = {
   previewBookArtRejected: string;
   previewBookArtUnavailable: string;
   previewProviderFailed: string;
+  /** Sem crédito na IA ou teto de gasto do dia (09/12/2026). */
+  serviceUnavailable: string;
   previewGenerationOutcomeUnknown: string;
   previewInvalidPhoto: string;
   previewRequestId: string;
@@ -562,6 +564,7 @@ const pt: StudioCopy = {
   previewBookReviewInvalid: "A análise visual não retornou uma confirmação válida. A etapa ficou pendente e a arte original foi preservada neste projeto.",
   previewBookArtRejected: "A revisão identificou um problema visual na arte. A etapa precisa de correção antes da aprovação; a imagem recebida foi preservada neste projeto.",
   previewBookArtUnavailable: "Não foi possível conferir a integridade da arte salva. A etapa foi interrompida para preservar o projeto. Informe este erro ao suporte para recuperar o arquivo.",
+  serviceUnavailable: "O serviço está temporariamente indisponível. Volte mais tarde para continuar o seu livro: o que você já fez fica salvo.",
   previewProviderFailed: "Uma etapa da geração falhou. O Estúdio preservou o que já foi feito e não vai repetir esta imagem automaticamente. Retome este mesmo projeto após resolver a causa indicada.",
   previewGenerationOutcomeUnknown: "O provedor não confirmou o resultado desta etapa. Para evitar cobrança duplicada, esta mesma geração ficou bloqueada. Informe o código de solicitação ao suporte antes de tentar de novo.",
   previewInvalidPhoto: "Não foi possível validar a foto. Envie uma imagem JPG, PNG ou WEBP legível, com até 10 MB.",
@@ -862,6 +865,7 @@ const en: StudioCopy = {
   previewBookReviewInvalid: "The visual analysis did not return a valid confirmation. This step remains pending and the original artwork was preserved in this project.",
   previewBookArtRejected: "The review found a visual issue in the artwork. This step needs correction before approval; the received image was preserved in this project.",
   previewBookArtUnavailable: "The saved artwork's integrity could not be verified. This step was stopped to preserve the project. Give this error to support to recover the file.",
+  serviceUnavailable: "The service is temporarily unavailable. Please come back later to continue your book: everything you did is saved.",
   previewProviderFailed: "A generation step failed. The Studio kept completed work and will not repeat this image automatically. Resume this same project after addressing the reported cause.",
   previewGenerationOutcomeUnknown: "The provider did not confirm this step's result. To prevent a duplicate charge, this generation is blocked. Give the request ID to support before trying again.",
   previewInvalidPhoto: "The photo could not be validated. Upload a readable JPG, PNG or WEBP image up to 10 MB.",
@@ -1162,6 +1166,7 @@ const es: StudioCopy = {
   previewBookReviewInvalid: "El análisis visual no devolvió una confirmación válida. La etapa quedó pendiente y el arte original se conservó en este proyecto.",
   previewBookArtRejected: "La revisión encontró un problema visual en el arte. La etapa necesita una corrección antes de aprobarse; la imagen recibida se conservó en este proyecto.",
   previewBookArtUnavailable: "No se pudo verificar la integridad del arte guardado. Se interrumpió la etapa para conservar el proyecto. Informa este error al soporte para recuperar el archivo.",
+  serviceUnavailable: "El servicio no está disponible por el momento. Vuelve más tarde para continuar tu libro: lo que ya hiciste queda guardado.",
   previewProviderFailed: "Falló una etapa de generación. El Estudio conservó lo que ya estaba hecho y no repetirá esta imagen automáticamente. Retoma este mismo proyecto después de resolver la causa indicada.",
   previewGenerationOutcomeUnknown: "El proveedor no confirmó el resultado de esta etapa. Para evitar un cobro duplicado, esta generación quedó bloqueada. Informa el ID de solicitud al soporte antes de volver a intentarlo.",
   previewInvalidPhoto: "No se pudo validar la foto. Envía una imagen JPG, PNG o WEBP legible de hasta 10 MB.",

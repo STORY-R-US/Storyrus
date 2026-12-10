@@ -39,8 +39,17 @@ async def improve_dedication(body: DedicationIn, user: User = Depends(require_ad
             text=text, name=body.name.strip(), language=language
         )
     except ProviderError as exc:
+        _unavailable(exc)
         raise HTTPException(502, "Não foi possível melhorar a dedicatória agora.") from exc
     return DedicationOut(dedication=dedication)
+
+
+def _unavailable(exc: Exception) -> None:
+    """Sem crédito na OpenAI: aviso de serviço indisponível (09/12/2026)."""
+    from app.ai_clients.openai_quota import UNAVAILABLE_MESSAGE, is_credits_error
+
+    if is_credits_error(exc):
+        raise HTTPException(503, UNAVAILABLE_MESSAGE) from exc
 
 
 def _language(value: str) -> str:
@@ -53,6 +62,8 @@ class StudioTitleIn(BaseModel):
     name: str = Field(default="", max_length=80)
     age: int | None = Field(default=None, ge=0, le=120)
     language: str = Field(default="pt-BR", max_length=10)
+    companion: str = Field(default="", max_length=80)
+    characters: str = Field(default="", max_length=300)
 
 
 class StudioTitleOut(BaseModel):
@@ -76,6 +87,8 @@ async def suggest_studio_titles(body: StudioTitleIn, user: User = Depends(requir
         "title": title,
         "theme": theme,
         "protagonist": body.name.strip(),
+        "companion": " ".join(body.companion.split()),
+        "other_characters": " ".join(body.characters.split()),
         "age": body.age,
         "language": _language(body.language),
         "story": "",
@@ -83,6 +96,7 @@ async def suggest_studio_titles(body: StudioTitleIn, user: User = Depends(requir
     try:
         titles = await get_text_provider().suggest_titles(context=context)
     except ProviderError as exc:
+        _unavailable(exc)
         raise HTTPException(502, "Não foi possível sugerir títulos agora.") from exc
     return StudioTitleOut(titles=titles)
 
@@ -122,5 +136,6 @@ async def suggest_dedications(body: DedicationSuggestIn, user: User = Depends(re
     try:
         dedications = await get_text_provider().write_dedications(context=context)
     except ProviderError as exc:
+        _unavailable(exc)
         raise HTTPException(502, "Não foi possível sugerir dedicatórias agora.") from exc
     return DedicationSuggestOut(dedications=dedications)

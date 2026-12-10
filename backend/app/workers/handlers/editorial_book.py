@@ -188,7 +188,9 @@ class Pipeline:
                 for k in ("visual_identity", "costume", "palette", "characters")
             },
             "language": self.language,
-            "reference_manifest": contract.photo_manifest(project, photos),
+            "reference_manifest": contract.photo_manifest(
+                project, photos, master._photo_people(db, project)
+            ),
             "cast_contract": {
                 "protagonist": project.child_name,
                 "additional_characters": self.profile.get("characters", ""),
@@ -2621,6 +2623,9 @@ class Pipeline:
             elif role == "illustration_page":
                 prompt += "This is the illustration-only page of the selected model: no text or reserved text strip. "
         prompt += self.integrated_lettering_contract()
+        if role != "reading_page":
+            # 09/12/2026: proporção por idade e pose natural (cabeças grandes, poses duras).
+            prompt += contract.proportion_rule(self.project)
         if illustrative_style.enabled(self.profile):
             prompt += self.scenery_direction(action, design_role)
         prompt += f"References 1 through {len(self.photos)} are ORIGINAL identity photos. "
@@ -2714,6 +2719,11 @@ class Pipeline:
                 + ("" if spread else FLAT_PAGE_REVIEW)
                 + ("" if spread or title else PAGE_SENSE_REVIEW)
                 + ("" if spread else BODY_SENSE_REVIEW)
+                + (
+                    ""
+                    if spread or role == "reading_page"
+                    else contract.proportion_review(self.project)
+                )
                 + "Literal text and role: "
                 + self.integrated_lettering_contract()
                 + json.dumps(

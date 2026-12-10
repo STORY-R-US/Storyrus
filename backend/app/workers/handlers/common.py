@@ -291,6 +291,10 @@ def _tag_image(result, *, action: str, label: str, fallback_provider: str | None
     if result is None:
         return result
     provider = image_provider_name(result, fallback_provider)
+    meta = result.meta or {}
+    # 09/12/2026: revisões e textos também passam por aqui; no extrato eram "imagem".
+    # Os tokens ficam na linha para conferir o custo depois.
+    usage = meta.get("usage") if isinstance(meta.get("usage"), dict) else None
     append_usage(
         result,
         usage_line(
@@ -298,7 +302,10 @@ def _tag_image(result, *, action: str, label: str, fallback_provider: str | None
             label=label,
             cost_usd=result.cost_usd,
             provider=provider,
-            meta={"model": (result.meta or {}).get("model")},
+            kind="text"
+            if hasattr(result, "text") and not hasattr(result, "image_bytes")
+            else "image",
+            meta={"model": meta.get("model"), **({"usage": usage} if usage else {})},
         ),
     )
     return result

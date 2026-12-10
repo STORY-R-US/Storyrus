@@ -267,6 +267,22 @@ def test_moderation_error_keeps_code_details_and_request_id():
     assert '"request_id":"req_abc123"' in str(error)
 
 
+def test_no_credits_error_is_tagged_for_the_unavailable_notice():
+    """09/12/2026: sem crédito, o site mostra "serviço temporariamente indisponível"."""
+    response = _FakeResponse(
+        429,
+        json_data={
+            "error": {"message": "You exceeded your current quota", "code": "insufficient_quota"}
+        },
+    )
+
+    error = oai._error_from_response(response)
+
+    assert str(error).startswith("AI_CREDITS_EXHAUSTED: OpenAI 429:")
+    assert error.transient is False
+    assert error.retry_safe is False
+
+
 def test_error_body_without_json_keeps_short_text_fallback():
     response = _FakeResponse(400, text="plain error")
 

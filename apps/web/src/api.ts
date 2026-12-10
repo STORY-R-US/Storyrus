@@ -478,7 +478,7 @@ export const api = {
   async improveDedication(text: string, name: string, language: string) {
     return req<{ dedication: string }>(`/v1/studio/dedication/improve`, { method: "POST", body: JSON.stringify({ text, name, language }) });
   },
-  async suggestStudioTitles(body: { theme: string; title: string; name: string; age?: number; language: string }) {
+  async suggestStudioTitles(body: { theme: string; title: string; name: string; age?: number; language: string; companion?: string; characters?: string }) {
     return req<{ titles: string[] }>(`/v1/studio/title/suggest`, { method: "POST", body: JSON.stringify(body) });
   },
   async suggestDedications(body: { name: string; age?: number; theme: string; title: string; draft: string; language: string }) {
@@ -547,11 +547,14 @@ export const api = {
       clientNotes?: string;
       finalize?: boolean;
       guardianConsent?: boolean;
+      /** Foto com várias pessoas: quem é quem, marcado à mão (09/12/2026). */
+      people?: { name: string; x: number; y: number }[];
     },
   ) {
     await ensureGuest();
     const fd = new FormData();
     fd.append("file", file);
+    if (meta?.people?.length) fd.append("people", JSON.stringify(meta.people));
     if (meta?.language) fd.append("language", meta.language);
     if (meta?.themeLabel) fd.append("theme_label", meta.themeLabel);
     if (meta?.extraNames) fd.append("extra_names", meta.extraNames);
@@ -861,7 +864,8 @@ export const api = {
     fd.append("consent_version", PRIVACY_NOTICE_VERSION);
     const headers = new Headers();
     if (token) headers.set("Authorization", `Bearer ${token}`);
-    const resp = await backendFetch(`${BASE}/v1/projects/${id}/extra-character`, {
+    // A API lê o nome na URL; só no corpo, a foto subia como "Personagem 1" (06/12/2026).
+    const resp = await backendFetch(`${BASE}/v1/projects/${id}/extra-character?name=${encodeURIComponent(name)}`, {
       method: "POST",
       body: fd,
       headers,
