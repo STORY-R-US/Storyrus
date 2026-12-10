@@ -151,6 +151,10 @@ class Settings(BaseSettings):
     price_openai_text_output_per_mtok: float = 8.0
     price_kling_per_second_usd: float = 0.10
     price_openai_image_usd: float = 0.04
+    # Imagem por tokens (09/12/2026), para modelo fora da tabela de pricing.py.
+    price_openai_image_text_input_per_mtok: float = 5.0
+    price_openai_image_input_per_mtok: float = 8.0
+    price_openai_image_output_per_mtok: float = 30.0
 
     # Páginas de miolo dos livros novos (16 ou 20). Os criados antes guardam 16.
     book_pages: int = 20
