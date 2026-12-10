@@ -45,6 +45,16 @@ def _assets(db, project, **metadata):
     return [a for a in assets if all((a.meta or {}).get(k) == v for k, v in metadata.items())]
 
 
+def _photo_people(db, project) -> list[list[dict]]:
+    """Pessoas marcadas em cada foto principal, na mesma ordem de `_photos` (09/12/2026)."""
+    assets = db.scalars(
+        select(Asset)
+        .where(Asset.project_id == project.id, Asset.kind == AssetKind.PHOTO.value)
+        .order_by(Asset.created_at, Asset.id)
+    ).all()
+    return [list((a.meta or {}).get("people") or []) for a in assets]
+
+
 def _photos(db, project, *, required=True) -> list[bytes]:
     assets = db.scalars(
         select(Asset)
@@ -601,7 +611,9 @@ async def _prepare(db, job, project, photos):
                     "editorial_policy": editorial_profile.policy(profile)
                     if editorial_profile.composed(profile)
                     else None,
-                    "reference_manifest": contract.photo_manifest(project, photos),
+                    "reference_manifest": contract.photo_manifest(
+                        project, photos, _photo_people(db, project)
+                    ),
                     "languages": profile["languages"],
                     "characters": {
                         "names": profile.get("characters", ""),
