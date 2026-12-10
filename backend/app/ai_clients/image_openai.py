@@ -23,6 +23,7 @@ from app.ai_clients.book_prompts import (
     REFINE_SCENE_PROMPT,
     SCENE_GEN_PREFIX,
 )
+from app.ai_clients.openai_quota import CREDITS_CODE, credits_exhausted_error
 from app.ai_clients.request_journal import client_request_id as reserve_request_id
 from app.ai_clients.request_journal import journaled
 from app.ai_clients.resilience import billing_exhausted
@@ -67,10 +68,15 @@ def _error_from_response(
         body = json.dumps(details, ensure_ascii=False, separators=(",", ":"))[:1600]
     else:
         body = raw_body[:300]
-    transient = resp.status_code in _TRANSIENT_STATUS and not billing_exhausted(body)
+    credits = credits_exhausted_error(resp.status_code, body)
+    transient = (
+        resp.status_code in _TRANSIENT_STATUS and not billing_exhausted(body) and not credits
+    )
     retry_safe = transient and resp.status_code == 429
     return ProviderError(
-        f"OpenAI {resp.status_code}: {body}",
+        f"{CREDITS_CODE}: OpenAI {resp.status_code}: {body}"
+        if credits
+        else f"OpenAI {resp.status_code}: {body}",
         transient=transient,
         status_code=resp.status_code,
         retry_safe=retry_safe,
@@ -272,7 +278,7 @@ class OpenAIImageProvider:
                     request_id=request_id,
                     client_request_id=client_request_id,
                 ) from exc
-            cost = openai_image_cost(usage if usage else None)
+            cost = openai_image_cost(usage if usage else None, self._model)
             update_span(
                 output={"ok": True, "mime": mime, "attempts": attempt},
                 metadata={"cost_usd": cost, "usage": usage, "attempts": attempt},
@@ -371,7 +377,7 @@ class OpenAIImageProvider:
                     request_id=request_id,
                     client_request_id=client_request_id,
                 ) from exc
-            cost = openai_image_cost(usage if usage else None)
+            cost = openai_image_cost(usage if usage else None, self._model)
             return ImageResult(
                 image_bytes=image_bytes,
                 mime_type=mime,
