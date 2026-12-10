@@ -83,18 +83,24 @@ def _schedule_new_order_notice(
     )
 
 
-def _save_photo_asset(db: Session, project: Project, key: str, authorization: dict) -> Asset:
+def _save_photo_asset(
+    db: Session, project: Project, key: str, authorization: dict, *, people=None
+) -> Asset:
     """Grava o asset da foto e confirma — sem depender do pedido/impresso.
 
     A foto é o insumo que a geração precisa; o pedido do dono é recuperável
     depois por `backfill_order_tickets`. Separar as duas coisas evita que uma
     falha de bookkeeping (pedido, impresso, e-mail) derrube o upload com 500.
+    `people`: quem é quem numa foto com várias pessoas, marcado à mão no Estúdio.
     """
+    meta = {"adult_authorization": authorization}
+    if people:
+        meta["people"] = people
     asset = Asset(
         project_id=project.id,
         kind=AssetKind.PHOTO.value,
         storage_key=key,
-        meta={"adult_authorization": authorization},
+        meta=meta,
     )
     db.add(asset)
     db.commit()
@@ -190,6 +196,7 @@ async def upload_photo(
     finalize: str = Form("1"),
     guardian_consent: bool = Form(False),
     consent_version: str = Form(""),
+    people: str = Form(""),
 ) -> UploadUrlOut:
     """Upload da foto via API: o servidor grava direto no storage (sem PUT do navegador).
 
@@ -223,7 +230,11 @@ async def upload_photo(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     key = storage.new_key(project.id, AssetKind.PHOTO.value, "jpg")
     storage.put_bytes(key, data, "image/jpeg")
-    asset = _save_photo_asset(db, project, key, authorization)
+    from app.services.book_profile import clean_photo_people
+
+    asset = _save_photo_asset(
+        db, project, key, authorization, people=clean_photo_people(people[:4000])
+    )
     asset_id = asset.id
     ticket, created = _register_order_bookkeeping(
         db,
