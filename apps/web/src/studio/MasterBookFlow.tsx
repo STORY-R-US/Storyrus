@@ -84,7 +84,8 @@ const COPY = {
     titleSave: "Atualizar título",
     titleHint: "A capa é refeita com este título. O restante da história fica.",
     titleOptions: "Outras opções de título",
-    titleOptionsHint: "Escolha uma opção e confirme em Atualizar título.",
+    titleOptionsHint: "Escolha uma opção e depois clique em Atualizar título. Sem clicar, o título não muda.",
+    titlePending: (next: string, saved: string) => `Você escolheu “${next}”. Para trocar, clique em Atualizar título. Sem clicar, o livro continua com “${saved}”.`,
     titleUse: "Usar este título",
     titleChosen: "Selecionado",
     childHeading: "Quer alterar o nome ou a idade?",
@@ -197,7 +198,8 @@ const COPY = {
     titleSave: "Update title",
     titleHint: "The cover is remade with this title. The rest of the story stays.",
     titleOptions: "Other title options",
-    titleOptionsHint: "Choose an option and confirm with Update title.",
+    titleOptionsHint: "Choose an option, then click Update title. Without clicking, the title does not change.",
+    titlePending: (next: string, saved: string) => `You chose “${next}”. To change it, click Update title. Without clicking, the book keeps “${saved}”.`,
     titleUse: "Use this title",
     titleChosen: "Selected",
     childHeading: "Want to change the name or age?",
@@ -310,7 +312,8 @@ const COPY = {
     titleSave: "Actualizar título",
     titleHint: "La portada se rehace con este título. El resto de la historia queda.",
     titleOptions: "Otras opciones de título",
-    titleOptionsHint: "Elige una opción y confirma con Actualizar título.",
+    titleOptionsHint: "Elige una opción y después haz clic en Actualizar título. Sin hacer clic, el título no cambia.",
+    titlePending: (next: string, saved: string) => `Elegiste “${next}”. Para cambiarlo, haz clic en Actualizar título. Sin hacer clic, el libro sigue con “${saved}”.`,
     titleUse: "Usar este título",
     titleChosen: "Seleccionado",
     childHeading: "¿Quieres cambiar el nombre o la edad?",
@@ -670,6 +673,7 @@ export function MasterBookFlow({
     savedTitle,
     project.purchase_flow?.theme_description || project.theme || "",
   );
+  const titlePending = !!editTitle.trim() && tidyTitleCase(editTitle) !== savedTitle && editTitle.trim() !== savedTitle;
   const canEditTitle =
     p.current_page === 0 &&
     ["preview_ready", "story_ready", "story_approved", "preview_approved"].includes(stage);
@@ -1060,16 +1064,22 @@ export function MasterBookFlow({
             </label>
             <button
               type="submit"
-              className="kbtn kbtn-soft"
-              disabled={active || !editTitle.trim() || editTitle.trim() === savedTitle}
+              className={titlePending ? "kbtn kbtn-primary" : "kbtn kbtn-soft"}
+              disabled={active || !titlePending}
+              data-testid="studio-title-save"
             >
               {t.titleSave}
             </button>
           </div>
-          {editTitle.trim() !== savedTitle && editTitle.trim() && <p className="master-title-hint">{t.titleHint}</p>}
+          {titlePending && (
+            <p className="master-title-pending" role="status" data-testid="studio-title-pending">
+              {t.titlePending(editTitle.trim(), savedTitle)} {t.titleHint}
+            </p>
+          )}
           {(titleOptions.length > 0 || (!testMode && !project.ai_generation_paused)) && (
             <details className="master-title-alternatives">
               <summary>{t.titleOptions}</summary>
+              <p className="master-title-hint">{t.titleOptionsHint}</p>
               {titleOptions.length > 0 && (
                 <ul className="master-title-options" aria-label={t.titleOptions}>
                   {titleOptions.map((option) => (
@@ -1090,6 +1100,15 @@ export function MasterBookFlow({
               )}
               {!testMode && !project.ai_generation_paused && <TitleSuggestions key={project.id} projectId={project.id} currentTitle={savedTitle}
                 selectedTitle={editTitle} disabled={active} onSelect={setEditTitle} />}
+              {titlePending && (
+                // Mesmo botão perto das opções: quem escolhe lá embaixo não precisa voltar.
+                <div className="master-title-pending-actions">
+                  <p className="master-title-pending" role="status">{t.titlePending(editTitle.trim(), savedTitle)}</p>
+                  <button type="submit" className="kbtn kbtn-primary" disabled={active} data-testid="studio-title-save-near">
+                    {t.titleSave}
+                  </button>
+                </div>
+              )}
             </details>
           )}
         </form>

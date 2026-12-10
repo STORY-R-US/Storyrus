@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generationError, internalGenerationIssue } from "./generationError";
+import { generationError, internalGenerationIssue, serviceUnavailable } from "./generationError";
 import { studioCopy } from "./i18n";
 
 describe.each(["pt", "en", "es"] as const)("book failures in %s", (lang) => {
@@ -32,4 +32,26 @@ it.each(["BOOK_ART_REJECTED", "BOOK_LAYOUT_UNSAFE", "GENERATION_OUTCOME_UNKNOWN"
 });
 it.each(["INPUT_SAFETY_BLOCKED", "INPUT_SAFETY_CHECK_INVALID_IMAGE", "Confirme a autorização das fotos"])("keeps necessary customer decisions actionable: %s", (message) => {
   expect(internalGenerationIssue(message)).toBe(false);
+});
+
+
+describe("sem crédito na IA (09/12)", () => {
+  const t = studioCopy("pt");
+
+  it("troca o erro técnico pelo aviso de serviço indisponível", () => {
+    const error = 'AI_CREDITS_EXHAUSTED: OpenAI 429: {"code":"insufficient_quota"}';
+    expect(serviceUnavailable(error)).toBe(true);
+    expect(generationError(t, error)).toMatch(/temporariamente indisponível\. Volte mais tarde/);
+    expect(internalGenerationIssue(error)).toBe(false);
+  });
+
+  it("vale também para o teto de gasto do dia e para conta sem créditos", () => {
+    expect(generationError(t, "402: Teto diario de USD atingido (5.0 >= 5.0)")).toBe(t.serviceUnavailable);
+    expect(generationError(t, "402: Creditos insuficientes: requer 3, disponivel 0")).toBe(t.serviceUnavailable);
+  });
+
+  it("não muda os outros erros", () => {
+    expect(serviceUnavailable("OpenAI 500: erro")).toBe(false);
+    expect(internalGenerationIssue("OpenAI 500: erro")).toBe(true);
+  });
 });
