@@ -35,7 +35,7 @@ dependencies = [
     "stripe>=11.0",
     # O FastAPI 0.165 chama opentelemetry._logs.get_logger com a assinatura antiga.
     # Com o opentelemetry-api 1.46.0 (04/12/2026) toda requisição devolve 500.
-    "opentelemetry-api<1.46",
+    "opentelemetry-api<1.47",
 ]
 
 [project.optional-dependencies]
