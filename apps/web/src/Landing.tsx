@@ -5,6 +5,7 @@ import { accountAccess, studioEntryHref } from "./Auth";
 import { api, clerkWillProvideSession, getToken, refreshSessionToken, subscribeClerkToken, whenClerkReady } from "./api";
 import { readStoredLang, useResolvedLang, type Lang as SiteLang } from "./i18n/lang";
 import { SiteBackNav } from "./SiteBackNav";
+import { StyleTransition } from "./StyleTransition";
 import { CatalogBrowser } from "./CatalogBrowser";
 import { localizedExample } from "./localizedExamples";
 import coverBounds from "./coverBounds.json";
@@ -3717,7 +3718,14 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         </div>
       </section>
 
+      <StyleTransition lang={lang} />
+
       <PhotoSteps lang={lang} example={variant === "cartoon" ? "cartoon" : "father"} />
+      <div className="passo-cta">
+        <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-steps-cta">
+          {{ pt: "Crie seu livro", en: "Create Your Book", es: "Crea tu libro" }[lang]}
+        </Link>
+      </div>
 
       {/* NOSSOS LIVROS */}
       <section className="ksection" id="catalogo">

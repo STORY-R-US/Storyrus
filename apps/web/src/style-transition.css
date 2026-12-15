@@ -1,0 +1,71 @@
+/* Foto original, transição Realista e transição Cartoon — 15/12/2026 */
+.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
+.st-card {
+  display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden;
+  border: 2px solid #26315a; border-radius: 22px; background: #172140; text-align: center;
+}
+.kid .st-card h3 { margin: 0; padding: 14px 12px 12px; color: #fff; font-size: 1.2rem; line-height: 1.25; }
+.st-media {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; border: 0;
+  overflow: hidden; background: #0b1226; font: inherit;
+}
+/* .kid arredonda e sombreia todo botão; aqui o botão é a própria imagem */
+.kid button.st-media { cursor: pointer; border-radius: 0; box-shadow: none; transform: none; }
+button.st-media:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.st-media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+/* duas linhas reservadas: PT, EN e ES ocupam o mesmo espaço */
+.st-card figcaption { padding: 14px 16px 18px; color: #b9c2dc; font-weight: 600; font-size: 1rem; line-height: 1.45; min-height: 2.9em; text-wrap: balance; }
+.st-note { margin: 18px 0 0; text-align: center; color: #9fabce; font-size: .9rem; line-height: 1.45; }
+
+/* Posição em que o rosto da arte cai em cima do rosto da foto. */
+.st-realista { --from: translate(-84.73%, -3.26%) rotate(-13.01deg) scale(2.39); --delay: 0s; }
+.st-cartoon { --from: translate(-61.6%, 1.03%) rotate(-10.93deg) scale(1.99); --delay: -.9s; }
+/* Parado (sem animação): metade foto, metade arte. */
+.st-art { transform: var(--from); transform-origin: 0 0; }
+.st-photo { clip-path: inset(0 50% 0 0); }
+.st-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 18px 4px rgba(244, 183, 64, .75); }
+.st-paused {
+  position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(255, 255, 255, .94); color: #1f3568;
+}
+.st-paused svg { width: 24px; height: 24px; margin-left: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-art, .st-photo, .st-line {
+    animation-duration: 9s; animation-delay: var(--delay); animation-iteration-count: infinite;
+    animation-timing-function: linear; animation-play-state: paused;
+  }
+  .st-art { animation-name: st-art; }
+  .st-photo { animation-name: st-photo; }
+  .st-line { animation-name: st-line; }
+  .is-running .st-art, .is-running .st-photo, .is-running .st-line { animation-play-state: running; }
+}
+/* foto -> a linha passa e revela a arte -> a cena abre -> volta para a foto */
+@keyframes st-photo {
+  0%, 14% { clip-path: inset(0 0 0 0); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  38% { clip-path: inset(0 0 0 100%); opacity: 1; }
+  38.1% { clip-path: inset(0 0 0 100%); opacity: 0; }
+  93% { clip-path: inset(0 0 0 100%); opacity: 0; }
+  93.1% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes st-line {
+  0%, 13.9% { left: 0; opacity: 0; }
+  14% { left: 0; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  38% { left: 100%; opacity: 1; }
+  38.1%, 100% { left: 100%; opacity: 0; }
+}
+@keyframes st-art {
+  0%, 44% { transform: var(--from); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66%, 100% { transform: translate(0%, 0%) rotate(0deg) scale(1); }
+}
+
+/* Botão logo abaixo do Passo a passo */
+.passo-cta { display: flex; justify-content: center; padding: 0 22px 40px; }
+
+[data-theme="light"] .kid .st-note { color: #6b6890; }
+
+@media (max-width: 760px) {
+  .st-grid { grid-template-columns: 1fr; gap: 16px; }
+  .st-note { min-height: 2.9em; }
+}
