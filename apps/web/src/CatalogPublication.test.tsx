@@ -1,3 +1,5 @@
+import previousRelease from "../../../docs/catalog-approved-20261206.json";
+import release from "../../../docs/catalog-approved-20261215.json";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -147,7 +149,7 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
       expect(model?.style).toBe("realistic");
       for (const role of roles) {
         const previousAlias = `catalog_models/realistic-${index}-${role}-20261124.webp`;
-        const approved = approvedRelease.assets.find((asset) => asset.index === index && asset.style === "realistic" && asset.role === role && asset.lang === "pt");
+        const approved = [...release.assets, ...previousRelease.assets].find((asset) => asset.index === index && asset.style === "realistic" && asset.role === role && asset.lang === "pt");
         const alias = approved?.reference_file || previousAlias;
         const ptMaster = `catalog-20261124/${index}/${role}-pt.webp`;
         expect(model?.sources[role], `model source ${index}/${role}`).toBe(alias);
@@ -172,4 +174,3 @@ describe("approved photographic catalog publication — 2026-11-24", () => {
     for (const files of [...filesByLanguage.values(), ...filesByRole.values()]) expect(files.size).toBe(168);
   });
 });
-import approvedRelease from "../../../docs/catalog-approved-20261206.json";

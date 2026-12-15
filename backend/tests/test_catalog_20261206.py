@@ -16,7 +16,9 @@ def release():
 
 def test_approved_release_matches_all_locales_and_current_studio_references():
     audit = release()
-    assert audit["catalog_version"] == book_design.CURRENT_CATALOG_VERSION == 9
+    assert audit["catalog_version"] == 9
+    next_release = json.loads((ROOT / "docs/catalog-approved-20261215.json").read_text("utf-8"))
+    updates = {asset["file"]: asset for asset in next_release["assets"]}
     assert len(audit["assets"]) == 886
     assert len({asset["key"] for asset in audit["assets"]}) == 886
     assert len({asset["index"] for asset in audit["assets"]}) == 89
@@ -25,12 +27,19 @@ def test_approved_release_matches_all_locales_and_current_studio_references():
     cover_formats = json.loads((ROOT / "apps/web/src/coverFormats.json").read_text("utf-8"))
     for asset in audit["assets"]:
         data = (ROOT / "apps/web" / asset["file"]).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == asset["sha256"], asset["key"]
+        update = updates.get(asset["file"])
+        if update:
+            assert update["previous_sha256"] == asset["sha256"]
+        current = update or asset
+        assert hashlib.sha256(data).hexdigest() == current["sha256"], asset["key"]
         key = f"catalog-{asset['style']}-{asset['index']}"
         if asset["lang"] == "pt":
+            frozen = book_design.snapshot(key, version=9)
+            assert frozen["reference_files"][asset["role"]] == asset["reference_file"]
+            assert frozen["reference_sha256"][asset["role"]] == asset["sha256"]
             design = book_design.snapshot(key)
             assert book_design.reference(design, asset["role"]) == data
-            assert design["reference_files"][asset["role"]] == asset["reference_file"]
+            assert design["reference_files"][asset["role"]] == current["reference_file"]
         source = models[key]["sources"][asset["role"]]
         locale = localized.get(source, {}).get(asset["lang"], source)
         # Legacy sources may resolve through the cover-normalization map in the UI.
