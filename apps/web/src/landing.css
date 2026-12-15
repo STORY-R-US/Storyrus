@@ -2535,6 +2535,17 @@ img.ex-tab-cover {
   color: #e9eefb;
   background: #0b1226;
 }
+/* Noite com pontos de luz, sem estrelas nem lua (André, 15/12/2026). O Estúdio segue liso. */
+.kid:not(.studio-app) {
+  background:
+    url("./assets/luzes-perto.svg") 50% 0 / 1180px 940px repeat,
+    url("./assets/luzes-longe.svg") 50% 0 / 830px 1270px repeat,
+    radial-gradient(1100px 620px at 50% -60px, #1a2a57 0%, transparent 72%),
+    linear-gradient(180deg, #0d1630 0%, #0b1226 1200px, #0b1226 100%);
+}
+@media (max-width: 760px) {
+  .kid:not(.studio-app) { background-size: 826px 658px, 581px 889px, auto, auto; }
+}
 .kid .ksub, .kid .klead, .kid .ktrust, .kid .flow-step p, .kid .kcard p,
 .kid .fb-hint, .kid .kfoot-tag, .kid .cat-below-lead { color: #9fabce; }
 .kid .kbrand { display: inline-flex; background: none; padding: 0; box-shadow: none; }
