@@ -1,10 +1,11 @@
+import previousRelease from "../../../docs/catalog-approved-20261206.json";
+import release from "../../../docs/catalog-approved-20261215.json";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalogCoverFile } from "./Landing";
 import { catalogModel } from "./catalogModel";
 import { localizedExample } from "./localizedExamples";
-import approvedRelease from "../../../docs/catalog-approved-20261206.json";
 
 describe("complete Cartoon editions of the fifty new books", () => {
   it("connects each localized cover, spread and reading scene to the correct Studio model", () => {
@@ -15,7 +16,7 @@ describe("complete Cartoon editions of the fifty new books", () => {
       expect(model.style).toBe("cartoon");
       expect(model.titles).toEqual(catalogModel(`catalog-realistic-${index}`)!.titles);
       for (const role of ["cover", "page", "holding"] as const) {
-        const approved = approvedRelease.assets.find((asset) => asset.index === index && asset.style === "cartoon" && asset.role === role && asset.lang === "pt");
+        const approved = [...release.assets, ...previousRelease.assets].find((asset) => asset.index === index && asset.style === "cartoon" && asset.role === role && asset.lang === "pt");
         const alias = approved?.reference_file || `catalog_models/cartoon-${index}-${role}-20261124.webp`;
         expect(model.sources[role]).toBe(alias);
         expect(existsSync(resolve("../../backend/app/assets/composition_examples", alias))).toBe(true);
