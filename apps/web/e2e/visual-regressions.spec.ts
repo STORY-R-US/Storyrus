@@ -15,13 +15,17 @@ for (const signedIn of [false, true]) {
     await page.goto("/");
     await expect(page.getByTestId("landing-hero-title")).toBeVisible();
     if (signedIn) await expect(page.getByTestId("landing-header-user")).toBeVisible();
-    for (const width of [1321, 1366, 1440, 1600, 1760, 1862]) {
+    for (const width of [1100, 1180, 1260, 1280, 1320, 1321, 1366, 1440, 1600, 1760, 1862]) {
       await page.setViewportSize({ width, height: 1000 });
       for (const lang of ["pt", "en", "es"]) {
         await page.getByTestId(`landing-lang-${lang}`).click();
         const nav = (await page.locator(".kcats").boundingBox())!;
         const actions = (await page.locator(".khead-actions").boundingBox())!;
-        expect(Math.abs(nav.x + nav.width / 2 - width / 2), `${lang} at ${width}`).toBeLessThan(1);
+        const brand = (await page.locator(".kbrand").boundingBox())!;
+        await expect(page.locator(".khamb"), `${lang} at ${width}`).toBeHidden();
+        await expect(page.locator(".kcats .kcat-btn")).toHaveCount(7);
+        expect(brand.x + brand.width, `${lang} at ${width}`).toBeLessThanOrEqual(nav.x);
+        if (width >= 1260) expect(Math.abs(nav.x + nav.width / 2 - width / 2), `${lang} at ${width}`).toBeLessThan(1);
         expect(nav.x + nav.width + 8).toBeLessThanOrEqual(actions.x);
         expect(actions.x + actions.width).toBeLessThanOrEqual(width);
       }
@@ -94,8 +98,8 @@ for (const lang of ["pt", "en", "es"]) {
     await expect(page.locator(".khamb")).toBeVisible();
     await expect(page.locator(".khead-main")).toBeHidden();
     await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(page.locator(".khamb")).toBeVisible();
-    await expect(page.locator(".khead-main")).toBeHidden();
+    await expect(page.locator(".khamb")).toBeHidden();
+    await expect(page.locator(".kcats .kcat-btn").last()).toBeVisible();
     await page.setViewportSize({ width: 1366, height: 900 });
     await expect(page.locator(".kcats")).toBeVisible();
     const navigation = await page.locator(".kcats").boundingBox();
