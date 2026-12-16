@@ -229,15 +229,17 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
 
 # Marca da contracapa (frações da largura da arte, que tem 5 mm de sangria).
 # 15/12/2026 (Ana, card "LOGO FINAL APROVADO OPCAO - A"): logo novo, com o livro
-# aberto no lugar da estrela do R, em azul e branco, R branco e as letras na mesma
-# cor de antes. Uma arte por idioma (brand/contracapa-marca-*.png); a posição e o
-# tamanho seguem os da referência, em larguras do logo (W).
+# aberto no lugar da estrela do R. 16/12/2026 (André): "o logo não é azul é só esse",
+# ou seja, o logo A nas cores dele (versão de fundo claro), igual em todos os livros.
+# Uma arte por idioma (brand/contracapa-marca-*.png); a posição e o tamanho seguem
+# os da referência, em larguras do logo (W).
 BRAND_INK = (33, 37, 61)
 BRAND_TAG_FONT = _ASSETS / "fonts/Poppins-Medium.ttf"
 BRAND_SITE_FONT = _ASSETS / "editorial/2026-11-05.3/fonts/Nunito-Black.ttf"
 BRAND_MARK = {code: _ASSETS / f"brand/contracapa-marca-{code}.png" for code in ("pt", "es", "en")}
 # Na arte do logo: largura total e das letras, e o canto das letras (mesma unidade).
-_MARK_VIEW, _MARK_WORD, _MARK_ORIGIN = 864.14, 824.14, (20.0, 50.0)
+_MARK_VIEW, _MARK_WORD, _MARK_ORIGIN = 836.0, 824.14, (6.0, 76.0)
+_MARK_SPARKS = 0.21  # faixa de cima da arte, só com as luzinhas
 BRAND_BOOK_R = _ASSETS / "brand/contracapa-livro-r.png"
 QR_H = _ASSETS / "brand/qr-storyrus-h.png"
 BACK_BRAND_BOTTOM = 0.07  # do corte de baixo até o cartão do QR
@@ -270,7 +272,7 @@ def _fit_font(path, text: str, width: float, probe) -> ImageFont.FreeTypeFont:
 
 
 def _book_r(side: int) -> Image.Image:
-    """O livro aberto do logo, azul e branco, com o R branco."""
+    """O livro aberto do logo, com o R."""
     return Image.open(BRAND_BOOK_R).convert("RGBA").resize((side, side), Image.Resampling.LANCZOS)
 
 
@@ -286,11 +288,13 @@ def _wordmark(width: int, language: str | None) -> tuple[Image.Image, float]:
     mark = Image.open(BRAND_MARK.get(code, BRAND_MARK["pt"])).convert("RGBA")
     mark_w = round(unit * _MARK_VIEW / _MARK_WORD)
     mark = mark.resize((mark_w, round(mark.height * mark_w / mark.width)), Image.Resampling.LANCZOS)
-    # Contorno claro e fino em volta das letras, para ler sobre qualquer fundo.
-    rim = mark.getchannel("A").filter(ImageFilter.MaxFilter(max(3, round(unit * 0.008) | 1)))
-    rim = rim.filter(ImageFilter.GaussianBlur(max(1, unit * 0.0015)))
+    # Contorno branco arredondado em volta das letras e do livro, para ler sobre qualquer
+    # arte (no xadrez do Natal a segunda linha sumia). As luzinhas ficam sem contorno.
+    solid = mark.getchannel("A").point(lambda v: 255 if v > 200 else 0)
+    solid.paste(0, (0, 0, mark.width, round(mark.height * _MARK_SPARKS)))
+    rim = solid.filter(ImageFilter.GaussianBlur(max(1, unit * 0.0065)))
     layer = Image.new("RGBA", mark.size, (255, 255, 255, 0))
-    layer.putalpha(rim.point(lambda v: v * 70 // 100))
+    layer.putalpha(rim.point(lambda v: min(255, v * 5) * 94 // 100))
     layer.alpha_composite(mark)
     return layer, tuple(value * unit / _MARK_WORD for value in _MARK_ORIGIN)
 
@@ -350,7 +354,7 @@ def _qr_card(width: int, visit: str) -> Image.Image:
 
 
 def back_cover(data: bytes, language: str | None = None) -> bytes:
-    """Logo novo, em azul e branco, no centro de baixo da contracapa.
+    """Logo novo no centro de baixo da contracapa.
 
     De cima para baixo: STORY [livro com R] US, "livros personalizados" e o
     cartão branco com o QR e "visite nosso site / storyrus.ai", no idioma do

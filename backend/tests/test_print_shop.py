@@ -192,8 +192,8 @@ def test_back_cover_text_follows_the_book_language(language, words):
     assert book_render.back_cover_text(language) == words
 
 
-def test_back_cover_brand_is_blue_and_white_at_the_bottom():
-    """15/12/2026 (Ana): logo novo, com o livro aberto no R, em azul e branco, e o QR
+def test_back_cover_brand_uses_the_approved_logo_at_the_bottom():
+    """16/12/2026 (André): o logo A nas cores dele, com o livro dourado no R, e o QR
     no cartão branco, no centro de baixo."""
     sky = _art((120, 170, 220), side=1024)
     back = Image.open(io.BytesIO(book_render.back_cover(sky, "es"))).convert("RGB")
@@ -205,11 +205,11 @@ def test_back_cover_brand_is_blue_and_white_at_the_bottom():
     assert bbox[1] > 430 and bbox[3] < 1024 - 65
     assert bbox[0] > 150 and bbox[2] < 1024 - 150
     colors = set(back.crop(bbox).getdata())
-    assert book_render.BRAND_INK in colors  # STORY / US, QR e textos
+    assert book_render.BRAND_INK in colors  # QR e textos do cartão
     assert (255, 255, 255) in colors  # cartão do QR e R do livro
-    # Azul do livro; nada de amarelo ou dourado.
-    assert any(r < 90 and 90 < g < 160 and b > 190 for r, g, b in colors)
-    assert not any(r > 200 and g > 150 and b < 130 for r, g, b in colors)
+    # Dourado do livro e azul-marinho das letras do logo A.
+    assert any(r > 230 and 180 < g < 225 and b < 130 for r, g, b in colors)
+    assert any(r < 45 and 40 < g < 65 and 90 < b < 125 for r, g, b in colors)
 
 
 def test_back_cover_qr_still_reads_with_the_book_in_the_middle():
