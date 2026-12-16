@@ -2517,6 +2517,11 @@ img.ex-tab-cover {
   .kid { --khead-h: 92px; }
   .kid:not(.studio-app) { --khead-h: 64px; }
 }
+/* 361 a 400px (iPhone): sem isto, o botão de idioma cobria a ponta do logo (16/12/2026). */
+@media (max-width: 400px) {
+  .kid:not(.studio-app) .khead .kbrand img { height: 35px; }
+  .kid:not(.studio-app) .lang button { padding: 4px; }
+}
 @media (max-width: 360px) {
   .kid:not(.studio-app) .khead-inner { padding-left: 8px; padding-right: 8px; column-gap: 6px; }
   .kid:not(.studio-app) .khead .kbrand img { height: 31px; }
