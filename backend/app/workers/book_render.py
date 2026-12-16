@@ -228,18 +228,17 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
 
 
 # Marca da contracapa (frações da largura da arte, que tem 5 mm de sangria).
-# 07/12/2026 (André): copiar o logo do livro "Meu pai, meu herói", embaixo.
-# As estrelas e os rastros dourados são os do próprio livro de referência
-# (brand/contracapa-estrelas.png e brand/contracapa-estrela-r.png, ampliados);
-# as letras são Fredoka Bold e Poppins Medium, como lá. As medidas abaixo vêm
-# da referência, em larguras de "STORY ★R US" (W) a partir do canto de cima,
-# à esquerda, das letras.
+# 15/12/2026 (Ana, card "LOGO FINAL APROVADO OPCAO - A"): logo novo, com o livro
+# aberto no lugar da estrela do R, em azul e branco, R branco e as letras na mesma
+# cor de antes. Uma arte por idioma (brand/contracapa-marca-*.png); a posição e o
+# tamanho seguem os da referência, em larguras do logo (W).
 BRAND_INK = (33, 37, 61)
-BRAND_WORD_FONT = _ASSETS / "fonts/Fredoka-Bold.ttf"
 BRAND_TAG_FONT = _ASSETS / "fonts/Poppins-Medium.ttf"
 BRAND_SITE_FONT = _ASSETS / "editorial/2026-11-05.3/fonts/Nunito-Black.ttf"
-BRAND_DECO = _ASSETS / "brand/contracapa-estrelas.png"
-BRAND_STAR_R = _ASSETS / "brand/contracapa-estrela-r.png"
+BRAND_MARK = {code: _ASSETS / f"brand/contracapa-marca-{code}.png" for code in ("pt", "es", "en")}
+# Na arte do logo: largura total e das letras, e o canto das letras (mesma unidade).
+_MARK_VIEW, _MARK_WORD, _MARK_ORIGIN = 864.14, 824.14, (20.0, 50.0)
+BRAND_BOOK_R = _ASSETS / "brand/contracapa-livro-r.png"
 QR_H = _ASSETS / "brand/qr-storyrus-h.png"
 BACK_BRAND_BOTTOM = 0.07  # do corte de baixo até o cartão do QR
 BACK_WORD_WIDTH = 0.34  # W em relação à largura da arte
@@ -270,108 +269,34 @@ def _fit_font(path, text: str, width: float, probe) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(path), size)
 
 
-def _star_r(side: int) -> Image.Image:
-    """A estrela do R da referência, com o R branco em Fredoka."""
-    star = Image.open(BRAND_STAR_R).convert("RGBA").resize((side, side), Image.Resampling.LANCZOS)
-    draw = ImageDraw.Draw(star)
-    font = ImageFont.truetype(str(BRAND_WORD_FONT), 100)
-    box = draw.textbbox((0, 0), "R", font=font)
-    # Na referência o R ocupa 27/62 da altura da caixa, centrado em (30; 34)/62.
-    font = ImageFont.truetype(
-        str(BRAND_WORD_FONT), max(6, round(100 * side * 27 / 62 / (box[3] - box[1])))
-    )
-    box = draw.textbbox((0, 0), "R", font=font)
-    x = side * 30 / 62 - (box[0] + box[2]) / 2
-    y = side * 34 / 62 - (box[1] + box[3]) / 2
-    bold = max(1, round(side * 0.012))
-    draw.text(
-        (x, y), "R", font=font, fill=(255, 255, 255), stroke_width=bold, stroke_fill=(255, 255, 255)
-    )
-    return star
+def _book_r(side: int) -> Image.Image:
+    """O livro aberto do logo, azul e branco, com o R branco."""
+    return Image.open(BRAND_BOOK_R).convert("RGBA").resize((side, side), Image.Resampling.LANCZOS)
 
 
-def _wordmark(width: int, tagline: str) -> tuple[Image.Image, float]:
-    """STORY ★R US, "livros personalizados", estrelas e rastros da referência.
+def _wordmark(width: int, language: str | None) -> tuple[Image.Image, float]:
+    """STORY [livro com R] US e "livros personalizados" no idioma do livro.
 
     Devolve a camada e onde ficam as letras nela (x, y do canto das letras).
     """
-    unit = width * BACK_WORD_WIDTH
-    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    deco_box = (45.0, 36.0, 460.0, 212.0)
-    deco_w = round(unit * _ref(deco_box[2] - deco_box[0]))
-    deco_h = round(unit * _ref(deco_box[3] - deco_box[1]))
-    layer = (
-        Image.open(BRAND_DECO).convert("RGBA").resize((deco_w, deco_h), Image.Resampling.LANCZOS)
-    )
-    ox = unit * _ref(_REF_ORIGIN[0] - deco_box[0])
-    oy = unit * _ref(_REF_ORIGIN[1] - deco_box[1])
-
-    def at(x: float, y: float) -> tuple[float, float]:
-        return (ox + unit * _ref(x - _REF_ORIGIN[0]), oy + unit * _ref(y - _REF_ORIGIN[1]))
-
-    text = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(text)
-    font = _fit_font(BRAND_WORD_FONT, "STORY", unit * _ref(128), probe)
-    box = probe.textbbox((0, 0), "STORY", font=font)
-    stroke = max(1, round(unit * 0.0035))  # as letras da referência são um pouco mais grossas
-    x, y = at(129, 102)
-    draw.text(
-        (x - box[0], y - box[1]),
-        "STORY",
-        font=font,
-        fill=BRAND_INK,
-        stroke_width=stroke,
-        stroke_fill=BRAND_INK,
-    )
-    us_box = probe.textbbox((0, 0), "US", font=font)
-    x, _ = at(315, 102)
-    draw.text(
-        (x - us_box[0], y - box[1]),
-        "US",
-        font=font,
-        fill=BRAND_INK,
-        stroke_width=stroke,
-        stroke_fill=BRAND_INK,
-    )
-    # Tagline: Poppins Medium espaçada, de x 151 a 345 e topo em y 146.
-    tag_font = ImageFont.truetype(str(BRAND_TAG_FONT), 100)
-    cap = probe.textbbox((0, 0), "L", font=tag_font)
-    tag_font = ImageFont.truetype(
-        str(BRAND_TAG_FONT), max(6, round(100 * unit * _ref(8.5) / (cap[3] - cap[1])))
-    )
-    cap = probe.textbbox((0, 0), "L", font=tag_font)
-    target = unit * _ref(194)
-    plain = _spaced(probe, tagline, tag_font, 0)
-    letter = max(0.0, (target - plain) / max(1, len(tagline) - 1))
-    tag_w = _spaced(probe, tagline, tag_font, letter)
-    cx, ty = at(248, 146)
-    _draw_spaced(
-        draw,
-        tagline,
-        tag_font,
-        cx - tag_w / 2,
-        ty - cap[1],
-        letter,
-        BRAND_INK,
-        max(0, round(unit * 0.0008)),
-    )
-    # Contorno claro e fino em volta das letras, como no livro.
     from PIL import ImageFilter
 
-    rim = text.getchannel("A").filter(ImageFilter.MaxFilter(max(3, round(unit * 0.008) | 1)))
+    unit = width * BACK_WORD_WIDTH
+    code = (language or "pt").split("-")[0].lower()
+    mark = Image.open(BRAND_MARK.get(code, BRAND_MARK["pt"])).convert("RGBA")
+    mark_w = round(unit * _MARK_VIEW / _MARK_WORD)
+    mark = mark.resize((mark_w, round(mark.height * mark_w / mark.width)), Image.Resampling.LANCZOS)
+    # Contorno claro e fino em volta das letras, para ler sobre qualquer fundo.
+    rim = mark.getchannel("A").filter(ImageFilter.MaxFilter(max(3, round(unit * 0.008) | 1)))
     rim = rim.filter(ImageFilter.GaussianBlur(max(1, unit * 0.0015)))
-    white = Image.new("RGBA", layer.size, (255, 255, 255, 0))
-    white.putalpha(rim.point(lambda v: v * 70 // 100))
-    layer.alpha_composite(white)
-    layer.alpha_composite(text)
-    side = round(unit * _ref(62))
-    sx, sy = at(255, 82)
-    layer.alpha_composite(_star_r(side), (round(sx), round(sy)))
-    return layer, (ox, oy)
+    layer = Image.new("RGBA", mark.size, (255, 255, 255, 0))
+    layer.putalpha(rim.point(lambda v: v * 70 // 100))
+    layer.alpha_composite(mark)
+    return layer, tuple(value * unit / _MARK_WORD for value in _MARK_ORIGIN)
 
 
 def _qr_card(width: int, visit: str) -> Image.Image:
-    """Cartão branco da referência: QR com a estrela do R, "visite nosso site" e o site."""
+    """Cartão branco da referência: QR com o livro do R, "visite nosso site" e o site."""
     unit = width * BACK_WORD_WIDTH
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     card_w = round(unit * _ref(142))
@@ -386,13 +311,14 @@ def _qr_card(width: int, visit: str) -> Image.Image:
     qy = round(unit * _ref(185 - 177))
     qr = Image.open(QR_H).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
     card.alpha_composite(qr, (qx, qy))
-    # Estrela do R no meio do QR, sobre uma folga branca (QR com correção alta).
-    star = round(qr_side * 0.36)
+    # Livro do R no meio do QR, sobre uma folga branca (QR com correção alta).
+    book = round(qr_side * 0.32)
     cxq, cyq = qx + qr_side // 2, qy + qr_side // 2
-    plate = _star_r(star).getchannel("A").resize((round(star * 1.2),) * 2, Image.Resampling.LANCZOS)
+    mark = _book_r(book)
+    plate = mark.getchannel("A").resize((round(book * 1.16),) * 2, Image.Resampling.LANCZOS)
     plate = plate.point(lambda v: 255 if v > 20 else 0)
     card.paste((255, 255, 255, 255), (cxq - plate.width // 2, cyq - plate.height // 2), plate)
-    card.alpha_composite(_star_r(star), (cxq - star // 2, cyq - star // 2))
+    card.alpha_composite(mark, (cxq - book // 2, cyq - book // 2))
     # "VISITE NOSSO SITE": Poppins, letra de 7/142 do cartão, topo em 294.
     small = ImageFont.truetype(str(BRAND_TAG_FONT), 100)
     cap = probe.textbbox((0, 0), "V", font=small)
@@ -424,20 +350,20 @@ def _qr_card(width: int, visit: str) -> Image.Image:
 
 
 def back_cover(data: bytes, language: str | None = None) -> bytes:
-    """Logo do livro "Meu pai, meu herói" no centro de baixo da contracapa.
+    """Logo novo, em azul e branco, no centro de baixo da contracapa.
 
-    De cima para baixo: estrelas e rastros dourados, STORY ★R US, "livros
-    personalizados" e o cartão branco com o QR e "visite nosso site /
-    storyrus.ai", no idioma do livro, sobre o brilho claro da referência.
+    De cima para baixo: STORY [livro com R] US, "livros personalizados" e o
+    cartão branco com o QR e "visite nosso site / storyrus.ai", no idioma do
+    livro, sobre o brilho claro da referência.
     """
     import numpy as np
 
     image = Image.open(io.BytesIO(data)).convert("RGBA")
     width, height = image.size
     unit = width * BACK_WORD_WIDTH
-    tagline, visit = back_cover_text(language)
+    _, visit = back_cover_text(language)
     card = _qr_card(width, visit)
-    mark, (ox, oy) = _wordmark(width, tagline)
+    mark, (ox, oy) = _wordmark(width, language)
     card_top = height - round(height * BACK_BRAND_BOTTOM) - card.height
     letters_top = card_top - unit * _ref(177 - 102)
     letters_left = width / 2 - unit * _ref(248 - 129)
