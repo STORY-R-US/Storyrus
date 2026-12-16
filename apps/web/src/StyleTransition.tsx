@@ -9,7 +9,7 @@ const exUrl = (file: string) => `${import.meta.env.BASE_URL}exemplos/${file}`;
 const COPY = {
   pt: {
     title: "Veja a foto virar personagem",
-    sub: "Arraste a imagem para comparar.",
+    sub: "Arraste para comparar.",
     photo: ["Foto original", "A foto da criança, do jeito que saiu do celular."],
     realista: ["Realista", "O rosto continua real e o cenário vira ilustração."],
     cartoon: ["Cartoon", "A criança e o cenário viram desenho animado."],
@@ -18,7 +18,7 @@ const COPY = {
   },
   en: {
     title: "See the Photo Come Alive",
-    sub: "Drag the image to compare.",
+    sub: "Drag to compare.",
     photo: ["Original photo", "Your child's photo, just as you took it."],
     realista: ["Realistic", "The face stays real and the scene is illustrated."],
     cartoon: ["Cartoon", "The child and the scene become a cartoon."],
@@ -27,7 +27,7 @@ const COPY = {
   },
   es: {
     title: "Mira la foto cobrar vida",
-    sub: "Desliza la imagen para comparar.",
+    sub: "Desliza para comparar.",
     photo: ["Foto original", "La foto del niño, tal como salió del celular."],
     realista: ["Realista", "El rostro sigue real y el escenario se ilustra."],
     cartoon: ["Cartoon", "El niño y el escenario se vuelven dibujo animado."],
