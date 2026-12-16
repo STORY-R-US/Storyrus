@@ -223,6 +223,32 @@ def test_back_cover_qr_still_reads_with_the_book_in_the_middle():
     assert cv2.QRCodeDetector().detectAndDecode(image)[0] == "https://storyrus.ai"
 
 
+def test_back_cover_brand_is_the_same_in_every_book():
+    """16/12/2026 (André): "a contracapa tem que ser igual a todas". O cartão do QR
+    sai idêntico, no mesmo lugar, e o logo também, seja qual for a arte do livro."""
+    backs = [
+        Image.open(io.BytesIO(book_render.back_cover(_art(color, side=1024), "pt-BR")))
+        for color in ((120, 170, 220), (120, 70, 35), (235, 235, 230))
+    ]
+    card = book_render._qr_card(1024, book_render.back_cover_text("pt-BR")[1])
+    left = (1024 - card.width) // 2
+    top = 1024 - round(1024 * book_render.BACK_BRAND_BOTTOM) - card.height
+    inside = (left + 20, top + 20, left + card.width - 20, top + card.height - 20)
+    # Letras do logo: os pixels cheios da marca têm a mesma cor em todas.
+    mark, (ox, oy) = book_render._wordmark(1024, "pt-BR")
+    unit = 1024 * book_render.BACK_WORD_WIDTH
+    x = round(512 - unit * book_render._ref(248 - 129) - ox)
+    y = round(top - unit * book_render._ref(177 - 102) - oy)
+    solid = mark.getchannel("A").point(lambda value: 255 if value == 255 else 0)
+    assert solid.getbbox() is not None
+    empty = Image.new("RGB", mark.size)
+    for other in backs[1:]:
+        assert ImageChops.difference(backs[0].crop(inside), other.crop(inside)).getbbox() is None
+        box = (x, y, x + mark.width, y + mark.height)
+        logos = [Image.composite(back.crop(box), empty, solid) for back in (backs[0], other)]
+        assert ImageChops.difference(*logos).getbbox() is None
+
+
 def test_back_cover_language_changes_only_the_words():
     sky = _art((40, 120, 200), side=1024)
     es = Image.open(io.BytesIO(book_render.back_cover(sky, "es")))
