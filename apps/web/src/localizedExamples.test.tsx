@@ -7,7 +7,7 @@ import assets from "./localizedExamples.json";
 import coverFormats from "./coverFormats.json";
 import { localizedExample } from "./localizedExamples";
 import catalogModels from "./catalogModels.json";
-import { Landing, catalogEntry, catalogSections } from "./Landing";
+import { Landing, catalogCoverFile, catalogEntry, catalogSections } from "./Landing";
 
 const entries = Object.entries(assets);
 beforeAll(() => {
@@ -26,6 +26,16 @@ const canonical = (src: string) => {
 };
 
 describe("approved PT images in all languages", () => {
+  it("uses the catalog cover in the studio for every available model and language", () => {
+    for (const model of Object.values(catalogModels)) {
+      if (!model.available) continue;
+      const variant = model.style === "cartoon" ? "cartoon" : "photo";
+      for (const lang of ["pt", "en", "es"] as const) {
+        const displayed = localizedExample(model.sources.cover, lang);
+        expect(displayed, `${model.id} ${lang}`).toBe(catalogCoverFile(model.catalog_index, lang, variant));
+      }
+    }
+  });
   it("localizes every Cartoon gallery image, including images absent from the homepage", () => {
     for (const model of Object.values(catalogModels).filter((model) => model.style === "cartoon")) {
       for (const source of Object.values(model.sources).filter(Boolean)) {
