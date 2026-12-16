@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { existsSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { StyleTransition } from "./StyleTransition";
 
 describe("foto original, transição Realista e transição Cartoon", () => {
@@ -22,5 +22,19 @@ describe("foto original, transição Realista e transição Cartoon", () => {
     expect(screen.getAllByRole("button", { name: "Continuar animação" })).toHaveLength(2);
     fireEvent.click(first);
     expect(screen.getAllByRole("button", { name: "Pausar animação" })).toHaveLength(2);
+  });
+
+  it("deixa arrastar só o card tocado e depois volta a animar", () => {
+    vi.useFakeTimers();
+    render(<StyleTransition lang="pt" />);
+    const range = screen.getByTestId("landing-style-realista-range");
+    const media = range.parentElement as HTMLElement;
+    fireEvent.change(range, { target: { value: "20" } });
+    expect(media).toHaveClass("is-manual");
+    expect(media.style.getPropertyValue("--pos")).toBe("20%");
+    expect(screen.getByTestId("landing-style-cartoon-range").parentElement).not.toHaveClass("is-manual");
+    act(() => { vi.advanceTimersByTime(4100); });
+    expect(media).not.toHaveClass("is-manual");
+    vi.useRealTimers();
   });
 });

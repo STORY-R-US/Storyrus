@@ -1,5 +1,6 @@
 /* Foto original, transição Realista e transição Cartoon — 15/12/2026 */
-.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
+.kid #estilos .ksub { margin-bottom: 20px; }
+.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; }
 .st-card {
   display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden;
   border: 2px solid #26315a; border-radius: 22px; background: #172140; text-align: center;
@@ -9,9 +10,6 @@
   position: relative; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; border: 0;
   overflow: hidden; background: #0b1226; font: inherit;
 }
-/* .kid arredonda e sombreia todo botão; aqui o botão é a própria imagem */
-.kid button.st-media { cursor: pointer; border-radius: 0; box-shadow: none; transform: none; }
-button.st-media:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
 .st-media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
 /* duas linhas reservadas: PT, EN e ES ocupam o mesmo espaço */
 .st-card figcaption { padding: 14px 16px 18px; color: #b9c2dc; font-weight: 600; font-size: 1rem; line-height: 1.45; min-height: 2.9em; text-wrap: balance; }
@@ -20,15 +18,29 @@ button.st-media:focus-visible { outline: 3px solid var(--yellow); outline-offset
 /* Posição em que o rosto da arte cai em cima do rosto da foto. */
 .st-realista { --from: translate(-84.73%, -3.26%) rotate(-13.01deg) scale(2.39); --delay: 0s; }
 .st-cartoon { --from: translate(-61.6%, 1.03%) rotate(-10.93deg) scale(1.99); --delay: -.9s; }
-/* Parado (sem animação): metade foto, metade arte. */
+/* Sem animação ou arrastando: a linha fica em --pos, com a arte à esquerda e a foto à direita. */
 .st-art { transform: var(--from); transform-origin: 0 0; }
-.st-photo { clip-path: inset(0 50% 0 0); }
-.st-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 18px 4px rgba(244, 183, 64, .75); }
-.st-paused {
-  position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center;
-  border-radius: 50%; background: rgba(255, 255, 255, .94); color: #1f3568;
+.st-photo { clip-path: inset(0 0 0 var(--pos)); }
+.st-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 18px 4px rgba(244, 183, 64, .75); }
+.st-knob {
+  position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center;
+  box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: var(--yellow); color: #1f3568;
 }
-.st-paused svg { width: 24px; height: 24px; margin-left: 2px; }
+.st-knob svg { width: 22px; height: 22px; }
+/* 22px a mais de cada lado (metade do botão): a linha acompanha o dedo exatamente */
+.kid .st-range {
+  position: absolute; top: 0; left: -22px; width: calc(100% + 44px); height: 100%; margin: 0; padding: 0; border: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none;
+}
+.st-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 480px; }
+.st-range::-moz-range-thumb { width: 44px; height: 480px; border: 0; }
+.st-media:has(.st-range:focus-visible) { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.kid .st-toggle {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgba(11, 18, 38, .62); color: #fff; box-shadow: none; cursor: pointer;
+}
+.st-toggle svg { width: 20px; height: 20px; }
+.st-toggle:focus-visible { outline: 3px solid var(--yellow); }
 
 @media (prefers-reduced-motion: no-preference) {
   .st-art, .st-photo, .st-line {
@@ -39,7 +51,9 @@ button.st-media:focus-visible { outline: 3px solid var(--yellow); outline-offset
   .st-photo { animation-name: st-photo; }
   .st-line { animation-name: st-line; }
   .is-running .st-art, .is-running .st-photo, .is-running .st-line { animation-play-state: running; }
+  .is-manual .st-art, .is-manual .st-photo, .is-manual .st-line { animation: none; }
 }
+@media (prefers-reduced-motion: reduce) { .kid .st-toggle { display: none; } }
 /* foto -> a linha passa e revela a arte -> a cena abre -> volta para a foto */
 @keyframes st-photo {
   0%, 14% { clip-path: inset(0 0 0 0); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
