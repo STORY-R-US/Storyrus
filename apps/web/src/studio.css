@@ -1646,7 +1646,7 @@
 .studio-app.kid .khead { position: sticky; top: 0; padding: 12px 0; box-shadow: 0 1px 0 var(--studio-surface-border); }
 .studio-app .khead-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; padding: 0 28px; margin: auto; gap: 20px; }
 .studio-app .kbrand { flex: 0 0 auto; }
-.studio-app .kbrand .hdr-logo { width: 154px; height: 64px; object-fit: contain; }
+.studio-app .kbrand .hdr-logo { width: auto; height: 54px; }
 .studio-app .khead-main { width: auto; margin-left: auto; }
 .studio-app .khead-utils { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .studio-app .khead .kutil, .studio-app .khead .theme-toggle { min-height: 38px; border-radius: 12px; padding: 8px 12px; font-size: .8rem; }
@@ -1737,7 +1737,7 @@
 }
 @media (max-width: 540px) {
   .studio-app .khead-inner { padding: 0 16px; gap: 10px; align-items: flex-start; }
-  .studio-app .kbrand .hdr-logo { width: 112px; height: 48px; }
+  .studio-app .kbrand .hdr-logo { height: 46px; }
   .studio-app .khead-utils { gap: 5px; }
   .studio-app .khead .theme-toggle-label { display: none; }
   .studio-app .khead .kutil { font-size: .7rem; padding: 6px 9px; min-height: 32px; }

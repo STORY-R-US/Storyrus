@@ -1,6 +1,6 @@
 import { Fragment, useState, useEffect, type CSSProperties } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import "./landing.css";
 import { NotFound } from "./NotFound";
 import { catalogModel, catalogModelId } from "./catalogModel";
@@ -76,7 +76,7 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
   return (
     <header className="khead">
       <div className="khead-inner">
-        <Link to="/" className="kbrand"><img src={logo} alt="Story.R.Us" /></Link>
+        <Link to="/" className="kbrand"><BrandLogo lang={lang} compactBelow={700} /></Link>
         <div className="khead-main">
           <div className="khead-bar">
             <div className="khead-bar-inner">

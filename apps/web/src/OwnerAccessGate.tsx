@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { getToken } from "./api";
 import { canTryOwnerSession } from "./ownerSession";
 
@@ -42,7 +42,7 @@ export function OwnerAccessGate({
     return (
       <div className="usage">
         <div className="usage-gate card auth" data-testid="owner-access-opening">
-          <img className="auth-logo" src={logo} alt="Story R Us" />
+          <BrandLogo className="auth-logo" />
           <h1>{title}</h1>
           <p className="muted">
             {loading
@@ -78,7 +78,7 @@ export function OwnerAccessGate({
   return (
     <div className="usage">
       <div className="usage-gate card auth" data-testid="owner-access-gate">
-        <img className="auth-logo" src={logo} alt="Story R Us" />
+        <BrandLogo className="auth-logo" />
         <h1>{title}</h1>
         <p className="muted">
           Entre com a conta da Story R Us. O painel abre com essa sessão.

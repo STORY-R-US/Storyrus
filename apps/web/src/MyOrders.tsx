@@ -9,7 +9,7 @@ import { purchaseCopy } from "./studio/purchaseCopy";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
 import "./landing.css";
 import "./studio.css";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { StudioStageHeading } from "./studio/StudioStageHeading";
 
 type Tone = "action" | "money" | "wait" | "done";
@@ -317,7 +317,7 @@ export function MyOrders() {
   return (
     <div className="studio-app kid studio-orders-page">
       <header className="khead"><div className="khead-inner">
-        <a href="/" className="kbrand" aria-label="Story R Us"><img className="hdr-logo" src={logo} alt="Story R Us" /></a>
+        <a href="/" className="kbrand" aria-label="Story R Us"><BrandLogo lang={lang} className="hdr-logo" compactBelow={520} /></a>
       </div></header>
       <div className="ksection site-back-wrap"><SiteBackNav /></div>
       <main className="studio-page"><section className="studio-card purchase-orders">

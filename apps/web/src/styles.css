@@ -90,7 +90,7 @@ body {
 
 /* Logo */
 .auth-logo {
-  height: 96px;
+  height: 78px;
   width: auto;
   display: block;
   margin: 0 auto 0.5rem;
@@ -273,7 +273,7 @@ summary { cursor: pointer; color: var(--teal-deep); font-weight: 700; }
     border-radius: 14px;
   }
   .auth { margin-inline: 0.65rem; }
-  .auth-logo { height: 72px; }
+  .auth-logo { height: 62px; }
   .studio .hdr-logo { height: 40px; }
   .studio header { gap: 0.45rem; }
   .studio header .spacer {

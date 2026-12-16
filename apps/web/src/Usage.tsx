@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { api, getToken } from "./api";
 import { OwnerAccessGate } from "./OwnerAccessGate";
 import { OwnerNav } from "./OwnerNav";
@@ -158,7 +158,7 @@ export function Usage() {
   return (
     <div className="usage">
       <header className="usage-head">
-        <img className="hdr-logo" src={logo} alt="Story R Us" />
+        <BrandLogo className="hdr-logo" />
         <div>
           <h1>Gastos da plataforma</h1>
           <p className="muted">Atualiza a cada 20s · fuso de Brasília · extrato do mês atual</p>
