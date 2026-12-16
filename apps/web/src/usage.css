@@ -4,6 +4,8 @@
   padding: 1.5rem 1.25rem 3rem;
 }
 .usage-gate { margin-top: 4rem; }
+.usage-gate img.auth-logo { width: auto; height: 62px; max-width: 100%; margin: 0 auto .9rem; }
+.usage-head .hdr-logo { width: auto; height: 50px; flex: none; }
 .usage-head {
   display: flex;
   align-items: center;

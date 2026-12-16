@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { SignIn, SignUp, useAuth } from "@clerk/react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { api, getToken, type MeUser } from "./api";
 import { ADULT_SERVICE } from "./privacyNotice";
 import { formatPostal, supportsPostalLookup, useCepLookup, type CepStatus } from "./cepLookup";
@@ -561,7 +561,7 @@ function AuthBody({
             <div className="auth-card-head">{langSwitch}</div>
             <div className="auth-logo">
               <Link to="/">
-                <img src={logo} alt="Story R Us" />
+                <BrandLogo lang={lang} onWhite />
               </Link>
             </div>
             <SiteBackNav className="site-back-nav-center" />
@@ -614,7 +614,7 @@ function AuthBody({
             <div className="auth-card-head">{langSwitch}</div>
             <div className="auth-logo">
               <Link to="/">
-                <img src={logo} alt="Story R Us" />
+                <BrandLogo lang={lang} onWhite />
               </Link>
             </div>
             <SiteBackNav />
@@ -646,7 +646,7 @@ function AuthBody({
           {isSignup ? (
             <div className="auth-topbar">
               <Link to="/" className="auth-logo-inline">
-                <img src={logo} alt="Story R Us" />
+                <BrandLogo lang={lang} onWhite />
               </Link>
               {langSwitch}
             </div>
@@ -655,7 +655,7 @@ function AuthBody({
               <div className="auth-card-head">{langSwitch}</div>
               <div className="auth-logo">
                 <Link to="/">
-                  <img src={logo} alt="Story R Us" />
+                  <BrandLogo lang={lang} onWhite />
                 </Link>
               </div>
             </>

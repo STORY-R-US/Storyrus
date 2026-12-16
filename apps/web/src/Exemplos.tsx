@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
 import { SiteBackNav } from "./SiteBackNav";
 import { useResolvedLang } from "./i18n/lang";
@@ -34,7 +34,7 @@ export function Exemplos() {
   return (
     <div className="kid legal-page">
       <header className="knav">
-        <Link to="/" className="kbrand"><img src={logo} alt="Story R Us" /></Link>
+        <Link to="/" className="kbrand"><BrandLogo lang={lang} /></Link>
         <nav className="klinks">
           <Link to="/" className="kbtn kbtn-go">{copy.home}</Link>
         </nav>

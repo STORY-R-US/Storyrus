@@ -22,7 +22,7 @@ import {
   type StudioGender,
   type StudioWho,
 } from "./studioSubject";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { SiteBackNav } from "./SiteBackNav";
 import type { StudioAssets } from "./studio/assets";
 import { PostPreviewFlow } from "./studio/PostPreviewFlow";
@@ -1237,7 +1237,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       <header className="khead" role="banner">
         <div className="khead-inner">
           <a href="/" className="kbrand" aria-label="Story R Us">
-            <img className="hdr-logo" src={logo} alt="Story R Us" />
+            <BrandLogo lang={lang} className="hdr-logo" compactBelow={520} />
           </a>
           <div className="khead-main">
             <div className="khead-top">

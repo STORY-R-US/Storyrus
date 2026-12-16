@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { api, clerkWillProvideSession, getToken, refreshSessionToken, whenClerkReady } from "./api";
 import { OwnerAccessGate } from "./OwnerAccessGate";
 import { OwnerNav } from "./OwnerNav";
@@ -341,7 +341,7 @@ function PersonalOrders({
   return (
     <div className="usage">
       <header className="usage-head">
-        <img className="hdr-logo" src={logo} alt="Story R Us" />
+        <BrandLogo className="hdr-logo" />
         <div>
           <h1>Meus Pedidos</h1>
           <p className="muted">
@@ -653,7 +653,7 @@ export function Pedidos() {
     return (
       <div className="usage">
         <div className="usage-gate card auth" data-testid="owner-access-opening">
-          <img className="auth-logo" src={logo} alt="Story R Us" />
+          <BrandLogo className="auth-logo" />
           <h1>Pedidos</h1>
           <p className="muted">Abrindo os pedidos da conta da Story R Us…</p>
         </div>
@@ -702,7 +702,7 @@ export function Pedidos() {
   return (
     <div className="usage">
       <header className="usage-head">
-        <img className="hdr-logo" src={logo} alt="Story R Us" />
+        <BrandLogo className="hdr-logo" />
         <div>
           <h1>Pedidos</h1>
           <p className="muted">

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { applyDocumentLang, useResolvedLang } from "./i18n/lang";
 import { LEGAL_CONTACT, legalDocument, legalLang, type LegalBlock } from "./legalCopy";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
@@ -59,7 +59,7 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
     <div className="kid legal-page">
       <header className="knav">
         <Link to="/" className="kbrand">
-          <img src={logo} alt="Story R Us" />
+          <BrandLogo lang={lang} />
         </Link>
         <nav className="klinks">
           <Link to="/" className="kbtn kbtn-go">

@@ -65,8 +65,9 @@
 }
 .knav .lang { margin-left: auto; }
 .kbrand img {
-  height: 96px;
+  height: 64px; width: auto;
 }
+.brand-picture { display: contents; }
 .klinks { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .klinks a {
   display: inline-flex; align-items: center; gap: 7px;
@@ -233,11 +234,9 @@
   flex: none; width: auto; max-width: 100%;
 }
 .khead .kbrand img {
-  height: 104px;
+  height: 69px;
   width: auto;
-  max-width: 100%;
-  transform: none;
-  transform-origin: center center;
+  max-width: none;
 }
 .khead .theme-toggle {
   width: auto; height: 34px; min-height: 34px;
@@ -2279,8 +2278,8 @@ img.ex-tab-cover {
   .kid:not(.studio-app) .khead-inner { align-items: center; }
   .khead .kbrand { grid-column: 1; align-self: center; }
   .khead-main { display: none; }
-  .khead .kbrand img { height: 84px; }
-  .kid:not(.studio-app) .khead .kbrand img { height: 52px; }
+  .khead .kbrand img { height: 56px; }
+  .kid:not(.studio-app) .khead .kbrand img { height: 46px; }
   .khead-bar-inner { justify-content: flex-end; align-items: center; min-height: 0; }
   .khead-actions { grid-column: 2; gap: 8px; margin-left: auto; max-width: 100%; }
   .khead-utils { gap: 6px; min-height: auto; margin-left: auto; }
@@ -2509,10 +2508,10 @@ img.ex-tab-cover {
   .featurebar { grid-template-columns: 1fr; }
   .feat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 12px; }
   .featurebar .feat:last-child { border-bottom: none; }
-  .knav .kbrand img { height: 72px; }
+  .knav .kbrand img { height: 54px; }
   .khead-inner { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
-  .khead .kbrand img { height: 76px; transform: none; }
-  .kid:not(.studio-app) .khead .kbrand img { height: 52px; }
+  .khead .kbrand img { height: 48px; }
+  .kid:not(.studio-app) .khead .kbrand img { height: 43px; }
   .kid:not(.studio-app) .khead-links .kbtn { padding: 8px 10px; font-size: .78rem; }
   .kid:not(.studio-app) .lang button { padding: 4px 7px; }
   .kid { --khead-h: 92px; }
@@ -2520,8 +2519,8 @@ img.ex-tab-cover {
 }
 @media (max-width: 360px) {
   .kid:not(.studio-app) .khead-inner { padding-left: 8px; padding-right: 8px; column-gap: 6px; }
-  .kid:not(.studio-app) .khead .kbrand img { height: 44px; }
-  .kid:not(.studio-app) .lang button { padding: 4px 5px; font-size: .7rem; }
+  .kid:not(.studio-app) .khead .kbrand img { height: 31px; }
+  .kid:not(.studio-app) .lang button { padding: 4px 3px; font-size: .7rem; }
   .kid:not(.studio-app) .khead-links .kbtn { padding: 7px 8px; font-size: .72rem; min-height: 36px; }
   .kid:not(.studio-app) .khamb { width: 40px; height: 40px; }
   .kid:not(.studio-app) { --khead-h: 56px; }
@@ -2846,7 +2845,7 @@ img.ex-tab-cover {
   justify-self: end;
 }
 .auth-logo-inline img {
-  height: 58px;
+  height: 54px;
   width: auto;
 }
 .auth-hero {
@@ -2923,7 +2922,7 @@ img.ex-tab-cover {
   margin: -0.5rem 0 0.15rem;
 }
 .auth-logo img {
-  height: 80px;
+  height: 72px;
   width: auto;
 }
 .auth-shell-clerk {
@@ -3226,7 +3225,7 @@ img.ex-tab-cover {
     border-radius: 22px !important;
   }
   .auth-logo-inline img {
-    height: 48px;
+    height: 36px;
   }
   .auth-address,
   .auth-address-us {
@@ -3618,7 +3617,7 @@ img.ex-tab-cover {
     grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
     padding-left: var(--page-gutter); padding-right: var(--page-gutter);
   }
-  .kid:not(.studio-app) .khead .kbrand img { height: 76px; }
+  .kid:not(.studio-app) .khead .kbrand img { height: 41px; }
   .kid:not(.studio-app) .khead-main { display: flex; grid-column: 2; min-height: 0; justify-content: center; }
   .kid:not(.studio-app) .kcats { display: flex; }
   .kid:not(.studio-app) .khead-actions { grid-column: 3; margin-left: 0; }
@@ -3632,6 +3631,16 @@ img.ex-tab-cover {
 /* A partir daqui a barra cabe no centro exato da página. */
 @media (min-width: 1260px) and (max-width: 1320px) {
   .kid:not(.studio-app) .khead-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .kid:not(.studio-app) .khead .kbrand img { height: 58px; }
+}
+/* Logo deitado (15/12/2026): o topo não precisa mais da altura do logo antigo. */
+@media (min-width: 1321px) {
+  .kid:not(.studio-app) { --khead-h: 85px; }
+  .kid:not(.studio-app) .khead { padding: 8px 0; }
+  .kid:not(.studio-app) .khead-inner { align-items: center; }
+  .kid:not(.studio-app) .khead .kbrand,
+  .kid:not(.studio-app) .khead-actions { align-self: center; }
+  .kid:not(.studio-app) .khead-main { min-height: 0; }
 }
 .kmobile-link-cat { display: flex; align-items: center; gap: 8px; padding-left: 22px; }
 

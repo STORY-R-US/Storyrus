@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { accountAccess, accountGateHref } from "./Auth";
 import { siteTitle } from "./pageMeta";
 import { api, getToken, type MeUser, type ProfileUpdatePayload } from "./api";
@@ -368,7 +368,7 @@ export function Conta() {
         <div className="auth-card auth-card-full">
           <div className="auth-topbar">
             <Link to="/" className="auth-logo-inline">
-              <img src={logo} alt="Story R Us" />
+              <BrandLogo lang={lang} onWhite />
             </Link>
             {langSwitch}
           </div>

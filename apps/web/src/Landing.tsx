@@ -12,7 +12,7 @@ import coverBounds from "./coverBounds.json";
 import { catalogModel, catalogModelId, unavailableCatalogCopy } from "./catalogModel";
 import previousPublication from "./catalogPublication20261124.json";
 import educationalPublication from "./catalogEducational20261130.json";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import "./landing.css";
 import "./landing-flip-fold.css";
 
@@ -3334,7 +3334,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
 
       <header className="khead" ref={headerRef}>
         <div className="khead-inner">
-        <a href="#top" className="kbrand" data-testid="landing-brand"><img src={logo} alt="Story.R.Us" /></a>
+        <a href="#top" className="kbrand" data-testid="landing-brand"><BrandLogo lang={lang} compactBelow={700} /></a>
         <div className="khead-main">
           <div className="khead-bar">
             <div className="khead-bar-inner">

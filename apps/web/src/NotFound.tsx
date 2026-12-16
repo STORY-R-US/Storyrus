@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "./assets/logo.png";
+import { BrandLogo } from "./BrandLogo";
 import { NOT_FOUND_PAGE, usePageMeta } from "./pageMeta";
 import { SiteBackNav } from "./SiteBackNav";
 import { useResolvedLang } from "./i18n/lang";
@@ -16,7 +16,7 @@ export function NotFound() {
   return (
     <div className="kid legal-page">
       <header className="knav">
-        <Link to="/" className="kbrand"><img src={logo} alt="Story R Us" /></Link>
+        <Link to="/" className="kbrand"><BrandLogo lang={lang} /></Link>
       </header>
       <main className="ksection" style={{ textAlign: "center" }}>
         <SiteBackNav className="site-back-nav-center" />
