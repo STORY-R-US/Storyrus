@@ -159,6 +159,8 @@ def _image(data):
         ("catalog-realistic-30", "right"),  # duas cenas
         ("catalog-realistic-9", "right"),  # texto à esquerda: a ilustração é a direita
         ("catalog-realistic-6", "left"),  # texto à direita: a ilustração é a esquerda
+        ("catalog-cartoon-8", "right"),
+        ("catalog-cartoon-7", "left"),
         ("family", "right"),
     ],
 )
@@ -169,6 +171,11 @@ def test_flat_page_reference_is_one_page_never_the_open_book_photo(model, side):
 
     design = book_design.standard_interior(book_design.snapshot(model))
     spread = _image(book_design.reference(design, "page"))
+    if model in ("catalog-realistic-6", "catalog-cartoon-7", "catalog-cartoon-8"):
+        assert spread.width == spread.height
+        page_size = round(spread.width * 0.46)
+        x, y = (spread.width - 2 * page_size) // 2, (spread.height - page_size) // 2
+        spread = spread.crop((x, y, x + 2 * page_size, y + page_size))
     assert spread.width >= book_design.SPREAD_ASPECT * spread.height
     page = _image(book_design.page_reference(design))
     assert page.width < spread.width / 2  # nada do vinco nem da outra página

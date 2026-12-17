@@ -12,9 +12,9 @@
     },
     "example_name": "Martin",
     "sources": {
-      "cover": "capa-martin-goleiro.jpg",
-      "page": "pagina-martin-goleiro.jpg",
-      "holding": "catalog_models/realistic-0-holding-20261206.jpg"
+      "cover": "catalog_models/realistic-0-cover-20261217.webp",
+      "page": "catalog_models/realistic-0-page-20261217.webp",
+      "holding": "catalog_models/realistic-0-holding-20261217.webp"
     }
   },
   "catalog-realistic-1": {
@@ -30,9 +30,9 @@
     },
     "example_name": "Emilia",
     "sources": {
-      "cover": "capa-emilia-bailarina.jpg",
-      "page": "pagina-emilia-bailarina.jpg",
-      "holding": "catalog_models/realistic-1-holding-20261206.jpg"
+      "cover": "catalog_models/realistic-1-cover-20261217.webp",
+      "page": "catalog_models/realistic-1-page-20261217.webp",
+      "holding": "catalog_models/realistic-1-holding-20261217.webp"
     }
   },
   "catalog-realistic-2": {
@@ -48,9 +48,9 @@
     },
     "example_name": "Antonio",
     "sources": {
-      "cover": "capa-antonio-bicicleta.jpg",
-      "page": "pagina-antonio-bicicleta.jpg",
-      "holding": "catalog_models/realistic-2-holding-20261206.jpg"
+      "cover": "catalog_models/realistic-2-cover-20261217.webp",
+      "page": "catalog_models/realistic-2-page-20261217.webp",
+      "holding": "catalog_models/realistic-2-holding-20261217.webp"
     }
   },
   "catalog-realistic-5": {
@@ -66,9 +66,9 @@
     },
     "example_name": "Nicolas",
     "sources": {
-      "cover": "capa-nicolas-maefilho.png",
-      "page": "pagina-nicolas-maefilho.jpg",
-      "holding": "catalog_models/realistic-5-holding-20261206.jpg"
+      "cover": "catalog_models/realistic-5-cover-20261217.webp",
+      "page": "catalog_models/realistic-5-page-20261217.webp",
+      "holding": "catalog_models/realistic-5-holding-20261217.webp"
     }
   },
   "catalog-cartoon-5": {
@@ -84,9 +84,9 @@
     },
     "example_name": "Nicolas",
     "sources": {
-      "cover": "catalog_models/cartoon-5-cover-20261206.webp",
-      "page": "cartoon-pagina-nicolas-square-v2-pt.webp",
-      "holding": "catalog_models/cartoon-5-holding-20261206.jpg"
+      "cover": "catalog_models/cartoon-5-cover-20261217.webp",
+      "page": "catalog_models/cartoon-5-page-20261217.webp",
+      "holding": "catalog_models/cartoon-5-holding-20261217.webp"
     }
   },
   "catalog-realistic-6": {
@@ -102,9 +102,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "capa-amordemae.png",
-      "page": "pagina-amordemae.png",
-      "holding": "foto-amordemae.jpg"
+      "cover": "catalog_models/realistic-6-cover-20261217.webp",
+      "page": "catalog_models/realistic-6-page-20261217.webp",
+      "holding": "catalog_models/realistic-6-holding-20261217.webp"
     }
   },
   "catalog-cartoon-6": {
@@ -120,9 +120,9 @@
     },
     "example_name": "",
     "sources": {
-      "cover": "cartoon-capa-amordemae.jpg",
-      "page": "cartoon-pagina-amor-mae-square-v2-pt.webp",
-      "holding": "cartoon-foto-amordemae.jpg"
+      "cover": "catalog_models/cartoon-6-cover-20261217.webp",
+      "page": "catalog_models/cartoon-6-page-20261217.webp",
+      "holding": "catalog_models/cartoon-6-holding-20261217.webp"
     }
   },
   "catalog-realistic-7": {
@@ -138,9 +138,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "capa-mamaepapaimatteo.png",
-      "page": "pagina-mamaepapaimatteo.jpg",
-      "holding": "catalog_models/realistic-7-holding-20261206.webp"
+      "cover": "catalog_models/realistic-7-cover-20261217.webp",
+      "page": "catalog_models/realistic-7-page-20261217.webp",
+      "holding": "catalog_models/realistic-7-holding-20261217.webp"
     }
   },
   "catalog-cartoon-7": {
@@ -156,9 +156,9 @@
     },
     "example_name": "Matteo",
     "sources": {
-      "cover": "catalog_models/cartoon-7-cover-20261206.webp",
-      "page": "cartoon-pagina-mamae-papai-matteo-square-v2-pt.webp",
-      "holding": "catalog_models/cartoon-7-holding-20261206.jpg"
+      "cover": "catalog_models/cartoon-7-cover-20261217.webp",
+      "page": "catalog_models/cartoon-7-page-20261217.webp",
+      "holding": "catalog_models/cartoon-7-holding-20261217.webp"
     }
   },
   "catalog-realistic-8": {
@@ -193,7 +193,7 @@
     "example_name": "",
     "sources": {
       "cover": "catalog_models/cartoon-8-cover-20261206.webp",
-      "page": "cartoon-pagina-amor-bisavo-square-v2-pt.webp",
+      "page": "catalog_models/cartoon-8-page-20261217.webp",
       "holding": "catalog_models/cartoon-8-holding-20261206.jpg"
     }
   },
@@ -283,7 +283,7 @@
     "example_name": "Mako",
     "sources": {
       "cover": "capa-mako-amigofiel.png",
-      "page": "pagina-mako-amigofiel.jpg",
+      "page": "catalog_models/realistic-12-page-20261217.webp",
       "holding": "catalog_models/realistic-12-holding-20261206.jpg"
     }
   },
@@ -733,7 +733,7 @@
     "example_name": "Bruno",
     "sources": {
       "cover": "capa-bruno-animais.png",
-      "page": "pagina-bruno-animais.jpg",
+      "page": "catalog_models/realistic-34-page-20261217.webp",
       "holding": "catalog_models/realistic-34-holding-20261206.webp"
     }
   },
@@ -769,8 +769,8 @@
     "example_name": "Maria Jesus",
     "sources": {
       "cover": "capa-mariajesus-hockey.png",
-      "page": "pagina-mariajesus-hockey.png",
-      "holding": "catalog_models/realistic-36-holding-20261206.jpg"
+      "page": "catalog_models/realistic-36-page-20261217.webp",
+      "holding": "catalog_models/realistic-36-holding-20261217.webp"
     }
   },
   "catalog-realistic-37": {
@@ -842,7 +842,7 @@
     "sources": {
       "cover": "capa-meus-sobrinhos.png",
       "page": "pagina-meus-sobrinhos.jpg",
-      "holding": "foto-meus-sobrinhos.jpg"
+      "holding": "catalog_models/realistic-39-holding-20261217.webp"
     }
   },
   "catalog-cartoon-39": {
@@ -1148,7 +1148,7 @@
     "sources": {
       "cover": "capa-amor-que-cresce.jpg",
       "page": "pagina-amor-que-cresce.jpg",
-      "holding": "catalog_models/realistic-54-holding-20261206.jpg"
+      "holding": "catalog_models/realistic-54-holding-20261217.webp"
     }
   },
   "catalog-realistic-55": {
@@ -1166,7 +1166,7 @@
     "sources": {
       "cover": "capa-matteo-nas-nuvens.png",
       "page": "pagina-matteo-nas-nuvens.jpg",
-      "holding": "catalog_models/realistic-55-holding-20261206.jpg"
+      "holding": "catalog_models/realistic-55-holding-20261217.webp"
     }
   },
   "catalog-realistic-56": {
@@ -1588,9 +1588,9 @@
     },
     "example_name": "Martin",
     "sources": {
-      "cover": "catalog_models/cartoon-0-cover-20261206.webp",
-      "page": "cartoon-pagina-martin-goleiro-v1-pt.webp",
-      "holding": "catalog_models/cartoon-0-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-0-cover-20261217.webp",
+      "page": "catalog_models/cartoon-0-page-20261217.webp",
+      "holding": "catalog_models/cartoon-0-holding-20261217.webp"
     }
   },
   "catalog-cartoon-1": {
@@ -1606,9 +1606,9 @@
     },
     "example_name": "Emilia",
     "sources": {
-      "cover": "catalog_models/cartoon-1-cover-20261206.webp",
-      "page": "cartoon-pagina-emilia-bailarina-v1-pt.webp",
-      "holding": "catalog_models/cartoon-1-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-1-cover-20261217.webp",
+      "page": "catalog_models/cartoon-1-page-20261217.webp",
+      "holding": "catalog_models/cartoon-1-holding-20261217.webp"
     }
   },
   "catalog-cartoon-2": {
@@ -1624,9 +1624,9 @@
     },
     "example_name": "Antonio",
     "sources": {
-      "cover": "catalog_models/cartoon-2-cover-20261206.webp",
-      "page": "cartoon-pagina-antonio-bicicleta-v1-pt.webp",
-      "holding": "catalog_models/cartoon-2-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-2-cover-20261217.webp",
+      "page": "catalog_models/cartoon-2-page-20261217.webp",
+      "holding": "catalog_models/cartoon-2-holding-20261217.webp"
     }
   },
   "catalog-cartoon-14": {
@@ -2129,8 +2129,8 @@
     "example_name": "Matteo",
     "sources": {
       "cover": "catalog_models/cartoon-57-cover-20261206.webp",
-      "page": "cartoon-pagina-matteo-trator-v1-pt.webp",
-      "holding": "catalog_models/cartoon-57-holding-20261206.webp"
+      "page": "catalog_models/cartoon-57-page-20261217.webp",
+      "holding": "catalog_models/cartoon-57-holding-20261217.webp"
     }
   },
   "catalog-cartoon-68": {
@@ -3034,9 +3034,9 @@
     },
     "example_name": "Victor",
     "sources": {
-      "cover": "catalog_models/realistic-114-cover-20261206.webp",
-      "page": "catalog_models/realistic-114-page-20261124.webp",
-      "holding": "catalog_models/realistic-114-holding-20261206.webp"
+      "cover": "catalog_models/realistic-114-cover-20261217.webp",
+      "page": "catalog_models/realistic-114-page-20261217.webp",
+      "holding": "catalog_models/realistic-114-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-victor-e-o-corpo-que-merece-respeito"
   },
@@ -3053,9 +3053,9 @@
     },
     "example_name": "Elena",
     "sources": {
-      "cover": "catalog_models/realistic-115-cover-20261206.webp",
-      "page": "catalog_models/realistic-115-page-20261124.webp",
-      "holding": "catalog_models/realistic-115-holding-20261206.webp"
+      "cover": "catalog_models/realistic-115-cover-20261217.webp",
+      "page": "catalog_models/realistic-115-page-20261217.webp",
+      "holding": "catalog_models/realistic-115-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-elena-e-o-cofrinho-dos-sonhos"
   },
@@ -3072,9 +3072,9 @@
     },
     "example_name": "Levi",
     "sources": {
-      "cover": "catalog_models/realistic-116-cover-20261124.webp",
-      "page": "catalog_models/realistic-116-page-20261124.webp",
-      "holding": "catalog_models/realistic-116-holding-20261124.webp"
+      "cover": "catalog_models/realistic-116-cover-20261217.webp",
+      "page": "catalog_models/realistic-116-page-20261217.webp",
+      "holding": "catalog_models/realistic-116-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-levi-aprende-a-escolher-querer-precisar-e-planejar"
   },
@@ -3091,9 +3091,9 @@
     },
     "example_name": "Marina",
     "sources": {
-      "cover": "catalog_models/realistic-117-cover-20261206.webp",
-      "page": "catalog_models/realistic-117-page-20261124.webp",
-      "holding": "catalog_models/realistic-117-holding-20261206.webp"
+      "cover": "catalog_models/realistic-117-cover-20261217.webp",
+      "page": "catalog_models/realistic-117-page-20261217.webp",
+      "holding": "catalog_models/realistic-117-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-a-feirinha-de-marina-criar-trocar-e-cuidar"
   },
@@ -3999,9 +3999,9 @@
     },
     "example_name": "Victor",
     "sources": {
-      "cover": "catalog_models/cartoon-114-cover-20261206.webp",
-      "page": "catalog_models/cartoon-114-page-20261124.webp",
-      "holding": "catalog_models/cartoon-114-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-114-cover-20261217.webp",
+      "page": "catalog_models/cartoon-114-page-20261217.webp",
+      "holding": "catalog_models/cartoon-114-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-victor-e-o-corpo-que-merece-respeito-cartoon"
   },
@@ -4018,9 +4018,9 @@
     },
     "example_name": "Elena",
     "sources": {
-      "cover": "catalog_models/cartoon-115-cover-20261206.webp",
-      "page": "catalog_models/cartoon-115-page-20261124.webp",
-      "holding": "catalog_models/cartoon-115-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-115-cover-20261217.webp",
+      "page": "catalog_models/cartoon-115-page-20261217.webp",
+      "holding": "catalog_models/cartoon-115-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-elena-e-o-cofrinho-dos-sonhos-cartoon"
   },
@@ -4037,9 +4037,9 @@
     },
     "example_name": "Levi",
     "sources": {
-      "cover": "catalog_models/cartoon-116-cover-20261124.webp",
-      "page": "catalog_models/cartoon-116-page-20261124.webp",
-      "holding": "catalog_models/cartoon-116-holding-20261124.webp"
+      "cover": "catalog_models/cartoon-116-cover-20261217.webp",
+      "page": "catalog_models/cartoon-116-page-20261217.webp",
+      "holding": "catalog_models/cartoon-116-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-levi-aprende-a-escolher-querer-precisar-e-planejar-cartoon"
   },
@@ -4056,9 +4056,9 @@
     },
     "example_name": "Marina",
     "sources": {
-      "cover": "catalog_models/cartoon-117-cover-20261206.webp",
-      "page": "catalog_models/cartoon-117-page-20261124.webp",
-      "holding": "catalog_models/cartoon-117-holding-20261206.webp"
+      "cover": "catalog_models/cartoon-117-cover-20261217.webp",
+      "page": "catalog_models/cartoon-117-page-20261217.webp",
+      "holding": "catalog_models/cartoon-117-holding-20261217.webp"
     },
     "stable_slug": "sr-demo-a-feirinha-de-marina-criar-trocar-e-cuidar-cartoon"
   },
@@ -4094,9 +4094,9 @@
     },
     "example_name": "Gabriel",
     "sources": {
-      "cover": "catalog_models/realistic-119-cover-20261201.webp",
-      "page": "catalog_models/realistic-119-page-20261201.webp",
-      "holding": "catalog_models/realistic-119-holding-20261201.webp"
+      "cover": "catalog_models/realistic-119-cover-20261217.webp",
+      "page": "catalog_models/realistic-119-page-20261217.webp",
+      "holding": "catalog_models/realistic-119-holding-20261217.webp"
     }
   },
   "catalog-cartoon-119": {
@@ -4112,9 +4112,9 @@
     },
     "example_name": "Gabriel",
     "sources": {
-      "cover": "catalog_models/cartoon-119-cover-20261201.webp",
-      "page": "catalog_models/cartoon-119-page-20261201.webp",
-      "holding": "catalog_models/cartoon-119-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-119-cover-20261217.webp",
+      "page": "catalog_models/cartoon-119-page-20261217.webp",
+      "holding": "catalog_models/cartoon-119-holding-20261217.webp"
     }
   },
   "catalog-realistic-120": {
@@ -4130,9 +4130,9 @@
     },
     "example_name": "Sara",
     "sources": {
-      "cover": "catalog_models/realistic-120-cover-20261201.webp",
-      "page": "catalog_models/realistic-120-page-20261201.webp",
-      "holding": "catalog_models/realistic-120-holding-20261201.webp"
+      "cover": "catalog_models/realistic-120-cover-20261217.webp",
+      "page": "catalog_models/realistic-120-page-20261217.webp",
+      "holding": "catalog_models/realistic-120-holding-20261217.webp"
     }
   },
   "catalog-cartoon-120": {
@@ -4148,9 +4148,9 @@
     },
     "example_name": "Sara",
     "sources": {
-      "cover": "catalog_models/cartoon-120-cover-20261201.webp",
-      "page": "catalog_models/cartoon-120-page-20261201.webp",
-      "holding": "catalog_models/cartoon-120-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-120-cover-20261217.webp",
+      "page": "catalog_models/cartoon-120-page-20261217.webp",
+      "holding": "catalog_models/cartoon-120-holding-20261217.webp"
     }
   },
   "catalog-realistic-121": {
@@ -4166,9 +4166,9 @@
     },
     "example_name": "Isaac",
     "sources": {
-      "cover": "catalog_models/realistic-121-cover-20261201.webp",
-      "page": "catalog_models/realistic-121-page-20261201.webp",
-      "holding": "catalog_models/realistic-121-holding-20261201.webp"
+      "cover": "catalog_models/realistic-121-cover-20261217.webp",
+      "page": "catalog_models/realistic-121-page-20261217.webp",
+      "holding": "catalog_models/realistic-121-holding-20261217.webp"
     }
   },
   "catalog-cartoon-121": {
@@ -4184,9 +4184,9 @@
     },
     "example_name": "Isaac",
     "sources": {
-      "cover": "catalog_models/cartoon-121-cover-20261201.webp",
-      "page": "catalog_models/cartoon-121-page-20261201.webp",
-      "holding": "catalog_models/cartoon-121-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-121-cover-20261217.webp",
+      "page": "catalog_models/cartoon-121-page-20261217.webp",
+      "holding": "catalog_models/cartoon-121-holding-20261217.webp"
     }
   },
   "catalog-realistic-122": {
@@ -4202,9 +4202,9 @@
     },
     "example_name": "Ester",
     "sources": {
-      "cover": "catalog_models/realistic-122-cover-20261201.webp",
-      "page": "catalog_models/realistic-122-page-20261201.webp",
-      "holding": "catalog_models/realistic-122-holding-20261201.webp"
+      "cover": "catalog_models/realistic-122-cover-20261217.webp",
+      "page": "catalog_models/realistic-122-page-20261217.webp",
+      "holding": "catalog_models/realistic-122-holding-20261217.webp"
     }
   },
   "catalog-cartoon-122": {
@@ -4220,9 +4220,9 @@
     },
     "example_name": "Ester",
     "sources": {
-      "cover": "catalog_models/cartoon-122-cover-20261201.webp",
-      "page": "catalog_models/cartoon-122-page-20261201.webp",
-      "holding": "catalog_models/cartoon-122-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-122-cover-20261217.webp",
+      "page": "catalog_models/cartoon-122-page-20261217.webp",
+      "holding": "catalog_models/cartoon-122-holding-20261217.webp"
     }
   },
   "catalog-realistic-123": {
@@ -4238,9 +4238,9 @@
     },
     "example_name": "Josué",
     "sources": {
-      "cover": "catalog_models/realistic-123-cover-20261201.webp",
-      "page": "catalog_models/realistic-123-page-20261201.webp",
-      "holding": "catalog_models/realistic-123-holding-20261201.webp"
+      "cover": "catalog_models/realistic-123-cover-20261217.webp",
+      "page": "catalog_models/realistic-123-page-20261217.webp",
+      "holding": "catalog_models/realistic-123-holding-20261217.webp"
     }
   },
   "catalog-cartoon-123": {
@@ -4256,9 +4256,9 @@
     },
     "example_name": "Josué",
     "sources": {
-      "cover": "catalog_models/cartoon-123-cover-20261201.webp",
-      "page": "catalog_models/cartoon-123-page-20261201.webp",
-      "holding": "catalog_models/cartoon-123-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-123-cover-20261217.webp",
+      "page": "catalog_models/cartoon-123-page-20261217.webp",
+      "holding": "catalog_models/cartoon-123-holding-20261217.webp"
     }
   },
   "catalog-realistic-124": {
@@ -4274,9 +4274,9 @@
     },
     "example_name": "Noemi",
     "sources": {
-      "cover": "catalog_models/realistic-124-cover-20261201.webp",
-      "page": "catalog_models/realistic-124-page-20261201.webp",
-      "holding": "catalog_models/realistic-124-holding-20261201.webp"
+      "cover": "catalog_models/realistic-124-cover-20261217.webp",
+      "page": "catalog_models/realistic-124-page-20261217.webp",
+      "holding": "catalog_models/realistic-124-holding-20261217.webp"
     }
   },
   "catalog-cartoon-124": {
@@ -4292,9 +4292,9 @@
     },
     "example_name": "Noemi",
     "sources": {
-      "cover": "catalog_models/cartoon-124-cover-20261201.webp",
-      "page": "catalog_models/cartoon-124-page-20261201.webp",
-      "holding": "catalog_models/cartoon-124-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-124-cover-20261217.webp",
+      "page": "catalog_models/cartoon-124-page-20261217.webp",
+      "holding": "catalog_models/cartoon-124-holding-20261217.webp"
     }
   },
   "catalog-realistic-125": {
@@ -4310,9 +4310,9 @@
     },
     "example_name": "Alice",
     "sources": {
-      "cover": "catalog_models/realistic-125-cover-20261201.webp",
-      "page": "catalog_models/realistic-125-page-20261201.webp",
-      "holding": "catalog_models/realistic-125-holding-20261201.webp"
+      "cover": "catalog_models/realistic-125-cover-20261217.webp",
+      "page": "catalog_models/realistic-125-page-20261217.webp",
+      "holding": "catalog_models/realistic-125-holding-20261217.webp"
     }
   },
   "catalog-cartoon-125": {
@@ -4328,9 +4328,9 @@
     },
     "example_name": "Alice",
     "sources": {
-      "cover": "catalog_models/cartoon-125-cover-20261201.webp",
-      "page": "catalog_models/cartoon-125-page-20261201.webp",
-      "holding": "catalog_models/cartoon-125-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-125-cover-20261217.webp",
+      "page": "catalog_models/cartoon-125-page-20261217.webp",
+      "holding": "catalog_models/cartoon-125-holding-20261217.webp"
     }
   },
   "catalog-realistic-126": {
@@ -4346,9 +4346,9 @@
     },
     "example_name": "André",
     "sources": {
-      "cover": "catalog_models/realistic-126-cover-20261201.webp",
-      "page": "catalog_models/realistic-126-page-20261201.webp",
-      "holding": "catalog_models/realistic-126-holding-20261201.webp"
+      "cover": "catalog_models/realistic-126-cover-20261217.webp",
+      "page": "catalog_models/realistic-126-page-20261217.webp",
+      "holding": "catalog_models/realistic-126-holding-20261217.webp"
     }
   },
   "catalog-cartoon-126": {
@@ -4364,9 +4364,9 @@
     },
     "example_name": "André",
     "sources": {
-      "cover": "catalog_models/cartoon-126-cover-20261201.webp",
-      "page": "catalog_models/cartoon-126-page-20261201.webp",
-      "holding": "catalog_models/cartoon-126-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-126-cover-20261217.webp",
+      "page": "catalog_models/cartoon-126-page-20261217.webp",
+      "holding": "catalog_models/cartoon-126-holding-20261217.webp"
     }
   },
   "catalog-realistic-127": {
@@ -4382,9 +4382,9 @@
     },
     "example_name": "Miriam",
     "sources": {
-      "cover": "catalog_models/realistic-127-cover-20261201.webp",
-      "page": "catalog_models/realistic-127-page-20261201.webp",
-      "holding": "catalog_models/realistic-127-holding-20261201.webp"
+      "cover": "catalog_models/realistic-127-cover-20261217.webp",
+      "page": "catalog_models/realistic-127-page-20261217.webp",
+      "holding": "catalog_models/realistic-127-holding-20261217.webp"
     }
   },
   "catalog-cartoon-127": {
@@ -4400,9 +4400,9 @@
     },
     "example_name": "Miriam",
     "sources": {
-      "cover": "catalog_models/cartoon-127-cover-20261201.webp",
-      "page": "catalog_models/cartoon-127-page-20261201.webp",
-      "holding": "catalog_models/cartoon-127-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-127-cover-20261217.webp",
+      "page": "catalog_models/cartoon-127-page-20261217.webp",
+      "holding": "catalog_models/cartoon-127-holding-20261217.webp"
     }
   },
   "catalog-realistic-128": {
@@ -4418,9 +4418,9 @@
     },
     "example_name": "Pedro",
     "sources": {
-      "cover": "catalog_models/realistic-128-cover-20261201.webp",
-      "page": "catalog_models/realistic-128-page-20261201.webp",
-      "holding": "catalog_models/realistic-128-holding-20261201.webp"
+      "cover": "catalog_models/realistic-128-cover-20261217.webp",
+      "page": "catalog_models/realistic-128-page-20261217.webp",
+      "holding": "catalog_models/realistic-128-holding-20261217.webp"
     }
   },
   "catalog-cartoon-128": {
@@ -4436,9 +4436,9 @@
     },
     "example_name": "Pedro",
     "sources": {
-      "cover": "catalog_models/cartoon-128-cover-20261201.webp",
-      "page": "catalog_models/cartoon-128-page-20261201.webp",
-      "holding": "catalog_models/cartoon-128-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-128-cover-20261217.webp",
+      "page": "catalog_models/cartoon-128-page-20261217.webp",
+      "holding": "catalog_models/cartoon-128-holding-20261217.webp"
     }
   },
   "catalog-realistic-129": {
@@ -4454,9 +4454,9 @@
     },
     "example_name": "Rafael",
     "sources": {
-      "cover": "catalog_models/realistic-129-cover-20261201.webp",
-      "page": "catalog_models/realistic-129-page-20261201.webp",
-      "holding": "catalog_models/realistic-129-holding-20261201.webp"
+      "cover": "catalog_models/realistic-129-cover-20261217.webp",
+      "page": "catalog_models/realistic-129-page-20261217.webp",
+      "holding": "catalog_models/realistic-129-holding-20261217.webp"
     }
   },
   "catalog-cartoon-129": {
@@ -4472,9 +4472,9 @@
     },
     "example_name": "Rafael",
     "sources": {
-      "cover": "catalog_models/cartoon-129-cover-20261201.webp",
-      "page": "catalog_models/cartoon-129-page-20261201.webp",
-      "holding": "catalog_models/cartoon-129-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-129-cover-20261217.webp",
+      "page": "catalog_models/cartoon-129-page-20261217.webp",
+      "holding": "catalog_models/cartoon-129-holding-20261217.webp"
     }
   },
   "catalog-realistic-130": {
@@ -4490,9 +4490,9 @@
     },
     "example_name": "Inês",
     "sources": {
-      "cover": "catalog_models/realistic-130-cover-20261201.webp",
-      "page": "catalog_models/realistic-130-page-20261201.webp",
-      "holding": "catalog_models/realistic-130-holding-20261201.webp"
+      "cover": "catalog_models/realistic-130-cover-20261217.webp",
+      "page": "catalog_models/realistic-130-page-20261217.webp",
+      "holding": "catalog_models/realistic-130-holding-20261217.webp"
     }
   },
   "catalog-cartoon-130": {
@@ -4508,9 +4508,9 @@
     },
     "example_name": "Inês",
     "sources": {
-      "cover": "catalog_models/cartoon-130-cover-20261201.webp",
-      "page": "catalog_models/cartoon-130-page-20261201.webp",
-      "holding": "catalog_models/cartoon-130-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-130-cover-20261217.webp",
+      "page": "catalog_models/cartoon-130-page-20261217.webp",
+      "holding": "catalog_models/cartoon-130-holding-20261217.webp"
     }
   },
   "catalog-realistic-131": {
@@ -4526,9 +4526,9 @@
     },
     "example_name": "Diogo",
     "sources": {
-      "cover": "catalog_models/realistic-131-cover-20261201.webp",
-      "page": "catalog_models/realistic-131-page-20261201.webp",
-      "holding": "catalog_models/realistic-131-holding-20261201.webp"
+      "cover": "catalog_models/realistic-131-cover-20261217.webp",
+      "page": "catalog_models/realistic-131-page-20261217.webp",
+      "holding": "catalog_models/realistic-131-holding-20261217.webp"
     }
   },
   "catalog-cartoon-131": {
@@ -4544,9 +4544,9 @@
     },
     "example_name": "Diogo",
     "sources": {
-      "cover": "catalog_models/cartoon-131-cover-20261201.webp",
-      "page": "catalog_models/cartoon-131-page-20261201.webp",
-      "holding": "catalog_models/cartoon-131-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-131-cover-20261217.webp",
+      "page": "catalog_models/cartoon-131-page-20261217.webp",
+      "holding": "catalog_models/cartoon-131-holding-20261217.webp"
     }
   },
   "catalog-realistic-132": {
@@ -4562,9 +4562,9 @@
     },
     "example_name": "Eva",
     "sources": {
-      "cover": "catalog_models/realistic-132-cover-20261201.webp",
-      "page": "catalog_models/realistic-132-page-20261201.webp",
-      "holding": "catalog_models/realistic-132-holding-20261201.webp"
+      "cover": "catalog_models/realistic-132-cover-20261217.webp",
+      "page": "catalog_models/realistic-132-page-20261217.webp",
+      "holding": "catalog_models/realistic-132-holding-20261217.webp"
     }
   },
   "catalog-cartoon-132": {
@@ -4580,9 +4580,9 @@
     },
     "example_name": "Eva",
     "sources": {
-      "cover": "catalog_models/cartoon-132-cover-20261201.webp",
-      "page": "catalog_models/cartoon-132-page-20261201.webp",
-      "holding": "catalog_models/cartoon-132-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-132-cover-20261217.webp",
+      "page": "catalog_models/cartoon-132-page-20261217.webp",
+      "holding": "catalog_models/cartoon-132-holding-20261217.webp"
     }
   },
   "catalog-realistic-133": {
@@ -4598,9 +4598,9 @@
     },
     "example_name": "Tiago",
     "sources": {
-      "cover": "catalog_models/realistic-133-cover-20261201.webp",
-      "page": "catalog_models/realistic-133-page-20261201.webp",
-      "holding": "catalog_models/realistic-133-holding-20261201.webp"
+      "cover": "catalog_models/realistic-133-cover-20261217.webp",
+      "page": "catalog_models/realistic-133-page-20261217.webp",
+      "holding": "catalog_models/realistic-133-holding-20261217.webp"
     }
   },
   "catalog-cartoon-133": {
@@ -4616,9 +4616,9 @@
     },
     "example_name": "Tiago",
     "sources": {
-      "cover": "catalog_models/cartoon-133-cover-20261201.webp",
-      "page": "catalog_models/cartoon-133-page-20261201.webp",
-      "holding": "catalog_models/cartoon-133-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-133-cover-20261217.webp",
+      "page": "catalog_models/cartoon-133-page-20261217.webp",
+      "holding": "catalog_models/cartoon-133-holding-20261217.webp"
     }
   },
   "catalog-realistic-134": {
@@ -4634,9 +4634,9 @@
     },
     "example_name": "Luna",
     "sources": {
-      "cover": "catalog_models/realistic-134-cover-20261201.webp",
-      "page": "catalog_models/realistic-134-page-20261201.webp",
-      "holding": "catalog_models/realistic-134-holding-20261201.webp"
+      "cover": "catalog_models/realistic-134-cover-20261217.webp",
+      "page": "catalog_models/realistic-134-page-20261217.webp",
+      "holding": "catalog_models/realistic-134-holding-20261217.webp"
     }
   },
   "catalog-cartoon-134": {
@@ -4652,9 +4652,9 @@
     },
     "example_name": "Luna",
     "sources": {
-      "cover": "catalog_models/cartoon-134-cover-20261201.webp",
-      "page": "catalog_models/cartoon-134-page-20261201.webp",
-      "holding": "catalog_models/cartoon-134-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-134-cover-20261217.webp",
+      "page": "catalog_models/cartoon-134-page-20261217.webp",
+      "holding": "catalog_models/cartoon-134-holding-20261217.webp"
     }
   },
   "catalog-realistic-135": {
@@ -4670,9 +4670,9 @@
     },
     "example_name": "Afonso",
     "sources": {
-      "cover": "catalog_models/realistic-135-cover-20261201.webp",
-      "page": "catalog_models/realistic-135-page-20261201.webp",
-      "holding": "catalog_models/realistic-135-holding-20261201.webp"
+      "cover": "catalog_models/realistic-135-cover-20261217.webp",
+      "page": "catalog_models/realistic-135-page-20261217.webp",
+      "holding": "catalog_models/realistic-135-holding-20261217.webp"
     }
   },
   "catalog-cartoon-135": {
@@ -4688,9 +4688,9 @@
     },
     "example_name": "Afonso",
     "sources": {
-      "cover": "catalog_models/cartoon-135-cover-20261201.webp",
-      "page": "catalog_models/cartoon-135-page-20261201.webp",
-      "holding": "catalog_models/cartoon-135-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-135-cover-20261217.webp",
+      "page": "catalog_models/cartoon-135-page-20261217.webp",
+      "holding": "catalog_models/cartoon-135-holding-20261217.webp"
     }
   },
   "catalog-realistic-136": {
@@ -4706,9 +4706,9 @@
     },
     "example_name": "Cora",
     "sources": {
-      "cover": "catalog_models/realistic-136-cover-20261201.webp",
-      "page": "catalog_models/realistic-136-page-20261201.webp",
-      "holding": "catalog_models/realistic-136-holding-20261201.webp"
+      "cover": "catalog_models/realistic-136-cover-20261217.webp",
+      "page": "catalog_models/realistic-136-page-20261217.webp",
+      "holding": "catalog_models/realistic-136-holding-20261217.webp"
     }
   },
   "catalog-cartoon-136": {
@@ -4724,9 +4724,9 @@
     },
     "example_name": "Cora",
     "sources": {
-      "cover": "catalog_models/cartoon-136-cover-20261201.webp",
-      "page": "catalog_models/cartoon-136-page-20261201.webp",
-      "holding": "catalog_models/cartoon-136-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-136-cover-20261217.webp",
+      "page": "catalog_models/cartoon-136-page-20261217.webp",
+      "holding": "catalog_models/cartoon-136-holding-20261217.webp"
     }
   },
   "catalog-realistic-137": {
@@ -4742,9 +4742,9 @@
     },
     "example_name": "Tomás",
     "sources": {
-      "cover": "catalog_models/realistic-137-cover-20261201.webp",
-      "page": "catalog_models/realistic-137-page-20261201.webp",
-      "holding": "catalog_models/realistic-137-holding-20261201.webp"
+      "cover": "catalog_models/realistic-137-cover-20261217.webp",
+      "page": "catalog_models/realistic-137-page-20261217.webp",
+      "holding": "catalog_models/realistic-137-holding-20261217.webp"
     }
   },
   "catalog-cartoon-137": {
@@ -4760,9 +4760,9 @@
     },
     "example_name": "Tomás",
     "sources": {
-      "cover": "catalog_models/cartoon-137-cover-20261201.webp",
-      "page": "catalog_models/cartoon-137-page-20261201.webp",
-      "holding": "catalog_models/cartoon-137-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-137-cover-20261217.webp",
+      "page": "catalog_models/cartoon-137-page-20261217.webp",
+      "holding": "catalog_models/cartoon-137-holding-20261217.webp"
     }
   },
   "catalog-realistic-138": {
@@ -4778,9 +4778,9 @@
     },
     "example_name": "Leonor",
     "sources": {
-      "cover": "catalog_models/realistic-138-cover-20261201.webp",
-      "page": "catalog_models/realistic-138-page-20261201.webp",
-      "holding": "catalog_models/realistic-138-holding-20261201.webp"
+      "cover": "catalog_models/realistic-138-cover-20261217.webp",
+      "page": "catalog_models/realistic-138-page-20261217.webp",
+      "holding": "catalog_models/realistic-138-holding-20261217.webp"
     }
   },
   "catalog-cartoon-138": {
@@ -4796,9 +4796,9 @@
     },
     "example_name": "Leonor",
     "sources": {
-      "cover": "catalog_models/cartoon-138-cover-20261201.webp",
-      "page": "catalog_models/cartoon-138-page-20261201.webp",
-      "holding": "catalog_models/cartoon-138-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-138-cover-20261217.webp",
+      "page": "catalog_models/cartoon-138-page-20261217.webp",
+      "holding": "catalog_models/cartoon-138-holding-20261217.webp"
     }
   },
   "catalog-realistic-139": {
@@ -4814,9 +4814,9 @@
     },
     "example_name": "Simão",
     "sources": {
-      "cover": "catalog_models/realistic-139-cover-20261201.webp",
-      "page": "catalog_models/realistic-139-page-20261201.webp",
-      "holding": "catalog_models/realistic-139-holding-20261201.webp"
+      "cover": "catalog_models/realistic-139-cover-20261217.webp",
+      "page": "catalog_models/realistic-139-page-20261217.webp",
+      "holding": "catalog_models/realistic-139-holding-20261217.webp"
     }
   },
   "catalog-cartoon-139": {
@@ -4832,9 +4832,9 @@
     },
     "example_name": "Simão",
     "sources": {
-      "cover": "catalog_models/cartoon-139-cover-20261201.webp",
-      "page": "catalog_models/cartoon-139-page-20261201.webp",
-      "holding": "catalog_models/cartoon-139-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-139-cover-20261217.webp",
+      "page": "catalog_models/cartoon-139-page-20261217.webp",
+      "holding": "catalog_models/cartoon-139-holding-20261217.webp"
     }
   },
   "catalog-realistic-140": {
@@ -4850,9 +4850,9 @@
     },
     "example_name": "Madalena",
     "sources": {
-      "cover": "catalog_models/realistic-140-cover-20261201.webp",
-      "page": "catalog_models/realistic-140-page-20261201.webp",
-      "holding": "catalog_models/realistic-140-holding-20261201.webp"
+      "cover": "catalog_models/realistic-140-cover-20261217.webp",
+      "page": "catalog_models/realistic-140-page-20261217.webp",
+      "holding": "catalog_models/realistic-140-holding-20261217.webp"
     }
   },
   "catalog-cartoon-140": {
@@ -4868,9 +4868,9 @@
     },
     "example_name": "Madalena",
     "sources": {
-      "cover": "catalog_models/cartoon-140-cover-20261201.webp",
-      "page": "catalog_models/cartoon-140-page-20261201.webp",
-      "holding": "catalog_models/cartoon-140-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-140-cover-20261217.webp",
+      "page": "catalog_models/cartoon-140-page-20261217.webp",
+      "holding": "catalog_models/cartoon-140-holding-20261217.webp"
     }
   },
   "catalog-realistic-141": {
@@ -4886,9 +4886,9 @@
     },
     "example_name": "Benício",
     "sources": {
-      "cover": "catalog_models/realistic-141-cover-20261201.webp",
-      "page": "catalog_models/realistic-141-page-20261201.webp",
-      "holding": "catalog_models/realistic-141-holding-20261201.webp"
+      "cover": "catalog_models/realistic-141-cover-20261217.webp",
+      "page": "catalog_models/realistic-141-page-20261217.webp",
+      "holding": "catalog_models/realistic-141-holding-20261217.webp"
     }
   },
   "catalog-cartoon-141": {
@@ -4904,9 +4904,9 @@
     },
     "example_name": "Benício",
     "sources": {
-      "cover": "catalog_models/cartoon-141-cover-20261201.webp",
-      "page": "catalog_models/cartoon-141-page-20261201.webp",
-      "holding": "catalog_models/cartoon-141-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-141-cover-20261217.webp",
+      "page": "catalog_models/cartoon-141-page-20261217.webp",
+      "holding": "catalog_models/cartoon-141-holding-20261217.webp"
     }
   },
   "catalog-realistic-142": {
@@ -4922,9 +4922,9 @@
     },
     "example_name": "Teresa",
     "sources": {
-      "cover": "catalog_models/realistic-142-cover-20261201.webp",
-      "page": "catalog_models/realistic-142-page-20261201.webp",
-      "holding": "catalog_models/realistic-142-holding-20261201.webp"
+      "cover": "catalog_models/realistic-142-cover-20261217.webp",
+      "page": "catalog_models/realistic-142-page-20261217.webp",
+      "holding": "catalog_models/realistic-142-holding-20261217.webp"
     }
   },
   "catalog-cartoon-142": {
@@ -4940,9 +4940,9 @@
     },
     "example_name": "Teresa",
     "sources": {
-      "cover": "catalog_models/cartoon-142-cover-20261201.webp",
-      "page": "catalog_models/cartoon-142-page-20261201.webp",
-      "holding": "catalog_models/cartoon-142-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-142-cover-20261217.webp",
+      "page": "catalog_models/cartoon-142-page-20261217.webp",
+      "holding": "catalog_models/cartoon-142-holding-20261217.webp"
     }
   },
   "catalog-realistic-143": {
@@ -4958,9 +4958,9 @@
     },
     "example_name": "Vicente",
     "sources": {
-      "cover": "catalog_models/realistic-143-cover-20261201.webp",
-      "page": "catalog_models/realistic-143-page-20261201.webp",
-      "holding": "catalog_models/realistic-143-holding-20261201.webp"
+      "cover": "catalog_models/realistic-143-cover-20261217.webp",
+      "page": "catalog_models/realistic-143-page-20261217.webp",
+      "holding": "catalog_models/realistic-143-holding-20261217.webp"
     }
   },
   "catalog-cartoon-143": {
@@ -4976,9 +4976,9 @@
     },
     "example_name": "Vicente",
     "sources": {
-      "cover": "catalog_models/cartoon-143-cover-20261201.webp",
-      "page": "catalog_models/cartoon-143-page-20261201.webp",
-      "holding": "catalog_models/cartoon-143-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-143-cover-20261217.webp",
+      "page": "catalog_models/cartoon-143-page-20261217.webp",
+      "holding": "catalog_models/cartoon-143-holding-20261217.webp"
     }
   },
   "catalog-realistic-144": {
@@ -4994,9 +4994,9 @@
     },
     "example_name": "Mafalda",
     "sources": {
-      "cover": "catalog_models/realistic-144-cover-20261201.webp",
-      "page": "catalog_models/realistic-144-page-20261201.webp",
-      "holding": "catalog_models/realistic-144-holding-20261201.webp"
+      "cover": "catalog_models/realistic-144-cover-20261217.webp",
+      "page": "catalog_models/realistic-144-page-20261217.webp",
+      "holding": "catalog_models/realistic-144-holding-20261217.webp"
     }
   },
   "catalog-cartoon-144": {
@@ -5012,9 +5012,9 @@
     },
     "example_name": "Mafalda",
     "sources": {
-      "cover": "catalog_models/cartoon-144-cover-20261201.webp",
-      "page": "catalog_models/cartoon-144-page-20261201.webp",
-      "holding": "catalog_models/cartoon-144-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-144-cover-20261217.webp",
+      "page": "catalog_models/cartoon-144-page-20261217.webp",
+      "holding": "catalog_models/cartoon-144-holding-20261217.webp"
     }
   },
   "catalog-realistic-145": {
@@ -5030,9 +5030,9 @@
     },
     "example_name": "Gonçalo",
     "sources": {
-      "cover": "catalog_models/realistic-145-cover-20261201.webp",
-      "page": "catalog_models/realistic-145-page-20261201.webp",
-      "holding": "catalog_models/realistic-145-holding-20261201.webp"
+      "cover": "catalog_models/realistic-145-cover-20261217.webp",
+      "page": "catalog_models/realistic-145-page-20261217.webp",
+      "holding": "catalog_models/realistic-145-holding-20261217.webp"
     }
   },
   "catalog-cartoon-145": {
@@ -5048,9 +5048,9 @@
     },
     "example_name": "Gonçalo",
     "sources": {
-      "cover": "catalog_models/cartoon-145-cover-20261201.webp",
-      "page": "catalog_models/cartoon-145-page-20261201.webp",
-      "holding": "catalog_models/cartoon-145-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-145-cover-20261217.webp",
+      "page": "catalog_models/cartoon-145-page-20261217.webp",
+      "holding": "catalog_models/cartoon-145-holding-20261217.webp"
     }
   },
   "catalog-realistic-146": {
@@ -5066,9 +5066,9 @@
     },
     "example_name": "Beatriz",
     "sources": {
-      "cover": "catalog_models/realistic-146-cover-20261201.webp",
-      "page": "catalog_models/realistic-146-page-20261201.webp",
-      "holding": "catalog_models/realistic-146-holding-20261201.webp"
+      "cover": "catalog_models/realistic-146-cover-20261217.webp",
+      "page": "catalog_models/realistic-146-page-20261217.webp",
+      "holding": "catalog_models/realistic-146-holding-20261217.webp"
     }
   },
   "catalog-cartoon-146": {
@@ -5084,9 +5084,9 @@
     },
     "example_name": "Beatriz",
     "sources": {
-      "cover": "catalog_models/cartoon-146-cover-20261201.webp",
-      "page": "catalog_models/cartoon-146-page-20261201.webp",
-      "holding": "catalog_models/cartoon-146-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-146-cover-20261217.webp",
+      "page": "catalog_models/cartoon-146-page-20261217.webp",
+      "holding": "catalog_models/cartoon-146-holding-20261217.webp"
     }
   },
   "catalog-realistic-147": {
@@ -5102,9 +5102,9 @@
     },
     "example_name": "Duarte",
     "sources": {
-      "cover": "catalog_models/realistic-147-cover-20261201.webp",
-      "page": "catalog_models/realistic-147-page-20261201.webp",
-      "holding": "catalog_models/realistic-147-holding-20261201.webp"
+      "cover": "catalog_models/realistic-147-cover-20261217.webp",
+      "page": "catalog_models/realistic-147-page-20261217.webp",
+      "holding": "catalog_models/realistic-147-holding-20261217.webp"
     }
   },
   "catalog-cartoon-147": {
@@ -5120,9 +5120,9 @@
     },
     "example_name": "Duarte",
     "sources": {
-      "cover": "catalog_models/cartoon-147-cover-20261201.webp",
-      "page": "catalog_models/cartoon-147-page-20261201.webp",
-      "holding": "catalog_models/cartoon-147-holding-20261201.webp"
+      "cover": "catalog_models/cartoon-147-cover-20261217.webp",
+      "page": "catalog_models/cartoon-147-page-20261217.webp",
+      "holding": "catalog_models/cartoon-147-holding-20261217.webp"
     }
   },
   "catalog-realistic-4": {
@@ -5138,9 +5138,9 @@
     },
     "example_name": "Cristobal",
     "sources": {
-      "cover": "catalog_models/realistic-148-cover-20261130.webp",
-      "page": "catalog_models/realistic-148-page-20261130.webp",
-      "holding": "catalog_models/realistic-148-holding-20261130.webp"
+      "cover": "catalog_models/realistic-4-cover-20261217.webp",
+      "page": "catalog_models/realistic-4-page-20261217.webp",
+      "holding": "catalog_models/realistic-4-holding-20261217.webp"
     },
     "example_names": {
       "pt": "Cristobal",
@@ -5161,9 +5161,9 @@
     },
     "example_name": "Cristobal",
     "sources": {
-      "cover": "catalog_models/cartoon-148-cover-20261130.webp",
-      "page": "catalog_models/cartoon-148-page-20261130.webp",
-      "holding": "catalog_models/cartoon-148-holding-20261130.webp"
+      "cover": "catalog_models/cartoon-4-cover-20261217.webp",
+      "page": "catalog_models/cartoon-4-page-20261217.webp",
+      "holding": "catalog_models/cartoon-4-holding-20261217.webp"
     },
     "example_names": {
       "pt": "Cristobal",

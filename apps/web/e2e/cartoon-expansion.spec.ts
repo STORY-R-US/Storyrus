@@ -41,8 +41,9 @@ for (const lang of ["pt", "en", "es"]) {
           await image.evaluate(async el => { await (el as HTMLImageElement).decode(); await new Promise(requestAnimationFrame); });
           await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
           const ratio = await image.evaluate(el => (el as HTMLImageElement).naturalWidth / (el as HTMLImageElement).naturalHeight);
-          // The approved wedding update uses a 2:1 spread with two square pages.
-          const squarePagePhoto = revisedPhoto && [62, 64].includes(index);
+          // A square product photo frames the 2:1 open book in these editions.
+          const squarePagePhoto = (revisedPhoto && [62, 64].includes(index)) ||
+            (style === "cartoon" && [0, 1, 2, 57].includes(index));
           expect(ratio).toBeCloseTo(position === 1 && !squarePagePhoto ? 2 : 1, 2);
           if (position === 0) {
             // The image canvas can extend beyond this frame to crop transparent

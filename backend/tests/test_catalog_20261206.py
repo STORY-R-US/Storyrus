@@ -19,6 +19,8 @@ def test_approved_release_matches_all_locales_and_current_studio_references():
     assert audit["catalog_version"] == 9
     next_release = json.loads((ROOT / "docs/catalog-approved-20261215.json").read_text("utf-8"))
     updates = {asset["file"]: asset for asset in next_release["assets"]}
+    latest = json.loads((ROOT / "docs/catalog-approved-20261217.json").read_text("utf-8"))
+    updates.update({a.get("previous_file", a["file"]): a for a in latest["assets"]})
     assert len(audit["assets"]) == 886
     assert len({asset["key"] for asset in audit["assets"]}) == 886
     assert len({asset["index"] for asset in audit["assets"]}) == 89
@@ -26,11 +28,11 @@ def test_approved_release_matches_all_locales_and_current_studio_references():
     localized = json.loads((ROOT / "apps/web/src/localizedExamples.json").read_text("utf-8"))
     cover_formats = json.loads((ROOT / "apps/web/src/coverFormats.json").read_text("utf-8"))
     for asset in audit["assets"]:
-        data = (ROOT / "apps/web" / asset["file"]).read_bytes()
         update = updates.get(asset["file"])
         if update:
             assert update["previous_sha256"] == asset["sha256"]
         current = update or asset
+        data = (ROOT / "apps/web" / current["file"]).read_bytes()
         assert hashlib.sha256(data).hexdigest() == current["sha256"], asset["key"]
         key = f"catalog-{asset['style']}-{asset['index']}"
         if asset["lang"] == "pt":
@@ -44,7 +46,7 @@ def test_approved_release_matches_all_locales_and_current_studio_references():
         locale = localized.get(source, {}).get(asset["lang"], source)
         # Legacy sources may resolve through the cover-normalization map in the UI.
         locale = cover_formats.get(locale, locale)
-        assert "public/exemplos/" + locale == asset["file"], asset["key"]
+        assert "public/exemplos/" + locale == current["file"], asset["key"]
 
 
 def test_v9_changes_only_approved_references_and_preserves_existing_v8_orders():

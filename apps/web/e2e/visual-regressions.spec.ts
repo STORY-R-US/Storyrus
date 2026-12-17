@@ -58,8 +58,18 @@ for (const width of [390, 1440]) {
       }
       expect(books.size).toBe(139);
       expect(books.has("/livro/58")).toBe(false);
+      let position = 0;
       for (const [href, cover] of books) {
-        await page.goto(href);
+        // Check direct links as well as client-side history navigation. Reusing
+        // the loaded application avoids re-fetching every Vite module 139 times.
+        if (position++ % 10 === 0) {
+          await page.goto(href);
+        } else {
+          await page.evaluate(path => {
+            history.pushState(null, "", path);
+            window.dispatchEvent(new PopStateEvent("popstate"));
+          }, href);
+        }
         const gallery = page.getByTestId("book-series");
         await expect(gallery.locator("img"), href).toHaveAttribute("src", new URL(cover).pathname);
         const dimensions = await page.locator(".book-sheet, .book-series-frame, .book-sheet .cat-body, .book-sheet h1").evaluateAll(elements => elements.map(element => {
@@ -72,18 +82,22 @@ for (const width of [390, 1440]) {
           expect(box.scroll, href).toBeLessThanOrEqual(box.width + 1);
         }
         const tabs = gallery.getByRole("tab");
+        await expect(tabs, href).toHaveCount(3);
         const count = await tabs.count();
         for (let i = 0; i < Math.max(1, count); i++) {
           if (count) await tabs.nth(i).click();
+          await gallery.locator("img").evaluate(el => (el as HTMLImageElement).decode());
           await expect.poll(() => gallery.locator("img").evaluate(img => (img as HTMLImageElement).naturalWidth), { message: `${href}, image ${i}` }).toBeGreaterThan(0);
           expect(await gallery.locator("img").getAttribute("src")).not.toContain("/exemplos//exemplos/");
           if (i === 1 && /\/livro\/(5|6|7|8|11|20)\?modo=cartoon$/.test(href)) {
             const image = gallery.locator("img");
             await image.evaluate(el => (el as HTMLImageElement).decode());
-            expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth / (el as HTMLImageElement).naturalHeight)).toBeCloseTo(2, 2);
+            const photo = /\/livro\/(5|6|7|8)\?modo=cartoon$/.test(href);
+            expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth / (el as HTMLImageElement).naturalHeight)).toBeCloseTo(photo ? 1 : 2, 2);
             expect(await image.evaluate(el => getComputedStyle(el).objectFit)).toBe("contain");
           }
         }
+        await tabs.first().click();
       }
     });
     }

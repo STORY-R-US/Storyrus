@@ -69,11 +69,17 @@ def test_522_educational_exports_and_studio_references_match_reviewed_releases()
     audit = json.loads((ROOT / "docs/catalog-illustrative-20261201.json").read_text("utf-8"))
     release = json.loads((ROOT / "docs/catalog-approved-20261206.json").read_text("utf-8"))
     updates = {asset["file"]: asset for asset in release["assets"]}
+    latest = json.loads((ROOT / "docs/catalog-approved-20261217.json").read_text("utf-8"))
+    revisions = {asset["file"]: asset for asset in latest["assets"]}
     assert len(audit["assets"]) == 522
     assert len({a["webp_sha256"] for a in audit["assets"]}) == 522
     for asset in audit["assets"]:
         data = (ROOT / "apps/web" / asset["file"]).read_bytes()
         expected = updates.get(asset["file"], {}).get("sha256", asset["webp_sha256"])
+        if asset["file"] in revisions:
+            revision = revisions[asset["file"]]
+            assert revision["previous_sha256"] == expected
+            expected = revision["sha256"]
         assert hashlib.sha256(data).hexdigest() == expected
         if asset["file"].endswith("-pt.webp"):
             index, style, filename = asset["file"].split("/")[-3:]

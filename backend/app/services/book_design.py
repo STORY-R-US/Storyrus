@@ -10,8 +10,8 @@ from fastapi import HTTPException
 from app.services import book_profile, cartoon_style, illustrative_style
 
 ROOT = Path(__file__).resolve().parents[1] / "assets/composition_examples"
-CURRENT_CATALOG_VERSION = 10
-CATALOG_VERSIONS = frozenset({4, 5, 6, 7, 8, 9, 10})
+CURRENT_CATALOG_VERSION = 11
+CATALOG_VERSIONS = frozenset({4, 5, 6, 7, 8, 9, 10, 11})
 
 
 def _signature(value):
@@ -48,14 +48,26 @@ SPREAD_ASPECT = 1.6
 PAGE_CROP = {"gutter": 0.12, "outer": 0.12, "top": 0.06, "bottom": 0.09}
 
 
+def open_spread(path):
+    """Separate the two pages from the square product photo for the illustration model."""
+    from PIL import Image
+
+    with Image.open(path) as source:
+        if str(path).endswith("-page-20261217.webp") and source.width == source.height:
+            # This batch centers the open book across the middle of the square.
+            # Exclude the table and outer edge of the binding on all four sides.
+            side = round(source.width * 0.46)
+            left = (source.width - 2 * side) // 2
+            top = (source.height - side) // 2
+            return source.crop((left, top, left + 2 * side, top + side)).convert("RGB")
+        return source.convert("RGB")
+
+
 @lru_cache(maxsize=32)
 def _single_page(path, side):
     import io
 
-    from PIL import Image
-
-    with Image.open(path) as source:
-        image = source.convert("RGB")
+    image = open_spread(path)
     width, height = image.size
     half = width / 2
     left = half + PAGE_CROP["gutter"] * half if side == "right" else PAGE_CROP["outer"] * half
@@ -75,11 +87,14 @@ def page_reference(design):
     path = _reference_path(design, "page")
     with Image.open(path) as image:
         width, height = image.size
-    if width < SPREAD_ASPECT * height:
+    if width < SPREAD_ASPECT * height and not path.name.endswith("-page-20261217.webp"):
         return path.read_bytes()
     interior = design.get("interior") or {}
     # Nos modelos de texto à direita, a ilustração fica na página esquerda.
     original_mode = interior.get("catalog_mode") or interior.get("mode")
+    if path.name == "cartoon-8-page-20261217.webp":
+        # Amor de Bisavó has its new illustration on the right.
+        original_mode = "text_left"
     return _single_page(str(path), "left" if original_mode == "text_right" else "right")
 
 

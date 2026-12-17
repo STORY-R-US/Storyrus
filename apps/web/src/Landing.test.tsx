@@ -154,12 +154,12 @@ describe("Landing — avaliações", () => {
 
     const reviews = (await screen.findByRole("heading", { name: /o que as famílias dizem/i })).closest("section") as HTMLElement;
     const fotos = [
-      "foto-martin-goleiro.jpg",
-      "foto-nicolas-maefilho.jpg",
-      "foto-emilia-bailarina.jpg",
-      "foto-amordemae.jpg",
-      "foto-antonio-bicicleta.jpg",
-      "foto-mariajesus-hockey.jpg",
+      "revisao-20261217/0-realistic-holding-pt.webp",
+      "revisao-20261217/5-realistic-holding-pt.webp",
+      "revisao-20261217/1-realistic-holding-pt.webp",
+      "revisao-20261217/6-realistic-holding-pt.webp",
+      "revisao-20261217/2-realistic-holding-pt.webp",
+      "revisao-20261217/36-realistic-holding-pt.webp",
       "foto-amordebisavo.jpg",
       "foto-facundo-motocross.jpg",
       "foto-natalmemetata.jpg",
@@ -978,13 +978,13 @@ describe("Landing — CTAs e links", () => {
     expect(screen.queryByRole("button", { name: "Nano" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Meme e Tata" })).not.toBeInTheDocument();
     const cartoonReviews = [
-      "cartoon-foto-nicolas.jpg",
+      "revisao-20261217/5-cartoon-holding-pt.webp",
       "cartoon-foto-davi.jpg",
       "cartoon-foto-maya.jpg",
       "cartoon-foto-enzo.jpg",
-      "cartoon-foto-amordemae.jpg",
+      "revisao-20261217/6-cartoon-holding-pt.webp",
       "cartoon-foto-natal.jpg",
-      "cartoon-foto-matteo.jpg",
+      "revisao-20261217/7-cartoon-holding-pt.webp",
       "cartoon-foto-bisavo.jpg",
     ];
     cartoonReviews.forEach((file, i) => {
