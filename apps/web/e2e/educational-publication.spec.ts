@@ -72,10 +72,10 @@ for (const width of [390, 1440]) for (const lang of ["pt", "en", "es"] as const)
           await tabs.nth(position).click();
           const image = page.locator(".book-series img");
           await expect(image).toHaveAttribute("src", `/exemplos/educational-illustrative-20261201/${index}/${style}/${role}-${lang}.webp`);
-          await expect.poll(() => image.evaluate((item, role) => {
+          await expect.poll(() => image.evaluate(item => {
             const im = item as HTMLImageElement;
-            return im.complete && im.naturalWidth === (role === "page" ? 1774 : 1254) && im.naturalHeight === (role === "page" ? 887 : 1254);
-          }, role), { timeout: 15_000 }).toBe(true);
+            return im.complete && im.naturalWidth === 1254 && im.naturalHeight === 1254;
+          }), { timeout: 15_000 }).toBe(true);
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         }
         const link = page.getByTestId("landing-personalize");
