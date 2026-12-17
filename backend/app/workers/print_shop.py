@@ -5,7 +5,8 @@ Mesmo formato dos livros de prova do Chile (06/12/2026):
   papelão). A arte vem com 5 mm de sangria. 07/12/2026 (Ana): o resto é a
   própria imagem continuada, como se ela fosse maior (expansão por IA feita na
   montagem do livro). Sem a expansão, estica a última faixa da borda;
-- miolo: corte + 5 mm, dedicatória na primeira página, sem espelhar;
+- miolo: corte + 5 mm, dedicatória na primeira página, sem espelhar, com o texto
+  a pelo menos 5 mm do corte;
 - com a lombada informada (`PRINT_SPINE_MM`), a capa dura sai numa lâmina só:
   contracapa + lombada + capa.
 
@@ -349,6 +350,82 @@ def covers_pdf(
     return _pdf(faces, title=title, size_mm=(side, side))
 
 
+# Área segura do texto no miolo (17/12/2026, livros-prova do Chile): a IA escreveu a
+# primeira linha perto demais da borda e, numa página do Natal, 1,6 mm fora do corte.
+# A arte desce só o necessário para o texto ficar a TEXT_SAFE_MM do corte.
+TEXT_SAFE_MM = 5.0
+TEXT_MAX_DOWN_MM = 5.8  # a sangria (5 mm) mais uma sobra que o corte não mostra
+_TEXT_SCAN = 8  # px por mm na busca do texto
+
+
+def text_top_mm(art: Image.Image, side_mm: float) -> float | None:
+    """Distância (mm) da borda de cima do arquivo até a primeira linha de texto.
+
+    Procura as letras azul-marinho das histórias: pelo menos cinco, alinhadas e
+    do tamanho de letra. Sem uma linha assim no terço de cima, devolve None.
+    """
+    import cv2
+    import numpy as np
+
+    unit = _TEXT_SCAN
+    side = round(side_mm * unit)
+    small = art.convert("RGB").resize((side, side), Image.Resampling.BOX)
+    top = np.asarray(small)[: side // 3].astype(np.int16)
+    red, green, blue = top[..., 0], top[..., 1], top[..., 2]
+    ink = (red < 75) & (green < 75) & (blue < 130) & (blue >= red + 12) & (abs(red - green) < 30)
+    count, _, stats, _ = cv2.connectedComponentsWithStats(ink.astype(np.uint8))
+    marks = [tuple(int(v) for v in stats[k]) for k in range(1, count)]
+    letters = [
+        (x, y, w, h)
+        for x, y, w, h, area in marks
+        if 2 * unit <= h <= 9 * unit and unit <= w <= 12 * unit and area > 0.22 * w * h
+    ]
+    for base in sorted(y + h for _, y, _, h in letters):
+        line = [box for box in letters if abs(box[1] + box[3] - base) < 1.6 * unit]
+        if len(line) < 5:
+            continue
+        first = min(y for _, y, _, _ in line)
+        left = min(x for x, _, _, _ in line)
+        right = max(x + w for x, _, w, _ in line)
+        # Acentos soltos, logo acima das letras, também não podem ser cortados.
+        accents = [
+            y
+            for x, y, w, h, area in marks
+            if area > 6
+            and left <= x <= right
+            and w < 4 * unit
+            and h < 3 * unit
+            and first - 3 * unit < y < first
+        ]
+        return min([first, *accents]) / unit
+    return None
+
+
+def keep_text_inside(art: Image.Image, side_mm: float) -> Image.Image:
+    """Desce a página até o texto ficar dentro da área segura do corte.
+
+    O que falta em cima é completado só com o fundo acima do texto, e fica na
+    sangria: nenhuma letra aparece espelhada. Página com o texto no lugar certo
+    (ou sem texto em cima) sai igual.
+    """
+    import numpy as np
+
+    top = text_top_mm(art, side_mm)
+    if top is None:
+        return art
+    missing = ART_BLEED_MM + TEXT_SAFE_MM - top
+    if missing <= 0.1:
+        return art
+    scale = art.height / side_mm
+    down = round(min(missing, TEXT_MAX_DOWN_MM) * scale)
+    band = max(8, round((top - 1.0) * scale))
+    pixels = np.asarray(art.convert("RGB"))
+    # Vai e volta dentro da faixa de fundo, a partir da borda de cima.
+    steps = [k % (2 * band) for k in range(down)]
+    rows = [v if v < band else 2 * band - 1 - v for v in steps][::-1]
+    return Image.fromarray(np.vstack([pixels[rows], pixels[: art.height - down]]))
+
+
 def interior_pdf(
     pages: list[bytes],
     *,
@@ -364,7 +441,7 @@ def interior_pdf(
         if not dedication_included:
             yield _upscale(book_render.dedication_page(dedication or "", language), px(side_mm))
         for raw in pages:
-            yield _upscale(raw, px(side_mm))
+            yield keep_text_inside(_upscale(raw, px(side_mm)), side_mm)
 
     return _pdf(frames(), title=title, size_mm=(side_mm, side_mm))
 
