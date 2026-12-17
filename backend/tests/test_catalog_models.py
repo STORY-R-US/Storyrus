@@ -162,7 +162,7 @@ def test_new_cartoon_interiors_have_square_pages_and_valid_narrative_font(index)
         if index in (6, 7, 8)
         else "two_scenes"
     )
-    with Image.open(io.BytesIO(book_design.reference(design, "page"))) as image:
+    with book_design.open_spread(book_design._reference_path(design, "page")) as image:
         assert image.width / image.height == pytest.approx(2, abs=0.01)
     with Image.open(io.BytesIO(book_design.reference(design, "cover"))) as image:
         assert image.width == image.height

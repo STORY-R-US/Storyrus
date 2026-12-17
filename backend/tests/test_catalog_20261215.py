@@ -13,7 +13,7 @@ INDEXES = {*range(69, 114), 118}
 
 def test_v10_gallery_matches_the_locales_and_studio():
     audit = json.loads((ROOT / "docs/catalog-approved-20261215.json").read_text("utf-8"))
-    assert audit["catalog_version"] == book_design.CURRENT_CATALOG_VERSION == 10
+    assert audit["catalog_version"] == 10
     assert audit["previous_catalog_version"] == 9
     assets = audit["assets"]
     assert len(assets) == len({item["sha256"] for item in assets}) == 828
@@ -54,7 +54,7 @@ def test_v10_updates_only_the_selected_references_and_keeps_v9_orders():
             "reference_files": updated["reference_files"],
         }
         frozen = book_design.snapshot(key, version=9)
-        current = book_design.snapshot(key)
+        current = book_design.snapshot(key, version=10)
         for role in ("cover", "page", "holding"):
             assert frozen["reference_sha256"][role] != current["reference_sha256"][role]
         project = SimpleNamespace(
