@@ -112,23 +112,35 @@ def review_criteria(style, role):
 # (which may include a name, words from a page or a photo description) to a rule.
 REPAIR_GUIDES = {
     "identity": (
-        r"ident|\bface|rosto|cabelo|hair|\bidade|parecen|semblan|likeness",
+        r"ident|\bface|rosto|rostro|cabelo|cabello|hair|\bidade|\bedad|parecen|semblan|likeness",
         "Match each face individually to the original photos, including hairline and age.",
     ),
     "lettering": (
-        r"letra|t[ií]tul|title|text|word|palavra|letter|acent|ortograf|spelling|glyph",
+        r"letra|t[ií]tul|title|\btext|\bword|pala[vb]ra|letter|acent|ortograf|spelling|glyph",
         "Rebuild the affected words from the literal copy. Check every accent and keep all letters visible.",
     ),
     "anatomy": (
-        r"anatom|finger|dedo|hand|mão|braço|limb|propor",
+        r"anatom|finger|dedo|\bhand|mão|\bmanos?\b|braço|brazo|limb|propor",
         "Trace each visible limb to its owner and check every hand and point of contact.",
     ),
     "layout": (
         r"página|page|dobra|lombada|spine|wrap|vinco|corte|crop|layout|sobrepo|overlap",
         "Check all edges and folds. Keep meaningful content inside its intended surface.",
     ),
+    "wardrobe": (
+        r"wardrobe|outfit|roupa|\bropa|figurino|vestu[aá]rio|vestimenta|atuendo|garment|clothing",
+        "Check garment colors and accessories against the approved story outfit for each character.",
+    ),
+    "binding": (
+        r"lombada|spine|wrap|vinco|gutter|encuadern|lomo del libro|binding",
+        "Check the spine and both boards in perspective. Keep front artwork on the front only.",
+    ),
+    "cast": (
+        r"extra (child|person|character)|elenco|cast member|personaje extra|pessoa extra|personagem extra",
+        "Count the requested participants and match each to the right reference. Omit bystanders.",
+    ),
     "scene": (
-        r"cen[aá]|scene|pose|intera|\bação|action|fundo|background|estilo|style",
+        r"cen[aá]|scene|pose|intera|\bação|\bacción|action|fundo|fondo|background|estilo|style",
         "Anchor the requested action to its surroundings, matching the requested style, light and perspective.",
     ),
 }
@@ -142,3 +154,18 @@ def repair_categories(issues):
 def guidance(keys):
     tips = [tip for key, (_, tip) in REPAIR_GUIDES.items() if key in keys]
     return "\nCheck where applicable, without adding content: " + " ".join(tips) if tips else ""
+
+
+def prevention(keys, role):
+    # A flat, text-only page must not acquire people. An illustration must not
+    # acquire lettering. The person holding a book has their own real outfit.
+    applicable = set(REPAIR_GUIDES).intersection(keys)
+    if role == "reading_page":
+        applicable.intersection_update({"lettering", "layout"})
+    if role == "illustration_page":
+        applicable.discard("lettering")
+    if role not in {"holding", "open_book"}:
+        applicable.discard("binding")
+    if role == "holding":
+        applicable.discard("wardrobe")
+    return guidance(applicable)

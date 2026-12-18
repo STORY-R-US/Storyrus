@@ -420,6 +420,7 @@ class JobOut(BaseModel):
             return value
         internal = {
             "paid_requests",
+            "visual_guide_snapshot",
             "editorial_repair_cursor",
             "editorial_review_recoveries",
             "rejected_candidates",

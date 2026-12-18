@@ -14,6 +14,7 @@ from app.workers.handlers.editorial_book import Pipeline, VisualReviewError
 def pipeline(monkeypatch, *, photos=1):
     pipe = object.__new__(Pipeline)
     pipe.demo = False
+    pipe.shared_guides = frozenset()
     pipe.designed = True
     pipe.design = None
     pipe.photos = [f"original-photo-{i}".encode() for i in range(photos)]
@@ -39,6 +40,8 @@ def pipeline(monkeypatch, *, photos=1):
         add=assets.append,
         commit=lambda: None,
         scalars=lambda _: SimpleNamespace(all=lambda: assets),
+        get_bind=lambda: SimpleNamespace(dialect=SimpleNamespace(name="sqlite")),
+        execute=lambda _: None,
     )
     pipe.cached = lambda key: next(
         (a for a in assets if getattr(a, "storage_key", None) == key), None
