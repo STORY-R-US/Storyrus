@@ -87,7 +87,17 @@ for (const width of [390, 1440]) {
         for (let i = 0; i < Math.max(1, count); i++) {
           if (count) await tabs.nth(i).click();
           await gallery.locator("img").evaluate(el => (el as HTMLImageElement).decode());
-          await expect.poll(() => gallery.locator("img").evaluate(img => (img as HTMLImageElement).naturalWidth), { message: `${href}, image ${i}` }).toBeGreaterThan(0);
+          const layout = await gallery.evaluate(root => {
+            const frame = root.querySelector(".book-series-frame")!.getBoundingClientRect();
+            const [prev, dots, next] = Array.from(root.querySelectorAll(".cat-flip-nav, .cat-flip-dots"), el => el.getBoundingClientRect());
+            return {
+              loaded: root.querySelector("img")!.naturalWidth > 0,
+              below: [prev, dots, next].every(box => box.top > frame.bottom && box.width > 0 && box.height > 0),
+              ordered: prev.right < dots.left && dots.right < next.left,
+              centered: Math.abs(dots.left + dots.right - frame.left - frame.right) < 2,
+            };
+          });
+          expect(layout, `${href}, image ${i}`).toEqual({ loaded: true, below: true, ordered: true, centered: true });
           expect(await gallery.locator("img").getAttribute("src")).not.toContain("/exemplos//exemplos/");
           if (i === 1 && /\/livro\/(5|6|7|8|11|20)\?modo=cartoon$/.test(href)) {
             const image = gallery.locator("img");
