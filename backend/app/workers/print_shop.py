@@ -6,7 +6,7 @@ Mesmo formato dos livros de prova do Chile (06/12/2026):
   própria imagem continuada, como se ela fosse maior (expansão por IA feita na
   montagem do livro). Sem a expansão, estica a última faixa da borda;
 - miolo: corte + 5 mm, dedicatória na primeira página, sem espelhar, com o texto
-  a pelo menos 5 mm do corte;
+  a 8 mm do corte nos quatro lados;
 - com a lombada informada (`PRINT_SPINE_MM`), a capa dura sai numa lâmina só:
   contracapa + lombada + capa.
 
@@ -196,9 +196,13 @@ def extension_mismatch(extended: bytes, raw: bytes, *, trim_mm: float) -> float:
 
 # Área segura da capa (07/12/2026, livro do Natal): o título desenhado pela IA
 # chegou a ficar 3 mm fora do corte. Com a cena continuada pela IA, a capa sai
-# a 95% e 3 mm mais baixa: nada do que aparecia some, e o topo ganha ~8 mm.
-COVER_SAFE_SCALE = 0.95
-COVER_SAFE_DOWN_MM = 3.0
+# a 94% e 5 mm mais baixa (18/12/2026; antes 95% e 3 mm): o topo ganha ~11 mm.
+COVER_SAFE_SCALE = 0.94
+COVER_SAFE_DOWN_MM = 5.0
+# Capa flexível não tem a cena continuada: sai a 96% e 3 mm mais baixa, e o que falta é
+# a borda esticada, sem espelhar letra. O título ganha ~7 mm.
+SOFT_COVER_SCALE = 0.96
+SOFT_COVER_DOWN_MM = 3.0
 
 
 def cover_face(
@@ -220,6 +224,13 @@ def cover_face(
     target = px(trim_mm + bleed_mm * 2)
     extra = target - art.width
     if extra <= 0:
+        if safe_area:
+            side = round(art.width * SOFT_COVER_SCALE)
+            margin = px(art_mm * (1 - SOFT_COVER_SCALE) / 2 + SOFT_COVER_DOWN_MM)
+            full = _extend(art.resize((side, side), Image.Resampling.LANCZOS), margin)
+            cut = (full.width - art.width) // 2
+            top = cut - px(SOFT_COVER_DOWN_MM)
+            art = full.crop((cut, top, cut + art.width, top + art.width))
         return ImageOps.fit(art, (target, target), Image.Resampling.LANCZOS)
     if extended:
         span = px(trim_mm + EXTENSION_MM * 2)
@@ -359,19 +370,24 @@ def covers_pdf(
     return _pdf(faces, title=title, size_mm=(side, side))
 
 
-# Área segura do texto no miolo (17/12/2026, livros-prova do Chile): a IA escreveu a
-# primeira linha perto demais da borda e, numa página do Natal, 1,6 mm fora do corte.
-# A arte desce só o necessário para o texto ficar a TEXT_SAFE_MM do corte.
-TEXT_SAFE_MM = 5.0
-TEXT_MAX_DOWN_MM = 5.8  # a sangria (5 mm) mais uma sobra que o corte não mostra
+# Margem do texto no miolo (17 e 18/12/2026, livros-prova do Chile). A IA escreveu a
+# primeira linha perto demais do corte (numa página do Natal, 1,6 mm fora dele) e, no
+# Abuelo, o texto encostou na lombada. Agora o texto fica a TEXT_SAFE_MM do corte nos
+# quatro lados: a página sai a 96% (a borda que sobra fica na sangria) e, se ainda
+# faltar, o fundo entre a borda e o texto estica e o resto da cena cede um pouco.
+TEXT_SAFE_MM = 8.0
+TEXT_MIN_MM = 5.0  # nunca menos que isto, mesmo que o fundo estique mais
+TEXT_PAGE_SCALE = 0.96
+TEXT_MAX_STRETCH = 2.2  # acima disso o enfeite do fundo começa a deformar
+TEXT_MAX_SQUEEZE = 0.05
 _TEXT_SCAN = 8  # px por mm na busca do texto
 
 
-def text_top_mm(art: Image.Image, side_mm: float) -> float | None:
-    """Distância (mm) da borda de cima do arquivo até a primeira linha de texto.
+def text_box_mm(art: Image.Image, side_mm: float) -> tuple[float, float, float, float] | None:
+    """Caixa do texto da página (esquerda, topo, direita, base), em mm do arquivo.
 
-    Procura as letras azul-marinho das histórias: pelo menos cinco, alinhadas e
-    do tamanho de letra. Sem uma linha assim no terço de cima, devolve None.
+    Procura as letras azul-marinho das histórias: linhas com pelo menos cinco letras
+    seguidas, a primeira no terço de cima. Sem uma linha assim, devolve None.
     """
     import cv2
     import numpy as np
@@ -379,7 +395,7 @@ def text_top_mm(art: Image.Image, side_mm: float) -> float | None:
     unit = _TEXT_SCAN
     side = round(side_mm * unit)
     small = art.convert("RGB").resize((side, side), Image.Resampling.BOX)
-    top = np.asarray(small)[: side // 3].astype(np.int16)
+    top = np.asarray(small)[: side // 2].astype(np.int16)
     red, green, blue = top[..., 0], top[..., 1], top[..., 2]
     ink = (red < 75) & (green < 75) & (blue < 130) & (blue >= red + 12) & (abs(red - green) < 30)
     count, _, stats, _ = cv2.connectedComponentsWithStats(ink.astype(np.uint8))
@@ -389,50 +405,110 @@ def text_top_mm(art: Image.Image, side_mm: float) -> float | None:
         for x, y, w, h, area in marks
         if 2 * unit <= h <= 9 * unit and unit <= w <= 12 * unit and area > 0.22 * w * h
     ]
+    used: set[tuple[int, int, int, int]] = set()
+    lines: list[tuple[int, int, int, int]] = []
     for base in sorted(y + h for _, y, _, h in letters):
-        line = [box for box in letters if abs(box[1] + box[3] - base) < 1.6 * unit]
+        row = sorted(b for b in letters if b not in used and abs(b[1] + b[3] - base) < 1.6 * unit)
+        runs: list[list[tuple[int, int, int, int]]] = []
+        for box in row:
+            if runs and box[0] - max(b[0] + b[2] for b in runs[-1]) < 7 * unit:
+                runs[-1].append(box)
+            else:
+                runs.append([box])
+        line = max(runs, key=len, default=[])
         if len(line) < 5:
             continue
-        first = min(y for _, y, _, _ in line)
-        left = min(x for x, _, _, _ in line)
-        right = max(x + w for x, _, w, _ in line)
-        # Acentos soltos, logo acima das letras, também não podem ser cortados.
-        accents = [
-            y
-            for x, y, w, h, area in marks
-            if area > 6
-            and left <= x <= right
-            and w < 4 * unit
-            and h < 3 * unit
-            and first - 3 * unit < y < first
-        ]
-        return min([first, *accents]) / unit
-    return None
+        used.update(row)
+        box = (
+            min(b[0] for b in line),
+            min(b[1] for b in line),
+            max(b[0] + b[2] for b in line),
+            max(b[1] + b[3] for b in line),
+        )
+        if not lines and box[1] > side // 3:
+            return None
+        if lines and box[1] - lines[-1][3] > 9 * unit:
+            break
+        lines.append(box)
+    if not lines:
+        return None
+    left, first = min(b[0] for b in lines), min(b[1] for b in lines)
+    right, last = max(b[2] for b in lines), max(b[3] for b in lines)
+    # Acentos soltos, logo acima das letras, também não podem ser cortados.
+    accents = [
+        y
+        for x, y, w, h, area in marks
+        if area > 6
+        and left <= x <= right
+        and w < 4 * unit
+        and h < 3 * unit
+        and first - 3 * unit < y < first
+    ]
+    return left / unit, min([first, *accents]) / unit, right / unit, last / unit
+
+
+def _text_shift(side: float, start: float, end: float) -> float:
+    """Quanto (mm) empurrar o texto num eixo: positivo afasta do começo, negativo do fim."""
+    ring = side * (1 - TEXT_PAGE_SCALE) / 2
+    lead = ring + start * TEXT_PAGE_SCALE - ART_BLEED_MM
+    trail = ring + (side - end) * TEXT_PAGE_SCALE - ART_BLEED_MM
+    if (lead < TEXT_SAFE_MM) == (trail < TEXT_SAFE_MM):
+        return 0.0  # os dois lados certos, ou texto largo demais: fica no centro
+    short, roomy = min(lead, trail), max(lead, trail)
+    strip = (start if lead < trail else side - end) * TEXT_PAGE_SCALE
+    other = (side - end if lead < trail else start) * TEXT_PAGE_SCALE
+    push = min(TEXT_SAFE_MM - short, max(0.0, strip - 1) * (TEXT_MAX_STRETCH - 1))
+    push = max(push, TEXT_MIN_MM - short)
+    push = min(push, other * TEXT_MAX_SQUEEZE, roomy - TEXT_SAFE_MM)
+    return push if lead < trail else -push
+
+
+def _text_axis(size: int, side: float, start: float, end: float):
+    """Coordenada da arte (px) para cada pixel da página pronta, num eixo."""
+    import numpy as np
+
+    ring = side * (1 - TEXT_PAGE_SCALE) / 2
+    push = _text_shift(side, start, end)
+    inner = [max(0.6, start - 1.0), min(side - 0.6, end + 1.5)]
+    source = [0.0, *inner, side]
+    placed = [ring, *(ring + v * TEXT_PAGE_SCALE + push for v in inner), side - ring]
+    spot = (np.arange(size) + 0.5) * side / size
+    # A sangria que sobrou repete o fundo já arrumado: nenhuma letra entra nela.
+    spot = np.where(spot < ring, 2 * ring - spot, spot)
+    spot = np.where(spot > side - ring, 2 * (side - ring) - spot, spot)
+    return (np.interp(spot, placed, source) * size / side - 0.5).astype(np.float32)
 
 
 def keep_text_inside(art: Image.Image, side_mm: float) -> Image.Image:
-    """Desce a página até o texto ficar dentro da área segura do corte.
+    """Página com o texto a pelo menos TEXT_SAFE_MM do corte, nos quatro lados.
 
-    O que falta em cima é completado só com o fundo acima do texto, e fica na
-    sangria: nenhuma letra aparece espelhada. Página com o texto no lugar certo
-    (ou sem texto em cima) sai igual.
+    Página com a margem certa, ou sem texto em cima, sai igual.
     """
+    import cv2
     import numpy as np
 
-    top = text_top_mm(art, side_mm)
-    if top is None:
+    box = text_box_mm(art, side_mm)
+    if box is None:
         return art
-    missing = ART_BLEED_MM + TEXT_SAFE_MM - top
-    if missing <= 0.1:
+    left, top, right, bottom = box
+    edge = ART_BLEED_MM + TEXT_SAFE_MM - 0.1
+    if min(left, top, side_mm - right, side_mm - bottom) >= edge:
         return art
-    scale = art.height / side_mm
-    down = round(min(missing, TEXT_MAX_DOWN_MM) * scale)
-    band = max(8, round((top - 1.0) * scale))
     pixels = np.asarray(art.convert("RGB"))
-    # Vai e volta dentro da faixa de fundo, a partir da borda de cima.
-    steps = [k % (2 * band) for k in range(down)]
-    rows = [v if v < band else 2 * band - 1 - v for v in steps][::-1]
-    return Image.fromarray(np.vstack([pixels[rows], pixels[: art.height - down]]))
+    size = pixels.shape[0]
+    columns = _text_axis(size, side_mm, left, right)
+    rows = _text_axis(size, side_mm, top, bottom)
+    page = np.empty_like(pixels)
+    for start in range(0, size, 256):  # em faixas, para não pesar no servidor
+        band = rows[start : start + 256]
+        page[start : start + 256] = cv2.remap(
+            pixels,
+            np.broadcast_to(columns, (len(band), size)).copy(),
+            np.repeat(band[:, None], size, axis=1),
+            cv2.INTER_CUBIC,
+            borderMode=cv2.BORDER_REPLICATE,
+        )
+    return Image.fromarray(page)
 
 
 def interior_pdf(

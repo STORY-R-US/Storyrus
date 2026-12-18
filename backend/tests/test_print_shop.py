@@ -154,40 +154,70 @@ def test_interior_is_300_dpi_with_dedication_first():
     assert _image_size(pdf.pages[1]) == (print_shop.px(210), print_shop.px(210))
 
 
-def _story_page(top_mm: float | None, side=1316) -> Image.Image:
+def _story_page(
+    top_mm: float | None, *, left_mm: float | None = None, right_mm: float | None = None
+) -> Image.Image:
     """Página de 210 mm com duas linhas em azul-marinho, a primeira a `top_mm` da borda."""
     from PIL import ImageFont
 
+    side = 1316
     page = Image.new("RGB", (side, side), (250, 226, 190))
     draw = ImageDraw.Draw(page)
     draw.rectangle((0, side * 0.45, side, side), fill=(150, 40, 45))
     draw.rectangle((0, side - 12, side, side), fill=(20, 160, 60))
     if top_mm is not None:
         font = ImageFont.truetype(str(book_render.BRAND_SITE_FONT), round(side * 0.045))
+        x = side * 0.25 if left_mm is None else left_mm * side / 210
         y = top_mm * side / 210
-        for line in ("Meme apaga la lámpara", "y Tata enchufa las luces."):
+        lines = ("Meme apaga la lámpara", "y Tata enchufa las luces.")
+        if right_mm is not None:
+            x = side * (1 - right_mm / 210) - max(font.getlength(line) for line in lines)
+        for line in lines:
             box = draw.textbbox((0, 0), line, font=font)
-            draw.text((side * 0.2, y - box[1]), line, font=font, fill=(14, 20, 62))
+            draw.text((x - box[0], y - box[1]), line, font=font, fill=(14, 20, 62))
             y += side * 0.06
     return page
 
 
-@pytest.mark.parametrize("top_mm", [3.4, 5.2, 7.0, 9.0])
-def test_interior_text_is_never_closer_than_5mm_to_the_cut(top_mm):
-    """17/12/2026: no Natal, a primeira linha da pág. 14 ficou fora do corte."""
+def _text_margins(page: Image.Image) -> tuple[float, float, float]:
+    left, top, right, _ = print_shop.text_box_mm(page, 210)
+    return left - 5, top - 5, 205 - right
+
+
+@pytest.mark.parametrize("top_mm", [5.2, 7.0, 9.0, 12.0])
+def test_interior_text_is_8mm_from_the_cut(top_mm):
     page = _story_page(top_mm)
-    assert print_shop.text_top_mm(page, 210) == pytest.approx(top_mm, abs=0.4)
     fixed = print_shop.keep_text_inside(page, 210)
     assert fixed.size == page.size
-    after = print_shop.text_top_mm(fixed, 210)
-    # 5 mm de sangria + 5 mm; desce no máximo 5,8 mm.
-    assert after >= min(10.0, top_mm + print_shop.TEXT_MAX_DOWN_MM) - 0.4
-    # Nenhuma letra repetida na sangria: acima do texto só há o fundo.
-    strip = fixed.crop((0, 0, fixed.width, int((after - 0.6) * fixed.height / 210)))
+    assert min(_text_margins(fixed)) >= 7.6
+
+
+def test_interior_text_written_outside_the_cut_comes_back():
+    """17/12/2026: no Natal, a primeira linha da pág. 14 ficou 1,6 mm fora do corte."""
+    page = _story_page(3.4)
+    assert _text_margins(page)[1] < 0
+    assert _text_margins(print_shop.keep_text_inside(page, 210))[1] >= 4.7
+
+
+@pytest.mark.parametrize(
+    "place", [{"left_mm": 6.0}, {"left_mm": 9.5}, {"right_mm": 6.0}, {"right_mm": 9.5}]
+)
+def test_interior_text_never_touches_the_spine_or_the_side(place):
+    """18/12/2026: no Abuelo, o texto das págs. 4 e 14 ficou a ~5 mm da lombada."""
+    page = _story_page(20.0, **place)
+    before = min(_text_margins(page))
+    assert before < 8
+    assert min(_text_margins(print_shop.keep_text_inside(page, 210))) >= min(7.6, before + 3.4)
+
+
+def test_interior_text_never_shows_mirrored_in_the_bleed():
+    fixed = print_shop.keep_text_inside(_story_page(3.4), 210)
+    top = print_shop.text_box_mm(fixed, 210)[1]
+    strip = fixed.crop((0, 0, fixed.width, int((top - 1) * fixed.height / 210)))
     assert min(pixel[0] for pixel in strip.getdata()) > 200
 
 
-@pytest.mark.parametrize("top_mm", [10.4, 25.0, None])
+@pytest.mark.parametrize("top_mm", [13.4, 25.0, None])
 def test_interior_page_with_safe_text_or_no_text_is_not_changed(top_mm):
     page = _story_page(top_mm)
     assert print_shop.keep_text_inside(page, 210) is page
@@ -200,7 +230,26 @@ def test_interior_pdf_uses_the_safe_area():
         [raw.getvalue()], dedication=None, size_cm=20, dedication_included=True
     )
     printed = PdfReader(io.BytesIO(blob)).pages[0].images[0].image.convert("RGB")
-    assert print_shop.text_top_mm(printed, 210) >= 9.6
+    assert min(_text_margins(printed)) >= 7.6
+
+
+def test_soft_cover_title_gets_room_without_mirroring():
+    """18/12/2026: a capa flexível não tinha folga nenhuma para o título."""
+    side = 1316
+    cover = Image.new("RGB", (side, side), (120, 190, 240))
+    mark = [round(v * side / 210) for v in (60, 9, 150, 30)]
+    ImageDraw.Draw(cover).rectangle(mark, fill=(14, 20, 62))
+    raw = io.BytesIO()
+    cover.save(raw, "PNG")
+
+    def title_top(safe_area):
+        face = print_shop.cover_face(raw.getvalue(), trim_mm=200, bleed_mm=5, safe_area=safe_area)
+        assert face.size == (print_shop.px(210), print_shop.px(210))
+        dark = face.convert("L").point(lambda v: 255 if v < 80 else 0).getbbox()
+        return dark[1] * 25.4 / print_shop.DPI - 5
+
+    assert title_top(False) == pytest.approx(4, abs=0.3)
+    assert title_top(True) >= 10
 
 
 def test_dedication_watermark_is_the_approved_logo():
