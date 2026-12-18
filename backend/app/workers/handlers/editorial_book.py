@@ -19,6 +19,7 @@ from app.services import (
     purchase_flow,
     scene_composition,
     spend_guard,
+    visual_memory,
     visual_reference,
 )
 from app.services import book_profile as contract
@@ -148,6 +149,7 @@ class Pipeline:
         self.policy = editorial_profile.policy(self.profile)
         self.designed = bool(self.policy.get("referenceComposition"))
         self.demo = contract.test_mode(project) or settings.offline_fallback
+        self.shared_guides = frozenset() if self.demo else visual_memory.snapshot(db, job)
         self.language = project.language or "pt-BR"
         self.reference_theme = " ".join(
             str(v or "")
@@ -2367,6 +2369,10 @@ class Pipeline:
             "Selected typography: " + json.dumps(typography, ensure_ascii=False) + " "
         )
 
+    def preventive_guidance(self, role):
+        codes = self.shared_guides.union(self.profile.get("visual_repair_guides", []))
+        return illustrative_style.prevention(codes, role)
+
     async def review_integrated_with_repair(
         self, raw, source, name, prompt, *, landscape=False, style=None, **review_kwargs
     ):
@@ -2379,6 +2385,7 @@ class Pipeline:
             and cursor.get("original") == original_source_key
             and cursor.get("sha256") == original_sha
         )
+        remedies = set(cursor.get("remedies", [])) if resume else set()
         if resume:
             saved = self.cached(cursor["latest"])
             if (
@@ -2415,6 +2422,7 @@ class Pipeline:
             raise ProviderError("BOOK_ART_REJECTED: limite de correções autorizado atingido")
         for repair_number in range(completed + 1, maximum + 1):
             categories = illustrative_style.repair_categories(issues)
+            remedies.update(categories)
             repair_prompt = (
                 "ONE CORRECTIVE EDIT OF THE EXISTING IMAGE, not a new concept. "
                 f"References 1 through {len(self.photos)} are original identity photos. "
@@ -2501,6 +2509,7 @@ class Pipeline:
                         "latest_sha256": render.digest(raw),
                         "number": repair_number,
                         "rejected": sorted(rejected_hashes),
+                        "remedies": sorted(remedies),
                         "issues": issues,
                     },
                 }
@@ -2511,9 +2520,10 @@ class Pipeline:
                 self.job.result = {
                     k: v for k, v in self.job.result.items() if k != "editorial_repair_cursor"
                 }
-            if categories:
+            if remedies and not self.demo and qa.get("status") == "valid":
+                visual_memory.remember(self.db, remedies - self.shared_guides)
                 learned = set(self.profile.get("visual_repair_guides", []))
-                learned.update(categories)
+                learned.update(remedies)
                 self.profile = contract.update(self.project, visual_repair_guides=sorted(learned))
             recoveries = dict((self.job.result or {}).get("editorial_review_recoveries") or {})
             resolved = False
@@ -2529,7 +2539,7 @@ class Pipeline:
                         "repaired_storage_key": repaired_source["storage_key"],
                     }
                     resolved = True
-            if resolved or resume or categories:
+            if resolved or resume or remedies:
                 self.job.result = {
                     **(self.job.result or {}),
                     "editorial_review_recoveries": recoveries,
@@ -2635,8 +2645,8 @@ class Pipeline:
             elif role == "illustration_page":
                 prompt += "This is the illustration-only page of the selected model: no text or reserved text strip. "
         prompt += self.integrated_lettering_contract()
+        prompt += self.preventive_guidance(design_role)
         if role != "reading_page":
-            prompt += illustrative_style.guidance(self.profile.get("visual_repair_guides", []))
             # 09/12/2026: proporção por idade e pose natural (cabeças grandes, poses duras).
             prompt += contract.proportion_rule(self.project)
         if illustrative_style.enabled(self.profile):
@@ -2866,7 +2876,7 @@ class Pipeline:
                 "physical book presentation. Never copy its people, printed text or cover art. "
             )
         prompt += illustrative_style.direction(self.profile, self.project.style, "holding")
-        prompt += illustrative_style.guidance(self.profile.get("visual_repair_guides", []))
+        prompt += self.preventive_guidance("holding")
         prompt += json.dumps(
             {
                 "literal_title": title,

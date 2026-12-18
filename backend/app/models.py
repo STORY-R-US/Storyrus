@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from sqlalchemy import (
     CHAR,
     Boolean,
+    CheckConstraint,
     ForeignKey,
     Index,
     Integer,
@@ -189,6 +190,20 @@ class UserVoice(Base):
     created_at: Mapped[datetime] = mapped_column(default=_now, server_default=func.now())
 
     user: Mapped[User] = relationship(back_populates="voices")
+
+
+class VisualRepairGuide(Base):
+    """One anonymous activation per predefined remedy, shared across books."""
+
+    __tablename__ = "visual_repair_guides"
+    __table_args__ = (
+        CheckConstraint(
+            "code IN ('identity','lettering','anatomy','layout','scene','wardrobe','binding','cast')",
+            name="ck_visual_repair_guide_code",
+        ),
+    )
+
+    code: Mapped[str] = mapped_column(String(24), primary_key=True)
 
 
 class Project(Base):
