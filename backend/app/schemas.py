@@ -418,7 +418,14 @@ class JobOut(BaseModel):
     def hide_paid_request_cache(self, value):
         if not isinstance(value, dict):
             return value
-        return {key: item for key, item in value.items() if key != "paid_requests"}
+        internal = {
+            "paid_requests",
+            "editorial_repair_cursor",
+            "editorial_review_recoveries",
+            "rejected_candidates",
+            "advisory_deliveries",
+        }
+        return {key: item for key, item in value.items() if key not in internal}
 
 
 class JobAcceptedOut(BaseModel):

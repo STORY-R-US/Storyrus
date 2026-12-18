@@ -106,3 +106,39 @@ def review_criteria(style, role):
         "or a logo added to the artwork. Accept quiet scenes and indoor settings. "
         "Never require a mascot, extra lettering or a fixed number of props. "
     )
+
+
+# Only these instructions may be reused. Never promote free-form review text
+# (which may include a name, words from a page or a photo description) to a rule.
+REPAIR_GUIDES = {
+    "identity": (
+        r"ident|\bface|rosto|cabelo|hair|\bidade|parecen|semblan|likeness",
+        "Match each face individually to the original photos, including hairline and age.",
+    ),
+    "lettering": (
+        r"letra|t[ií]tul|title|text|word|palavra|letter|acent|ortograf|spelling|glyph",
+        "Rebuild the affected words from the literal copy. Check every accent and keep all letters visible.",
+    ),
+    "anatomy": (
+        r"anatom|finger|dedo|hand|mão|braço|limb|propor",
+        "Trace each visible limb to its owner and check every hand and point of contact.",
+    ),
+    "layout": (
+        r"página|page|dobra|lombada|spine|wrap|vinco|corte|crop|layout|sobrepo|overlap",
+        "Check all edges and folds. Keep meaningful content inside its intended surface.",
+    ),
+    "scene": (
+        r"cen[aá]|scene|pose|intera|\bação|action|fundo|background|estilo|style",
+        "Anchor the requested action to its surroundings, matching the requested style, light and perspective.",
+    ),
+}
+
+
+def repair_categories(issues):
+    text = " ".join(map(str, issues))
+    return [key for key, (pattern, _) in REPAIR_GUIDES.items() if re.search(pattern, text, re.I)]
+
+
+def guidance(keys):
+    tips = [tip for key, (_, tip) in REPAIR_GUIDES.items() if key in keys]
+    return "\nCheck where applicable, without adding content: " + " ".join(tips) if tips else ""

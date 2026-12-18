@@ -450,7 +450,7 @@ async def test_integrated_reading_requires_review_before_publishing(
     monkeypatch.setattr(Pipeline, "integrated_reading_available", lambda self: True)
     control["reject_reading"] = reject
     job = await _run(
-        studio, "preview", key="integrated-review", expected="FAILED" if reject else "DONE"
+        studio, "preview", key="integrated-review", expected="PENDING" if reject else "DONE"
     )
     assert len(calls) == (7 if reject else 4)
     assert "INTEGRATED FINAL SCENE" in calls[3]["prompt"]
@@ -464,10 +464,30 @@ async def test_integrated_reading_requires_review_before_publishing(
     finals = [a for a in sources if a.meta["stage"] == "reading"]
     if reject:
         assert not finals
-        assert job.result["internal_resolution"]["state"] == "needs_operator"
+        assert job.result["internal_resolution"]["state"] == "waiting_provider"
         assert job.result["internal_resolution"]["customer_action_required"] is False
         assert "advisory_deliveries" not in job.result
         assert studio[0].get(f"/v1/projects/{pid}/preview/package").status_code == 409
+        from app.schemas import JobOut
+
+        assert job.result["editorial_repair_cursor"]["number"] == 3
+        public = JobOut.model_validate(job).model_dump()["result"]
+        assert "editorial_repair_cursor" not in public
+        assert "editorial_review_recoveries" not in public
+        assert "rejected_candidates" not in public
+        assert runner.claim_next(db) is None  # the next correction respects the delay
+        control["reject_reading"] = False
+        job.result = {**job.result, "internal_resolution": {"state": "waiting_provider"}}
+        db.commit()
+        resumed = runner.claim_next(db)
+        assert resumed.id == job.id
+        await runner.process_job(db, resumed)
+        db.refresh(resumed)
+        assert resumed.status == "DONE", resumed.error
+        assert resumed.result["internal_resolution"]["state"] == "completed"
+        assert "editorial_repair_cursor" not in resumed.result
+        assert len(calls) == 8  # only the fourth repair, no repeated scene
+        assert studio[0].get(f"/v1/projects/{pid}/preview/package").status_code == 200
     else:
         assert len(finals) == 1
         assert finals[0].meta["presentation"] == "integrated_reading"

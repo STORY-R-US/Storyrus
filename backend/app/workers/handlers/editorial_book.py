@@ -25,6 +25,7 @@ from app.services import book_profile as contract
 from app.services.privacy import require_photo_authorization
 from app.workers import book_mockups
 from app.workers import editorial_render as render
+from app.workers.deferral import JobDeferred
 
 # Página plana: a imagem É a página impressa. Em 04/12/2026 uma página do miolo saiu como
 # foto de livro aberto sobre a mesa, copiada da referência do catálogo. A regra vai no pedido
@@ -2369,22 +2370,51 @@ class Pipeline:
     async def review_integrated_with_repair(
         self, raw, source, name, prompt, *, landscape=False, style=None, **review_kwargs
     ):
-        """Try up to three saved corrections. Leave unresolved failures in internal review."""
-        try:
-            qa = await self.review(raw, prompt, **review_kwargs)
-            return raw, source, qa
-        except VisualReviewError as exc:
-            if self.profile.get("automatic_image_repair_disabled"):
-                raise
-            # Freeze the diagnostic before awaiting: an exception variable is cleared
-            # after its except block. The repair cache key deliberately excludes prose.
-            issues = (exc.report or {}).get("issues") or [str(exc)]
+        """Correct a saved image, yielding the worker between unsuccessful rounds."""
         original_sha = render.digest(raw)
         original_source_key = source["storage_key"]
-        configured = self.profile.get("automatic_image_repair_limit", 3)
-        maximum = min(3, max(1, configured)) if isinstance(configured, int) else 3
-        rejected_hashes = {original_sha}
-        for repair_number in range(1, maximum + 1):
+        cursor = (self.job.result or {}).get("editorial_repair_cursor") or {}
+        resume = (
+            cursor.get("stage") == name
+            and cursor.get("original") == original_source_key
+            and cursor.get("sha256") == original_sha
+        )
+        if resume:
+            saved = self.cached(cursor["latest"])
+            if (
+                not saved
+                or saved.meta.get("original_source_key") != original_source_key
+                or saved.meta.get("repair_number") != cursor["number"]
+            ):
+                raise ProviderError("BOOK_ART_UNAVAILABLE: correção salva ausente")
+            raw = storage.get_bytes(saved.storage_key)
+            source = saved.meta
+            if render.digest(raw) != cursor["latest_sha256"]:
+                raise ProviderError("BOOK_ART_INVALID: correção salva alterada")
+            completed = cursor["number"]
+            rejected_hashes = set(cursor["rejected"])
+            issues = cursor["issues"]
+            if self.profile.get("automatic_image_repair_disabled"):
+                raise ProviderError("BOOK_ART_REJECTED: correção desativada")
+        else:
+            try:
+                qa = await self.review(raw, prompt, **review_kwargs)
+                return raw, source, qa
+            except VisualReviewError as exc:
+                if self.profile.get("automatic_image_repair_disabled"):
+                    raise
+                issues = (exc.report or {}).get("issues") or [str(exc)]
+            completed = 0
+            rejected_hashes = {original_sha}
+
+        # Respect explicit limits on older projects. For ordinary books, make
+        # up to three immediate edits, then one per delayed worker invocation.
+        limit = self.profile.get("automatic_image_repair_limit")
+        maximum = min(3, max(1, limit)) if isinstance(limit, int) else max(3, completed + 1)
+        if completed >= maximum:
+            raise ProviderError("BOOK_ART_REJECTED: limite de correções autorizado atingido")
+        for repair_number in range(completed + 1, maximum + 1):
+            categories = illustrative_style.repair_categories(issues)
             repair_prompt = (
                 "ONE CORRECTIVE EDIT OF THE EXISTING IMAGE, not a new concept. "
                 f"References 1 through {len(self.photos)} are original identity photos. "
@@ -2399,6 +2429,14 @@ class Pipeline:
                 + prompt
                 + "\nObserved issues to correct: "
                 + json.dumps(issues, ensure_ascii=False)
+                + illustrative_style.guidance(categories)
+                + (
+                    f" Correction pass {repair_number}. Earlier edits did not solve the visible "
+                    "defect. Reconstruct the affected region from the original references, "
+                    "keeping the rest of the image intact."
+                    if repair_number > 1
+                    else ""
+                )
             )
             cover = review_kwargs.get("cover")
 
@@ -2446,12 +2484,37 @@ class Pipeline:
             try:
                 qa = await self.review(repaired, prompt, **review_kwargs)
             except VisualReviewError as exc:
-                if repair_number == maximum:
-                    raise
                 issues = (exc.report or {}).get("issues") or [str(exc)]
                 rejected_hashes.add(render.digest(repaired))
                 raw, source = repaired, repaired_source
-                continue
+                if repair_number < maximum:
+                    continue
+                if isinstance(limit, int):
+                    raise
+                self.job.result = {
+                    **(self.job.result or {}),
+                    "editorial_repair_cursor": {
+                        "stage": name,
+                        "original": original_source_key,
+                        "sha256": original_sha,
+                        "latest": source["storage_key"],
+                        "latest_sha256": render.digest(raw),
+                        "number": repair_number,
+                        "rejected": sorted(rejected_hashes),
+                        "issues": issues,
+                    },
+                }
+                # JobDeferred commits the cursor with the pending job. All normal
+                # authorizations, journal and spend checks run again on resume.
+                raise JobDeferred(min(3600, 60 * 2 ** min(repair_number - 3, 6))) from exc
+            if resume:
+                self.job.result = {
+                    k: v for k, v in self.job.result.items() if k != "editorial_repair_cursor"
+                }
+            if categories:
+                learned = set(self.profile.get("visual_repair_guides", []))
+                learned.update(categories)
+                self.profile = contract.update(self.project, visual_repair_guides=sorted(learned))
             recoveries = dict((self.job.result or {}).get("editorial_review_recoveries") or {})
             resolved = False
             for key, entry in recoveries.items():
@@ -2466,7 +2529,7 @@ class Pipeline:
                         "repaired_storage_key": repaired_source["storage_key"],
                     }
                     resolved = True
-            if resolved:
+            if resolved or resume or categories:
                 self.job.result = {
                     **(self.job.result or {}),
                     "editorial_review_recoveries": recoveries,
@@ -2573,6 +2636,7 @@ class Pipeline:
                 prompt += "This is the illustration-only page of the selected model: no text or reserved text strip. "
         prompt += self.integrated_lettering_contract()
         if role != "reading_page":
+            prompt += illustrative_style.guidance(self.profile.get("visual_repair_guides", []))
             # 09/12/2026: proporção por idade e pose natural (cabeças grandes, poses duras).
             prompt += contract.proportion_rule(self.project)
         if illustrative_style.enabled(self.profile):
@@ -2802,6 +2866,7 @@ class Pipeline:
                 "physical book presentation. Never copy its people, printed text or cover art. "
             )
         prompt += illustrative_style.direction(self.profile, self.project.style, "holding")
+        prompt += illustrative_style.guidance(self.profile.get("visual_repair_guides", []))
         prompt += json.dumps(
             {
                 "literal_title": title,

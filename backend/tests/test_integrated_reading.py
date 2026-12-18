@@ -6,6 +6,7 @@ import pytest
 from app import storage
 from app.ai_clients.base import ProviderError
 from app.services import book_design
+from app.workers.deferral import JobDeferred
 from app.workers.handlers import editorial_book as module
 from app.workers.handlers.editorial_book import Pipeline, VisualReviewError
 
@@ -349,6 +350,7 @@ async def test_third_correction_continues_from_saved_images_and_stops_at_authori
         b"repair1",
         b"repair2",
     ]
+    pipe.profile["automatic_image_repair_limit"] = 3
     pipe.job = SimpleNamespace(id="still-rejected", result={})
     pipe.review.side_effect = failure
     with pytest.raises(VisualReviewError):
@@ -377,3 +379,68 @@ async def test_saved_only_recovery_never_buys_missing_original(monkeypatch):
     with pytest.raises(ProviderError, match="BOOK_ART_UNAVAILABLE"):
         await pipe.integrated_reading(b"cover")
     provider.generate_scene.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_saved_repairs_continue_without_replaying_previous_images_and_keep_safe_guidance(
+    monkeypatch,
+):
+    pipe, provider, _ = pipeline(monkeypatch)
+    failure = VisualReviewError("title lettering private name", scope="full_image")
+    provider.generate_scene.side_effect = [
+        SimpleNamespace(image_bytes=str(i).encode()) for i in range(1, 6)
+    ]
+    pipe.review.side_effect = [failure] * 5 + [{"status": "valid"}]
+    for number, delay in [(3, 60), (4, 120)]:
+        with pytest.raises(JobDeferred) as pending:
+            await pipe.review_integrated_with_repair(
+                b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+            )
+        assert pending.value.seconds == delay
+        assert provider.generate_scene.await_count == number
+        assert pipe.job.result["editorial_repair_cursor"]["number"] == number
+        assert not pipe.project.book_profile.get("visual_repair_guides")
+    data, source, qa = await pipe.review_integrated_with_repair(
+        b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+    )
+    assert data == b"5" and source["repair_number"] == 5 and qa["status"] == "valid"
+    assert [call.kwargs["extra_refs"][-1] for call in provider.generate_scene.call_args_list] == [
+        b"original",
+        b"1",
+        b"2",
+        b"3",
+        b"4",
+    ]
+    assert "editorial_repair_cursor" not in pipe.job.result
+    assert pipe.project.book_profile["visual_repair_guides"] == ["lettering"]
+    pipe.review.side_effect = None
+    provider.generate_scene.side_effect = None
+    await pipe.integrated_reading(b"approved")
+    following = provider.generate_scene.call_args.kwargs["prompt"]
+    assert "Check every accent" in following and "private name" not in following
+
+
+@pytest.mark.asyncio
+async def test_repair_resume_respects_spending_guard_and_rejects_tampered_image(monkeypatch):
+    pipe, provider, _ = pipeline(monkeypatch)
+    pipe.review.side_effect = VisualReviewError("missing words", scope="full_image")
+
+    async def run():
+        return await pipe.review_integrated_with_repair(
+            b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+        )
+
+    with pytest.raises(JobDeferred):
+        await run()
+    assert provider.generate_scene.await_count == 3
+
+    def blocked(**kwargs):
+        raise module.spend_guard.SpendCeilingError("limit")
+
+    pipe.guard = blocked
+    with pytest.raises(module.spend_guard.SpendCeilingError):
+        await run()
+    monkeypatch.setattr(storage, "get_bytes", lambda key: b"modified")
+    with pytest.raises(ProviderError, match="BOOK_ART_INVALID"):
+        await run()
+    assert provider.generate_scene.await_count == 3
