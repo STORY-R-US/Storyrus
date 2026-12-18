@@ -30,6 +30,9 @@ ART_BLEED_MM = 5.0
 # JPEG dentro do PDF: o e-mail da gráfica tem limite de anexo (Resend, 40 MB
 # depois do base64). 88 mantém a página limpa a 300 dpi com ~1 MB por página.
 JPEG_QUALITY = 88
+# Livro com arte muito detalhada passa do limite do e-mail: comprime um pouco mais, sem
+# perder os 300 dpi nem a sangria certa (17/12/2026).
+JPEG_QUALITIES = (JPEG_QUALITY, 82, 75)
 
 
 def px(mm: float) -> int:
@@ -291,7 +294,13 @@ def _spread(
     return sheet
 
 
-def _pdf(frames: Iterable[Image.Image], *, title: str, size_mm: tuple[float, float]) -> bytes:
+def _pdf(
+    frames: Iterable[Image.Image],
+    *,
+    title: str,
+    size_mm: tuple[float, float],
+    quality: int = JPEG_QUALITY,
+) -> bytes:
     from reportlab.pdfgen.canvas import Canvas
 
     width, height = (_pt(size_mm[0]), _pt(size_mm[1]))
@@ -307,7 +316,7 @@ def _pdf(frames: Iterable[Image.Image], *, title: str, size_mm: tuple[float, flo
     with tempfile.TemporaryDirectory(prefix="grafica-") as folder:
         for number, frame in enumerate(frames):
             path = os.path.join(folder, f"{number:03d}.jpg")
-            frame.save(path, "JPEG", quality=JPEG_QUALITY, dpi=(DPI, DPI))
+            frame.save(path, "JPEG", quality=quality, dpi=(DPI, DPI))
             frame.close()
             canvas.setPageSize((width, height))
             canvas.drawImage(path, 0, 0, width, height)
@@ -434,6 +443,7 @@ def interior_pdf(
     title: str = "",
     dedication_included: bool = False,
     language: str | None = None,
+    quality: int = JPEG_QUALITY,
 ) -> bytes:
     side_mm = size_cm * 10.0 + ART_BLEED_MM * 2
 
@@ -443,7 +453,56 @@ def interior_pdf(
         for raw in pages:
             yield keep_text_inside(_upscale(raw, px(side_mm)), side_mm)
 
-    return _pdf(frames(), title=title, size_mm=(side_mm, side_mm))
+    return _pdf(frames(), title=title, size_mm=(side_mm, side_mm), quality=quality)
+
+
+# Guardas da capa dura e reverso da capa flexível (17/12/2026, André): o logo como
+# marca-d'água, igual em todos os livros; só a segunda linha muda com o idioma.
+LINING_LOGO_WIDTH = 0.56  # da largura da página
+LINING_LOGO_STRENGTH = 0.20  # mais forte que na dedicatória: aqui não há texto por cima
+LINING_SPINE_ROOM_MM = 20.0  # sobra do reverso: lombada de até 10 mm mais a sangria dos lados
+LINING_SPINE_MM = 3.0  # lombada estimada (20 páginas), só para centralizar o logo
+
+
+def lining_sheet(language: str | None, *, trim_mm: float, soft_cover: bool) -> Image.Image:
+    """Folha branca de duas páginas abertas com o logo bem claro no meio de cada página.
+
+    Capa dura: uma guarda (dobra no centro), com sangria de 5 mm. Capa flexível: o lado
+    de dentro da capa, com sobra para a lombada. O centro fica sem tinta, para a dobra
+    e para a cola.
+    """
+    wide = trim_mm * 2 + (LINING_SPINE_ROOM_MM if soft_cover else ART_BLEED_MM * 2)
+    sheet = Image.new("RGB", (px(wide), px(trim_mm + ART_BLEED_MM * 2)), (255, 255, 255))
+    code = (language or "pt").split("-")[0].lower()
+    marks = book_render.BRAND_MARK
+    mark = Image.open(marks.get(code, marks["pt"])).convert("RGBA")
+    width = px(trim_mm * LINING_LOGO_WIDTH)
+    size = (width, round(mark.height * width / mark.width))
+    mark = mark.resize(size, Image.Resampling.LANCZOS)
+    mark.putalpha(mark.getchannel("A").point(lambda v: round(v * LINING_LOGO_STRENGTH)))
+    middle = trim_mm / 2 + (LINING_SPINE_MM / 2 if soft_cover else 0)
+    top = (sheet.height - mark.height) // 2
+    for side in (-1, 1):
+        center = sheet.width / 2 + side * px(middle)
+        sheet.paste(mark, (round(center - mark.width / 2), top), mark)
+    return sheet
+
+
+def lining_files(
+    code: str, *, language: str | None, cover_type: str | None, size_cm: int, title: str = ""
+) -> list[tuple[str, bytes]]:
+    """Arquivos que a gráfica pede além da capa e do miolo."""
+    trim = size_cm * 10.0
+    soft = cover_type != "hard"
+    sheet = lining_sheet(language, trim_mm=trim, soft_cover=soft)
+    size = (sheet.width * 25.4 / DPI, sheet.height * 25.4 / DPI)
+    blob = _pdf([sheet], title=title, size_mm=size)
+    if soft:
+        return [(f"{code}_03_Reverso_Capa_Flexivel_Sangria_5mm_300dpi.pdf", blob)]
+    return [
+        (f"{code}_03_Guarda_Inicio_Sangria_5mm_300dpi.pdf", blob),
+        (f"{code}_04_Guarda_Final_Sangria_5mm_300dpi.pdf", blob),
+    ]
 
 
 def file_names(code: str, *, cover_type: str | None, spine_mm: float | None) -> tuple[str, str]:
@@ -470,6 +529,7 @@ def shop_pdfs(
     language: str | None = None,
     back_extended: bytes | None = None,
     front_extended: bytes | None = None,
+    quality: int = JPEG_QUALITY,
 ) -> tuple[bytes, bytes]:
     covers = covers_pdf(
         back,
@@ -488,5 +548,6 @@ def shop_pdfs(
         size_cm=size_cm,
         title=title,
         language=language,
+        quality=quality,
     )
     return covers, interior

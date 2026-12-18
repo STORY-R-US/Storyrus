@@ -229,6 +229,136 @@ def test_file_names_say_bleed_and_resolution(cover_type, spine, expected):
     assert interior == "SR-1_02_Miolo_Dedicatoria_Sangria_5mm_300dpi.pdf"
 
 
+def _ink_boxes(sheet: Image.Image) -> tuple[tuple, tuple]:
+    """Onde há tinta em cada metade da folha (coordenadas da folha inteira)."""
+    ink = ImageChops.invert(sheet.convert("L")).point(lambda v: 255 if v > 3 else 0)
+    half = sheet.width // 2
+    left = ink.crop((0, 0, half, sheet.height)).getbbox()
+    right = ink.crop((half, 0, sheet.width, sheet.height)).getbbox()
+    return left, (right[0] + half, right[1], right[2] + half, right[3])
+
+
+@pytest.mark.parametrize("language", ["pt-BR", "es", "en", None])
+@pytest.mark.parametrize("soft,width_mm", [(False, 410), (True, 420)])
+def test_lining_has_only_the_light_logo_centered_on_each_page(language, soft, width_mm):
+    """17/12/2026 (André): guardas e reverso com o logo em marca-d'água, em todos os livros."""
+    sheet = print_shop.lining_sheet(language, trim_mm=200, soft_cover=soft)
+    assert sheet.size == (print_shop.px(width_mm), print_shop.px(210))
+    assert sheet.getpixel((5, 5)) == (255, 255, 255)
+    assert min(low for low, _ in sheet.getextrema()) > 190  # marca-d'água, não logo cheio
+    left, right = _ink_boxes(sheet)
+    page = 100 + (print_shop.LINING_SPINE_MM / 2 if soft else 0)
+    for box, side in ((left, -1), (right, 1)):
+        center = (box[0] + box[2]) / 2 - sheet.width / 2
+        assert center == pytest.approx(side * print_shop.px(page), abs=print_shop.px(1.5))
+    # Nada de tinta perto da dobra ou da cola da lombada.
+    assert right[0] - left[2] > print_shop.px(60)
+
+
+def test_lining_is_the_same_for_every_book_and_changes_only_the_tagline():
+    def sheet(language):
+        return print_shop.lining_sheet(language, trim_mm=200, soft_cover=False)
+
+    assert ImageChops.difference(sheet("pt-BR"), sheet(None)).getbbox() is None
+    assert ImageChops.difference(sheet("pt-BR"), sheet("es")).getbbox() is not None
+
+
+def test_lining_files_follow_the_cover_type():
+    def files(cover_type, size_cm=20):
+        return print_shop.lining_files(
+            "SR-1", language="es", cover_type=cover_type, size_cm=size_cm
+        )
+
+    hard = files("hard")
+    assert [name for name, _ in hard] == [
+        "SR-1_03_Guarda_Inicio_Sangria_5mm_300dpi.pdf",
+        "SR-1_04_Guarda_Final_Sangria_5mm_300dpi.pdf",
+    ]
+    soft = files("soft")
+    assert [name for name, _ in soft] == ["SR-1_03_Reverso_Capa_Flexivel_Sangria_5mm_300dpi.pdf"]
+    for blob, width in ((hard[0][1], 410), (soft[0][1], 420), (files("hard", 15)[0][1], 310)):
+        page = PdfReader(io.BytesIO(blob)).pages[0]
+        assert _mm(page.mediabox.width) == pytest.approx(width, abs=0.1)
+        assert len(blob) < 400_000  # não pesa no e-mail da gráfica
+
+
+def test_shop_email_note_explains_the_lining_files():
+    from app.services.transactional_email import _shop_files_note
+
+    cover = "X_01_Capa_e_Contracapa_Separadas_Sangria_2cm_300dpi.pdf"
+    for cover_type, words in (
+        ("hard", "guardas do início e do final"),
+        ("soft", "reverso da capa"),
+    ):
+        names = [
+            name
+            for name, _ in print_shop.lining_files(
+                "X", language="pt", cover_type=cover_type, size_cm=20
+            )
+        ]
+        assert words in _shop_files_note(cover, names)
+    assert "guardas" not in _shop_files_note(cover)
+
+
+def _approved_book(monkeypatch, cover_type):
+    """Livro aprovado de mentira, com capa, contracapa e 20 páginas."""
+    from types import SimpleNamespace
+
+    from app import storage
+
+    def asset(key, **meta):
+        return SimpleNamespace(storage_key=key, meta={"workflow": 1, "language": "es", **meta})
+
+    rows = [asset("capa", role="01_CAPA"), asset("costas", role="04_CONTRACAPA")]
+    rows += [asset(f"p{n}", role="com_texto", page=n) for n in range(1, 21)]
+    monkeypatch.setattr(storage, "get_bytes", lambda key: key.encode())
+    db = SimpleNamespace(scalars=lambda _query: SimpleNamespace(all=lambda: rows))
+    project = SimpleNamespace(
+        id="livro",
+        language="es",
+        dedication="Para Lia.",
+        book_profile={"title": "Livro", "dedication_page": 1, "page_count": 20},
+        book_size="M",
+        cover_type=cover_type,
+        story_text="",
+    )
+    return db, project, SimpleNamespace(code="SR-1", book_size="M", cover_type=cover_type)
+
+
+@pytest.mark.parametrize("cover_type,count", [("hard", 4), ("soft", 3)])
+def test_heavy_book_keeps_300_dpi_and_the_right_bleed(monkeypatch, cover_type, count):
+    """17/12/2026: o livro pesado demais para o e-mail caía nos arquivos antigos (5 mm)."""
+    from app.services import transactional_email
+
+    tried = []
+
+    def heavy(*_args, quality, **_kwargs):
+        tried.append(quality)
+        size = {88: 1.01, 82: 0.8, 75: 0.7}[quality]
+        return b"c", b"m" * int(transactional_email.SHOP_ATTACHMENTS_MAX_BYTES * size)
+
+    monkeypatch.setattr(print_shop, "shop_pdfs", heavy)
+    files = transactional_email._shop_pdfs(*_approved_book(monkeypatch, cover_type))
+    assert tried == [88, 82]
+    assert len(files) == count
+    assert all("300dpi" in name for name, _ in files)
+    assert ("Sangria_2cm" in files[0][0]) == (cover_type == "hard")
+
+
+def test_lining_error_never_stops_the_book(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.services import transactional_email
+
+    def broken(*_args, **_kwargs):
+        raise OSError("arte do logo indisponível")
+
+    monkeypatch.setattr(print_shop, "lining_files", broken)
+    project = SimpleNamespace(language="es", book_profile={"title": "Livro"}, story_text="")
+    order = SimpleNamespace(code="SR-1")
+    assert transactional_email._shop_lining(project, order, cover_type="hard", size_cm=20) == []
+
+
 def test_shop_email_note_describes_the_files():
     from app.services.transactional_email import _shop_files_note
 

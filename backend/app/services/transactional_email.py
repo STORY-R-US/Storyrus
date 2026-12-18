@@ -558,6 +558,23 @@ def _shop_attachments(db, project, order) -> list[tuple[str, bytes]]:
     return [(f"{order.code}.pdf", blob)]
 
 
+def _shop_lining(project, order, *, cover_type, size_cm: int) -> list[tuple[str, bytes]]:
+    """Guardas (capa dura) ou reverso (capa flexível). Um erro aqui não segura o livro."""
+    from app.workers import print_shop
+
+    try:
+        return print_shop.lining_files(
+            order.code,
+            language=(project.language or "pt-BR").strip(),
+            cover_type=cover_type,
+            size_cm=size_cm,
+            title=_book_title(project),
+        )
+    except Exception:  # noqa: BLE001
+        logger.exception("print_shop_lining_failed code=%s", order.code)
+        return []
+
+
 def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
     if db is None or getattr(project, "id", None) is None:
         return None
@@ -632,29 +649,34 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
     from app.workers import print_shop
 
     spine = settings.print_spine_mm if cover_type == "hard" else None
+    lining = _shop_lining(project, order, cover_type=cover_type, size_cm=size_cm)
+    extra = sum(len(blob) for _, blob in lining)
     try:
-        covers, interior = print_shop.shop_pdfs(
-            front_bytes,
-            back_bytes,
-            pages,
-            dedication=project.dedication,
-            dedication_included=(project.book_profile or {}).get("dedication_page") == 1,
-            size_cm=size_cm,
-            cover_type=cover_type,
-            spine_mm=spine,
-            title=_book_title(project),
-            language=language,
-            back_extended=back_extended,
-            front_extended=front_extended,
-        )
-        if len(covers) + len(interior) <= SHOP_ATTACHMENTS_MAX_BYTES:
-            cover_name, interior_name = print_shop.file_names(
-                order.code, cover_type=cover_type, spine_mm=spine
+        for quality in print_shop.JPEG_QUALITIES:
+            covers, interior = print_shop.shop_pdfs(
+                front_bytes,
+                back_bytes,
+                pages,
+                dedication=project.dedication,
+                dedication_included=(project.book_profile or {}).get("dedication_page") == 1,
+                size_cm=size_cm,
+                cover_type=cover_type,
+                spine_mm=spine,
+                title=_book_title(project),
+                language=language,
+                back_extended=back_extended,
+                front_extended=front_extended,
+                quality=quality,
             )
-            return [(cover_name, covers), (interior_name, interior)]
-        logger.warning(
-            "print_shop_hd_too_large code=%s bytes=%s", order.code, len(covers) + len(interior)
-        )
+            total = len(covers) + len(interior) + extra
+            if total <= SHOP_ATTACHMENTS_MAX_BYTES:
+                cover_name, interior_name = print_shop.file_names(
+                    order.code, cover_type=cover_type, spine_mm=spine
+                )
+                return [(cover_name, covers), (interior_name, interior), *lining]
+            logger.warning(
+                "print_shop_hd_too_large code=%s quality=%s bytes=%s", order.code, quality, total
+            )
     except Exception:  # noqa: BLE001
         logger.exception("print_shop_hd_failed code=%s", order.code)
     # Sem os de 300 dpi, seguem os de antes (5 mm, arte original) para a gráfica não ficar sem nada.
@@ -672,10 +694,29 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
     return [
         (f"{code}_01_Capa_e_Contracapa_Separadas_Sangria_5mm.pdf", covers),
         (f"{code}_02_Miolo_Dedicatoria_Sangria_5mm.pdf", interior),
+        *lining,
     ]
 
 
-def _shop_files_note(cover_name: str) -> str:
+def _shop_lining_note(names: list[str]) -> str:
+    if any("_Guarda_" in name for name in names):
+        return (
+            " O terceiro e o quarto são as guardas do início e do final: cada uma é uma folha de "
+            "duas páginas abertas, com dobra no centro e sangria de 5 mm."
+        )
+    if any("_Reverso_" in name for name in names):
+        return (
+            " O terceiro é o reverso da capa (lado de dentro), com sobra para a lombada: "
+            "centralize a arte e corte o excesso dos lados."
+        )
+    return ""
+
+
+def _shop_files_note(cover_name: str, extras: list[str] | None = None) -> str:
+    return _shop_main_files_note(cover_name) + _shop_lining_note(extras or [])
+
+
+def _shop_main_files_note(cover_name: str) -> str:
     if "300dpi" not in cover_name:
         return (
             "O primeiro anexo traz a contracapa e a capa em páginas separadas, com sangria de 5 mm. "
@@ -700,7 +741,7 @@ def _shop_files_note(cover_name: str) -> str:
 
 
 def notify_print_shop(_db, project, order) -> bool:
-    """E-mail interno com a ficha da gráfica e os dois PDFs de impressão em anexo."""
+    """E-mail interno com a ficha da gráfica e os PDFs de impressão em anexo."""
     from app.printkit.market import CL, country_name, normalize_country
 
     attachments = _shop_attachments(_db, project, order)
@@ -742,10 +783,10 @@ def notify_print_shop(_db, project, order) -> bool:
     ]
     prefix = "Gráfica CHILE" if country == CL else "Gráfica"
     subject = f"{prefix} — {order.code} — {(project.child_name or 'livro').strip()}"
-    paired = len(attachments) == 2
+    paired = len(attachments) >= 2
     intro = (
         "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "
-        + _shop_files_note(attachments[0][0])
+        + _shop_files_note(attachments[0][0], [name for name, _ in attachments[2:]])
         if paired
         else (
             "Livro aprovado para impressão. Encaminhe este e-mail para a gráfica. "
