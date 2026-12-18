@@ -18,6 +18,30 @@ const accepted: JobAccepted = { job_id: "job", status: "PENDING", type: "EBOOK",
 
 afterEach(() => vi.restoreAllMocks());
 
+it.each([
+  ["pt", "Sua prévia está em revisão interna"],
+  ["en", "Your preview is under internal review"],
+  ["es", "Tu vista previa está en revisión interna"],
+])("mantém uma reprovação visual na revisão interna em %s", (lang, heading) => {
+  const previous = localStorage.getItem("lang");
+  localStorage.setItem("lang", lang);
+  try {
+    const failed = {
+      id: "review", project_id: project.id, type: "EBOOK", status: "FAILED",
+      error: "BOOK_ART_REJECTED: diagnóstico interno", provider: null,
+      attempts: 1, cost_credits: 0, created_at: project.created_at,
+    } as const;
+    render(<MasterBookFlow project={project} assets={assets} jobs={[failed]} setProject={vi.fn()} setJobs={vi.fn()} />);
+    expect(screen.getByTestId("studio-internal-review")).toHaveTextContent(heading);
+    expect(screen.queryByText(/BOOK_ART_REJECTED|diagnóstico interno/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  } finally {
+    if (previous === null) localStorage.removeItem("lang");
+    else localStorage.setItem("lang", previous);
+  }
+});
+
 describe("Sugestão de título pelo tema", () => {
   it.each([
     ["pt", "André", "Andre No Computador", "Andre No Computador"],

@@ -69,6 +69,11 @@ def direction(profile, style, role):
         common
         + finish
         + (
+            "Stage a story moment: show the protagonist interacting with a meaningful element "
+            "of the requested scene through action, gaze, gesture or expression. Give the "
+            "environment a visible response when appropriate, with coherent scale, contact, "
+            "shadows and depth. Preserve tender, quiet moments and the requested poses. "
+            "Avoid a generic portrait with unrelated decorations. Do not require an animal. "
             "Build a warm, lively setting with 3–6 meaningful theme objects distributed through "
             "foreground, action and background, clear luminous color and coherent sunny light "
             "when appropriate. Indoors is welcome: make it expressive and personal, never "
@@ -82,3 +87,58 @@ def direction(profile, style, role):
             "coherent actions rather than a repeated cover crop."
         )
     )
+
+
+def review_criteria(style, role):
+    """Review the same story and rendering requirements used to generate the scene."""
+    if role == "reading_page":
+        return "Keep the quiet reading area clear. Do not require people or a narrative scene. "
+    finish = (
+        "Preserve the recognizable child in the soft, volumetric 3D Cartoon finish of Amor de Bisavo. "
+        if style == "cartoon"
+        else "Preserve photographic faces and natural proportions in a lightly illustrated setting. "
+    )
+    return (
+        "VISUAL STORY CHECK: "
+        + finish
+        + "Check the requested action, expression and interaction with the theme. "
+        "Reject clear style swaps, generic unrelated portraits, pasted-on props, invented cast, "
+        "or a logo added to the artwork. Accept quiet scenes and indoor settings. "
+        "Never require a mascot, extra lettering or a fixed number of props. "
+    )
+
+
+# Only these instructions may be reused. Never promote free-form review text
+# (which may include a name, words from a page or a photo description) to a rule.
+REPAIR_GUIDES = {
+    "identity": (
+        r"ident|\bface|rosto|cabelo|hair|\bidade|parecen|semblan|likeness",
+        "Match each face individually to the original photos, including hairline and age.",
+    ),
+    "lettering": (
+        r"letra|t[ií]tul|title|text|word|palavra|letter|acent|ortograf|spelling|glyph",
+        "Rebuild the affected words from the literal copy. Check every accent and keep all letters visible.",
+    ),
+    "anatomy": (
+        r"anatom|finger|dedo|hand|mão|braço|limb|propor",
+        "Trace each visible limb to its owner and check every hand and point of contact.",
+    ),
+    "layout": (
+        r"página|page|dobra|lombada|spine|wrap|vinco|corte|crop|layout|sobrepo|overlap",
+        "Check all edges and folds. Keep meaningful content inside its intended surface.",
+    ),
+    "scene": (
+        r"cen[aá]|scene|pose|intera|\bação|action|fundo|background|estilo|style",
+        "Anchor the requested action to its surroundings, matching the requested style, light and perspective.",
+    ),
+}
+
+
+def repair_categories(issues):
+    text = " ".join(map(str, issues))
+    return [key for key, (pattern, _) in REPAIR_GUIDES.items() if re.search(pattern, text, re.I)]
+
+
+def guidance(keys):
+    tips = [tip for key, (_, tip) in REPAIR_GUIDES.items() if key in keys]
+    return "\nCheck where applicable, without adding content: " + " ".join(tips) if tips else ""

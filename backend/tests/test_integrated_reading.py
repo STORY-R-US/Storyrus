@@ -6,6 +6,7 @@ import pytest
 from app import storage
 from app.ai_clients.base import ProviderError
 from app.services import book_design
+from app.workers.deferral import JobDeferred
 from app.workers.handlers import editorial_book as module
 from app.workers.handlers.editorial_book import Pipeline, VisualReviewError
 
@@ -97,13 +98,9 @@ async def test_rejected_text_reuses_paid_scene_on_another_job(monkeypatch):
     pipe, provider, assets = pipeline(monkeypatch)
     pipe.profile["automatic_image_repair_disabled"] = True
     pipe.review.side_effect = VisualReviewError("changed title", scope="full_image")
-    data, meta = await pipe.integrated_reading(b"finished-cover")
-    # The generation does not stop: the real image goes to the family's explicit review.
-    assert data == b"complete-scene"
-    assert meta["validation"]["status"] == "awaiting_user_review"
-    assert meta["validation"]["method"] == "automatic_review_advisory"
-    assert "changed title" in meta["validation"]["automatic_review_reason"]
-    assert "reading" in pipe.job.result["advisory_deliveries"]
+    with pytest.raises(VisualReviewError, match="changed title"):
+        await pipe.integrated_reading(b"finished-cover")
+    assert "advisory_deliveries" not in pipe.job.result
     saved = [a for a in assets if getattr(a, "storage_key", None)]
     assert len(saved) == 1  # persisted before review, never published as approved
     pipe.job = SimpleNamespace(id="new-job", result={})
@@ -230,6 +227,11 @@ async def test_approved_direction_reaches_actual_generation_and_reuses_saved_res
         assert "not to the real room" in args["prompt"]
     else:
         assert "3–6 meaningful theme objects" in args["prompt"]
+        assert "interacting with a meaningful element" in args["prompt"]
+        review = pipe.review.call_args.args[1]
+        assert "VISUAL STORY CHECK" in review
+        assert "learn together" in review
+        assert ("volumetric 3D Cartoon" if style == "cartoon" else "photographic faces") in review
         assert "NO LOGO" in args["style"]
         assert ("CARTOON:" if style == "cartoon" else "REALISTA:") in args["style"]
 
@@ -302,13 +304,11 @@ async def test_rejected_correction_never_buys_a_second_edit(monkeypatch):
     pipe.review.side_effect = VisualReviewError("real defect", scope="full_image")
     for job in ["first", "resume"]:
         pipe.job = SimpleNamespace(id=job, result={})
-        data, _, qa = await pipe.review_integrated_with_repair(
-            b"saved-art", {"storage_key": "original"}, "cover", "title", mandatory=True
-        )
-        # Delivered for the family's review instead of stopping the preview.
-        assert data == b"complete-scene"
-        assert qa["status"] == "awaiting_user_review"
-        assert qa["method"] == "automatic_review_advisory"
+        with pytest.raises(VisualReviewError):
+            await pipe.review_integrated_with_repair(
+                b"saved-art", {"storage_key": "original"}, "cover", "title", mandatory=True
+            )
+        assert "advisory_deliveries" not in pipe.job.result
     assert provider.generate_scene.await_count == 1
 
 
@@ -320,11 +320,11 @@ async def test_unknown_corrective_edit_is_not_reissued(monkeypatch):
         "timeout", outcome_unknown=True, retry_safe=False
     )
     for _ in range(2):
-        data, _, qa = await pipe.review_integrated_with_repair(
-            b"saved-art", {"storage_key": "original"}, "cover", "title", mandatory=True
-        )
-        assert data == b"saved-art"  # the saved original is delivered, nothing is rebought
-        assert qa["method"] == "automatic_review_advisory"
+        with pytest.raises(ProviderError):
+            await pipe.review_integrated_with_repair(
+                b"saved-art", {"storage_key": "original"}, "cover", "title", mandatory=True
+            )
+        assert "advisory_deliveries" not in pipe.job.result
     assert provider.generate_scene.await_count == 1
 
 
@@ -350,13 +350,14 @@ async def test_third_correction_continues_from_saved_images_and_stops_at_authori
         b"repair1",
         b"repair2",
     ]
+    pipe.profile["automatic_image_repair_limit"] = 3
     pipe.job = SimpleNamespace(id="still-rejected", result={})
     pipe.review.side_effect = failure
-    data, _, qa = await pipe.review_integrated_with_repair(
-        b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
-    )
-    assert data == b"repair3"  # latest correction goes to the family's review
-    assert qa["method"] == "automatic_review_advisory"
+    with pytest.raises(VisualReviewError):
+        await pipe.review_integrated_with_repair(
+            b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+        )
+    assert "advisory_deliveries" not in pipe.job.result
     assert provider.generate_scene.await_count == 3
 
 
@@ -378,3 +379,68 @@ async def test_saved_only_recovery_never_buys_missing_original(monkeypatch):
     with pytest.raises(ProviderError, match="BOOK_ART_UNAVAILABLE"):
         await pipe.integrated_reading(b"cover")
     provider.generate_scene.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_saved_repairs_continue_without_replaying_previous_images_and_keep_safe_guidance(
+    monkeypatch,
+):
+    pipe, provider, _ = pipeline(monkeypatch)
+    failure = VisualReviewError("title lettering private name", scope="full_image")
+    provider.generate_scene.side_effect = [
+        SimpleNamespace(image_bytes=str(i).encode()) for i in range(1, 6)
+    ]
+    pipe.review.side_effect = [failure] * 5 + [{"status": "valid"}]
+    for number, delay in [(3, 60), (4, 120)]:
+        with pytest.raises(JobDeferred) as pending:
+            await pipe.review_integrated_with_repair(
+                b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+            )
+        assert pending.value.seconds == delay
+        assert provider.generate_scene.await_count == number
+        assert pipe.job.result["editorial_repair_cursor"]["number"] == number
+        assert not pipe.project.book_profile.get("visual_repair_guides")
+    data, source, qa = await pipe.review_integrated_with_repair(
+        b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+    )
+    assert data == b"5" and source["repair_number"] == 5 and qa["status"] == "valid"
+    assert [call.kwargs["extra_refs"][-1] for call in provider.generate_scene.call_args_list] == [
+        b"original",
+        b"1",
+        b"2",
+        b"3",
+        b"4",
+    ]
+    assert "editorial_repair_cursor" not in pipe.job.result
+    assert pipe.project.book_profile["visual_repair_guides"] == ["lettering"]
+    pipe.review.side_effect = None
+    provider.generate_scene.side_effect = None
+    await pipe.integrated_reading(b"approved")
+    following = provider.generate_scene.call_args.kwargs["prompt"]
+    assert "Check every accent" in following and "private name" not in following
+
+
+@pytest.mark.asyncio
+async def test_repair_resume_respects_spending_guard_and_rejects_tampered_image(monkeypatch):
+    pipe, provider, _ = pipeline(monkeypatch)
+    pipe.review.side_effect = VisualReviewError("missing words", scope="full_image")
+
+    async def run():
+        return await pipe.review_integrated_with_repair(
+            b"original", {"storage_key": "saved"}, "cover", "title", mandatory=True
+        )
+
+    with pytest.raises(JobDeferred):
+        await run()
+    assert provider.generate_scene.await_count == 3
+
+    def blocked(**kwargs):
+        raise module.spend_guard.SpendCeilingError("limit")
+
+    pipe.guard = blocked
+    with pytest.raises(module.spend_guard.SpendCeilingError):
+        await run()
+    monkeypatch.setattr(storage, "get_bytes", lambda key: b"modified")
+    with pytest.raises(ProviderError, match="BOOK_ART_INVALID"):
+        await run()
+    assert provider.generate_scene.await_count == 3

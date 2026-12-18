@@ -449,10 +449,9 @@ async def test_integrated_reading_requires_review_before_publishing(
     studio, calls, control = reference_studio
     monkeypatch.setattr(Pipeline, "integrated_reading_available", lambda self: True)
     control["reject_reading"] = reject
-    # A persistent automatic rejection no longer stops the preview: the real image is
-    # delivered for the family's explicit review and the reason stays in the report.
-    job = await _run(studio, "preview", key="integrated-review")
-    assert job.status == "DONE", job.error
+    job = await _run(
+        studio, "preview", key="integrated-review", expected="PENDING" if reject else "DONE"
+    )
     assert len(calls) == (7 if reject else 4)
     assert "INTEGRATED FINAL SCENE" in calls[3]["prompt"]
     if reject:
@@ -463,13 +462,35 @@ async def test_integrated_reading_requires_review_before_publishing(
     ).all()
     assert any(a.meta["stage"] == "reading:integrated" for a in sources)
     finals = [a for a in sources if a.meta["stage"] == "reading"]
-    assert len(finals) == 1
-    assert finals[0].meta["presentation"] == "integrated_reading"
     if reject:
-        assert finals[0].meta["validation"]["status"] == "awaiting_user_review"
-        assert finals[0].meta["validation"]["method"] == "automatic_review_advisory"
-        assert "reading" in job.result["advisory_deliveries"]
+        assert not finals
+        assert job.result["internal_resolution"]["state"] == "waiting_provider"
+        assert job.result["internal_resolution"]["customer_action_required"] is False
+        assert "advisory_deliveries" not in job.result
+        assert studio[0].get(f"/v1/projects/{pid}/preview/package").status_code == 409
+        from app.schemas import JobOut
+
+        assert job.result["editorial_repair_cursor"]["number"] == 3
+        public = JobOut.model_validate(job).model_dump()["result"]
+        assert "editorial_repair_cursor" not in public
+        assert "editorial_review_recoveries" not in public
+        assert "rejected_candidates" not in public
+        assert runner.claim_next(db) is None  # the next correction respects the delay
+        control["reject_reading"] = False
+        job.result = {**job.result, "internal_resolution": {"state": "waiting_provider"}}
+        db.commit()
+        resumed = runner.claim_next(db)
+        assert resumed.id == job.id
+        await runner.process_job(db, resumed)
+        db.refresh(resumed)
+        assert resumed.status == "DONE", resumed.error
+        assert resumed.result["internal_resolution"]["state"] == "completed"
+        assert "editorial_repair_cursor" not in resumed.result
+        assert len(calls) == 8  # only the fourth repair, no repeated scene
+        assert studio[0].get(f"/v1/projects/{pid}/preview/package").status_code == 200
     else:
+        assert len(finals) == 1
+        assert finals[0].meta["presentation"] == "integrated_reading"
         assert finals[0].meta["validation"]["status"] == "valid"
 
 
@@ -4210,7 +4231,7 @@ async def test_studio_preview_reaches_image_transport_and_resumes_without_repurc
         studio,
         "preview",
         key="transport-preview",
-        expected="FAILED" if outcome == "unknown" else "DONE",
+        expected="FAILED" if outcome in {"unknown", "rejected"} else "DONE",
     )
     assert len(requests) == expected_requests
     for request in requests:
@@ -4248,14 +4269,11 @@ async def test_studio_preview_reaches_image_transport_and_resumes_without_repurc
         assert target_calls[0]["data"] == target_calls[1]["data"]
         assert "SECOND INDEPENDENT INSPECTION" in target_calls[1]["prompt"]
     if outcome == "rejected":
-        # Still recorded for the team, but the three images reach the family.
-        assert (
-            list(first.result["editorial_review_recoveries"].values())[0]["state"]
-            == "needs_operator"
-        )
-        assert first.error is None and first.result["preview_complete"]
-        assert "reading" in first.result["advisory_deliveries"]
-        assert client.get(f"/v1/projects/{pid}/preview/package").status_code == 200
+        assert first.result["internal_resolution"]["state"] == "needs_operator"
+        assert first.result["internal_resolution"]["customer_action_required"] is False
+        assert not first.result.get("preview_complete")
+        assert "advisory_deliveries" not in first.result
+        assert client.get(f"/v1/projects/{pid}/preview/package").status_code == 409
     control["reject_reading"] = False
     second = await _run(
         studio,
@@ -4333,7 +4351,7 @@ async def test_preview_export_retry_and_other_customer_isolation(reference_studi
 
 
 @pytest.mark.asyncio
-async def test_rejected_saved_preview_is_delivered_without_customer_retry(
+async def test_rejected_saved_preview_recovers_internally_without_customer_retry(
     reference_studio, monkeypatch
 ):
     studio, calls, control = reference_studio
@@ -4344,15 +4362,21 @@ async def test_rejected_saved_preview_is_delivered_without_customer_retry(
     monkeypatch.setattr(Pipeline, "integrated_editorial_available", INTEGRATED_WORKFLOW)
     monkeypatch.setattr(Pipeline, "integrated_reading_available", INTEGRATED_READING)
     control["reject_reading"] = True
-    # The original worker run delivers all three images; nothing waits for a retry.
-    first = await _run(studio, "preview", key="previous-policy")
-    assert first.status == "DONE", first.error
-    assert first.result["preview_complete"]
-    assert "reading" in first.result["advisory_deliveries"]
+    first = await _run(studio, "preview", key="previous-policy", expected="FAILED")
+    assert not first.result.get("preview_complete")
+    assert first.result["internal_resolution"]["customer_action_required"] is False
+    assert client.get(f"/v1/projects/{pid}/preview/package").status_code == 409
     purchased = len(calls)
+    control["reject_reading"] = False
+    assert runner.recover_saved_previews(db) == 1
+    resumed = runner.claim_next(db)
+    assert resumed.id == first.id
+    await runner.process_job(db, resumed)
+    db.refresh(resumed)
+    assert resumed.status == "DONE", resumed.error
+    assert resumed.result["preview_complete"]
     assert client.get(f"/v1/projects/{pid}/preview/package").status_code == 200
     assert runner.recover_saved_previews(db) == 0
-    assert runner.claim_next(db) is None
     assert len(calls) == purchased
 
 
