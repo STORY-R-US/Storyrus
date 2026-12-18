@@ -1852,30 +1852,12 @@ img.ex-tab-cover {
 }
 #catalogo.book-page .book-series-shot figcaption {
   margin: 0;
+  text-align: center;
   font-family: "Baloo 2", cursive;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--yellow);
-}
-#catalogo.book-page .book-series-shot.is-page .book-series-frame {
-  overflow: visible;
-  margin-bottom: 44px;
-}
-#catalogo.book-page .book-series-shot.is-page .cat-book {
-  overflow: hidden;
-  border-radius: 10px;
-}
-#catalogo.book-page .book-series-shot.is-page .cat-flip-dots {
-  bottom: -28px;
-}
-#catalogo.book-page .book-series-shot.is-page .cat-flip-nav {
-  top: auto;
-  bottom: -40px;
-  transform: none;
-}
-#catalogo.book-page .book-series-shot.is-page .cat-flip-nav:hover {
-  transform: scale(1.08);
 }
 [data-theme="light"] .kid .book-page .book-series-shot figcaption { color: #1f3568; }
 .book-page .book-tag {
@@ -2749,23 +2731,32 @@ img.ex-tab-cover {
 .ba-caption { animation: floaty 4.6s ease-in-out infinite; }
 
 /* ===== Página do livro: navegação entre capa, página e foto ===== */
+.cat-flip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 4px;
+}
 .cat-flip-nav {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
-  width: 34px; height: 34px; padding: 0; border: none; cursor: pointer; border-radius: 50%;
+  width: 40px; height: 40px; padding: 0; border: none; cursor: pointer; border-radius: 50%;
   background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff;
   font-size: 1.35rem; line-height: 1; display: grid; place-items: center;
   box-shadow: 0 8px 18px rgba(31,53,104,.35); opacity: .94;
   transition: opacity .16s ease, transform .16s ease;
 }
-.cat-flip-nav.prev { left: 6px; }
-.cat-flip-nav.next { right: 6px; }
-.cat-flip-nav:hover { transform: translateY(-50%) scale(1.08); opacity: 1; }
-.cat-flip-dots {
-  position: absolute; left: 0; right: 0; bottom: 10px; z-index: 6;
-  display: flex; align-items: center; justify-content: center; gap: 7px;
+.cat-flip-nav:hover { transform: scale(1.08); opacity: 1; }
+.cat-flip-dots { display: flex; align-items: center; }
+.cat-flip-dots .fb-dot {
+  width: 24px; height: 32px; display: grid; place-items: center;
+  background: transparent; box-shadow: none; transform: none;
 }
-.cat-flip-dots .fb-dot { width: 9px; height: 9px; background: rgba(255,255,255,.72); box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-.cat-flip-dots .fb-dot.on { background: var(--yellow); }
+.cat-flip-dots .fb-dot::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: #889ab9;
+}
+.cat-flip-dots .fb-dot.on::before { background: var(--yellow); transform: scale(1.28); }
+[data-theme="light"] .kid .cat-flip-dots .fb-dot { background: transparent; }
+.cat-flip-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cat-cover img, .howex-card img,

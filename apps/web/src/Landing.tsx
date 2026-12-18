@@ -2560,31 +2560,31 @@ function BookImageGallery({
           <div className="cat-book" data-size={current.key === "cover" ? size : "M"}>
             <img src={exUrl(current.src)} style={current.key === "cover" ? coverImageStyle(current.src) : undefined} alt={`${alt} — ${shotLabel(current.key)}`} loading="lazy" />
           </div>
-          {multi ? (
-            <>
-              <button type="button" className="cat-flip-nav prev" aria-label={labels.prev} onClick={() => setIndex((i) => (i - 1 + count) % count)}>
-                ‹
-              </button>
-              <button type="button" className="cat-flip-nav next" aria-label={labels.next} onClick={() => setIndex((i) => (i + 1) % count)}>
-                ›
-              </button>
-              <div className="cat-flip-dots" role="tablist" aria-label={labels.turn}>
-                {shots.map((shot, i) => (
-                  <button
-                    key={shot.key}
-                    type="button"
-                    role="tab"
-                    className={`fb-dot${i === index ? " on" : ""}`}
-                    aria-selected={i === index}
-                    aria-label={shotLabel(shot.key)}
-                    data-testid="catalog-flip-dot"
-                    onClick={() => setIndex(i)}
-                  />
-                ))}
-              </div>
-            </>
-          ) : null}
         </div>
+        {multi && (
+          <div className="cat-flip-controls">
+            <button type="button" className="cat-flip-nav prev" aria-label={labels.prev} onClick={() => setIndex((i) => (i - 1 + count) % count)}>
+              ‹
+            </button>
+            <div className="cat-flip-dots" role="tablist" aria-label={labels.turn}>
+              {shots.map((shot, i) => (
+                <button
+                  key={shot.key}
+                  type="button"
+                  role="tab"
+                  className={`fb-dot${i === index ? " on" : ""}`}
+                  aria-selected={i === index}
+                  aria-label={shotLabel(shot.key)}
+                  data-testid="catalog-flip-dot"
+                  onClick={() => setIndex(i)}
+                />
+              ))}
+            </div>
+            <button type="button" className="cat-flip-nav next" aria-label={labels.next} onClick={() => setIndex((i) => (i + 1) % count)}>
+              ›
+            </button>
+          </div>
+        )}
         <figcaption aria-live="polite">{shotLabel(current.key)}</figcaption>
       </figure>
     </div>
