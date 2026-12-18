@@ -2366,60 +2366,10 @@ class Pipeline:
             "Selected typography: " + json.dumps(typography, ensure_ascii=False) + " "
         )
 
-    async def review_integrated_with_repair(self, raw, source, name, prompt, **kwargs):
-        """Revisa/corrige a cena e SEMPRE entrega uma imagem real para a família.
-
-        A revisão automática e as correções continuam iguais. Se a revisão ainda
-        reprovar depois delas (muitas vezes por falso positivo: quebra de linha,
-        espaço, "incerteza"), a geração NÃO para: a melhor imagem gerada segue para
-        a revisão explícita da família, e o parecer fica registrado para a equipe.
-        Falhas transitórias do provedor continuam no fluxo normal de nova tentativa.
-        """
-        try:
-            return await self._review_integrated_with_repair(raw, source, name, prompt, **kwargs)
-        except (VisualReviewError, ProviderError) as exc:
-            if isinstance(exc, ProviderError) and exc.transient:
-                raise
-            candidate = getattr(exc, "candidate", None) or (raw, source)
-            return self._deliver_for_family_review(name, *candidate, exc)
-
-    def _deliver_for_family_review(self, name, data, source, exc):
-        from app.services.error_report import record_error
-
-        report = getattr(exc, "report", None)
-        reason = str(exc)[:400]
-        logging.getLogger(__name__).warning(
-            "editorial_review_advisory job=%s stage=%s reason=%s", self.job.id, name, reason
-        )
-        record_error(
-            self.db,
-            message=f"Entregue para revisão da família sem aprovação automática em {name}: "
-            + reason,
-            project_id=self.project.id,
-            job_id=self.job.id,
-            stage="editorial_review_advisory",
-        )
-        deliveries = dict((self.job.result or {}).get("advisory_deliveries") or {})
-        deliveries[name] = {
-            "image_sha256": render.digest(data),
-            "storage_key": source.get("storage_key"),
-            "reason": reason,
-        }
-        self.job.result = {**(self.job.result or {}), "advisory_deliveries": deliveries}
-        self.db.commit()
-        qa = {
-            "status": "awaiting_user_review",
-            "reviewer": "user",
-            "method": "automatic_review_advisory",
-            "automatic_review": report if isinstance(report, dict) else None,
-            "automatic_review_reason": reason,
-        }
-        return data, source, qa
-
-    async def _review_integrated_with_repair(
+    async def review_integrated_with_repair(
         self, raw, source, name, prompt, *, landscape=False, style=None, **review_kwargs
     ):
-        """Up to three authorized, durable corrections; continue delivery after approval."""
+        """Try up to three saved corrections. Leave unresolved failures in internal review."""
         try:
             qa = await self.review(raw, prompt, **review_kwargs)
             return raw, source, qa
@@ -2497,7 +2447,6 @@ class Pipeline:
                 qa = await self.review(repaired, prompt, **review_kwargs)
             except VisualReviewError as exc:
                 if repair_number == maximum:
-                    exc.candidate = (repaired, repaired_source)
                     raise
                 issues = (exc.report or {}).get("issues") or [str(exc)]
                 rejected_hashes.add(render.digest(repaired))
@@ -2724,11 +2673,17 @@ class Pipeline:
                     if spread or role == "reading_page"
                     else contract.proportion_review(self.project)
                 )
+                + (
+                    illustrative_style.review_criteria(self.project.style, design_role)
+                    if illustrative_style.enabled(self.profile)
+                    else ""
+                )
                 + "Literal text and role: "
                 + self.integrated_lettering_contract()
                 + json.dumps(
                     {
                         "role": role,
+                        "requested_action": action,
                         "text": text,
                         "interior_layout": book_design.preview_interior(self.design)
                         if spread and self.design
