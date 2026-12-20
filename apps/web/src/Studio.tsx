@@ -477,7 +477,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     const titulo = selectedModel?.titles[lang] || q.get("titulo");
     const historia = q.get("historia");
     const heroi = selectedModel?.example_names?.[lang] || selectedModel?.example_name || q.get("heroi");
-    if (!tema && !titulo && !historia) return;
+    // "ou criar do zero" no Cartoon abre o Estúdio já em Cartoon, sem modelo.
+    if (!tema && !titulo && !historia) {
+      if (q.get("modo") === "cartoon") setArtMode("cartoon");
+      return;
+    }
     presetApplied.current = true;
     if (tema) setTemaId(tema);
     // O 15 × 15 cm saiu do site: links antigos com tamanho=P abrem em 20 × 20 cm.

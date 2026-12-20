@@ -960,6 +960,16 @@ a.kcat-group-name.is-chip:focus-visible {
 }
 [data-theme="light"] .kid .como-panel .ktitle { color: var(--ink); }
 [data-theme="light"] .kid .como-panel .ksub { color: #6b6890; }
+/* Luz dourada em volta de Como funciona, Veja a foto virar personagem e Passo a passo,
+   a mesma dos botões do menu (Ana, 16/12/2026). */
+.kid:not(.studio-app) :is(#como, #estilos, #passo) .como-panel {
+  border-color: rgba(244,183,64,.45);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 22px rgba(244,183,64,.24), 0 16px 36px rgba(0,0,0,.35);
+}
+[data-theme="light"] .kid:not(.studio-app) :is(#como, #estilos, #passo) .como-panel {
+  border-color: rgba(244,183,64,.6);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 18px rgba(244,183,64,.3), 0 14px 32px rgba(31,53,104,.1);
+}
 [data-theme="light"] .kid .shot-tips {
   background: none;
   border: none;
@@ -1756,6 +1766,13 @@ img.ex-tab-cover {
 .cat-price { font-family: 'Baloo 2', cursive; font-weight: 800; color: var(--yellow); font-size: 1.05rem; margin-bottom: 14px; }
 .cat-price span { display: block; font-size: .82rem; font-weight: 600; color: #9fabce; }
 .cat-body .cat-go { margin-top: auto; justify-content: center; }
+/* "ou criar do zero", logo abaixo do Personalizar */
+.kid .cat-body .cat-scratch {
+  align-self: center; margin-top: 8px; color: #9fc3f7; font-weight: 700; font-size: .85rem;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.kid .cat-body .cat-scratch:hover { color: var(--yellow); }
+[data-theme="light"] .kid .cat-body .cat-scratch { color: #3a5fae; }
 #catalogo .cat-body .cat-go {
   align-self: center;
   width: auto;
@@ -2533,6 +2550,39 @@ img.ex-tab-cover {
 @media (max-width: 760px) {
   .kid:not(.studio-app) { background-size: 826px 658px, 581px 889px, 960px 840px, auto; }
 }
+/* Pontos de luz que acendem e apagam devagar (André, 17/12/2026). Ficam atrás do conteúdo,
+   só no tema escuro e fora do Estúdio; quem pede menos movimento vê os pontos parados. */
+.kid:not(.studio-app) { isolation: isolate; }
+.kid:not(.studio-app)::before,
+.kid:not(.studio-app)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-position: 50% 0;
+  background-repeat: repeat;
+  opacity: .2;
+}
+.kid:not(.studio-app)::before { background-image: url("./assets/brilho-a.svg"); background-size: 1180px 940px; }
+.kid:not(.studio-app)::after { background-image: url("./assets/brilho-b.svg"); background-size: 830px 1270px; }
+@media (max-width: 760px) {
+  .kid:not(.studio-app)::before { background-size: 826px 658px; }
+  .kid:not(.studio-app)::after { background-size: 581px 889px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kid:not(.studio-app)::before { animation: kid-brilho 5.5s ease-in-out infinite alternate; }
+  .kid:not(.studio-app)::after { animation: kid-brilho 7.5s ease-in-out -3s infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kid:not(.studio-app)::before, .kid:not(.studio-app)::after { opacity: .6; }
+}
+@keyframes kid-brilho {
+  0% { opacity: .15; }
+  100% { opacity: 1; }
+}
+[data-theme="light"] .kid:not(.studio-app)::before,
+[data-theme="light"] .kid:not(.studio-app)::after { display: none; }
 .kid .ksub, .kid .klead, .kid .ktrust, .kid .flow-step p, .kid .kcard p,
 .kid .fb-hint, .kid .kfoot-tag, .kid .cat-below-lead { color: #9fabce; }
 .kid .kbrand { display: inline-flex; background: none; padding: 0; box-shadow: none; }

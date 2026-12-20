@@ -2590,6 +2590,7 @@ function BookImageGallery({
     </div>
   );
 }
+const SCRATCH_COPY: Record<Lang, string> = { pt: "ou criar do zero", en: "or start from scratch", es: "o crear desde cero" };
 export function CatalogBookCard({
   book,
   lang,
@@ -2697,6 +2698,16 @@ export function CatalogBookCard({
       {personalize}
     </Link>
   );
+  // "Personalizar este livro ou criar do zero" (André, 17/12/2026): o link abre o Estúdio sem modelo.
+  const scratch = (
+    <Link
+      to={studioEntryHref(modo === "cartoon" ? "/app?modo=cartoon" : "/app")}
+      className="cat-scratch"
+      data-testid="catalog-from-scratch"
+    >
+      {SCRATCH_COPY[lang]}
+    </Link>
+  );
   if (layout === "page") {
     const series =
       modo === "cartoon" && selectedModel ? (["cover", "page", "holding"] as const)
@@ -2726,6 +2737,7 @@ export function CatalogBookCard({
             {notes}
           </section>
           {go}
+          {scratch}
         </div>
       </article>
     );
@@ -2746,6 +2758,7 @@ export function CatalogBookCard({
         {showStory && book.quote ? <p className="cat-quote">{book.quote}</p> : null}
         {notes}
         {go}
+        {scratch}
       </div>
     </div>
   );
@@ -3727,18 +3740,6 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         </Link>
       </div>
 
-      {/* NOSSOS LIVROS */}
-      <section className="ksection" id="catalogo">
-        <h2 className="ktitle reveal">{t.cat_title}</h2>
-        <p className="ksub reveal">{t.cat_sub}</p>
-        <CatalogBrowser books={catalogBooks} lang={lang}
-          featuredShelf={{ id: "esportes", name: { pt: "Esportes", en: "Sports", es: "Deportes" }[lang], indexes: [68, 4, 36] }}
-          renderBook={(book) => (
-          <CatalogBookCard book={book} lang={lang} personalize={t.personalize}
-            modo={variant === "cartoon" ? "cartoon" : "realista"} />
-        )} />
-      </section>
-
       {/* VALORES — todos os preços num só lugar */}
       <section className="ksection" id="valores" data-testid="landing-prices">
         <h2 className="ktitle reveal">{PRICES_COPY[lang].title}</h2>
@@ -3811,6 +3812,18 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         <div className="price-cta">
           <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-prices-cta">{PRICES_COPY[lang].cta}</Link>
         </div>
+      </section>
+
+      {/* NOSSOS LIVROS */}
+      <section className="ksection" id="catalogo">
+        <h2 className="ktitle reveal">{t.cat_title}</h2>
+        <p className="ksub reveal">{t.cat_sub}</p>
+        <CatalogBrowser books={catalogBooks} lang={lang}
+          featuredShelf={{ id: "esportes", name: { pt: "Esportes", en: "Sports", es: "Deportes" }[lang], indexes: [68, 4, 36] }}
+          renderBook={(book) => (
+          <CatalogBookCard book={book} lang={lang} personalize={t.personalize}
+            modo={variant === "cartoon" ? "cartoon" : "realista"} />
+        )} />
       </section>
 
       {/* NOSSA PROMESSA — logo abaixo dos livros */}
