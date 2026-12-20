@@ -3,7 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { Landing, occasionDue, catalogSections, catalogEntry } from "./Landing";
+import { Landing, occasionDue, catalogSections, catalogEntry, catalogMenuSections } from "./Landing";
 import { AppRoutes } from "./Root";
 import { setToken } from "./api";
 import { state } from "./test/server";
@@ -770,7 +770,7 @@ describe("Landing — CTAs e links", () => {
     renderLanding();
     await screen.findByTestId("landing-hero-title");
 
-    const order = ["como", "passo", "catalogo", "valores", "promessa", "videos", "reviews", "faq"];
+    const order = ["como", "passo", "valores", "catalogo", "promessa", "videos", "reviews", "faq"];
     const nodes = order.map((id) => document.getElementById(id));
     expect(nodes.every(Boolean)).toBe(true);
     for (let i = 0; i < nodes.length - 1; i++) {
@@ -1015,8 +1015,9 @@ describe("Catálogo e página do livro", () => {
     expect(screen.getByRole("link", { name: /^livros$/i })).toHaveAttribute("href", "/catalogo");
     expect(screen.getByRole("link", { name: /entrar/i })).toHaveAttribute("href", "/entrar");
     expect(screen.getByRole("link", { name: /criar conta/i })).toHaveAttribute("href", "/cadastro");
-    // O catálogo mostra todos os livros de uma vez, com as subcategorias dentro de cada faixa.
-    expect(screen.getAllByTestId("landing-catalog-card")).toHaveLength(139);
+    // O catálogo mostra todos os livros de uma vez, com os mesmos temas e subtemas do menu.
+    // Um livro aparece em cada tema a que pertence (André, 17/12/2026).
+    expect(screen.getAllByTestId("landing-catalog-card").length).toBeGreaterThan(139);
     expect(screen.queryByTestId("catalog-more")).not.toBeInTheDocument();
     expect([...document.querySelectorAll(".catalog-shelf .catalog-bar-name")].map((el) => el.textContent)).toEqual(["Ocasiões Especiais", "Temáticas", "Você e Eu", "Educativo"]);
     const subTitles = [...document.querySelectorAll("h3.catalog-subgroup-title")].map((el) => el.textContent);
@@ -1026,9 +1027,28 @@ describe("Catálogo e página do livro", () => {
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     while (screen.queryByTestId("catalog-more")) fireEvent.click(screen.getByTestId("catalog-more"));
     const links = [...document.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href"));
-    expect(new Set(links).size).toBe(links.length);
+    expect(new Set(links).size).toBe(139);
     expect(links).not.toContain("/livro/58");
     expect(links).toContain("/livro/53");
+    // Cada tema tem os mesmos livros do menu do topo, sem repetir dentro do tema.
+    for (const section of catalogMenuSections("pt")) {
+      const shelf = document.querySelector(`.catalog-shelf[data-shelf="${section.id}"]`);
+      expect(shelf, section.id).toBeTruthy();
+      const inShelf = new Set([...shelf!.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href")));
+      expect(inShelf, section.id).toEqual(new Set(section.books.map((book) => `/livro/${book.catalogI}`)));
+      for (const sub of section.subs) {
+        const group = shelf!.querySelector(`.catalog-subgroup[data-sub="${sub.id}"]`);
+        expect(group, `${section.id}/${sub.id}`).toBeTruthy();
+        const inGroup = [...group!.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href"));
+        expect(new Set(inGroup).size, `${section.id}/${sub.id}`).toBe(inGroup.length);
+        expect(new Set(inGroup), `${section.id}/${sub.id}`).toEqual(new Set(sub.books.map((book) => `/livro/${book.catalogI}`)));
+      }
+    }
+    // "ou criar do zero" abre o Estúdio sem modelo.
+    const scratch = screen.getAllByTestId("catalog-from-scratch");
+    expect(scratch.length).toBe(screen.getAllByTestId("landing-catalog-card").length);
+    expect(studioTarget(scratch[0].getAttribute("href"))).toBe("/app");
+    expect(scratch[0]).toHaveTextContent("ou criar do zero");
   });
 
   it("abre a categoria ocasiões especiais com os livros das datas", async () => {

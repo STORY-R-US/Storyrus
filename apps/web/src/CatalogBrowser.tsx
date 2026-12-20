@@ -15,41 +15,25 @@ type Shelf = { id: string; name: string; color: string; note?: string; books: Ca
 const LEAD_SECTION = "ocasioes";
 const bookKey = (book: CatalogCardBook) => book.catalogI ?? book.t;
 
-/** Uma faixa por categoria; cada livro aparece uma vez só, na categoria do seu tema. */
-function catalogShelves(sections: Sections, subSections: Sections, nextLabel: string): Shelf[] {
+/** Uma faixa por categoria, igual ao menu do topo: mesmas categorias, temas, nomes e livros.
+ *  Um livro aparece em todos os temas a que pertence (André, 17/12/2026), como no menu. */
+function catalogShelves(sections: Sections, nextLabel: string): Shelf[] {
   const lead = sections.find((section) => section.id === LEAD_SECTION);
   const nearest = lead?.subs[0];
-  const home = new Map<string | number, string>();
-  for (const book of nearest?.books ?? []) home.set(bookKey(book), LEAD_SECTION);
-  for (const section of sections) {
-    for (const sub of section.subs) {
-      for (const book of sub.books) {
-        if (sub.id === book.theme && !home.has(bookKey(book))) home.set(bookKey(book), section.id);
-      }
-    }
-  }
-  for (const section of sections) {
-    for (const book of section.books) {
-      if (!home.has(bookKey(book))) home.set(bookKey(book), section.id);
-    }
-  }
   const ordered = lead ? [lead, ...sections.filter((section) => section !== lead)] : sections;
   return ordered.flatMap((section) => {
-    const books = section.books.filter((book) => home.get(bookKey(book)) === section.id);
-    if (!books.length) return [];
-    const note = section === lead && nearest ? `${nextLabel}: ${nearest.name}` : undefined;
-    // Subcategorias como no menu; cada livro fica na primeira subcategoria que o contém.
     const placed = new Set<string | number>();
-    const subs = (subSections.find((item) => item.id === section.id) ?? section).subs.flatMap((sub) => {
-      const own = sub.books
-        .filter((book) => home.get(bookKey(book)) === section.id && !placed.has(bookKey(book)))
-        .map((book) => books.find((item) => bookKey(item) === bookKey(book)) ?? book);
+    const subs = section.subs.flatMap((sub) => {
+      const own = [...new Map(sub.books.map((book) => [bookKey(book), book])).values()];
       own.forEach((book) => placed.add(bookKey(book)));
       return own.length ? [{ id: sub.id, name: sub.name, books: own }] : [];
     });
-    const rest = books.filter((book) => !placed.has(bookKey(book)));
+    const rest = section.books.filter((book) => !placed.has(bookKey(book)));
     if (rest.length) subs.push({ id: "outros", name: "", books: rest });
-    return [{ id: section.id, name: section.name, color: section.color, note, books: subs.flatMap((sub) => sub.books), subs }];
+    const books = subs.flatMap((sub) => sub.books);
+    if (!books.length) return [];
+    const note = section === lead && nearest ? `${nextLabel}: ${nearest.name}` : undefined;
+    return [{ id: section.id, name: section.name, color: section.color, note, books, subs }];
   });
 }
 
@@ -58,7 +42,7 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
   books: CatalogCardBook[];
   featuredShelf?: { id: string; name: string; indexes: number[] };
   sections?: Sections;
-  /** Subcategorias mostradas dentro de cada faixa (as do menu); sem isso, usa as de `sections`. */
+  /** Temas e subtemas das faixas (os do menu); sem isso, usa os de `sections`. */
   subSections?: Sections;
   /** Página do catálogo: todos os livros de uma vez, sem "Mostrar mais". */
   showAll?: boolean;
@@ -82,7 +66,7 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
   ];
   const selected = options.find((option) => option.id === group);
   const unique = [...new Map((selected?.books ?? books).map((book) => [bookKey(book), book])).values()];
-  const shelves = !selected && sections.length ? catalogShelves(sections, subSections ?? sections, t.next) : [];
+  const shelves = !selected && sections.length ? catalogShelves(subSections ?? sections, t.next) : [];
   const matches = shelves.length ? shelves.flatMap((shelf) => shelf.books) : unique;
   const shownKeys = new Set(matches.slice(0, limit).map(bookKey));
   const card = (book: CatalogCardBook) => <div className="catalog-result" key={bookKey(book)}>{renderBook(book)}</div>;

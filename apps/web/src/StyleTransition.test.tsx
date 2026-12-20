@@ -15,6 +15,15 @@ describe("foto original, transição Realista e transição Cartoon", () => {
       }
     });
 
+  it.each([["pt", "Arraste e compare"], ["en", "Drag and compare"], ["es", "Desliza y compara"]] as const)(
+    "convida a arrastar embaixo dos cards em %s", (lang, invite) => {
+      const { container } = render(<StyleTransition lang={lang} />);
+      const note = screen.getByTestId("landing-style-note");
+      expect(note.querySelector(".st-invite")).toHaveTextContent(invite);
+      expect(container.querySelector(".st-grid")!.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(container.querySelector("#estilos .ksub")).toBeNull();
+    });
+
   it("deixa pausar e continuar a animação", () => {
     render(<StyleTransition lang="pt" />);
     const [first] = screen.getAllByRole("button", { name: "Pausar animação" });

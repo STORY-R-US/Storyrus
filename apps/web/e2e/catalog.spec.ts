@@ -5,7 +5,8 @@ for (const lang of ["pt", "en", "es"]) {
     await page.addInitScript((value) => localStorage.setItem("lang", value), lang);
     await page.route(/https:\/\/ipapi\.co\//, (route) => route.abort());
     await page.goto("/catalogo");
-    await expect(page.getByTestId("landing-catalog-card")).toHaveCount(139);
+    // 139 livros em 183 cards: um livro aparece em cada tema do menu a que pertence.
+    await expect(page.getByTestId("landing-catalog-card")).toHaveCount(183);
     await expect(page.getByTestId("catalog-more")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.getByTestId("catalog-category")).toHaveCount(0);
