@@ -154,6 +154,116 @@ def test_interior_is_300_dpi_with_dedication_first():
     assert _image_size(pdf.pages[1]) == (print_shop.px(210), print_shop.px(210))
 
 
+def _story_page(
+    top_mm: float | None, *, left_mm: float | None = None, right_mm: float | None = None
+) -> Image.Image:
+    """Página de 210 mm com duas linhas em azul-marinho, a primeira a `top_mm` da borda."""
+    from PIL import ImageFont
+
+    side = 1316
+    page = Image.new("RGB", (side, side), (250, 226, 190))
+    draw = ImageDraw.Draw(page)
+    draw.rectangle((0, side * 0.45, side, side), fill=(150, 40, 45))
+    draw.rectangle((0, side - 12, side, side), fill=(20, 160, 60))
+    if top_mm is not None:
+        font = ImageFont.truetype(str(book_render.BRAND_SITE_FONT), round(side * 0.045))
+        x = side * 0.25 if left_mm is None else left_mm * side / 210
+        y = top_mm * side / 210
+        lines = ("Meme apaga la lámpara", "y Tata enchufa las luces.")
+        if right_mm is not None:
+            x = side * (1 - right_mm / 210) - max(font.getlength(line) for line in lines)
+        for line in lines:
+            box = draw.textbbox((0, 0), line, font=font)
+            draw.text((x - box[0], y - box[1]), line, font=font, fill=(14, 20, 62))
+            y += side * 0.06
+    return page
+
+
+def _text_margins(page: Image.Image) -> tuple[float, float, float]:
+    left, top, right, _ = print_shop.text_box_mm(page, 210)
+    return left - 5, top - 5, 205 - right
+
+
+@pytest.mark.parametrize("top_mm", [5.2, 7.0, 9.0, 12.0])
+def test_interior_text_is_8mm_from_the_cut(top_mm):
+    page = _story_page(top_mm)
+    fixed = print_shop.keep_text_inside(page, 210)
+    assert fixed.size == page.size
+    assert min(_text_margins(fixed)) >= 7.6
+
+
+def test_interior_text_written_outside_the_cut_comes_back():
+    """17/12/2026: no Natal, a primeira linha da pág. 14 ficou 1,6 mm fora do corte."""
+    page = _story_page(3.4)
+    assert _text_margins(page)[1] < 0
+    assert _text_margins(print_shop.keep_text_inside(page, 210))[1] >= 4.7
+
+
+@pytest.mark.parametrize(
+    "place", [{"left_mm": 6.0}, {"left_mm": 9.5}, {"right_mm": 6.0}, {"right_mm": 9.5}]
+)
+def test_interior_text_never_touches_the_spine_or_the_side(place):
+    """18/12/2026: no Abuelo, o texto das págs. 4 e 14 ficou a ~5 mm da lombada."""
+    page = _story_page(20.0, **place)
+    before = min(_text_margins(page))
+    assert before < 8
+    assert min(_text_margins(print_shop.keep_text_inside(page, 210))) >= min(7.6, before + 3.4)
+
+
+def test_interior_text_never_shows_mirrored_in_the_bleed():
+    fixed = print_shop.keep_text_inside(_story_page(3.4), 210)
+    top = print_shop.text_box_mm(fixed, 210)[1]
+    strip = fixed.crop((0, 0, fixed.width, int((top - 1) * fixed.height / 210)))
+    assert min(pixel[0] for pixel in strip.getdata()) > 200
+
+
+@pytest.mark.parametrize("top_mm", [13.4, 25.0, None])
+def test_interior_page_with_safe_text_or_no_text_is_not_changed(top_mm):
+    page = _story_page(top_mm)
+    assert print_shop.keep_text_inside(page, 210) is page
+
+
+def test_interior_pdf_uses_the_safe_area():
+    raw = io.BytesIO()
+    _story_page(5.2).save(raw, "PNG")
+    blob = print_shop.interior_pdf(
+        [raw.getvalue()], dedication=None, size_cm=20, dedication_included=True
+    )
+    printed = PdfReader(io.BytesIO(blob)).pages[0].images[0].image.convert("RGB")
+    assert min(_text_margins(printed)) >= 7.6
+
+
+def test_soft_cover_title_gets_room_without_mirroring():
+    """18/12/2026: a capa flexível não tinha folga nenhuma para o título."""
+    side = 1316
+    cover = Image.new("RGB", (side, side), (120, 190, 240))
+    mark = [round(v * side / 210) for v in (60, 9, 150, 30)]
+    ImageDraw.Draw(cover).rectangle(mark, fill=(14, 20, 62))
+    raw = io.BytesIO()
+    cover.save(raw, "PNG")
+
+    def title_top(safe_area):
+        face = print_shop.cover_face(raw.getvalue(), trim_mm=200, bleed_mm=5, safe_area=safe_area)
+        assert face.size == (print_shop.px(210), print_shop.px(210))
+        dark = face.convert("L").point(lambda v: 255 if v < 80 else 0).getbbox()
+        return dark[1] * 25.4 / print_shop.DPI - 5
+
+    assert title_top(False) == pytest.approx(4, abs=0.3)
+    assert title_top(True) >= 10
+
+
+def test_dedication_watermark_is_the_approved_logo():
+    """17/12/2026 (André): o logo novo também na dedicatória, bem claro e nas cores dele."""
+    for code in ("pt", "es", "en"):
+        frame = Image.open(io.BytesIO(book_render.dedication_frame(code))).convert("RGB")
+        side = frame.width
+        area = frame.crop((int(side * 0.27), int(side * 0.4), int(side * 0.73), int(side * 0.58)))
+        pixels = list(area.getdata())
+        assert min(min(p) for p in pixels) > 225  # marca-d'água: não briga com o texto
+        assert any(r - b > 8 for r, _, b in pixels)  # dourado do livro
+        assert any(b - r > 6 for r, _, b in pixels)  # azul de "US"
+
+
 @pytest.mark.parametrize(
     "cover_type,spine,expected",
     [
@@ -166,6 +276,136 @@ def test_file_names_say_bleed_and_resolution(cover_type, spine, expected):
     cover, interior = print_shop.file_names("SR-1", cover_type=cover_type, spine_mm=spine)
     assert cover == expected
     assert interior == "SR-1_02_Miolo_Dedicatoria_Sangria_5mm_300dpi.pdf"
+
+
+def _ink_boxes(sheet: Image.Image) -> tuple[tuple, tuple]:
+    """Onde há tinta em cada metade da folha (coordenadas da folha inteira)."""
+    ink = ImageChops.invert(sheet.convert("L")).point(lambda v: 255 if v > 3 else 0)
+    half = sheet.width // 2
+    left = ink.crop((0, 0, half, sheet.height)).getbbox()
+    right = ink.crop((half, 0, sheet.width, sheet.height)).getbbox()
+    return left, (right[0] + half, right[1], right[2] + half, right[3])
+
+
+@pytest.mark.parametrize("language", ["pt-BR", "es", "en", None])
+@pytest.mark.parametrize("soft,width_mm", [(False, 410), (True, 420)])
+def test_lining_has_only_the_light_logo_centered_on_each_page(language, soft, width_mm):
+    """17/12/2026 (André): guardas e reverso com o logo em marca-d'água, em todos os livros."""
+    sheet = print_shop.lining_sheet(language, trim_mm=200, soft_cover=soft)
+    assert sheet.size == (print_shop.px(width_mm), print_shop.px(210))
+    assert sheet.getpixel((5, 5)) == (255, 255, 255)
+    assert min(low for low, _ in sheet.getextrema()) > 190  # marca-d'água, não logo cheio
+    left, right = _ink_boxes(sheet)
+    page = 100 + (print_shop.LINING_SPINE_MM / 2 if soft else 0)
+    for box, side in ((left, -1), (right, 1)):
+        center = (box[0] + box[2]) / 2 - sheet.width / 2
+        assert center == pytest.approx(side * print_shop.px(page), abs=print_shop.px(1.5))
+    # Nada de tinta perto da dobra ou da cola da lombada.
+    assert right[0] - left[2] > print_shop.px(60)
+
+
+def test_lining_is_the_same_for_every_book_and_changes_only_the_tagline():
+    def sheet(language):
+        return print_shop.lining_sheet(language, trim_mm=200, soft_cover=False)
+
+    assert ImageChops.difference(sheet("pt-BR"), sheet(None)).getbbox() is None
+    assert ImageChops.difference(sheet("pt-BR"), sheet("es")).getbbox() is not None
+
+
+def test_lining_files_follow_the_cover_type():
+    def files(cover_type, size_cm=20):
+        return print_shop.lining_files(
+            "SR-1", language="es", cover_type=cover_type, size_cm=size_cm
+        )
+
+    hard = files("hard")
+    assert [name for name, _ in hard] == [
+        "SR-1_03_Guarda_Inicio_Sangria_5mm_300dpi.pdf",
+        "SR-1_04_Guarda_Final_Sangria_5mm_300dpi.pdf",
+    ]
+    soft = files("soft")
+    assert [name for name, _ in soft] == ["SR-1_03_Reverso_Capa_Flexivel_Sangria_5mm_300dpi.pdf"]
+    for blob, width in ((hard[0][1], 410), (soft[0][1], 420), (files("hard", 15)[0][1], 310)):
+        page = PdfReader(io.BytesIO(blob)).pages[0]
+        assert _mm(page.mediabox.width) == pytest.approx(width, abs=0.1)
+        assert len(blob) < 400_000  # não pesa no e-mail da gráfica
+
+
+def test_shop_email_note_explains_the_lining_files():
+    from app.services.transactional_email import _shop_files_note
+
+    cover = "X_01_Capa_e_Contracapa_Separadas_Sangria_2cm_300dpi.pdf"
+    for cover_type, words in (
+        ("hard", "guardas do início e do final"),
+        ("soft", "reverso da capa"),
+    ):
+        names = [
+            name
+            for name, _ in print_shop.lining_files(
+                "X", language="pt", cover_type=cover_type, size_cm=20
+            )
+        ]
+        assert words in _shop_files_note(cover, names)
+    assert "guardas" not in _shop_files_note(cover)
+
+
+def _approved_book(monkeypatch, cover_type):
+    """Livro aprovado de mentira, com capa, contracapa e 20 páginas."""
+    from types import SimpleNamespace
+
+    from app import storage
+
+    def asset(key, **meta):
+        return SimpleNamespace(storage_key=key, meta={"workflow": 1, "language": "es", **meta})
+
+    rows = [asset("capa", role="01_CAPA"), asset("costas", role="04_CONTRACAPA")]
+    rows += [asset(f"p{n}", role="com_texto", page=n) for n in range(1, 21)]
+    monkeypatch.setattr(storage, "get_bytes", lambda key: key.encode())
+    db = SimpleNamespace(scalars=lambda _query: SimpleNamespace(all=lambda: rows))
+    project = SimpleNamespace(
+        id="livro",
+        language="es",
+        dedication="Para Lia.",
+        book_profile={"title": "Livro", "dedication_page": 1, "page_count": 20},
+        book_size="M",
+        cover_type=cover_type,
+        story_text="",
+    )
+    return db, project, SimpleNamespace(code="SR-1", book_size="M", cover_type=cover_type)
+
+
+@pytest.mark.parametrize("cover_type,count", [("hard", 4), ("soft", 3)])
+def test_heavy_book_keeps_300_dpi_and_the_right_bleed(monkeypatch, cover_type, count):
+    """17/12/2026: o livro pesado demais para o e-mail caía nos arquivos antigos (5 mm)."""
+    from app.services import transactional_email
+
+    tried = []
+
+    def heavy(*_args, quality, **_kwargs):
+        tried.append(quality)
+        size = {88: 1.01, 82: 0.8, 75: 0.7}[quality]
+        return b"c", b"m" * int(transactional_email.SHOP_ATTACHMENTS_MAX_BYTES * size)
+
+    monkeypatch.setattr(print_shop, "shop_pdfs", heavy)
+    files = transactional_email._shop_pdfs(*_approved_book(monkeypatch, cover_type))
+    assert tried == [88, 82]
+    assert len(files) == count
+    assert all("300dpi" in name for name, _ in files)
+    assert ("Sangria_2cm" in files[0][0]) == (cover_type == "hard")
+
+
+def test_lining_error_never_stops_the_book(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.services import transactional_email
+
+    def broken(*_args, **_kwargs):
+        raise OSError("arte do logo indisponível")
+
+    monkeypatch.setattr(print_shop, "lining_files", broken)
+    project = SimpleNamespace(language="es", book_profile={"title": "Livro"}, story_text="")
+    order = SimpleNamespace(code="SR-1")
+    assert transactional_email._shop_lining(project, order, cover_type="hard", size_cm=20) == []
 
 
 def test_shop_email_note_describes_the_files():
@@ -192,9 +432,9 @@ def test_back_cover_text_follows_the_book_language(language, words):
     assert book_render.back_cover_text(language) == words
 
 
-def test_back_cover_brand_follows_the_reference_book_at_the_bottom():
-    """07/12/2026 (André): logo copiado do "Meu pai, meu herói" (estrelas e rastros
-    da própria referência, STORY ★R US e o QR no cartão branco), no centro de baixo."""
+def test_back_cover_brand_uses_the_approved_logo_at_the_bottom():
+    """16/12/2026 (André): o logo A nas cores dele, com o livro dourado no R, e o QR
+    no cartão branco, no centro de baixo."""
     sky = _art((120, 170, 220), side=1024)
     back = Image.open(io.BytesIO(book_render.back_cover(sky, "es"))).convert("RGB")
     original = Image.open(io.BytesIO(sky)).convert("RGB")
@@ -205,13 +445,14 @@ def test_back_cover_brand_follows_the_reference_book_at_the_bottom():
     assert bbox[1] > 430 and bbox[3] < 1024 - 65
     assert bbox[0] > 150 and bbox[2] < 1024 - 150
     colors = set(back.crop(bbox).getdata())
-    assert book_render.BRAND_INK in colors  # STORY / US, QR e textos
-    assert (255, 255, 255) in colors  # cartão do QR e R da estrela
-    # Amarelo das estrelas da referência.
-    assert any(r > 225 and 185 < g < 225 and b < 160 for r, g, b in colors)
+    assert book_render.BRAND_INK in colors  # QR e textos do cartão
+    assert (255, 255, 255) in colors  # cartão do QR e R do livro
+    # Dourado do livro e azul-marinho das letras do logo A.
+    assert any(r > 230 and 180 < g < 225 and b < 130 for r, g, b in colors)
+    assert any(r < 45 and 40 < g < 65 and 90 < b < 125 for r, g, b in colors)
 
 
-def test_back_cover_qr_still_reads_with_the_star_in_the_middle():
+def test_back_cover_qr_still_reads_with_the_book_in_the_middle():
     import cv2
     import numpy as np
 
@@ -220,6 +461,32 @@ def test_back_cover_qr_still_reads_with_the_star_in_the_middle():
     flat.paste(card, (40, 40), card)
     image = cv2.cvtColor(np.array(flat), cv2.COLOR_RGB2BGR)
     assert cv2.QRCodeDetector().detectAndDecode(image)[0] == "https://storyrus.ai"
+
+
+def test_back_cover_brand_is_the_same_in_every_book():
+    """16/12/2026 (André): "a contracapa tem que ser igual a todas". O cartão do QR
+    sai idêntico, no mesmo lugar, e o logo também, seja qual for a arte do livro."""
+    backs = [
+        Image.open(io.BytesIO(book_render.back_cover(_art(color, side=1024), "pt-BR")))
+        for color in ((120, 170, 220), (120, 70, 35), (235, 235, 230))
+    ]
+    card = book_render._qr_card(1024, book_render.back_cover_text("pt-BR")[1])
+    left = (1024 - card.width) // 2
+    top = 1024 - round(1024 * book_render.BACK_BRAND_BOTTOM) - card.height
+    inside = (left + 20, top + 20, left + card.width - 20, top + card.height - 20)
+    # Letras do logo: os pixels cheios da marca têm a mesma cor em todas.
+    mark, (ox, oy) = book_render._wordmark(1024, "pt-BR")
+    unit = 1024 * book_render.BACK_WORD_WIDTH
+    x = round(512 - unit * book_render._ref(248 - 129) - ox)
+    y = round(top - unit * book_render._ref(177 - 102) - oy)
+    solid = mark.getchannel("A").point(lambda value: 255 if value == 255 else 0)
+    assert solid.getbbox() is not None
+    empty = Image.new("RGB", mark.size)
+    for other in backs[1:]:
+        assert ImageChops.difference(backs[0].crop(inside), other.crop(inside)).getbbox() is None
+        box = (x, y, x + mark.width, y + mark.height)
+        logos = [Image.composite(back.crop(box), empty, solid) for back in (backs[0], other)]
+        assert ImageChops.difference(*logos).getbbox() is None
 
 
 def test_back_cover_language_changes_only_the_words():

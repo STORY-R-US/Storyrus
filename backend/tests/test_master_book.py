@@ -4557,11 +4557,17 @@ def test_dedication_frame_title_follows_the_book_language():
         for code in ("pt-BR", "es", "en")
     )
     title_band = (0, 0, book_render.TARGET_PX, int(book_render.TARGET_PX * 0.22))
-    # PT ganha o acento de "Dedicatória" e EN troca a palavra; o resto da arte é igual.
+    # PT ganha o acento de "Dedicatória" e EN troca a palavra. A marca-d'água é o logo
+    # novo, com a segunda linha no idioma do livro. O resto da arte é igual.
+    side = book_render.TARGET_PX
+    logo_band = tuple(int(side * v) for v in (0.26, 0.38, 0.74, 0.60))
     for other in (pt, en):
-        diff = ImageChops.difference(es, other).getbbox()
-        assert diff is not None
-        assert diff[3] <= title_band[3]
+        diff = ImageChops.difference(es, other)
+        assert diff.crop(title_band).getbbox() is not None
+        assert diff.crop(logo_band).getbbox() is not None
+        for band in (title_band, logo_band):
+            diff.paste((0, 0, 0), band)
+        assert diff.getbbox() is None
     assert book_render.dedication_frame("pt") == book_render.dedication_frame("pt-BR")
 
 
