@@ -960,16 +960,6 @@ a.kcat-group-name.is-chip:focus-visible {
 }
 [data-theme="light"] .kid .como-panel .ktitle { color: var(--ink); }
 [data-theme="light"] .kid .como-panel .ksub { color: #6b6890; }
-/* Luz dourada em volta de Como funciona, Veja a foto virar personagem e Passo a passo,
-   a mesma dos botões do menu (Ana, 16/12/2026). */
-.kid:not(.studio-app) :is(#como, #estilos, #passo) .como-panel {
-  border-color: rgba(244,183,64,.45);
-  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 22px rgba(244,183,64,.24), 0 16px 36px rgba(0,0,0,.35);
-}
-[data-theme="light"] .kid:not(.studio-app) :is(#como, #estilos, #passo) .como-panel {
-  border-color: rgba(244,183,64,.6);
-  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 18px rgba(244,183,64,.3), 0 14px 32px rgba(31,53,104,.1);
-}
 [data-theme="light"] .kid .shot-tips {
   background: none;
   border: none;
