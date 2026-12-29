@@ -57,3 +57,31 @@ for (const lang of ["pt", "en", "es"]) {
     });
   }
 }
+
+// O painel fechava assim que o mouse saía do botão na diagonal, antes de chegar aos temas.
+for (const width of [1366, 1920]) {
+  test(`books menu stays open on the way to a theme at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(() => localStorage.setItem("lang", "pt"));
+    await page.goto("/");
+    const button = page.locator(".kcats .kcat-btn").first();
+    const panel = page.locator("#cat-panel");
+    for (const theme of ["aventuras-adventure", "voce-e-eu-family_love", "ocasioes-birthday"]) {
+      await page.mouse.move(2, 890);
+      await expect(panel).toBeHidden();
+      await button.hover();
+      await expect(panel).toBeVisible();
+      const from = (await button.boundingBox())!;
+      const target = panel.locator(`a[href="/catalogo#${theme}"]`).first();
+      const to = (await target.boundingBox())!;
+      const start = { x: from.x + from.width / 2, y: from.y + from.height / 2 };
+      const end = { x: to.x + to.width / 2, y: to.y + to.height / 2 };
+      for (let step = 1; step <= 25; step++) {
+        await page.mouse.move(start.x + (end.x - start.x) * step / 25, start.y + (end.y - start.y) * step / 25);
+        expect(await panel.isVisible(), `${theme}, passo ${step}`).toBe(true);
+      }
+      await page.waitForTimeout(600);
+      await expect(target).toBeVisible();
+    }
+  });
+}

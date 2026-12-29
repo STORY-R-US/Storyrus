@@ -309,6 +309,14 @@ a.kcat-btn:active {
 .kcat:focus-within .kcat-panel {
   display: grid;
 }
+/* Ponte invisível entre os botões e o painel: atravessar o vão não fecha o menu. */
+.kcat.open::after {
+  content: ""; position: absolute; left: var(--page-gutter); right: var(--page-gutter);
+  top: calc(100% - 24px); height: 24px; z-index: 44;
+}
+/* Ao passar para o outro menu, o anterior sai na hora, sem ficar por baixo. */
+.kcats:has(.kcat:hover) .kcat.open:not(:hover) .kcat-panel,
+.kcats:has(.kcat:hover) .kcat.open:not(:hover)::after { display: none; }
 .kcat-subs { list-style: none; margin: 0; padding: 0 8px 0 0; border-right: 1px solid #eef1f7; }
 .kcat-subs a {
   display: block; padding: 11px 12px; border-radius: 12px;
@@ -3691,7 +3699,7 @@ img.ex-tab-cover {
 }
 .kmobile-link-cat { display: flex; align-items: center; gap: 8px; padding-left: 22px; }
 
-/* ---------- Catálogo: nome da categoria numa faixa da largura da página ---------- */
+/* ---------- Catálogo: faixa com o nome do tema escolhido ---------- */
 .catalog-shelf { margin: 36px 0 0; text-align: left; scroll-margin-top: 160px; }
 .catalog-featured { grid-column: 1 / -1; min-width: 0; text-align: left; }
 .catalog-browser > .catalog-shelf:first-child { margin-top: 22px; }
@@ -3702,10 +3710,6 @@ img.ex-tab-cover {
   border-radius: 12px; background: #182343; box-shadow: 0 0 0 1px rgba(244,183,64,.5), 0 0 22px rgba(244,183,64,.32);
   color: #e9eefb; font-size: 1.15rem; font-weight: 800; line-height: 1.25; letter-spacing: .01em; text-align: left;
 }
-.catalog-bar-note {
-  margin-left: auto; padding: 4px 12px; border-radius: 999px;
-  background: var(--group, #f0b429); color: #14203f; font-size: .85rem; font-weight: 800; white-space: nowrap;
-}
 .catalog-bar-name::before {
   content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%;
   background: var(--group, #7aa2ff); vertical-align: .08em;
@@ -3713,10 +3717,9 @@ img.ex-tab-cover {
 [data-theme="light"] .kid .catalog-bar { background: #fff; color: #1f3568; }
 @media (max-width: 600px) {
   .kid .catalog-bar { font-size: 1rem; padding: 10px 14px; }
-  .catalog-bar-note { margin-left: 0; }
 }
 
-/* ---------- Catálogo: subcategorias dentro de cada faixa ---------- */
+/* ---------- Catálogo: os temas, sem a faixa da categoria principal (André, 29/12/2026) ---------- */
 .catalog-subs { grid-auto-flow: dense; }
 .catalog-subgroup {
   display: grid; grid-template-columns: subgrid; gap: 28px 22px; align-content: start; min-width: 0;

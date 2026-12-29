@@ -1,6 +1,6 @@
 import { localizedExample } from "./localizedExamples";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { Landing, occasionDue, catalogSections, catalogEntry, catalogMenuSections } from "./Landing";
@@ -812,6 +812,30 @@ describe("Landing — CTAs e links", () => {
     }
   });
 
+  it("o painel de Livros não some quando o mouse sai do botão a caminho dos temas", async () => {
+    renderLanding();
+    await screen.findByTestId("landing-hero-title");
+    const menu = document.querySelector("#cat-panel")!.closest(".kcat") as HTMLElement;
+    vi.useFakeTimers();
+    try {
+      fireEvent.mouseEnter(menu);
+      expect(menu).toHaveClass("open");
+      // Saiu por um instante e voltou: continua aberto.
+      fireEvent.mouseLeave(menu);
+      act(() => { vi.advanceTimersByTime(200); });
+      expect(menu).toHaveClass("open");
+      fireEvent.mouseEnter(menu);
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(menu).toHaveClass("open");
+      // Saiu de vez: fecha sozinho.
+      fireEvent.mouseLeave(menu);
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(menu).not.toHaveClass("open");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("mostra até 4 livros do tema e liga cada capa à ficha correta", async () => {
     renderLanding();
     await screen.findByTestId("landing-hero-title");
@@ -1027,8 +1051,11 @@ describe("Catálogo e página do livro", () => {
     // Um livro aparece em cada tema a que pertence (André, 17/12/2026).
     expect(screen.getAllByTestId("landing-catalog-card").length).toBeGreaterThan(139);
     expect(screen.queryByTestId("catalog-more")).not.toBeInTheDocument();
-    expect([...document.querySelectorAll(".catalog-shelf .catalog-bar-name")].map((el) => el.textContent)).toEqual(["Ocasiões Especiais", "Temáticas", "Você e Eu", "Educativo"]);
-    const subTitles = [...document.querySelectorAll("h3.catalog-subgroup-title")].map((el) => el.textContent);
+    // Só o tema aparece como título: a categoria principal não tem mais faixa (André, 29/12/2026).
+    expect(document.querySelectorAll(".catalog-bar").length).toBe(0);
+    expect(document.body).not.toHaveTextContent(/próxima data/i);
+    expect([...document.querySelectorAll(".catalog-shelf")].map((el) => el.getAttribute("aria-label"))).toEqual(["Ocasiões Especiais", "Temáticas", "Você e Eu", "Educativo"]);
+    const subTitles = [...document.querySelectorAll("h2.catalog-subgroup-title")].map((el) => el.textContent);
     for (const name of ["Natal", "Dinossauros", "Família", "Hora de Dormir"]) expect(subTitles).toContain(name);
     expect(screen.queryByTestId("catalog-category")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
@@ -1061,7 +1088,7 @@ describe("Catálogo e página do livro", () => {
     expect(document.body).not.toHaveTextContent(/criar do zero/i);
   });
 
-  it("tema e subtema do catálogo são botões que mostram só os livros daquele tema", async () => {
+  it("os temas do catálogo são botões que mostram só os livros daquele tema", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/catalogo?modo=cartoon"]}>
@@ -1070,10 +1097,10 @@ describe("Catálogo e página do livro", () => {
     );
     await screen.findByRole("heading", { name: /nossos livros/i }, { timeout: 15000 });
     const shelf = document.querySelector('.catalog-shelf[data-shelf="educativo"]') as HTMLElement;
-    expect(within(shelf).getByRole("link", { name: "Educativo" })).toHaveAttribute("href", "/catalogo?modo=cartoon#educativo");
+    expect(within(shelf).queryByRole("link", { name: "Educativo" })).not.toBeInTheDocument();
     const biblico = catalogMenuSections("pt", "cartoon").find((section) => section.id === "educativo")!.subs.find((sub) => sub.id === "biblico")!;
     await user.click(within(shelf).getByRole("link", { name: "Bíblico" }));
-    expect(await screen.findByRole("heading", { name: "Educativo — Bíblico" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Bíblico" })).toBeInTheDocument();
     expect(new Set([...document.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href"))))
       .toEqual(new Set(biblico.books.map((book) => `/livro/${book.catalogI}?modo=cartoon`)));
     await user.click(screen.getByRole("button", { name: "Limpar Filtros" }));

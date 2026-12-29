@@ -2970,6 +2970,8 @@ export function catalogMenuCats(lang: Lang, variant: "photo" | "cartoon" = "phot
     feats: section.books.slice(0, MENU_BOOK_LIMIT).map(menuBook),
   }));
 }
+/** Tempo (ms) que o painel do menu espera antes de fechar quando o mouse sai. */
+const MENU_CLOSE_MS = 450;
 /** Menus "Livros" e "Educativo" da barra do topo; iguais na home, no catálogo e na página do livro. */
 export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
   lang: Lang;
@@ -2983,6 +2985,17 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
   const cats = catalogMenuCats(lang, variant);
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<{ cat: string; sub: number | null } | null>(null);
+  // O painel começa abaixo do botão: fechar só depois de um instante deixa o mouse chegar até ele.
+  const closeTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+  const enter = (key: string) => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(key);
+  };
+  const leave = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => { setOpen(null); setHover(null); }, MENU_CLOSE_MS);
+  };
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -2994,6 +3007,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   const go = () => {
+    window.clearTimeout(closeTimer.current);
     setOpen(null);
     setHover(null);
     onNavigate?.();
@@ -3017,8 +3031,8 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
           <div
             key={menu.key}
             className={`kcat${open === menu.key ? " open" : ""}`}
-            onMouseEnter={() => setOpen(menu.key)}
-            onMouseLeave={() => { setOpen(null); setHover(null); }}
+            onMouseEnter={() => enter(menu.key)}
+            onMouseLeave={leave}
           >
             <Link to={menu.href} className="kcat-btn" style={{ "--cat": menu.color } as CSSProperties} onClick={go}>
               <span className="kcat-dot" style={{ background: menu.color, boxShadow: `0 0 10px ${menu.color}` }} />

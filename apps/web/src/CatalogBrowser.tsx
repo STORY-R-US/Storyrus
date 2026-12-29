@@ -4,23 +4,23 @@ import type { CatalogCardBook, catalogSections } from "./Landing";
 import type { Lang } from "./i18n/lang";
 
 const COPY = {
-  pt: { more: "Mostrar Mais Livros", next: "Próxima Data", empty: "Nenhum livro disponível nesta seleção.", reset: "Limpar Filtros", catalog: "Ver Todo o Catálogo", create: "Criar Minha História" },
-  en: { more: "Show More Books", next: "Coming Up", empty: "No books available in this selection.", reset: "Clear Filters", catalog: "View the Full Catalog", create: "Create My Story" },
-  es: { more: "Mostrar Más Libros", next: "Próxima Fecha", empty: "No hay libros disponibles en esta selección.", reset: "Borrar Filtros", catalog: "Ver Todo el Catálogo", create: "Crear Mi Historia" },
+  pt: { more: "Mostrar Mais Livros", empty: "Nenhum livro disponível nesta seleção.", reset: "Limpar Filtros", catalog: "Ver Todo o Catálogo", create: "Criar Minha História" },
+  en: { more: "Show More Books", empty: "No books available in this selection.", reset: "Clear Filters", catalog: "View the Full Catalog", create: "Create My Story" },
+  es: { more: "Mostrar Más Libros", empty: "No hay libros disponibles en esta selección.", reset: "Borrar Filtros", catalog: "Ver Todo el Catálogo", create: "Crear Mi Historia" },
 };
 
 type Sections = ReturnType<typeof catalogSections>;
-type Shelf = { id: string; name: string; color: string; note?: string; books: CatalogCardBook[]; subs: { id: string; name: string; books: CatalogCardBook[] }[] };
-/** As datas comemorativas abrem o catálogo, com a mais próxima em destaque. */
+type Shelf = { id: string; name: string; color: string; books: CatalogCardBook[]; subs: { id: string; name: string; books: CatalogCardBook[] }[] };
+/** As datas comemorativas abrem o catálogo, a mais próxima primeiro. */
 const LEAD_SECTION = "ocasioes";
 const bookKey = (book: CatalogCardBook) => book.catalogI ?? book.t;
 const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
-/** Uma faixa por categoria, igual ao menu do topo: mesmas categorias, temas, nomes e livros.
+/** Os temas na ordem das categorias do menu do topo, com os mesmos nomes e livros.
+ *  Só o tema tem título; a categoria principal não aparece (André, 29/12/2026).
  *  Um livro aparece em todos os temas a que pertence (André, 17/12/2026), como no menu. */
-function catalogShelves(sections: Sections, nextLabel: string): Shelf[] {
+function catalogShelves(sections: Sections): Shelf[] {
   const lead = sections.find((section) => section.id === LEAD_SECTION);
-  const nearest = lead?.subs[0];
   const ordered = lead ? [lead, ...sections.filter((section) => section !== lead)] : sections;
   return ordered.flatMap((section) => {
     const placed = new Set<string | number>();
@@ -33,8 +33,7 @@ function catalogShelves(sections: Sections, nextLabel: string): Shelf[] {
     if (rest.length) subs.push({ id: "outros", name: "", books: rest });
     const books = subs.flatMap((sub) => sub.books);
     if (!books.length) return [];
-    const note = section === lead && nearest ? `${nextLabel}: ${nearest.name}` : undefined;
-    return [{ id: section.id, name: section.name, color: section.color, note, books, subs }];
+    return [{ id: section.id, name: section.name, color: section.color, books, subs }];
   });
 }
 
@@ -56,7 +55,7 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
   const [group, setGroup] = useState(hash.replace(/^#/, ""));
   const [more, setLimit] = useState(12);
   const { search } = useLocation();
-  /** Tema e subtema são botões, como no menu do topo: ao tocar, ficam só os livros daquele tema. */
+  /** Cada tema é um botão, como no menu do topo: ao tocar, ficam só os livros daquele tema. */
   const themeLink = (id: string) => ({ to: `/catalogo${search}#${id}`, onClick: () => { setGroup(id); setLimit(12); toTop(); } });
   const limit = showAll ? Number.POSITIVE_INFINITY : more;
   const lastHash = useRef(hash);
@@ -69,13 +68,13 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
   const options = [
     ...sections.flatMap((section) => [
       { id: section.id, name: section.name, color: section.color, books: section.books },
-      ...section.subs.map((sub) => ({ id: `${section.id}-${sub.id}`, name: `${section.name} — ${sub.name}`, color: section.color, books: sub.books })),
+      ...section.subs.map((sub) => ({ id: `${section.id}-${sub.id}`, name: sub.name, color: section.color, books: sub.books })),
     ]),
     ...aliases,
   ];
   const selected = options.find((option) => option.id === group);
   const unique = [...new Map((selected?.books ?? books).map((book) => [bookKey(book), book])).values()];
-  const shelves = !selected && sections.length ? catalogShelves(subSections ?? sections, t.next) : [];
+  const shelves = !selected && sections.length ? catalogShelves(subSections ?? sections) : [];
   const matches = shelves.length ? shelves.flatMap((shelf) => shelf.books) : unique;
   const shownKeys = new Set(matches.slice(0, limit).map(bookKey));
   const card = (book: CatalogCardBook) => <div className="catalog-result" key={bookKey(book)}>{renderBook(book)}</div>;
@@ -91,14 +90,10 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
         .map((sub) => ({ ...sub, books: sub.books.filter((book) => shownKeys.has(bookKey(book))) }))
         .filter((sub) => sub.books.length);
       if (!visible.length) return null;
-      return <section className={`catalog-shelf${shelf.note ? " is-lead" : ""}`} key={shelf.id} data-shelf={shelf.id} style={{ "--group": shelf.color } as CSSProperties}>
-        <h2 className="catalog-bar">
-          <Link className="catalog-bar-name" {...themeLink(shelf.id)}>{shelf.name}</Link>
-          {shelf.note && <span className="catalog-bar-note">{shelf.note}</span>}
-        </h2>
+      return <section className="catalog-shelf" key={shelf.id} data-shelf={shelf.id} aria-label={shelf.name} style={{ "--group": shelf.color } as CSSProperties}>
         <div className="cat-grid catalog-subs">
           {visible.map((sub) => <div className={`catalog-subgroup span-${Math.min(sub.books.length, 3)}`} key={sub.id} data-sub={sub.id}>
-            {sub.name ? <h3 className="catalog-subgroup-title"><Link className="theme-btn" {...themeLink(`${shelf.id}-${sub.id}`)}>{sub.name}</Link></h3> : <span className="catalog-subgroup-title" aria-hidden="true">&nbsp;</span>}
+            {sub.name ? <h2 className="catalog-subgroup-title"><Link className="theme-btn" {...themeLink(`${shelf.id}-${sub.id}`)}>{sub.name}</Link></h2> : <span className="catalog-subgroup-title" aria-hidden="true">&nbsp;</span>}
             {sub.books.map(card)}
           </div>)}
         </div>
