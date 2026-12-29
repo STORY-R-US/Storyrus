@@ -58,7 +58,7 @@ export { ProgressList } from "./studio/ProgressList";
 
 const PHOTO_LIMIT = 8;
 
-const ORDER_HEADLINE = { pt: "Seu pedido", en: "Your Order", es: "Tu pedido" } as const;
+const ORDER_HEADLINE = { pt: "Seu Pedido", en: "Your Order", es: "Tu Pedido" } as const;
 
 function previewStepLabel(t: StudioCopy, id: PreviewStepId): string {
   if (id === "AVATAR") return t.previewStepCharacter;
@@ -250,53 +250,53 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Dados do protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do pedido", step: ["Quem é o herói da história?", "Quem vai aparecer no livro?", "Sobre o que é a história?", "Qual vai ser o título?", "Quer escrever uma dedicatória?", "Confira e gere a prévia"], sumHero: "Protagonista", sumSuggest: "Vamos sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", format: "20 × 20 cm · 20 pages", dados: "Main character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order summary", step: ["Who is the hero of the story?", "Who will be in the book?", "What is the story about?", "What will the title be?", "Would you like to write a dedication?", "Check and generate the preview"], sumHero: "Main character", sumSuggest: "We will suggest one", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", format: "20 × 20 cm · 20 páginas", dados: "Datos del protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del pedido", step: ["¿Quién es el héroe de la historia?", "¿Quién aparecerá en el libro?", "¿De qué trata la historia?", "¿Cuál será el título?", "¿Quieres escribir una dedicatoria?", "Revisa y genera la vista previa"], sumHero: "Protagonista", sumSuggest: "Te sugerimos uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", format: "20 × 20 cm · 20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Quem É o Herói da História?", "Quem Vai Aparecer no Livro?", "Sobre o Que É a História?", "Qual Vai Ser o Título?", "Quer Escrever uma Dedicatória?", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", format: "20 × 20 cm · 20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Who Is the Hero of the Story?", "Who Will Be in the Book?", "What Is the Story About?", "What Will the Title Be?", "Would You Like to Write a Dedication?", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", format: "20 × 20 cm · 20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["¿Quién Es el Héroe de la Historia?", "¿Quién Aparecerá en el Libro?", "¿De Qué Trata la Historia?", "¿Cuál Será el Título?", "¿Quieres Escribir una Dedicatoria?", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
 } as const;
 
 /** Passo 2: quem vai aparecer no livro e as fotos de cada um (09/12/2026). */
 const PEOPLE = {
   pt: {
     lead: "Envie fotos de cada personagem da história. Para ficar parecido, mande de 3 a 5 fotos de cada um, com o rosto bem visível.",
-    others: "Quem mais vai aparecer? (opcional)",
+    others: "Quem Mais Vai Aparecer? (Opcional)",
     othersPh: "Ex.: Vovó Ana, irmão Theo",
     othersHint: "Separe os nomes por vírgula. Depois, marque nas fotos quem é quem.",
-    drop: "Envie as fotos",
+    drop: "Envie as Fotos",
     dropHint: "Pode ser uma foto de cada pessoa ou uma foto com várias pessoas juntas.",
-    group: "Várias pessoas (marcar na foto)",
+    group: "Várias Pessoas (Marcar na Foto)",
     hero: "protagonista",
     count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
     noPhoto: "sem foto: o rosto será inventado",
-    summary: "Fotos de cada pessoa",
+    summary: "Fotos de Cada Pessoa",
     errGroup: "Na foto com várias pessoas, toque em cada pessoa e diga quem é.",
   },
   en: {
     lead: "Send photos of each character in the story. For a closer likeness, send 3 to 5 photos of each one, with the face clearly visible.",
-    others: "Who else will appear? (optional)",
+    others: "Who Else Will Appear? (Optional)",
     othersPh: "e.g. Grandma Ann, brother Theo",
     othersHint: "Separate names with commas. Then mark who is who in the photos.",
-    drop: "Send the photos",
+    drop: "Send the Photos",
     dropHint: "One photo per person or one photo with several people together.",
-    group: "Several people (tag in the photo)",
+    group: "Several People (Tag in the Photo)",
     hero: "main character",
     count: (n: number) => (n === 1 ? "1 photo" : `${n} photos`),
     noPhoto: "no photo: the face will be invented",
-    summary: "Photos of each person",
+    summary: "Photos of Each Person",
     errGroup: "In the photo with several people, tap each person and say who it is.",
   },
   es: {
     lead: "Envía fotos de cada personaje de la historia. Para que se parezca, manda de 3 a 5 fotos de cada uno, con la cara bien visible.",
-    others: "¿Quién más aparecerá? (opcional)",
+    others: "¿Quién Más Aparecerá? (Opcional)",
     othersPh: "Ej.: Abuela Ana, hermano Theo",
     othersHint: "Separa los nombres con comas. Después, marca en las fotos quién es quién.",
-    drop: "Envía las fotos",
+    drop: "Envía las Fotos",
     dropHint: "Puede ser una foto de cada persona o una foto con varias personas juntas.",
-    group: "Varias personas (marcar en la foto)",
+    group: "Varias Personas (Marcar en la Foto)",
     hero: "protagonista",
     count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
     noPhoto: "sin foto: la cara será inventada",
-    summary: "Fotos de cada persona",
+    summary: "Fotos de Cada Persona",
     errGroup: "En la foto con varias personas, toca a cada persona y di quién es.",
   },
 } as const;
@@ -304,9 +304,9 @@ const PEOPLE = {
 const GROUP_PHOTO = "__group__";
 
 const AI_HELP = {
-  pt: { titleAi: "Sugerir título com IA", titleAiAgain: "Outras 5 ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema no passo anterior para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num título para usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
-  en: { titleAi: "Suggest Title with AI", titleAiAgain: "5 more ideas", titleAiLoading: "AI is thinking…", titleAiNeedTheme: "Write the theme in the previous step so AI can suggest a title.", titleAiFail: "Could not suggest right now. Try again or type a title.", titleAiPick: "Tap a title to use it", use: "Use", used: "Chosen", dedicationAiFail: "Showing ready-made ideas because AI did not answer right now." },
-  es: { titleAi: "Sugerir título con IA", titleAiAgain: "Otras 5 ideas", titleAiLoading: "La IA está pensando…", titleAiNeedTheme: "Escribe el tema en el paso anterior para que la IA sugiera un título.", titleAiFail: "No se pudo sugerir ahora. Inténtalo de nuevo o escribe el título.", titleAiPick: "Toca un título para usarlo", use: "Usar", used: "Elegido", dedicationAiFail: "Mostrando ideas listas porque la IA no respondió ahora." },
+  pt: { titleAi: "Sugerir Título com IA", titleAiAgain: "Outras 5 Ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema no passo anterior para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num Título para Usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
+  en: { titleAi: "Suggest Title with AI", titleAiAgain: "5 More Ideas", titleAiLoading: "AI is thinking…", titleAiNeedTheme: "Write the theme in the previous step so AI can suggest a title.", titleAiFail: "Could not suggest right now. Try again or type a title.", titleAiPick: "Tap a Title to Use It", use: "Use", used: "Chosen", dedicationAiFail: "Showing ready-made ideas because AI did not answer right now." },
+  es: { titleAi: "Sugerir Título con IA", titleAiAgain: "Otras 5 Ideas", titleAiLoading: "La IA está pensando…", titleAiNeedTheme: "Escribe el tema en el paso anterior para que la IA sugiera un título.", titleAiFail: "No se pudo sugerir ahora. Inténtalo de nuevo o escribe el título.", titleAiPick: "Toca un Título para Usarlo", use: "Usar", used: "Elegido", dedicationAiFail: "Mostrando ideas listas porque la IA no respondió ahora." },
 } as const;
 
 /** Melhora a dedicatória escrita pela família sem IA: arruma espaços, maiúscula e ponto, cita o nome e fecha com carinho. */
@@ -477,7 +477,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     const titulo = selectedModel?.titles[lang] || q.get("titulo");
     const historia = q.get("historia");
     const heroi = selectedModel?.example_names?.[lang] || selectedModel?.example_name || q.get("heroi");
-    // "ou criar do zero" no Cartoon abre o Estúdio já em Cartoon, sem modelo.
+    // O botão "Criar" no Cartoon abre o Estúdio já em Cartoon, sem modelo.
     if (!tema && !titulo && !historia) {
       if (q.get("modo") === "cartoon") setArtMode("cartoon");
       return;
@@ -1678,8 +1678,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           <section className="studio-details-box" aria-labelledby="studio-details-heading">
             <h3 id="studio-details-heading">{studioDesignCopy(lang).details}</h3>
             <div className="studio-choices">
-            <div className="studio-choice" role="group" aria-label={lang === "pt" ? "Idiomas do livro" : lang === "en" ? "Book languages" : "Idiomas del libro"}>
-              <span className="studio-choice-label">{lang === "pt" ? "Idiomas do livro" : lang === "en" ? "Book languages" : "Idiomas del libro"}</span>
+            <div className="studio-choice" role="group" aria-label={lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}>
+              <span className="studio-choice-label">{lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}</span>
               <div className="studio-actions langs">
                 {([['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español']] as const).map(([code, label]) => {
                   const selected = selectedBookLanguages.includes(code);
@@ -1728,7 +1728,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           </section>
 
           {selectedCatalogId && catalogModel(selectedCatalogId) && <section className="studio-chosen" data-testid="studio-selected-catalog-model">
-            <p>{lang === "pt" ? "Modelo do catálogo" : lang === "en" ? "Catalog model" : "Modelo del catálogo"}: <strong>{catalogModel(selectedCatalogId)!.titles[lang]}</strong></p>
+            <p>{lang === "pt" ? "Modelo do Catálogo" : lang === "en" ? "Catalog Model" : "Modelo del Catálogo"}: <strong>{catalogModel(selectedCatalogId)!.titles[lang]}</strong></p>
             <p className="muted">{lang === "pt" ? "O modelo define o visual. Você pode mudar o título inteiro e o tema." : lang === "en" ? "The model defines the visual style. You can change the full title and theme." : "El modelo define el estilo visual. Puedes cambiar el título completo y el tema."}</p>
             <button type="button" className="kbtn kbtn-soft" disabled={busy || previewChainActive} data-testid="studio-leave-catalog" onClick={() => {
               if (project) { resetProject(); return; }
@@ -1736,8 +1736,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               titlePreset.current = null; alsoHero.current = null; presetApplied.current = true;
               window.history.replaceState({}, "", "/app");
             }}>{project
-              ? (lang === "pt" ? "Desistir deste modelo e começar outro livro" : lang === "en" ? "Leave this model and start another book" : "Dejar este modelo y empezar otro libro")
-              : (lang === "pt" ? "Sair deste modelo e criar livremente" : lang === "en" ? "Leave this model and create freely" : "Salir de este modelo y crear libremente")}</button>
+              ? (lang === "pt" ? "Desistir Deste Modelo e Começar Outro Livro" : lang === "en" ? "Leave This Model and Start Another Book" : "Dejar Este Modelo y Empezar Otro Libro")
+              : (lang === "pt" ? "Sair Deste Modelo e Criar Livremente" : lang === "en" ? "Leave This Model and Create Freely" : "Salir de Este Modelo y Crear Libremente")}</button>
             {project && <p className="muted">{lang === "pt" ? "O projeto atual continua salvo na sua conta. Esta opção abre uma nova criação livre." : lang === "en" ? "Your current project stays saved in your account. This opens a new free creation." : "El proyecto actual sigue guardado en tu cuenta. Esta opción abre una nueva creación libre."}</p>}
             {!catalogModel(selectedCatalogId)!.available ? <p role="alert">{unavailableCatalogCopy(lang)}</p> : <CatalogDesignSamples model={{name: catalogModel(selectedCatalogId)!.titles[lang], sources: catalogModel(selectedCatalogId)!.sources}} lang={lang} />}
           </section>}

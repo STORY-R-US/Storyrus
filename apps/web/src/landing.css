@@ -460,6 +460,7 @@ a.kcat-group-name.is-chip:focus-visible {
 .kbtn-primary { background: linear-gradient(135deg, var(--coral), var(--yellow)); }
 .kbtn-soft { background: linear-gradient(135deg, var(--blue), var(--mint)); }
 .kbtn-go { background: linear-gradient(135deg, var(--purple), var(--blue)); padding: 10px 18px; font-size: .95rem; box-shadow: 0 6px 16px rgba(58,95,174,.25); }
+.kbtn-blue { background: linear-gradient(135deg, #2457b8, #2f74d0); }
 .kbtn.big { font-size: 1.25rem; padding: 18px 34px; }
 
 /* ---------- hero ---------- */
@@ -960,6 +961,16 @@ a.kcat-group-name.is-chip:focus-visible {
 }
 [data-theme="light"] .kid .como-panel .ktitle { color: var(--ink); }
 [data-theme="light"] .kid .como-panel .ksub { color: #6b6890; }
+/* Mesma luz dos botões do menu em volta de Como Funciona, Veja a Foto Virar Personagem,
+   Passo a Passo e Valores (André, 29/12/2026). */
+.kid:not(.studio-app) :is(#como, #estilos, #passo, #valores) .como-panel {
+  border-color: rgba(244,183,64,.45);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 22px rgba(244,183,64,.24), 0 16px 36px rgba(0,0,0,.35);
+}
+[data-theme="light"] .kid:not(.studio-app) :is(#como, #estilos, #passo, #valores) .como-panel {
+  border-color: rgba(244,183,64,.6);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 18px rgba(244,183,64,.3), 0 14px 32px rgba(31,53,104,.1);
+}
 [data-theme="light"] .kid .shot-tips {
   background: none;
   border: none;
@@ -1755,18 +1766,10 @@ img.ex-tab-cover {
 }
 .cat-price { font-family: 'Baloo 2', cursive; font-weight: 800; color: var(--yellow); font-size: 1.05rem; margin-bottom: 14px; }
 .cat-price span { display: block; font-size: .82rem; font-weight: 600; color: #9fabce; }
-.cat-body .cat-go { margin-top: auto; justify-content: center; }
-/* "ou criar do zero", logo abaixo do Personalizar */
-.kid .cat-body .cat-scratch {
-  align-self: center; margin-top: 8px; color: #9fc3f7; font-weight: 700; font-size: .85rem;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.kid .cat-body .cat-scratch:hover { color: var(--yellow); }
-[data-theme="light"] .kid .cat-body .cat-scratch { color: #3a5fae; }
-#catalogo .cat-body .cat-go {
-  align-self: center;
-  width: auto;
-  margin-top: 24px;
+/* Personalizar e Criar (azul), lado a lado */
+.cat-body .cat-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: auto; padding-top: 24px; }
+.cat-body :is(.cat-go, .cat-create) { justify-content: center; }
+#catalogo .cat-body :is(.cat-go, .cat-create) {
   padding: 7px 16px;
   font-size: .88rem;
   box-shadow: 0 5px 0 rgba(31,53,104,.12), 0 8px 14px rgba(58,95,174,.16);
@@ -1905,7 +1908,7 @@ img.ex-tab-cover {
   color: #9fabce;
   font-style: italic;
 }
-.book-page .book-sheet .cat-go { align-self: flex-start; }
+.book-page .book-sheet .cat-actions { justify-content: flex-start; }
 [data-theme="light"] .kid .book-page .book-sheet h1 { color: var(--ink); }
 [data-theme="light"] .kid .book-page .cat-story { color: #3a4160; }
 @media (max-width: 800px) {
@@ -3440,6 +3443,7 @@ img.ex-tab-cover {
 #catalogo .cat-card:not(.book-sheet) .cat-note-grid { container-type: inline-size; }
 #catalogo .cat-card:not(.book-sheet) .cat-note-grid p { min-height: 3lh; }
 #catalogo .cat-body .cat-go { width: 136px; max-width: 100%; box-sizing: border-box; }
+#catalogo .cat-body .cat-create { width: 92px; box-sizing: border-box; }
 .howex-card figcaption p { min-height: 4lh; }
 .howex-card .howex-lead h3 { min-height: 2lh; }
 .kcats .kcat-btn { width: 116px; box-sizing: border-box; justify-content: center; }
@@ -3530,7 +3534,7 @@ img.ex-tab-cover {
 .price-card .price-lead { margin: 0 0 12px; color: #9fabce; font-size: .95rem; line-height: 1.45; }
 .price-card dl { margin: 0; display: grid; gap: 0; }
 .price-card dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #26315a; }
-.price-card dt { color: #c5d0ea; font-size: .98rem; line-height: 1.35; min-width: 0; }
+.price-card dt { color: #c5d0ea; font-size: .92rem; line-height: 1.35; min-width: 0; }
 .price-card dd { margin: 0; color: var(--yellow); font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
 .price-card .price-note { margin: auto 0 0; padding-top: 12px; border-top: 1px solid #26315a; color: #9fabce; font-size: .88rem; line-height: 1.45; }
 [data-theme="light"] .kid .price-card { background: #fff; border-color: #e6ebf5; box-shadow: 0 12px 28px rgba(31,53,104,.08); }
@@ -3561,6 +3565,12 @@ img.ex-tab-cover {
 [data-theme="light"] .kid .price-combo { background: #fff; border-color: #e6ebf5; }
 [data-theme="light"] .kid .price-combo dt { color: #3d3a5c; }
 [data-theme="light"] .kid .price-combo dd { color: #0D2D6E; }
+/* Dentro do quadro iluminado, os cards usam toda a largura do celular. */
+@media (max-width: 760px) { #valores .como-panel { padding-inline: 10px; } }
+@media (max-width: 360px) {
+  #valores .price-card { padding-inline: 12px; }
+  #valores .price-book :is(.cat-notes-sizes, .cat-note-grid) { padding-inline: 8px; }
+}
 @media (max-width: 900px) { .price-combo { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; box-sizing: border-box; } }
 
 /* Capas sem o título embaixo: o título fica só para leitores de tela (menu de livros e cards do catálogo). */

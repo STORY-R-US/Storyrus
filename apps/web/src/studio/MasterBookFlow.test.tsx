@@ -19,9 +19,9 @@ const accepted: JobAccepted = { job_id: "job", status: "PENDING", type: "EBOOK",
 afterEach(() => vi.restoreAllMocks());
 
 it.each([
-  ["pt", "Sua prévia está em revisão interna"],
-  ["en", "Your preview is under internal review"],
-  ["es", "Tu vista previa está en revisión interna"],
+  ["pt", "Sua Prévia Está em Revisão Interna"],
+  ["en", "Your Preview Is Under Internal Review"],
+  ["es", "Tu Vista Previa Está en Revisión Interna"],
 ])("mantém uma reprovação visual na revisão interna em %s", (lang, heading) => {
   const previous = localStorage.getItem("lang");
   localStorage.setItem("lang", lang);
@@ -118,13 +118,13 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     vi.spyOn(api, "getAssets").mockResolvedValue(assets);
     render(<MasterBookFlow project={named} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} setAssets={vi.fn()} />);
-    await userEvent.click(screen.getByText("Quer alterar o nome ou a idade?", { exact: true }));
-    expect(screen.getByLabelText("Nome da criança")).toHaveValue("Lila");
+    await userEvent.click(screen.getByText("Quer Alterar o Nome ou a Idade?", { exact: true }));
+    expect(screen.getByLabelText("Nome da Criança")).toHaveValue("Lila");
     expect(screen.queryByLabelText(/roupa na história/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/jeito da criança/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/o que ela gosta/i)).not.toBeInTheDocument();
     expect(screen.queryByText("lila · 5")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Salvar dados da criança" }));
+    await userEvent.click(screen.getByRole("button", { name: "Salvar Dados da Criança" }));
     await waitFor(() => expect(save).toHaveBeenCalledWith("master", {
       childName: "Lila",
       childAge: 5,
@@ -138,9 +138,9 @@ describe("Studio approval stages", () => {
     render(<MasterBookFlow project={{ ...project, test_mode: true, ai_generation_paused: true }}
       assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(screen.getByTestId("studio-test-mode")).toHaveTextContent("sem chamadas à IA");
-    expect(screen.queryByRole("button", { name: "Gerar versão real com IA" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Sugerir 5 títulos com IA" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Aprovar prévia e continuar o teste" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "Gerar Versão Real com IA" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Sugerir 5 Títulos com IA" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Aprovar Prévia e Continuar o Teste" })).toBeEnabled();
   });
   it("identifica a prévia genérica e aguarda a aprovação manual no teste sem IA", async () => {
     const testProject = { ...project, book_profile: { ...project.book_profile!, test_mode: true } };
@@ -149,9 +149,9 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={testProject} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(screen.getByTestId("studio-test-mode")).toHaveTextContent("sem chamadas à IA");
-    expect(screen.queryByRole("button", { name: "Sugerir 5 títulos com IA" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Sugerir 5 Títulos com IA" })).not.toBeInTheDocument();
     expect(story).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole("button", { name: "Aprovar prévia e continuar o teste" }));
+    await userEvent.click(screen.getByRole("button", { name: "Aprovar Prévia e Continuar o Teste" }));
     await waitFor(() => expect(story).toHaveBeenCalledWith("master", "story"));
   });
   it("interrompe o livro antigo de contingência antes de qualquer aprovação", async () => {
@@ -164,8 +164,8 @@ describe("Studio approval stages", () => {
     render(<MasterBookFlow project={invalid} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(screen.getByTestId("studio-preview-recovery")).toBeInTheDocument();
     expect(screen.queryByTestId("purchase-flow")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Aprovar livro" })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Refazer prévia com IA" }));
+    expect(screen.queryByRole("button", { name: "Aprovar Livro" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Refazer Prévia com IA" }));
     await waitFor(() => expect(retry).toHaveBeenCalledWith("master"));
     expect(approve).not.toHaveBeenCalled();
   });
@@ -176,33 +176,33 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(ready);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={ready} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getByRole("button", { name: "Quero ajustar" }));
-    expect(screen.getByRole("region", { name: "Ajustar minha prévia" })).toBeInTheDocument();
-    const notes = screen.getByLabelText("O que você quer melhorar?");
+    await userEvent.click(screen.getByRole("button", { name: "Quero Ajustar" }));
+    expect(screen.getByRole("region", { name: "Ajustar Minha Prévia" })).toBeInTheDocument();
+    const notes = screen.getByLabelText("O Que Você Quer Melhorar?");
     expect(notes).toHaveFocus();
-    expect(screen.getByRole("button", { name: "Gostei, continuar com meu livro" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Aplicar ajuste" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Gostei, Continuar com Meu Livro" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Aplicar Ajuste" })).toBeDisabled();
     await userEvent.type(notes, "Mais estrelas na capa");
-    await userEvent.click(screen.getByRole("button", { name: "Aplicar ajuste" }));
+    await userEvent.click(screen.getByRole("button", { name: "Aplicar Ajuste" }));
     await waitFor(() => expect(save).toHaveBeenCalledWith("master", {
       title: "Lia e as estrelas", theme_description: "space", photo_notes: "Mais estrelas na capa", story_text: "",
     }));
     expect(approve).not.toHaveBeenCalled();
-    await waitFor(() => expect(screen.queryByRole("region", { name: "Ajustar minha prévia" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Ajustar Minha Prévia" })).not.toBeInTheDocument());
   });
 
   it("cancela os ajustes sem alterar o livro e libera a aprovação", async () => {
     const ready = { ...project, theme: "space", book_profile: { ...project.book_profile!, stage: "story_approved" } };
     const save = vi.spyOn(api, "savePreviewChanges");
     render(<MasterBookFlow project={ready} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getByRole("button", { name: "Quero ajustar" }));
-    await userEvent.type(screen.getByLabelText("O que você quer melhorar?"), "Mais luz");
-    await userEvent.click(screen.getByRole("button", { name: "Cancelar ajustes" }));
-    expect(screen.queryByRole("region", { name: "Ajustar minha prévia" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Gostei, continuar com meu livro" })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Quero Ajustar" }));
+    await userEvent.type(screen.getByLabelText("O Que Você Quer Melhorar?"), "Mais luz");
+    await userEvent.click(screen.getByRole("button", { name: "Cancelar Ajustes" }));
+    expect(screen.queryByRole("region", { name: "Ajustar Minha Prévia" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Gostei, Continuar com Meu Livro" })).toBeEnabled();
     expect(save).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole("button", { name: "Quero ajustar" }));
-    expect(screen.getByLabelText("O que você quer melhorar?")).toHaveValue("");
+    await userEvent.click(screen.getByRole("button", { name: "Quero Ajustar" }));
+    expect(screen.getByLabelText("O Que Você Quer Melhorar?")).toHaveValue("");
   });
 
   it("gera cinco títulos por IA e só altera a capa após confirmar a escolha", async () => {
@@ -212,9 +212,9 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.type(screen.getByLabelText("Como deve ser o título? (opcional)"), "Mais aventura");
-    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 títulos com IA" }));
-    await screen.findByRole("list", { name: "Sugestões geradas pela IA" });
+    await userEvent.type(screen.getByLabelText("Como Deve Ser o Título? (Opcional)"), "Mais aventura");
+    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 Títulos com IA" }));
+    await screen.findByRole("list", { name: "Sugestões Geradas pela IA" });
     expect(suggest).toHaveBeenCalledWith("master", "Mais aventura");
     expect(save).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Lia na Lua Escolher" }));
@@ -233,11 +233,11 @@ describe("Studio approval stages", () => {
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(screen.queryByTestId("studio-title-pending")).not.toBeInTheDocument();
     expect(screen.getByTestId("studio-title-save")).toBeDisabled();
-    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 títulos com IA" }));
-    await screen.findByRole("list", { name: "Sugestões geradas pela IA" });
+    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 Títulos com IA" }));
+    await screen.findByRole("list", { name: "Sugestões Geradas pela IA" });
     await userEvent.click(screen.getByRole("button", { name: "Lia e o cometa Escolher" }));
     expect(screen.getByTestId("studio-title-pending")).toHaveTextContent(
-      /Você escolheu “Lia e o cometa”\. Para trocar, clique em Atualizar título\./,
+      /Você escolheu “Lia e o cometa”\. Para trocar, clique em Atualizar Título\./,
     );
     expect(screen.getByTestId("studio-title-save")).toHaveClass("kbtn-primary");
     expect(save).not.toHaveBeenCalled();
@@ -249,9 +249,9 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "suggestPreviewTitles").mockRejectedValue(new Error("IA indisponível"));
     const save = vi.spyOn(api, "updatePreviewTitle");
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 títulos com IA" }));
+    await userEvent.click(screen.getByRole("button", { name: "Sugerir 5 Títulos com IA" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("IA indisponível");
-    expect(screen.getByRole("button", { name: "Sugerir 5 títulos com IA" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Sugerir 5 Títulos com IA" })).toBeEnabled();
     expect(screen.getByTestId("studio-preview-title")).toHaveValue("Lia e as estrelas");
     expect(save).not.toHaveBeenCalled();
   });
@@ -270,11 +270,11 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={ready} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Alterar" }));
-    const note = screen.getByLabelText("O que devemos ajustar");
+    const note = screen.getByLabelText("O Que Devemos Ajustar");
     expect(screen.queryByText(/não entra na página/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ajustar página" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ajustar Página" })).toBeDisabled();
     await userEvent.type(note, "Mais estrelas no céu");
-    await userEvent.click(screen.getByRole("button", { name: "Ajustar página" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ajustar Página" }));
     await waitFor(() => expect(story).toHaveBeenCalledWith("master", "story", {
       page: 1, brief: "Mais estrelas no céu",
     }));
@@ -311,10 +311,10 @@ describe("Studio approval stages", () => {
       );
     }
     render(<Harness />);
-    expect(screen.getByText("Página alterada")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Desfazer alteração" }));
+    expect(screen.getByText("Página Alterada")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Desfazer Alteração" }));
     await waitFor(() => expect(undo).toHaveBeenCalledWith("master", 1));
-    await waitFor(() => expect(screen.queryByText("Página alterada")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText("Página Alterada")).not.toBeInTheDocument());
   });
 
   it("pede a aprovação da história antes da cotação", async () => {
@@ -334,8 +334,8 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={ready} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(screen.getByTestId("studio-master-story")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Gostei, continuar com meu livro" })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Sim, aprovo" }));
+    expect(screen.queryByRole("button", { name: "Gostei, Continuar com Meu Livro" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Sim, Aprovo" }));
     await waitFor(() => expect(approve).toHaveBeenCalledWith("master"));
     // Um clique só: aprovar a história também aprova a prévia.
     await waitFor(() => expect(preview).toHaveBeenCalledWith("master"));
@@ -357,14 +357,14 @@ describe("Studio approval stages", () => {
     expect(screen.getByTestId("studio-story-review")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Revisão" })).toBeInTheDocument();
     expect(screen.getByText("Lia e as estrelas")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Ir para o pedido" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ir para o Pedido" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("studio-child-profile")).not.toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "Resumo do pedido" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Resumo do Pedido" })).not.toBeInTheDocument();
     const labels = screen.getAllByRole("figure").map((el) => el.textContent);
     expect(labels[0]).toContain("Capa");
-    expect(labels[1]).toContain("Livro aberto");
-    expect(labels[2]).toContain("Segurando o livro");
-    await userEvent.click(screen.getByRole("button", { name: "Gostei, continuar com meu livro" }));
+    expect(labels[1]).toContain("Livro Aberto");
+    expect(labels[2]).toContain("Segurando o Livro");
+    await userEvent.click(screen.getByRole("button", { name: "Gostei, Continuar com Meu Livro" }));
     await waitFor(() => expect(approve).toHaveBeenCalledWith("master"));
     expect(story).not.toHaveBeenCalled();
   });
@@ -374,14 +374,14 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    expect(screen.queryByRole("link", { name: "Baixar imagem" })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/O que você quer mudar/)).not.toBeInTheDocument();
-    await userEvent.click(screen.getAllByRole("button", { name: "Mudar esta imagem" })[0]);
+    expect(screen.queryByRole("link", { name: "Baixar Imagem" })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/O Que Você Quer Mudar/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole("button", { name: "Mudar Esta Imagem" })[0]);
     expect(screen.getByTestId("studio-change-image")).toHaveTextContent("Mudar: Capa");
-    const note = screen.getByLabelText(/O que você quer mudar/);
-    expect(screen.getByRole("button", { name: "Refazer esta imagem" })).toBeDisabled();
+    const note = screen.getByLabelText(/O Que Você Quer Mudar/);
+    expect(screen.getByRole("button", { name: "Refazer Esta Imagem" })).toBeDisabled();
     await userEvent.type(note, "Mais estrelas na capa");
-    await userEvent.click(screen.getByRole("button", { name: "Refazer esta imagem" }));
+    await userEvent.click(screen.getByRole("button", { name: "Refazer Esta Imagem" }));
     await waitFor(() => expect(regenerate).toHaveBeenCalledWith("master", {
       language: "pt-BR", image: "01_CAPA", adjustment: "Mais estrelas na capa",
     }));
@@ -392,9 +392,9 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getByText("Outras opções de título", { selector: "summary" }));
-    expect(screen.getByRole("list", { name: "Outras opções de título" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "As estrelas com Lia Usar este título" }));
+    await userEvent.click(screen.getByText("Outras Opções de Título", { selector: "summary" }));
+    expect(screen.getByRole("list", { name: "Outras Opções de Título" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "As estrelas com Lia Usar Este Título" }));
     expect(screen.getByTestId("studio-preview-title")).toHaveValue("As estrelas com Lia");
     expect(save).not.toHaveBeenCalled();
     await userEvent.click(screen.getByTestId("studio-title-save"));
@@ -410,10 +410,10 @@ describe("Studio approval stages", () => {
 
   it("não mostra o ajuste solto da imagem na prévia pronta", () => {
     render(<MasterBookFlow project={project} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    expect(screen.queryByRole("button", { name: "Gerar novamente" })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Ajuste desta imagem")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Aplicar ajuste" })).not.toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Mudar esta imagem" })).toHaveLength(3);
+    expect(screen.queryByRole("button", { name: "Gerar Novamente" })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Ajuste Desta Imagem")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Aplicar Ajuste" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Mudar Esta Imagem" })).toHaveLength(3);
   });
 
   it("mostra as fotos do herói para tirar ou adicionar antes de refazer a imagem", async () => {
@@ -425,7 +425,7 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={withPhotos} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getAllByRole("button", { name: "Mudar esta imagem" })[1]);
+    await userEvent.click(screen.getAllByRole("button", { name: "Mudar Esta Imagem" })[1]);
     const photos = screen.getByTestId("studio-hero-photos");
     expect(photos.querySelectorAll("img")).toHaveLength(2);
     await userEvent.click(screen.getByRole("button", { name: "Remover 1" }));
@@ -437,7 +437,7 @@ describe("Studio approval stages", () => {
     await userEvent.click(screen.getByLabelText(/autorizo o uso destas fotos/));
     await userEvent.upload(input, new File(["x"], "rosto.jpg", { type: "image/jpeg" }));
     await waitFor(() => expect(upload).toHaveBeenCalledWith("master", expect.any(File), expect.objectContaining({ guardianConsent: true })));
-    await userEvent.click(screen.getByRole("button", { name: "Refazer esta imagem" }));
+    await userEvent.click(screen.getByRole("button", { name: "Refazer Esta Imagem" }));
     await waitFor(() => expect(regenerate).toHaveBeenCalledWith("master", expect.objectContaining({
       image: "02_LIVRO_ABERTO", adjustment: "Refaça o personagem usando as fotos atualizadas.",
     })));
@@ -451,7 +451,7 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={withPhotos} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getAllByRole("button", { name: "Mudar esta imagem" })[0]);
+    await userEvent.click(screen.getAllByRole("button", { name: "Mudar Esta Imagem" })[0]);
     await userEvent.click(screen.getByLabelText(/autorizo o uso destas fotos/));
     await userEvent.upload(screen.getByTestId("studio-hero-photo-input"), new File(["x"], "rosto.jpg", { type: "image/jpeg" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Não deu para enviar agora. Tente de novo em instantes.");
@@ -466,7 +466,7 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "getProject").mockResolvedValue(project);
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     render(<MasterBookFlow project={project} assets={withPhotos} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
-    await userEvent.click(screen.getAllByRole("button", { name: "Mudar esta imagem" })[0]);
+    await userEvent.click(screen.getAllByRole("button", { name: "Mudar Esta Imagem" })[0]);
     await userEvent.click(screen.getByLabelText(/autorizo o uso destas fotos/));
     await userEvent.upload(screen.getByTestId("studio-hero-photo-input"), new File(["x"], "rosto.jpg", { type: "image/jpeg" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível usar esta foto. Envie JPG ou PNG.");
@@ -487,7 +487,7 @@ describe("Studio approval stages", () => {
     vi.spyOn(api, "listJobs").mockResolvedValue([]);
     vi.spyOn(api, "getAssets").mockResolvedValue(assets);
     render(<MasterBookFlow project={ready} assets={assets} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} setAssets={vi.fn()} />);
-    const title = screen.getByLabelText("Título do livro");
+    const title = screen.getByLabelText("Título do Livro");
     expect(title).toHaveValue("Lia e as estrelas");
     expect(screen.getByText("Lia olhou o céu.")).toBeInTheDocument();
     await userEvent.clear(title);
@@ -504,8 +504,8 @@ describe("Studio approval stages", () => {
     const avatar = { ...project, book_profile: { ...project.book_profile!, stage: "avatar_ready" } };
     render(<MasterBookFlow project={avatar} assets={{ ...assets, character_url: "/avatar" }} jobs={[]} setProject={vi.fn()} setJobs={vi.fn()} />);
     expect(page).not.toHaveBeenCalled();
-    expect(screen.getByText("Este é o rosto?")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Sim, aprovo" }));
+    expect(screen.getByText("Este É o Rosto?")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Sim, Aprovo" }));
     await waitFor(() => expect(page).toHaveBeenCalledWith("master"));
     expect(approve.mock.invocationCallOrder[0]).toBeLessThan(page.mock.invocationCallOrder[0]);
   });
@@ -533,11 +533,11 @@ describe("Studio approval stages", () => {
         setAssets={vi.fn()}
       />,
     );
-    expect(screen.getByRole("heading", { name: "Páginas do livro" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Páginas do Livro" })).toBeInTheDocument();
     expect(screen.getByText(/não dá para voltar atrás/i)).toBeInTheDocument();
-    const note = screen.getByLabelText("O que melhorar nesta página");
+    const note = screen.getByLabelText("O Que Melhorar Nesta Página");
     await userEvent.type(note, "Mais luz na janela");
-    await userEvent.click(screen.getByRole("button", { name: "Melhorar esta página" }));
+    await userEvent.click(screen.getByRole("button", { name: "Melhorar Esta Página" }));
     await waitFor(() => expect(redo).toHaveBeenCalledWith("master", {
       page: 1,
       adjustment: "Mais luz na janela",
@@ -578,11 +578,11 @@ describe("Studio approval stages", () => {
       />,
     );
     const dedication = screen.getByTestId("master-dedication-page");
-    const field = within(dedication).getByLabelText("Texto desta página");
+    const field = within(dedication).getByLabelText("Texto Desta Página");
     expect(field).toHaveValue("Para a Lia.");
     expect(within(dedication).getByText(/termine com uma linha começando com travessão/)).toBeInTheDocument();
     await userEvent.type(field, "\n— Matteo");
-    await userEvent.click(within(dedication).getByRole("button", { name: "Trocar o texto" }));
+    await userEvent.click(within(dedication).getByRole("button", { name: "Trocar o Texto" }));
     await waitFor(() => expect(text).toHaveBeenCalledWith("master", {
       page: 1,
       language: "pt-BR",
@@ -590,12 +590,12 @@ describe("Studio approval stages", () => {
     }));
 
     const panel = screen.getByTestId("master-cover-redo");
-    await userEvent.type(within(panel).getByLabelText("O que mudar na capa"), "Igual à imagem");
+    await userEvent.type(within(panel).getByLabelText("O Que Mudar na Capa"), "Igual à imagem");
     const image = new File(["png"], "capa.png", { type: "image/png" });
     await userEvent.upload(within(panel).getByTestId("master-cover-image"), image);
-    await waitFor(() => expect(within(panel).getByRole("button", { name: "Refazer capa" })).toBeEnabled());
+    await waitFor(() => expect(within(panel).getByRole("button", { name: "Refazer Capa" })).toBeEnabled());
     await new Promise((resolve) => setTimeout(resolve, 50));
-    await userEvent.click(within(panel).getByRole("button", { name: "Refazer capa" }));
+    await userEvent.click(within(panel).getByRole("button", { name: "Refazer Capa" }));
     await waitFor(() => expect(cover).toHaveBeenCalled());
     const body = cover.mock.calls[0][1];
     expect(body.adjustment).toBe("Igual à imagem");
@@ -629,8 +629,8 @@ describe("Studio approval stages", () => {
     );
     const dedication = screen.getByTestId("master-dedication-page");
     expect(within(dedication).getByRole("heading", { name: "Página 1 · Dedicatória" })).toBeInTheDocument();
-    expect(within(dedication).queryByLabelText("O que melhorar nesta página")).not.toBeInTheDocument();
-    expect(screen.getAllByLabelText("O que melhorar nesta página")).toHaveLength(1);
+    expect(within(dedication).queryByLabelText("O Que Melhorar Nesta Página")).not.toBeInTheDocument();
+    expect(screen.getAllByLabelText("O Que Melhorar Nesta Página")).toHaveLength(1);
   });
 });
 
@@ -645,6 +645,6 @@ it("shows only the calibration cover and waits for explicit approval", async () 
   expect(start).not.toHaveBeenCalled();
   expect(screen.queryByRole("img", { name: /livro aberto/i })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /baixar 3/i })).not.toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Aprovar esta capa e gerar o restante da prévia" }));
+  await userEvent.click(screen.getByRole("button", { name: "Aprovar Esta Capa e Gerar o Restante da Prévia" }));
   await waitFor(() => expect(start).toHaveBeenCalledWith("master", { approved_cover_sha256: "abc123" }));
 });

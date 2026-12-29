@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { StyleTransition } from "./StyleTransition";
 
 describe("foto original, transição Realista e transição Cartoon", () => {
-  it.each([["pt", "Foto original", "Realista"], ["en", "Original photo", "Realistic"], ["es", "Foto original", "Realista"]] as const)(
+  it.each([["pt", "Foto Original", "Realista"], ["en", "Original Photo", "Realistic"], ["es", "Foto Original", "Realista"]] as const)(
     "mostra os três cards na ordem em %s", (lang, photo, realista) => {
       const { container } = render(<StyleTransition lang={lang} />);
       expect([...container.querySelectorAll(".st-card h3")].map((title) => title.textContent)).toEqual([photo, realista, "Cartoon"]);

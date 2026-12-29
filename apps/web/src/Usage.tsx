@@ -25,8 +25,8 @@ const STEP_LABEL: Record<string, string> = {
   EBOOK: "E-book",
   STORYBOARD: "Roteiro",
   VIDEO: "Vídeo",
-  EXTRA_CHARACTER: "Personagem extra",
-  NARRATED_VIDEO: "Vídeo narrado",
+  EXTRA_CHARACTER: "Personagem Extra",
+  NARRATED_VIDEO: "Vídeo Narrado",
 };
 
 const PROVIDER_LABEL: Record<string, string> = {
@@ -141,7 +141,7 @@ export function Usage() {
   if (!unlocked) {
     return (
       <OwnerAccessGate
-        title="Gastos da plataforma"
+        title="Gastos da Plataforma"
         loginNext="/gastos"
         draft={draft}
         onDraftChange={setDraft}
@@ -160,7 +160,7 @@ export function Usage() {
       <header className="usage-head">
         <BrandLogo className="hdr-logo" />
         <div>
-          <h1>Gastos da plataforma</h1>
+          <h1>Gastos da Plataforma</h1>
           <p className="muted">Atualiza a cada 20s · fuso de Brasília · extrato do mês atual</p>
         </div>
         <OwnerNav current="gastos" />
@@ -197,7 +197,7 @@ export function Usage() {
                       <figure key={url}>
                         <img src={url} alt="Foto enviada no pedido" />
                         <a href={url} target="_blank" rel="noreferrer">
-                          Abrir imagem
+                          Abrir Imagem
                         </a>
                       </figure>
                     ))}
@@ -216,7 +216,7 @@ export function Usage() {
 
       {(data?.anomalies?.length ?? 0) > 0 && (
         <section className="usage-anomalies" aria-live="polite">
-          <h2>Alertas de custo</h2>
+          <h2>Alertas de Custo</h2>
           <ul>
             {data!.anomalies!.map((a) => (
               <li key={`${a.kind}-${a.message}`} data-severity={a.severity}>
@@ -241,13 +241,13 @@ export function Usage() {
           <strong>{money(data?.month_usd)}</strong>
         </article>
         <article>
-          <span>Ticket médio / livro</span>
+          <span>Ticket Médio / Livro</span>
           <strong>{money(data?.avg_book_usd)}</strong>
         </article>
       </section>
 
       <section className="usage-panel">
-        <h2>Por etapa</h2>
+        <h2>Por Etapa</h2>
         {data?.by_type.length ? (
           <ul className="usage-bars">
             {data.by_type.map((b) => (
@@ -264,7 +264,7 @@ export function Usage() {
       </section>
 
       <section className="usage-panel">
-        <h2>Por provedor</h2>
+        <h2>Por Provedor</h2>
         {data?.by_provider.length ? (
           <ul className="usage-bars">
             {data.by_provider.map((b) => (
@@ -281,7 +281,7 @@ export function Usage() {
       </section>
 
       <section className="usage-panel">
-        <h2>Extrato — cada geração de imagem</h2>
+        <h2>Extrato — Cada Geração de Imagem</h2>
         <p className="muted">
           Setembro/2026 · {data?.events_count ?? 0} linha{(data?.events_count ?? 0) === 1 ? "" : "s"}.
           Jobs antigos aparecem como “sem extrato”.
@@ -301,7 +301,7 @@ export function Usage() {
               {(data?.events ?? []).map((ev: UsageEvent, idx) => (
                 <tr key={ev.id ?? `${ev.job_id}-${idx}`}>
                   <td>{when(ev.created_at)}</td>
-                  <td>{ev.child_name || "Sem nome"}</td>
+                  <td>{ev.child_name || "Sem Nome"}</td>
                   <td>{ev.label}</td>
                   <td>{PROVIDER_LABEL[ev.provider] ?? ev.provider}</td>
                   <td>{money(ev.cost_usd)}</td>
@@ -316,7 +316,7 @@ export function Usage() {
       </section>
 
       <section className="usage-panel">
-        <h2>Livros do período</h2>
+        <h2>Livros do Período</h2>
         <div className="usage-table-wrap">
           <table>
             <thead>
@@ -330,12 +330,12 @@ export function Usage() {
             <tbody>
               {(data?.books ?? []).map((book) => (
                 <tr key={book.project_id}>
-                  <td>{book.child_name || "Sem nome"}</td>
+                  <td>{book.child_name || "Sem Nome"}</td>
                   <td>{book.status}</td>
                   <td>
                     {money(book.usd)}
                     {book.unmeasured_jobs > 0 && (
-                      <small className="muted"> · {book.unmeasured_jobs} sem medição</small>
+                      <small className="muted"> · {book.unmeasured_jobs} Sem Medição</small>
                     )}
                   </td>
                   <td>{when(book.updated_at)}</td>

@@ -10,7 +10,7 @@ test("Single-cover review stays compact and allows optional detail editing", asy
     ebook_url: null, video_url: null,
     purchase_flow: {preview_ready_at: "2026-10-15", preview_approved_at: null as string | null, stage: "preview_ready"},
     created_at: "2026-10-15", book_profile: { version: 1, stage: "cover_ready", cover_calibration: { sha256: "current-cover" }, title: "Lia e as estrelas",
-      book_design: { id: "cartoon", name: "Amor de Mãe — cartoon", style: "cartoon", sources: { cover: "cartoon-capa-amordemae.jpg", page: "cartoon-pagina-amordemae.jpg", holding: "cartoon-foto-amordemae.jpg" } },
+      book_design: { id: "cartoon", name: "Amor de Mãe — Cartoon", style: "cartoon", sources: { cover: "cartoon-capa-amordemae.jpg", page: "cartoon-pagina-amordemae.jpg", holding: "cartoon-foto-amordemae.jpg" } },
       gender: "f", languages: ["pt-BR"], current_page: 0, costume: "Macacão azul", trait: "Curiosidade",
       interest: "Estrelas", stories: { "pt-BR": "Título: Lia e as estrelas\nPágina 1:\nLia olhou o céu.\nUma estrela sorriu." } } };
   const calls: string[] = [];
@@ -60,12 +60,12 @@ test("Single-cover review stays compact and allows optional detail editing", asy
   const bounds = await review.boundingBox();
   await page.screenshot({ path: testInfo.outputPath("cover-review-desktop.png"), fullPage: true });
   expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(900);
-  await expect(page.getByLabel("Nome da criança", { exact: true })).not.toBeVisible();
+  await expect(page.getByLabel("Nome da Criança", { exact: true })).not.toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("cover-review-desktop.png"), fullPage: true });
-  await page.getByText("Quer alterar o nome ou a idade?", { exact: true }).click();
-  await expect(page.getByLabel("Nome da criança", { exact: true })).toBeVisible();
+  await page.getByText("Quer Alterar o Nome ou a Idade?", { exact: true }).click();
+  await expect(page.getByLabel("Nome da Criança", { exact: true })).toBeVisible();
   expect(calls).toHaveLength(0);
-  await page.getByText("Quer alterar o nome ou a idade?", { exact: true }).click();
+  await page.getByText("Quer Alterar o Nome ou a Idade?", { exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole("button", { name: "Ampliar Capa", exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("cover-review-mobile.png"), fullPage: true });

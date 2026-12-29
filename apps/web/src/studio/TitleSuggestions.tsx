@@ -6,22 +6,22 @@ import { serviceUnavailable } from "./generationError";
 
 const COPY = {
   pt: {
-    heading: "Ou peça novas ideias à IA", description: "A IA lê o tema e a história do livro para sugerir cinco novos títulos. Escolha seu favorito e depois clique em Atualizar título. Sem clicar, o título não muda.",
-    guidance: "Como deve ser o título? (opcional)", placeholder: "Ex.: mais divertido, curto ou com um toque de aventura",
-    generate: "Sugerir 5 títulos com IA", loading: "A IA está preparando cinco sugestões…", again: "Gerar outras 5 opções com IA",
-    results: "Sugestões geradas pela IA", choose: "Escolher", selected: "Selecionado", failure: "Não foi possível gerar as sugestões. Tente novamente.",
+    heading: "Ou Peça Novas Ideias à IA", description: "A IA lê o tema e a história do livro para sugerir cinco novos títulos. Escolha seu favorito e depois clique em Atualizar Título. Sem clicar, o título não muda.",
+    guidance: "Como Deve Ser o Título? (Opcional)", placeholder: "Ex.: mais divertido, curto ou com um toque de aventura",
+    generate: "Sugerir 5 Títulos com IA", loading: "A IA está preparando cinco sugestões…", again: "Gerar Outras 5 Opções com IA",
+    results: "Sugestões Geradas pela IA", choose: "Escolher", selected: "Selecionado", failure: "Não foi possível gerar as sugestões. Tente novamente.",
   },
   en: {
-    heading: "Or ask AI for new ideas", description: "AI uses the book's theme and story to suggest five new titles. Choose your favorite, then click Update title. Without clicking, the title does not change.",
-    guidance: "What should the title be like? (optional)", placeholder: "E.g. more playful, shorter or more adventurous",
-    generate: "Suggest 5 titles with AI", loading: "AI is preparing five suggestions…", again: "Generate 5 more options with AI",
-    results: "AI-generated suggestions", choose: "Choose", selected: "Selected", failure: "Could not generate suggestions. Please try again.",
+    heading: "Or Ask AI for New Ideas", description: "AI uses the book's theme and story to suggest five new titles. Choose your favorite, then click Update Title. Without clicking, the title does not change.",
+    guidance: "What Should the Title Be Like? (Optional)", placeholder: "E.g. more playful, shorter or more adventurous",
+    generate: "Suggest 5 Titles with AI", loading: "AI is preparing five suggestions…", again: "Generate 5 More Options with AI",
+    results: "AI-Generated Suggestions", choose: "Choose", selected: "Selected", failure: "Could not generate suggestions. Please try again.",
   },
   es: {
-    heading: "O pide nuevas ideas a la IA", description: "La IA usa el tema y la historia del libro para sugerir cinco títulos nuevos. Elige tu favorito y después haz clic en Actualizar título. Sin hacer clic, el título no cambia.",
-    guidance: "¿Cómo debe ser el título? (opcional)", placeholder: "Ej.: más divertido, corto o con un toque de aventura",
-    generate: "Sugerir 5 títulos con IA", loading: "La IA está preparando cinco sugerencias…", again: "Generar otras 5 opciones con IA",
-    results: "Sugerencias generadas por IA", choose: "Elegir", selected: "Seleccionado", failure: "No se pudieron generar las sugerencias. Inténtalo de nuevo.",
+    heading: "O Pide Nuevas Ideas a la IA", description: "La IA usa el tema y la historia del libro para sugerir cinco títulos nuevos. Elige tu favorito y después haz clic en Actualizar Título. Sin hacer clic, el título no cambia.",
+    guidance: "¿Cómo Debe Ser el Título? (Opcional)", placeholder: "Ej.: más divertido, corto o con un toque de aventura",
+    generate: "Sugerir 5 Títulos con IA", loading: "La IA está preparando cinco sugerencias…", again: "Generar Otras 5 Opciones con IA",
+    results: "Sugerencias Generadas por IA", choose: "Elegir", selected: "Seleccionado", failure: "No se pudieron generar las sugerencias. Inténtalo de nuevo.",
   },
 };
 

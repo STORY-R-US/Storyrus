@@ -18,8 +18,8 @@ describe("complete catalog model", () => {
   it("offers compatible complete designs and shows their actual trio", () => {
     const change = vi.fn();
     const { container, rerender } = render(<CatalogBookDesign value="auto" onChange={change} cartoon={false} disabled={false} lang="pt" />);
-    expect(screen.queryByRole("option", { name: /cartoon/ })).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText("Padrão visual do livro"), { target: { value: "family" } });
+    expect(screen.queryByRole("option", { name: /cartoon/i })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Padrão Visual do Livro"), { target: { value: "family" } });
     expect(change).toHaveBeenCalledWith("family");
     rerender(<CatalogBookDesign value="family" onChange={change} cartoon={false} disabled={false} lang="pt" />);
     const sources = Array.from(container.querySelectorAll("img")).map(image => image.getAttribute("src"));
@@ -27,7 +27,7 @@ describe("complete catalog model", () => {
     expect(container.querySelector("details")).not.toHaveAttribute("open");
     rerender(<CatalogBookDesign value="auto" onChange={change} cartoon disabled={false} lang="pt" />);
     expect(screen.queryByRole("option", { name: "Amor de Bisavó" })).not.toBeInTheDocument();
-    expect(screen.getByRole("option", { name: /cartoon/ })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /cartoon/i })).toBeInTheDocument();
   });
 
   it.each(["pt", "en", "es"] as const)("shows the approved %s images in the studio and enlarged viewer", (lang) => {

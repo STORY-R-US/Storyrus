@@ -1267,31 +1267,31 @@ function Faq({ items, lang }: { items: readonly { q: string; a: string }[]; lang
 
 const I18N = {
   pt: {
-    nav: ["Como funciona", "Livros", "Vídeos", "FAQ"],
+    nav: ["Como Funciona", "Livros", "Vídeos", "FAQ"],
     reviews_link: "Avaliações",
     videos_link: "Vídeos",
     my_books: "Meus Livros",
-    see_all_books: "Ver todos os livros",
-    view_all: "Ver todos",
+    see_all_books: "Ver Todos os Livros",
+    view_all: "Ver Todos",
     cat_empty: "Ainda não temos um exemplo neste tema.",
     cats_label: "Livros",
     realistic_link: "Realista",
     cartoon_link: "Cartoon",
-    quick_links: "Acessos rápidos",
-    font_label: "Fonte do título",
-    explore: "Explorar agora",
-    eyebrow: "Eternize momentos. Presenteie familiares com uma história inesquecível.",
-    h_pre: "Transforme uma foto em uma ", w1: "história inesquecível", c1: ", onde seu filho é o ", w2: "protagonista", h_suf: "!",
+    quick_links: "Acessos Rápidos",
+    font_label: "Fonte do Título",
+    explore: "Explorar Agora",
+    eyebrow: "Eternize Momentos. Presenteie Familiares com uma História Inesquecível.",
+    h_pre: "Transforme uma Foto em uma ", w1: "História Inesquecível", c1: ", Onde Seu Filho É o ", w2: "Protagonista", h_suf: "!",
     lead: "Você envia a foto e nós transformamos seu filho em um personagem ilustrado, criando uma aventura personalizada especialmente para ele — um livro para presentear a família e guardar para sempre.",
     cta_login: "Entrar",
-    cta_play: "Criar conta",
-    account: "Minha conta",
+    cta_play: "Criar Conta",
+    account: "Minha Conta",
     logout: "Sair",
-    orders: "Meus pedidos",
+    orders: "Meus Pedidos",
     users: "Usuários",
-    hero_cta: "Criar meu livro",
-    cta_story: "Criar minha história",
-    hero_sign: "Uma foto. Uma história. Uma memória eterna.",
+    hero_cta: "Criar Meu Livro",
+    cta_story: "Criar Minha História",
+    hero_sign: "Uma Foto. Uma História. Uma Memória Eterna.",
     book_carousel: "Carrossel de livros",
     cats: [
       {
@@ -1307,23 +1307,23 @@ const I18N = {
       {
         name: "Ocasiões Especiais",
         subs: [
-          "Dia Internacional da Mulher · 8 de março",
-          "Dia da Sogra · 26 de março",
+          "Dia Internacional da Mulher · 8 de Março",
+          "Dia da Sogra · 26 de Março",
           "Páscoa",
-          "Dia das Mães · 10 de maio",
-          "Dia Internacional da Família · 15 de maio",
-          "Dia do Irmão · 30 de maio",
-          "Dia dos Namorados · 12 de junho",
-          "Dia do Amigo · 20 de julho",
-          "Dia dos Avós · 26 de julho",
-          "Dia do Tio e da Tia · 26 de julho",
-          "Dia dos Pais · 9 de agosto",
-          "Dia dos Filhos · 11 de agosto",
-          "Independência do Brasil · 7 de setembro",
-          "Dia Internacional do Idoso · 1 de outubro",
-          "Dia dos Animais · 4 de outubro",
-          "Dia das Crianças · 12 de outubro",
-          "Natal · 25 de dezembro",
+          "Dia das Mães · 10 de Maio",
+          "Dia Internacional da Família · 15 de Maio",
+          "Dia do Irmão · 30 de Maio",
+          "Dia dos Namorados · 12 de Junho",
+          "Dia do Amigo · 20 de Julho",
+          "Dia dos Avós · 26 de Julho",
+          "Dia do Tio e da Tia · 26 de Julho",
+          "Dia dos Pais · 9 de Agosto",
+          "Dia dos Filhos · 11 de Agosto",
+          "Independência do Brasil · 7 de Setembro",
+          "Dia Internacional do Idoso · 1 de Outubro",
+          "Dia dos Animais · 4 de Outubro",
+          "Dia das Crianças · 12 de Outubro",
+          "Natal · 25 de Dezembro",
           "Aniversário",
         ],
         feats: ["Natal", "Dia das Mães", "Dia dos Avós", "Dia dos Pais"],
@@ -1334,46 +1334,46 @@ const I18N = {
         feats: ["Animais", "Higiene", "Davi, O Menino Pastor"],
       },
     ],
-    cat_below: "Eternize momentos. Presenteie familiares com uma história inesquecível.",
+    cat_below: "Eternize Momentos. Presenteie Familiares com uma História Inesquecível.",
     cat_below_lead: "Transforme uma foto em um livro personalizado, onde seu filho é o protagonista.",
-    trust: "Encantando famílias do início ao fim",
+    trust: "Encantando Famílias do Início ao Fim",
     ba_before: "ANTES", ba_after: "DEPOIS", ba_caption: "Você envia a foto. A gente cria o encanto.",
     ba_preview: "PRÉ-VISUALIZAÇÃO",
-    ba_title: "Antes e depois de verdade",
+    ba_title: "Antes e Depois de Verdade",
     ba_sub: "Fotos reais transformadas em personagens ilustrados.",
-    ba_pairs: ["Do berço para a aventura", "Uma menina cheia de imaginação", "Sorriso que vira personagem", "Da foto ao herói da história", "Todo mundo pode ser protagonista"],
-    hiw_title: "Como funciona", hiw_sub: "Você manda as fotos. A gente faz o livro, com seu filho como personagem.",
+    ba_pairs: ["Do Berço para a Aventura", "Uma Menina Cheia de Imaginação", "Sorriso que Vira Personagem", "Da Foto ao Herói da História", "Todo Mundo Pode Ser Protagonista"],
+    hiw_title: "Como Funciona", hiw_sub: "Você manda as fotos. A gente faz o livro, com seu filho como personagem.",
     hiw: [
-      { t: "Envie as fotos", p: "Da criança e de quem entra na história." },
-      { t: "A gente cria o livro", p: "Um personagem parecido com a foto e uma história só de vocês." },
-      { t: "O livro fica pronto", p: "Páginas ilustradas para ler e guardar." },
+      { t: "Envie as Fotos", p: "Da criança e de quem entra na história." },
+      { t: "A Gente Cria o Livro", p: "Um personagem parecido com a foto e uma história só de vocês." },
+      { t: "O Livro Fica Pronto", p: "Páginas ilustradas para ler e guardar." },
     ],
     hiw_main: [
-      { t: "Preencha os dados", p: "Envie as informações, escolha o tema da história e envie fotos nítidas relacionadas à história que deseja criar." },
-      { t: "Acompanhe a criação", p: "Criamos o personagem ilustrado com base nas fotos enviadas. Desenvolvemos uma história única e envolvente. Você confere e aprova antes de avançarmos." },
-      { t: "Revise e aprove", p: "Revise a prévia, capa e páginas para aprovação. Após sua confirmação, o livro é enviado para produção." },
+      { t: "Preencha os Dados", p: "Envie as informações, escolha o tema da história e envie fotos nítidas relacionadas à história que deseja criar." },
+      { t: "Acompanhe a Criação", p: "Criamos o personagem ilustrado com base nas fotos enviadas. Desenvolvemos uma história única e envolvente. Você confere e aprova antes de avançarmos." },
+      { t: "Revise e Aprove", p: "Revise a prévia, capa e páginas para aprovação. Após sua confirmação, o livro é enviado para produção." },
     ],
     passo_title: "Passo a Passo",
     passo: [
-      { t: "Envie a foto do protagonista", p: "Envie fotos nítidas de quem é o herói da história. Com elas, mantemos o rosto, o cabelo, os olhos e os traços da criança." },
-      { t: "Envie fotos dos outros personagens", p: "Adicione fotos de familiares, animais ou de quem mais aparece na história." },
-      { t: "Revise e aprove", p: "Confira a prévia, a capa e as páginas. Quando você aprovar, o livro segue para produção." },
+      { t: "Envie a Foto do Protagonista", p: "Envie fotos nítidas de quem é o herói da história. Com elas, mantemos o rosto, o cabelo, os olhos e os traços da criança." },
+      { t: "Envie Fotos dos Outros Personagens", p: "Adicione fotos de familiares, animais ou de quem mais aparece na história." },
+      { t: "Revise e Aprove", p: "Confira a prévia, a capa e as páginas. Quando você aprovar, o livro segue para produção." },
     ],
     hiw_foot: [
-      { t: "Envie a foto e defina os detalhes", p: "Escolha o tema e o formato do livro." },
-      { t: "Criamos o personagem e a história", p: "História, capa e páginas com o mesmo rosto da criança." },
-      { t: "Você recebe e aprova o livro", p: "Veja a prévia, aprove e receba o livro impresso." },
+      { t: "Envie a Foto e Defina os Detalhes", p: "Escolha o tema e o formato do livro." },
+      { t: "Criamos o Personagem e a História", p: "História, capa e páginas com o mesmo rosto da criança." },
+      { t: "Você Recebe e Aprova o Livro", p: "Veja a prévia, aprove e receba o livro impresso." },
     ],
     shot_sub: "Envie a foto e defina os detalhes.",
     shots: [
-      { t: "A criança", p: "3 a 5 fotos de frente, bem iluminadas, com o rosto inteiro. Sem filtro, chapéu ou óculos." },
-      { t: "Família e pets", p: "2 ou 3 fotos de cada pessoa, sozinha. Do pet, uma de frente e outra de corpo inteiro." },
-      { t: "Dados do livro", p: "Nome, idade, tema e idioma: português, espanhol ou inglês." },
+      { t: "A Criança", p: "3 a 5 fotos de frente, bem iluminadas, com o rosto inteiro. Sem filtro, chapéu ou óculos." },
+      { t: "Família e Pets", p: "2 ou 3 fotos de cada pessoa, sozinha. Do pet, uma de frente e outra de corpo inteiro." },
+      { t: "Dados do Livro", p: "Nome, idade, tema e idioma: português, espanhol ou inglês." },
     ],
-    shot_title: "Dicas para a foto perfeita",
+    shot_title: "Dicas para a Foto Perfeita",
     cartoon_shot_sub: "Envie uma foto nítida da criança, com o rosto centralizado.",
-    cartoon_shots: ["Nítida, bem iluminada e centralizada", "Mais de uma pessoa na foto", "Rosto de lado"],
-    cartoon_hiw_title: "Você envia a foto",
+    cartoon_shots: ["Nítida, Bem Iluminada e Centralizada", "Mais de uma Pessoa na Foto", "Rosto de Lado"],
+    cartoon_hiw_title: "Você Envia a Foto",
     cartoon_hiw_photo: "Uma foto da criança já basta para começar.",
     hero_books: [
       "Martin, O Grande Goleiro do Chile",
@@ -1383,25 +1383,25 @@ const I18N = {
       "Facundo E O Motocross Com Cuidado",
     ],
     vid_title: "Vídeos", vid_sub: "A história do livro ganha movimento, página a página — perfeita para ver em família.",
-    vid_dur: "~2 min", vid_cta: "Criar meu vídeo",
+    vid_dur: "~2 min", vid_cta: "Criar Meu Vídeo",
     videos: [
       { t: "Meu Pai, Meu Herói", p: "Papai e o bebê lado a lado — cada página ganha movimento suave." },
       { t: "Sofia e a Floresta Encantada", p: "Bichinhos gentis e luzes de vaga-lume, com trilha suave." },
       { t: "Matteo e o Mundo dos Dinossauros", p: "Uma viagem ao vale dos dinossauros, com voz e trilha." },
     ],
-    vid_soon: "Em breve",
-    book_badge: "Exemplo real",
-    story_title: "Folheie nossos livros",
+    vid_soon: "Em Breve",
+    book_badge: "Exemplo Real",
+    story_title: "Folheie Nossos Livros",
     story_sub: "Livros criados pela plataforma a partir de uma única foto — escolha um exemplo.",
     story_hint: "Clique nas laterais do livro (ou use as setas) para virar as páginas.",
     chloe_title: "A História de Chloe",
-    fmt_title: "Escolha o formato", fmt_sub: "Do mesmo personagem, três formas de guardar a história.",
+    fmt_title: "Escolha o Formato", fmt_sub: "Do mesmo personagem, três formas de guardar a história.",
     formats: [
-      { t: "Livro em PDF", p: "Capa e páginas ilustradas, prontas na plataforma. O impresso é enviado pela gráfica parceira.", feats: ["Capa + páginas ilustradas", "PDF na hora", "Personagem fiel à foto"], cta: "Criar meu livro", badge: "Mais amado" },
-      { t: "Vídeo narrado", p: "A história ganha voz e trilha, perfeita para assistir em família.", feats: ["Narração encantadora", "Cenas ilustradas", "Fácil de compartilhar"], cta: "Criar meu vídeo", badge: "" },
-      { t: "Animação", p: "O personagem ganha vida numa animação curta.", feats: ["Movimento e magia", "Baseada na sua história", "Um presente diferente"], cta: "Criar animação", badge: "" },
+      { t: "Livro em PDF", p: "Capa e páginas ilustradas, prontas na plataforma. O impresso é enviado pela gráfica parceira.", feats: ["Capa + Páginas Ilustradas", "PDF na Hora", "Personagem Fiel à Foto"], cta: "Criar Meu Livro", badge: "Mais Amado" },
+      { t: "Vídeo Narrado", p: "A história ganha voz e trilha, perfeita para assistir em família.", feats: ["Narração Encantadora", "Cenas Ilustradas", "Fácil de Compartilhar"], cta: "Criar Meu Vídeo", badge: "" },
+      { t: "Animação", p: "O personagem ganha vida numa animação curta.", feats: ["Movimento e Magia", "Baseada na Sua História", "Um Presente Diferente"], cta: "Criar Animação", badge: "" },
     ],
-    cat_title: "Nossos livros", cat_sub: "Cada tema se transforma em uma história ilustrada, com seu filho como protagonista da própria história.",
+    cat_title: "Nossos Livros", cat_sub: "Cada tema se transforma em uma história ilustrada, com seu filho como protagonista da própria história.",
     personalize: "Personalizar",
     a11y_theme: "Alternar tema claro/escuro",
     a11y_menu: "Menu",
@@ -1419,66 +1419,66 @@ const I18N = {
     privacy_link: "Privacidade",
     terms_link: "Termos",
     catalog: [
-      { t: "Martin, O Grande Goleiro do Chile", p: "Goleiro que cai, levanta e defende: coragem e perseverança no campo.", cover: "Hard", size: "M", tag: "Esporte e coragem", quote: "Cair, levantar e continuar!" },
-      { t: "Emilia e os Primeiros Passos da Bailarina", p: "Primeiros passos no ballet com disciplina, equilíbrio e confiança.", cover: "Soft", size: "M", tag: "Ballet e sonhos", quote: "Pequenos passos, grandes conquistas." },
-      { t: "Antonio e sua Bicicleta", p: "Pedalar, aprender e explorar o mundo em pequenas aventuras.", cover: "Soft", size: "M", tag: "Aventura e movimento", quote: "Pedalar, aprender e sorrir!" },
-      { t: "Aprendendo o Alfabeto com a Sofia", p: "Letras e descobertas na floresta, alfabetizar brincando.", cover: "Soft", size: "M", tag: "Alfabetizar brincando", quote: "Cada letra abre um mundo novo." },
-      { t: "Cristobal e seu Esporte Favorito", p: "No caiaque, equilíbrio, coragem e respeito pelo rio.", cover: "Hard", size: "M", tag: "Esporte e coragem", quote: "Pequenas remadas, grandes conquistas." },
-      { t: "Nicolas, Meu Primeiro Amor", p: "Um momento de carinho eterno entre mamãe e filho, cheio de ternura para guardar para sempre.", cover: "Soft", size: "M", tag: "Amor de mãe", quote: "Primeiro filho, eterno amor!" },
-      { t: "O Amor de Mãe", p: "Pequenas histórias de um grande amor: a ternura da mamãe em cada página, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor de mãe", quote: "No colo da mamãe, encontro meu lugar." },
-      { t: "Mamãe, Papai e Matteo", p: "Uma celebração da família: o carinho de mamãe e papai unidos em uma história só deles.", cover: "Hard", size: "M", tag: "Amor de família", quote: "Juntos, fazemos do amor o nosso lar." },
-      { t: "Amor de Bisavó", p: "Uma homenagem à bisavó: colo, carinho e histórias que atravessam gerações, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor entre gerações", quote: "Bisavó tem abraço que acolhe e guarda todo o meu carinho." },
-      { t: "Natal com a Meme e o Tata", p: "Um Natal em família: o carinho da Meme e do Tata, luzes na árvore e um abraço apertado para guardar para sempre.", cover: "Hard", size: "M", tag: "Natal em família", quote: "Natal é mais gostoso ao lado de quem a gente ama." },
-      { t: "Nano e suas Aventuras", p: "Uma aventura marítima só dele: vento nas orelhas, mar azul e a alegria de explorar ao lado de quem ama, para guardar para sempre.", cover: "Hard", size: "M", tag: "Aventura e mar", quote: "Vento nas orelhas, mar pela frente — a aventura começou!" },
-      { t: "Maya, Minha Cachorra Carinhosa", p: "Uma amizade cheia de carinho entre uma menina e sua cadela: cuidado, afeto e companhia em cada página.", cover: "Soft", size: "M", tag: "Amizade e cuidado", quote: "Amor e cuidado, todos os dias." },
-      { t: "Mako, Meu Amigo Fiel", p: "Um bebê e seu cão fiel: lealdade, proteção e carinho em uma amizade só deles.", cover: "Soft", size: "M", tag: "Amizade e lealdade", quote: "Amor fiel, todos os dias." },
+      { t: "Martin, O Grande Goleiro do Chile", p: "Goleiro que cai, levanta e defende: coragem e perseverança no campo.", cover: "Hard", size: "M", tag: "Esporte e Coragem", quote: "Cair, levantar e continuar!" },
+      { t: "Emilia e os Primeiros Passos da Bailarina", p: "Primeiros passos no ballet com disciplina, equilíbrio e confiança.", cover: "Soft", size: "M", tag: "Ballet e Sonhos", quote: "Pequenos passos, grandes conquistas." },
+      { t: "Antonio e sua Bicicleta", p: "Pedalar, aprender e explorar o mundo em pequenas aventuras.", cover: "Soft", size: "M", tag: "Aventura e Movimento", quote: "Pedalar, aprender e sorrir!" },
+      { t: "Aprendendo o Alfabeto com a Sofia", p: "Letras e descobertas na floresta, alfabetizar brincando.", cover: "Soft", size: "M", tag: "Alfabetizar Brincando", quote: "Cada letra abre um mundo novo." },
+      { t: "Cristobal e seu Esporte Favorito", p: "No caiaque, equilíbrio, coragem e respeito pelo rio.", cover: "Hard", size: "M", tag: "Esporte e Coragem", quote: "Pequenas remadas, grandes conquistas." },
+      { t: "Nicolas, Meu Primeiro Amor", p: "Um momento de carinho eterno entre mamãe e filho, cheio de ternura para guardar para sempre.", cover: "Soft", size: "M", tag: "Amor de Mãe", quote: "Primeiro filho, eterno amor!" },
+      { t: "O Amor de Mãe", p: "Pequenas histórias de um grande amor: a ternura da mamãe em cada página, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor de Mãe", quote: "No colo da mamãe, encontro meu lugar." },
+      { t: "Mamãe, Papai e Matteo", p: "Uma celebração da família: o carinho de mamãe e papai unidos em uma história só deles.", cover: "Hard", size: "M", tag: "Amor de Família", quote: "Juntos, fazemos do amor o nosso lar." },
+      { t: "Amor de Bisavó", p: "Uma homenagem à bisavó: colo, carinho e histórias que atravessam gerações, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor Entre Gerações", quote: "Bisavó tem abraço que acolhe e guarda todo o meu carinho." },
+      { t: "Natal com a Meme e o Tata", p: "Um Natal em família: o carinho da Meme e do Tata, luzes na árvore e um abraço apertado para guardar para sempre.", cover: "Hard", size: "M", tag: "Natal em Família", quote: "Natal é mais gostoso ao lado de quem a gente ama." },
+      { t: "Nano e suas Aventuras", p: "Uma aventura marítima só dele: vento nas orelhas, mar azul e a alegria de explorar ao lado de quem ama, para guardar para sempre.", cover: "Hard", size: "M", tag: "Aventura e Mar", quote: "Vento nas orelhas, mar pela frente — a aventura começou!" },
+      { t: "Maya, Minha Cachorra Carinhosa", p: "Uma amizade cheia de carinho entre uma menina e sua cadela: cuidado, afeto e companhia em cada página.", cover: "Soft", size: "M", tag: "Amizade e Cuidado", quote: "Amor e cuidado, todos os dias." },
+      { t: "Mako, Meu Amigo Fiel", p: "Um bebê e seu cão fiel: lealdade, proteção e carinho em uma amizade só deles.", cover: "Soft", size: "M", tag: "Amizade e Lealdade", quote: "Amor fiel, todos os dias." },
       { t: "O Aniversário Especial de Ester", p: "Velas, abraços e um pedido no coração: o aniversário do seu filho vira uma história só dele.", cover: "Hard", size: "M", tag: "Aniversário", quote: "Mais um ano de felicidade!" },
-      { t: "Raquel e Papai: Aventuras para Sempre", p: "Mão na mão com o papai, cada caminho vira memória — uma aventura para guardar para sempre.", cover: "Hard", size: "M", tag: "Papai e eu", quote: "Juntos, a aventura nunca acaba." },
+      { t: "Raquel e Papai: Aventuras para Sempre", p: "Mão na mão com o papai, cada caminho vira memória — uma aventura para guardar para sempre.", cover: "Hard", size: "M", tag: "Papai e Eu", quote: "Juntos, a aventura nunca acaba." },
       { t: "Rebeca, A Pequena Grande Heroína", p: "Capa ao vento e coragem no peito: o seu filho salva o dia com o coração.", cover: "Hard", size: "M", tag: "Super-heróis", quote: "Ser herói começa com um sorriso." },
       { t: "Abigail em uma Aventura pelo Espaço", p: "Foguetes, planetas e curiosidade: uma viagem estelar com o seu filho no comando.", cover: "Hard", size: "M", tag: "Espaço", quote: "Coragem, curiosidade e descobertas!" },
       { t: "Miriam e os Segredos do Fundo do Mar", p: "Tartarugas, corais e amizade: o seu filho explora o oceano com cuidado e encanto.", cover: "Hard", size: "M", tag: "Fundo do Mar", quote: "Cuidar do mar é cuidar dos amigos." },
       { t: "Noé na Terra dos Dinossauros", p: "Fósseis, amigos gigantes e coragem: uma expedição pré-histórica com o seu filho.", cover: "Hard", size: "M", tag: "Dinossauros", quote: "Descobrir juntos é a melhor aventura." },
-      { t: "Amor de Tia", p: "O carinho da tia em cada página: colo, riso e um amor que a família guarda para sempre.", cover: "Hard", size: "M", tag: "Amor de tia", quote: "Tia é abraço que não acaba." },
-      { t: "Davi, O Menino Pastor", p: "Um menino, sua harpa e as ovelhas: coragem e fé numa história para guardar para sempre.", cover: "Hard", size: "M", tag: "Fé e coragem", quote: "Pequeno no campo, grande no coração." },
-      { t: "Meu Pai, Meu Herói", p: "Papai e o bebê, lado a lado: proteção, carinho e um herói só da família.", cover: "Hard", size: "M", tag: "Papai herói", quote: "Meu herói tem o colo do papai." },
-      { t: "Enzo, Meu Primo Predileto", p: "Dois primos, um abraço e o mar: amizade que a família nos dá, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor de primo", quote: "Primo é amigo que a família nos dá." },
-      { t: "Lucas e seu Amigo Max", p: "Um menino e seu cachorro: cuidado, passeio e uma amizade para guardar para sempre.", cover: "Hard", size: "M", tag: "Amigo fiel", quote: "Max é o amigo de todas as horas." },
+      { t: "Amor de Tia", p: "O carinho da tia em cada página: colo, riso e um amor que a família guarda para sempre.", cover: "Hard", size: "M", tag: "Amor de Tia", quote: "Tia é abraço que não acaba." },
+      { t: "Davi, O Menino Pastor", p: "Um menino, sua harpa e as ovelhas: coragem e fé numa história para guardar para sempre.", cover: "Hard", size: "M", tag: "Fé e Coragem", quote: "Pequeno no campo, grande no coração." },
+      { t: "Meu Pai, Meu Herói", p: "Papai e o bebê, lado a lado: proteção, carinho e um herói só da família.", cover: "Hard", size: "M", tag: "Papai Herói", quote: "Meu herói tem o colo do papai." },
+      { t: "Enzo, Meu Primo Predileto", p: "Dois primos, um abraço e o mar: amizade que a família nos dá, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor de Primo", quote: "Primo é amigo que a família nos dá." },
+      { t: "Lucas e seu Amigo Max", p: "Um menino e seu cachorro: cuidado, passeio e uma amizade para guardar para sempre.", cover: "Hard", size: "M", tag: "Amigo Fiel", quote: "Max é o amigo de todas as horas." },
       { t: "Esther e os Superpoderes da Higiene", p: "Mãos limpas, dentes escovados e um sorriso: hábitos de higiene que viram superpoderes.", cover: "Hard", size: "M", tag: "Higiene", quote: "Cuidar de si é um superpoder." },
-      { t: "Pequeno Construtor, Grande Empreendedor", p: "Capacete, blocos e um plano no papel: construir, tentar de novo e ver a ideia ficar de pé.", cover: "Hard", size: "M", tag: "Construir e criar", quote: "Pequenas mãos, grandes ideias." },
-      { t: "Meu Herói Favorito, O Bombeiro", p: "Sirene, coragem e um herói de verdade: o bombeiro que cuida da cidade e da família.", cover: "Hard", size: "M", tag: "Heróis de verdade", quote: "Meu herói protege todo mundo." },
-      { t: "Meu Herói Favorito, O Policial", p: "Farda, cuidado e um herói da cidade: o policial que protege quem a gente ama.", cover: "Hard", size: "M", tag: "Heróis de verdade", quote: "Meu herói cuida da gente todos os dias." },
+      { t: "Pequeno Construtor, Grande Empreendedor", p: "Capacete, blocos e um plano no papel: construir, tentar de novo e ver a ideia ficar de pé.", cover: "Hard", size: "M", tag: "Construir e Criar", quote: "Pequenas mãos, grandes ideias." },
+      { t: "Meu Herói Favorito, O Bombeiro", p: "Sirene, coragem e um herói de verdade: o bombeiro que cuida da cidade e da família.", cover: "Hard", size: "M", tag: "Heróis de Verdade", quote: "Meu herói protege todo mundo." },
+      { t: "Meu Herói Favorito, O Policial", p: "Farda, cuidado e um herói da cidade: o policial que protege quem a gente ama.", cover: "Hard", size: "M", tag: "Heróis de Verdade", quote: "Meu herói cuida da gente todos os dias." },
       { t: "Meu Herói Favorito, A Aranha", p: "Uma teia no jardim e uma amizade miúda: descobrir a natureza com cuidado e encanto.", cover: "Hard", size: "M", tag: "Pets", quote: "Até o menor amigo pode ser um herói." },
-      { t: "Tia Especial, Não Existe Igual", p: "Passeio, colo e risada: a tia que transforma qualquer dia numa memória para guardar.", cover: "Hard", size: "M", tag: "Amor de tia", quote: "Com a tia, todo dia vira passeio." },
-      { t: "Amor de Avô, Meu Porto Seguro", p: "O colo do avô, o lago e um abraço que não acaba: um porto seguro só da família.", cover: "Hard", size: "M", tag: "Amor de avô", quote: "No colo do avô, encontro meu porto seguro." },
+      { t: "Tia Especial, Não Existe Igual", p: "Passeio, colo e risada: a tia que transforma qualquer dia numa memória para guardar.", cover: "Hard", size: "M", tag: "Amor de Tia", quote: "Com a tia, todo dia vira passeio." },
+      { t: "Amor de Avô, Meu Porto Seguro", p: "O colo do avô, o lago e um abraço que não acaba: um porto seguro só da família.", cover: "Hard", size: "M", tag: "Amor de Avô", quote: "No colo do avô, encontro meu porto seguro." },
       { t: "Feliz Páscoa", p: "Ovos, flores e um coelhinho no jardim: a Páscoa da criança vira uma história para guardar.", cover: "Hard", size: "M", tag: "Páscoa", quote: "Páscoa é alegria para compartilhar." },
-      { t: "Nossa Família", p: "Avós, pais e crianças juntos no gramado: o carinho de toda a família numa história só deles.", cover: "Hard", size: "M", tag: "Nossa família", quote: "Juntos, a família é o nosso lugar." },
+      { t: "Nossa Família", p: "Avós, pais e crianças juntos no gramado: o carinho de toda a família numa história só deles.", cover: "Hard", size: "M", tag: "Nossa Família", quote: "Juntos, a família é o nosso lugar." },
       { t: "Minha Grande Aventura", p: "Um menino, seu cachorro e um castelo no horizonte: cada passo da trilha ensina a ver, ouvir e cuidar.", cover: "Hard", size: "M", tag: "Aventura", quote: "Com um amigo ao lado, o mundo encanta." },
       { t: "Bruno em uma Aventura Animal", p: "Leão, girafa e zebra ao redor: Bruno descobre os animais e aprende a cuidar de cada um.", cover: "Hard", size: "M", tag: "Animais", quote: "Pequenas aventuras, grandes descobertas." },
       { t: "Aprendendo Economia com o Gael", p: "Cofrinho, moedas e um plano: Gael aprende a guardar hoje para realizar um sonho amanhã.", cover: "Hard", size: "M", tag: "Economia", quote: "Cada moedinha ajuda o sonho a crescer." },
-      { t: "Maria Jesus e a Disciplina no Hóquei na Grama", p: "Na grama, treino e um sorriso: disciplina e coragem para chegar ao gol.", cover: "Hard", size: "M", tag: "Esporte e coragem", quote: "Treinar, aprender e sorrir." },
-      { t: "Quatro Gerações de Amor, Nosso Maior Valor", p: "Bisavós, avós, pais e crianças no mesmo abraço: o amor que atravessa gerações, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor entre gerações", quote: "Quatro gerações, um só amor." },
-      { t: "Amem-se Sinceramente Uns aos Outros", p: "O amor sincero de 1 Pedro 4:8, vivido em família: uma história bíblica para guardar no coração.", cover: "Hard", size: "M", tag: "Fé e amor", quote: "O amor cobre uma multidão de pecados." },
-      { t: "Meus Sobrinhos, Minha Alegria", p: "Enzo, Davi e a tia Ana: riso, colo e a alegria de ser tia, numa história só da família.", cover: "Hard", size: "P", tag: "Alegria de tia", quote: "Sobrinho é alegria que a família nos dá." },
-      { t: "Tio Favorito e sem Igual", p: "Um tio que é sensacional: passeio, risada e um amor que não tem outro igual.", cover: "Hard", size: "P", tag: "Amor de tio", quote: "Tio favorito, você é sensacional." },
+      { t: "Maria Jesus e a Disciplina no Hóquei na Grama", p: "Na grama, treino e um sorriso: disciplina e coragem para chegar ao gol.", cover: "Hard", size: "M", tag: "Esporte e Coragem", quote: "Treinar, aprender e sorrir." },
+      { t: "Quatro Gerações de Amor, Nosso Maior Valor", p: "Bisavós, avós, pais e crianças no mesmo abraço: o amor que atravessa gerações, para guardar para sempre.", cover: "Hard", size: "M", tag: "Amor Entre Gerações", quote: "Quatro gerações, um só amor." },
+      { t: "Amem-se Sinceramente Uns aos Outros", p: "O amor sincero de 1 Pedro 4:8, vivido em família: uma história bíblica para guardar no coração.", cover: "Hard", size: "M", tag: "Fé e Amor", quote: "O amor cobre uma multidão de pecados." },
+      { t: "Meus Sobrinhos, Minha Alegria", p: "Enzo, Davi e a tia Ana: riso, colo e a alegria de ser tia, numa história só da família.", cover: "Hard", size: "P", tag: "Alegria de Tia", quote: "Sobrinho é alegria que a família nos dá." },
+      { t: "Tio Favorito e sem Igual", p: "Um tio que é sensacional: passeio, risada e um amor que não tem outro igual.", cover: "Hard", size: "P", tag: "Amor de Tio", quote: "Tio favorito, você é sensacional." },
       { t: "Feliz Aniversário, Grace", p: "Velas, abraços e um dia só dela: o aniversário da Grace vira uma história para guardar.", cover: "Hard", size: "M", tag: "Aniversário", quote: "Mais um ano de alegria, Grace!" },
-      { t: "Aprendendo a Andar com a Grace", p: "Um passo, depois outro: a Grace descobre o chão, o equilíbrio e a coragem de seguir.", cover: "Hard", size: "P", tag: "Primeiros passos", quote: "Um passinho de cada vez." },
+      { t: "Aprendendo a Andar com a Grace", p: "Um passo, depois outro: a Grace descobre o chão, o equilíbrio e a coragem de seguir.", cover: "Hard", size: "P", tag: "Primeiros Passos", quote: "Um passinho de cada vez." },
       { t: "Maria e os Segredos do Fundo do Mar", p: "Um mergulho só dela: a Maria descobre os segredos do fundo do mar, com cuidado e encanto.", cover: "Hard", size: "M", tag: "Fundo do Mar", quote: "Lá no fundo, cada segredo vira amizade." },
-      { t: "Mamãe e Eu, Presente que Deus me Deu", p: "No colo da mamãe, amor e proteção: um presente de Deus vira uma história para guardar.", cover: "Hard", size: "M", tag: "Mamãe e eu", quote: "Presente que Deus me deu." },
-      { t: "Feliz Natal a Todos", p: "Luzes na árvore e um abraço para todo mundo: o Natal da família vira uma história para guardar.", cover: "Hard", size: "M", tag: "Natal em família", quote: "Feliz Natal, para todos." },
-      { t: "Vovô, Com Você a Vida É Sempre Mais Leve e Feliz", p: "No colo do vovô, um sorriso e o jardim: com ele, a vida fica mais leve e feliz.", cover: "Hard", size: "M", tag: "Amor de vovô", quote: "Com você, a vida é mais leve e feliz." },
-      { t: "Tomé Duvidou, Mas Jesus o Abraçou e Guardou o seu Coração", p: "A dúvida de Tomé encontra o abraço de Jesus: fé e cuidado numa história para guardar no coração.", cover: "Hard", size: "M", tag: "Fé e cuidado", quote: "Jesus o abraçou e guardou o seu coração." },
-      { t: "Mãos que Consertam Motores, Abraços que Confortam a Alma", p: "Na oficina, o papai conserta o motor e abraça o filho: cuidado que conforta a alma.", cover: "Hard", size: "M", tag: "Papai na oficina", quote: "Abraços que confortam a alma." },
+      { t: "Mamãe e Eu, Presente que Deus me Deu", p: "No colo da mamãe, amor e proteção: um presente de Deus vira uma história para guardar.", cover: "Hard", size: "M", tag: "Mamãe e Eu", quote: "Presente que Deus me deu." },
+      { t: "Feliz Natal a Todos", p: "Luzes na árvore e um abraço para todo mundo: o Natal da família vira uma história para guardar.", cover: "Hard", size: "M", tag: "Natal em Família", quote: "Feliz Natal, para todos." },
+      { t: "Vovô, Com Você a Vida É Sempre Mais Leve e Feliz", p: "No colo do vovô, um sorriso e o jardim: com ele, a vida fica mais leve e feliz.", cover: "Hard", size: "M", tag: "Amor de Vovô", quote: "Com você, a vida é mais leve e feliz." },
+      { t: "Tomé Duvidou, Mas Jesus o Abraçou e Guardou o seu Coração", p: "A dúvida de Tomé encontra o abraço de Jesus: fé e cuidado numa história para guardar no coração.", cover: "Hard", size: "M", tag: "Fé e Cuidado", quote: "Jesus o abraçou e guardou o seu coração." },
+      { t: "Mãos que Consertam Motores, Abraços que Confortam a Alma", p: "Na oficina, o papai conserta o motor e abraça o filho: cuidado que conforta a alma.", cover: "Hard", size: "M", tag: "Papai na Oficina", quote: "Abraços que confortam a alma." },
       { t: "Ana em uma Aventura pelo Espaço", p: "Com coragem no coração, a Ana explora cada constelação: foguete, planetas e uma viagem só dela.", cover: "Hard", size: "M", tag: "Espaço", quote: "Com coragem no coração, Ana explora cada constelação." },
       { t: "Feliz Aniversário, Matteo", p: "Bolo, balões e um ursinho aviador: o aniversário do Matteo vira uma história para guardar.", cover: "Hard", size: "M", tag: "Aniversário", quote: "Feliz aniversário, Matteo!" },
-      { t: "Feliz 90 Anos, Nonna", p: "Balões, orquídeas e os genros ao lado: os 90 anos da Nonna viram uma história para guardar.", cover: "Hard", size: "M", tag: "90 anos", quote: "Feliz 90 anos, Nonna!" },
-      { t: "Amor de Vovô É Igual a Motor Bem Cuidado", p: "Na oficina, o vovô cuida do motor e do neto: um amor que, como motor bem cuidado, dura para sempre.", cover: "Hard", size: "M", tag: "Amor de vovô", quote: "Dura para sempre." },
+      { t: "Feliz 90 Anos, Nonna", p: "Balões, orquídeas e os genros ao lado: os 90 anos da Nonna viram uma história para guardar.", cover: "Hard", size: "M", tag: "90 Anos", quote: "Feliz 90 anos, Nonna!" },
+      { t: "Amor de Vovô É Igual a Motor Bem Cuidado", p: "Na oficina, o vovô cuida do motor e do neto: um amor que, como motor bem cuidado, dura para sempre.", cover: "Hard", size: "M", tag: "Amor de Vovô", quote: "Dura para sempre." },
       { t: "Brilho que Fascina, Alma de Bailarina", p: "Rosas, sapatilhas e um brilho no palco: a dança vira uma história para guardar.", cover: "Hard", size: "M", tag: "Ballet", quote: "Brilho que fascina, alma de bailarina." },
-      { t: "Amor que Cresce e me Enobrece", p: "Antes viajavam juntas. Hoje ela parte e leva o amor, os lugares e os sonhos que ainda vão sonhar.", cover: "Hard", size: "M", tag: "Mãe e filha", quote: "Amor que cresce e me enobrece." },
+      { t: "Amor que Cresce e me Enobrece", p: "Antes viajavam juntas. Hoje ela parte e leva o amor, os lugares e os sonhos que ainda vão sonhar.", cover: "Hard", size: "M", tag: "Mãe e Filha", quote: "Amor que cresce e me enobrece." },
       { t: "Feliz Aniversário, Matteo!", p: "Hoje o aniversário chegou: o Matteo voa alto, entre bolo, balões e o ursinho aviador.", cover: "Hard", size: "M", tag: "Aniversário", quote: "Feliz aniversário, Matteo!" },
-      { t: "Vovó, Sua Doçura Faz da Vida uma Aventura", p: "Ao lado da vovó, cada momento se transforma numa grande aventura, cheia de amor e histórias para guardar.", cover: "Hard", size: "M", tag: "Vovó e eu", quote: "Sua doçura faz da vida uma aventura." },
+      { t: "Vovó, Sua Doçura Faz da Vida uma Aventura", p: "Ao lado da vovó, cada momento se transforma numa grande aventura, cheia de amor e histórias para guardar.", cover: "Hard", size: "M", tag: "Vovó e Eu", quote: "Sua doçura faz da vida uma aventura." },
       { t: "Matteo, Força no Motor, Gigante o Trator", p: "No trator verde, o Matteo escuta o motor, vê a pá levantar a terra e aprende que a segurança vem antes de brincar.", cover: "Hard", size: "M", tag: "Trator", quote: "Força no motor, gigante o trator." },
-      { t: "Livro Teste", p: "Livro de prova para conferir um pedido de cinquenta centavos. Não é um presente do catálogo.", cover: "Soft", size: "P", tag: "Teste de pedido", quote: "R$ 0,50." },
-      { t: "Feliz Natal, Família!", p: "Árvore, presentes e o Papai Noel ao lado: a família inteira guarda o Natal numa história só deles.", cover: "Hard", size: "M", tag: "Natal em família", quote: "Feliz Natal, família!" },
+      { t: "Livro Teste", p: "Livro de prova para conferir um pedido de cinquenta centavos. Não é um presente do catálogo.", cover: "Soft", size: "P", tag: "Teste de Pedido", quote: "R$ 0,50." },
+      { t: "Feliz Natal, Família!", p: "Árvore, presentes e o Papai Noel ao lado: a família inteira guarda o Natal numa história só deles.", cover: "Hard", size: "M", tag: "Natal em Família", quote: "Feliz Natal, família!" },
       { t: "Segredos do Dinossauro, Enzo, Entre o Passado e o Futuro", p: "Com uma lupa na mão, o Enzo atravessa o tempo ao lado de um triceratops e descobre os segredos dos dinossauros.", cover: "Hard", size: "M", tag: "Dinossauros", quote: "Do passado ao futuro, a aventura continua." },
       { t: "", p: "", cover: "Hard", size: "M", tag: "", quote: "" }, // Retired catalog slot.
       { t: "Sofia, a Princesa que Cultivava Gentileza", p: "Sofia e um amigo plantam e cuidam juntos de um jardim, descobrindo como pequenos gestos fazem a gentileza florescer.", cover: "Hard", size: "M", tag: "Princesas", quote: "Pequenos cuidados fazem a gentileza florescer." },
@@ -1490,24 +1490,24 @@ const I18N = {
       {"t": "Davi, o Craque do Brasil", "p": "Davi treina no estádio, respeita os amigos e descobre que cada passe e cada gesto de união fazem o time crescer.", "cover": "Hard", "size": "M", "tag": "Futebol", "quote": "Com dedicação e união, o time joga com o coração."},
       ...catalogPublication.map((book) => book.locales.pt),
     ],
-    promise_title: "Um presente personalizado para eternizar momentos inesquecíveis.",
+    promise_title: "Um Presente Personalizado para Eternizar Momentos Inesquecíveis.",
     promise_sub: "Da foto à prévia final, cada detalhe é criado com carinho, dando vida a um presente único para toda a vida.",
     promise: [
-      { t: "Privacidade da foto", p: "A foto que você envia é usada só para criar o livro — nunca para divulgação. Os exemplos desta página são demonstrações da plataforma." },
-      { t: "Impressão pensada como presente", p: "Preparado para ficar lindo em mãos, na leitura em família e na hora de entregar." },
-      { t: "Prévia antes de avançar", p: "Você vê a capa e as páginas e entende o que está criando antes de finalizar." },
-      { t: "Entrega sem complicação", p: "O E-Book e o V-Book, se você escolher, ficam prontos na plataforma. O livro impresso é enviado pela gráfica parceira para o endereço do pedido." },
+      { t: "Privacidade da Foto", p: "A foto que você envia é usada só para criar o livro — nunca para divulgação. Os exemplos desta página são demonstrações da plataforma." },
+      { t: "Impressão Pensada Como Presente", p: "Preparado para ficar lindo em mãos, na leitura em família e na hora de entregar." },
+      { t: "Prévia Antes de Avançar", p: "Você vê a capa e as páginas e entende o que está criando antes de finalizar." },
+      { t: "Entrega sem Complicação", p: "O E-Book e o V-Book, se você escolher, ficam prontos na plataforma. O livro impresso é enviado pela gráfica parceira para o endereço do pedido." },
     ],
-    faq_title: "Perguntas frequentes", faq_sub: "Tudo o que você precisa saber.",
+    faq_title: "Perguntas Frequentes", faq_sub: "Tudo o que você precisa saber.",
     faq: [
-      { q: "Como crio um livro personalizado?", a: "Escolha um tema, envie uma foto da criança e adicione o nome e uma dedicatória. A IA transforma a foto em ilustrações e você vê a prévia antes de finalizar." },
-      { q: "Posso ver o livro antes?", a: "Sim! Você recebe uma prévia completa (capa e páginas) antes de baixar ou pedir a impressão." },
-      { q: "A foto e os dados da criança estão seguros?", a: "Sim. Usamos a foto que você envia apenas para criar o livro e não compartilhamos seus dados. Os exemplos da página inicial são demonstrações, separados do que você envia." },
-      { q: "Recebo digital ou impresso?", a: "Você escolhe no pedido: só o livro impresso, o impresso com a versão digital (E-Book em PDF e V-Book em vídeo) ou só a versão digital, sem impressão e sem frete. O preço de cada opção está na seção Valores, logo abaixo dos livros." },
-      { q: "Posso pedir alterações?", a: "Pode! Ajuste o nome, a dedicatória e regenere as ilustrações na prévia até ficar do seu jeito." },
-      { q: "O que é o V-Book?", a: "Cada página do seu livro ganha movimento, da capa à contracapa, num vídeo de cerca de 1 minuto e meio, pronto para o WhatsApp e as redes. Você não precisa fazer nada: ele fica pronto sozinho depois que você aprova o livro completo." },
+      { q: "Como Crio um Livro Personalizado?", a: "Escolha um tema, envie uma foto da criança e adicione o nome e uma dedicatória. A IA transforma a foto em ilustrações e você vê a prévia antes de finalizar." },
+      { q: "Posso Ver o Livro Antes?", a: "Sim! Você recebe uma prévia completa (capa e páginas) antes de baixar ou pedir a impressão." },
+      { q: "A Foto e os Dados da Criança Estão Seguros?", a: "Sim. Usamos a foto que você envia apenas para criar o livro e não compartilhamos seus dados. Os exemplos da página inicial são demonstrações, separados do que você envia." },
+      { q: "Recebo Digital ou Impresso?", a: "Você escolhe no pedido: só o livro impresso, o impresso com a versão digital (E-Book em PDF e V-Book em vídeo) ou só a versão digital, sem impressão e sem frete. O preço de cada opção está na seção Valores, logo abaixo dos livros." },
+      { q: "Posso Pedir Alterações?", a: "Pode! Ajuste o nome, a dedicatória e regenere as ilustrações na prévia até ficar do seu jeito." },
+      { q: "O Que É o V-Book?", a: "Cada página do seu livro ganha movimento, da capa à contracapa, num vídeo de cerca de 1 minuto e meio, pronto para o WhatsApp e as redes. Você não precisa fazer nada: ele fica pronto sozinho depois que você aprova o livro completo." },
     ],
-    rev_title: "O que as famílias dizem", rev_sub: "Histórias que viraram memórias para sempre.",
+    rev_title: "O Que as Famílias Dizem", rev_sub: "Histórias que viraram memórias para sempre.",
     reviews: [
       { q: "Meu filho pede para ler o livro dele toda noite. Emocionante vê-lo como herói!", name: "Ana C." },
       { q: "Enviei uma foto e recebi um livro lindo. Virou o presente de aniversário da vovó.", name: "Rafael M." },
@@ -1520,10 +1520,10 @@ const I18N = {
       { q: "Todo domingo o pai lê com ele. Os dois se reconhecem em cada página.", name: "Thiago A." },
       { q: "Fizemos o livro dos primos. Eles riram ao se ver juntos na mesma história.", name: "Larissa M." },
     ],
-    features: ["Histórias personalizadas", "Conexão em família", "Memórias que ficam para sempre", "Um presente inesquecível"],
-    band_title: "Pronto para virar protagonista?",
+    features: ["Histórias Personalizadas", "Conexão em Família", "Memórias que Ficam para Sempre", "Um Presente Inesquecível"],
+    band_title: "Pronto para Virar Protagonista?",
     band_sub: "Envie sua foto e receba uma história única, criada só para você.",
-    band_cta: "Criar minha conta",
+    band_cta: "Criar Minha Conta",
     tagline: "Feito com amor. Criado para encantar.",
     foot_copy: "© 2026 Story R Us — Onde memórias se tornam eternas.",
   },
@@ -1541,8 +1541,8 @@ const I18N = {
     quick_links: "Quick Links",
     font_label: "Cover Font",
     explore: "Explore Now",
-    eyebrow: "Preserve Moments. Gift Your Family An Unforgettable Story.",
-    h_pre: "Turn a photo into an ", w1: "unforgettable story", c1: ", where your child is the ", w2: "hero", h_suf: "!",
+    eyebrow: "Preserve Moments. Gift Your Family an Unforgettable Story.",
+    h_pre: "Turn a Photo Into an ", w1: "Unforgettable Story", c1: ", Where Your Child Is the ", w2: "Hero", h_suf: "!",
     lead: "You send the photo and we turn your child into an illustrated character, creating an adventure made just for them — a book to gift the family and keep forever.",
     cta_login: "Log In",
     cta_play: "Sign Up",
@@ -1552,7 +1552,7 @@ const I18N = {
     users: "Users",
     hero_cta: "Create My Book",
     cta_story: "Create My Story",
-    hero_sign: "One photo. One story. One lasting memory.",
+    hero_sign: "One Photo. One Story. One Lasting Memory.",
     book_carousel: "Book Carousel",
     cats: [
       {
@@ -1595,46 +1595,46 @@ const I18N = {
         feats: ["Animals", "Hygiene", "David, the Shepherd Boy"],
       },
     ],
-    cat_below: "Preserve Moments. Gift Your Family An Unforgettable Story.",
+    cat_below: "Preserve Moments. Gift Your Family an Unforgettable Story.",
     cat_below_lead: "Turn a photo into a personalized book, where your child is the hero.",
-    trust: "Delighting Families From Start To Finish",
+    trust: "Delighting Families from Start to Finish",
     ba_before: "BEFORE", ba_after: "AFTER", ba_caption: "You send the photo. We create the magic.",
     ba_preview: "PREVIEW",
-    ba_title: "Real Before And After",
+    ba_title: "Real Before and After",
     ba_sub: "Real photos turned into illustrated characters.",
-    ba_pairs: ["From crib to adventure", "A girl full of imagination", "A smile that becomes a character", "From photo to story hero", "Anyone can be the hero"],
+    ba_pairs: ["From Crib to Adventure", "A Girl Full of Imagination", "A Smile That Becomes a Character", "From Photo to Story Hero", "Anyone Can Be the Hero"],
     hiw_title: "How It Works", hiw_sub: "You send the photos. We make the book, with your child as the character.",
     hiw: [
-      { t: "Send The Photos", p: "Of your child and anyone else in the story." },
-      { t: "We Make The Book", p: "A character that looks like the photo, and a story just for you." },
+      { t: "Send the Photos", p: "Of your child and anyone else in the story." },
+      { t: "We Make the Book", p: "A character that looks like the photo, and a story just for you." },
       { t: "The Book Is Ready", p: "Illustrated pages to read and keep." },
     ],
     hiw_main: [
-      { t: "Fill In The Details", p: "Send the information, choose the story theme, and send clear photos related to the story you want to create." },
-      { t: "Follow The Creation", p: "We create the illustrated character from the photos you send. We develop a unique, engaging story. You review and approve it before we continue." },
-      { t: "Review And Approve", p: "Review the preview, cover, and pages for approval. After you confirm, the book goes to production." },
+      { t: "Fill In the Details", p: "Send the information, choose the story theme, and send clear photos related to the story you want to create." },
+      { t: "Follow the Creation", p: "We create the illustrated character from the photos you send. We develop a unique, engaging story. You review and approve it before we continue." },
+      { t: "Review and Approve", p: "Review the preview, cover, and pages for approval. After you confirm, the book goes to production." },
     ],
-    passo_title: "Step By Step",
+    passo_title: "Step by Step",
     passo: [
-      { t: "Send The Hero Photo", p: "Send clear photos of the child who stars in the story. We use them to keep the face, hair, eyes, and features." },
-      { t: "Send Photos Of Other Characters", p: "Add photos of relatives, pets, or anyone else who appears in the story." },
-      { t: "Review And Approve", p: "Check the preview, the cover, and the pages. After you approve, the book goes to production." },
+      { t: "Send the Hero Photo", p: "Send clear photos of the child who stars in the story. We use them to keep the face, hair, eyes, and features." },
+      { t: "Send Photos of Other Characters", p: "Add photos of relatives, pets, or anyone else who appears in the story." },
+      { t: "Review and Approve", p: "Check the preview, the cover, and the pages. After you approve, the book goes to production." },
     ],
     hiw_foot: [
-      { t: "Send The Photo And Set The Details", p: "Choose the theme and the book format." },
-      { t: "We Create The Character And The Story", p: "Story, cover, and pages with the same face as the child." },
-      { t: "You Receive And Approve The Book", p: "See the preview, approve it, and receive the printed book." },
+      { t: "Send the Photo and Set the Details", p: "Choose the theme and the book format." },
+      { t: "We Create the Character and the Story", p: "Story, cover, and pages with the same face as the child." },
+      { t: "You Receive and Approve the Book", p: "See the preview, approve it, and receive the printed book." },
     ],
     shot_sub: "Send the photo and set the details.",
     shots: [
       { t: "The Child", p: "3 to 5 front-facing, well-lit photos, with the full face. No filter, hat, or sunglasses." },
-      { t: "Family And Pets", p: "2 or 3 photos of each person, alone. For a pet, one facing forward and one full body." },
+      { t: "Family and Pets", p: "2 or 3 photos of each person, alone. For a pet, one facing forward and one full body." },
       { t: "Book Details", p: "Name, age, theme, and language: Portuguese, Spanish, or English." },
     ],
-    shot_title: "Tips For The Perfect Photo",
+    shot_title: "Tips for the Perfect Photo",
     cartoon_shot_sub: "Upload a clear photo of your child with the face centered.",
-    cartoon_shots: ["Clear, well-lit and centered", "More than one person in the photo", "Face at an angle"],
-    cartoon_hiw_title: "You Send The Photo",
+    cartoon_shots: ["Clear, Well-Lit and Centered", "More Than One Person in the Photo", "Face at an Angle"],
+    cartoon_hiw_title: "You Send the Photo",
     cartoon_hiw_photo: "One photo of your child is all it takes to begin.",
     hero_books: [
       "Martin, The Great Goalkeeper Of Chile",
@@ -1656,11 +1656,11 @@ const I18N = {
     story_sub: "Books created by the platform from a single photo — pick an example.",
     story_hint: "Click the sides of the book (or use the arrows) to turn the pages.",
     chloe_title: "Chloe's Story",
-    fmt_title: "Choose The Format", fmt_sub: "From the same character, three ways to keep the story.",
+    fmt_title: "Choose the Format", fmt_sub: "From the same character, three ways to keep the story.",
     formats: [
-      { t: "PDF Book", p: "Cover and illustrated pages, ready on the platform. The printed book is shipped by our partner print shop.", feats: ["Cover + illustrated pages", "PDF right away", "Character true to the photo"], cta: "Create My Book", badge: "Most Loved" },
-      { t: "Narrated Video", p: "The story gets a voice and music, perfect to watch together.", feats: ["Enchanting narration", "Illustrated scenes", "Easy to share"], cta: "Create My Video", badge: "" },
-      { t: "Animation", p: "The character comes alive in a short animation.", feats: ["Movement and magic", "Based on your story", "A different gift"], cta: "Create Animation", badge: "" },
+      { t: "PDF Book", p: "Cover and illustrated pages, ready on the platform. The printed book is shipped by our partner print shop.", feats: ["Cover + Illustrated Pages", "PDF Right Away", "Character True to the Photo"], cta: "Create My Book", badge: "Most Loved" },
+      { t: "Narrated Video", p: "The story gets a voice and music, perfect to watch together.", feats: ["Enchanting Narration", "Illustrated Scenes", "Easy to Share"], cta: "Create My Video", badge: "" },
+      { t: "Animation", p: "The character comes alive in a short animation.", feats: ["Movement and Magic", "Based on Your Story", "A Different Gift"], cta: "Create Animation", badge: "" },
     ],
     cat_title: "Our Books", cat_sub: "Each theme becomes an illustrated story, with your child as the hero of their own story.",
     personalize: "Personalize",
@@ -1680,65 +1680,65 @@ const I18N = {
     privacy_link: "Privacy",
     terms_link: "Terms",
     catalog: [
-      { t: "Martin, The Great Goalkeeper Of Chile", p: "A goalkeeper who falls, rises and defends: courage and grit on the field.", cover: "Hard", size: "M", tag: "Sport and courage", quote: "Fall, rise, and keep going!" },
-      { t: "Emilia And The Ballerina's First Steps", p: "Ballet's first steps with discipline, balance and confidence.", cover: "Soft", size: "M", tag: "Ballet and dreams", quote: "Small steps, big achievements." },
-      { t: "Antonio And His Bicycle", p: "Pedal, learn and explore the world in small adventures.", cover: "Soft", size: "M", tag: "Adventure and movement", quote: "Pedal, learn and smile!" },
-      { t: "Learning The Alphabet With Sofia", p: "Letters and forest discoveries — literacy through play.", cover: "Soft", size: "M", tag: "Literacy through play", quote: "Every letter opens a new world." },
-      { t: "Cristobal And His Favorite Sport", p: "On the kayak: balance, courage and respect for the river.", cover: "Hard", size: "M", tag: "Sport and courage", quote: "Small paddles, big victories." },
-      { t: "Nicolas, My First Love", p: "A tender, eternal moment between mom and son, full of warmth to treasure forever.", cover: "Soft", size: "M", tag: "A mother's love", quote: "First child, eternal love!" },
-      { t: "A Mother's Love", p: "Small stories of a big love: mom's tenderness on every page, to treasure forever.", cover: "Hard", size: "M", tag: "A mother's love", quote: "In mom's arms, I find my place." },
-      { t: "Mommy, Daddy And Matteo", p: "A celebration of family: mom and dad's love coming together in a story all their own.", cover: "Hard", size: "M", tag: "Family love", quote: "Together, we make love our home." },
-      { t: "A Great-Grandmother's Love", p: "A tribute to great-grandma: hugs, warmth and stories that cross generations, to treasure forever.", cover: "Hard", size: "M", tag: "Love across generations", quote: "Great-grandma's hug holds all my love." },
+      { t: "Martin, The Great Goalkeeper Of Chile", p: "A goalkeeper who falls, rises and defends: courage and grit on the field.", cover: "Hard", size: "M", tag: "Sport and Courage", quote: "Fall, rise, and keep going!" },
+      { t: "Emilia And The Ballerina's First Steps", p: "Ballet's first steps with discipline, balance and confidence.", cover: "Soft", size: "M", tag: "Ballet and Dreams", quote: "Small steps, big achievements." },
+      { t: "Antonio And His Bicycle", p: "Pedal, learn and explore the world in small adventures.", cover: "Soft", size: "M", tag: "Adventure and Movement", quote: "Pedal, learn and smile!" },
+      { t: "Learning The Alphabet With Sofia", p: "Letters and forest discoveries — literacy through play.", cover: "Soft", size: "M", tag: "Literacy Through Play", quote: "Every letter opens a new world." },
+      { t: "Cristobal And His Favorite Sport", p: "On the kayak: balance, courage and respect for the river.", cover: "Hard", size: "M", tag: "Sport and Courage", quote: "Small paddles, big victories." },
+      { t: "Nicolas, My First Love", p: "A tender, eternal moment between mom and son, full of warmth to treasure forever.", cover: "Soft", size: "M", tag: "A Mother's Love", quote: "First child, eternal love!" },
+      { t: "A Mother's Love", p: "Small stories of a big love: mom's tenderness on every page, to treasure forever.", cover: "Hard", size: "M", tag: "A Mother's Love", quote: "In mom's arms, I find my place." },
+      { t: "Mommy, Daddy And Matteo", p: "A celebration of family: mom and dad's love coming together in a story all their own.", cover: "Hard", size: "M", tag: "Family Love", quote: "Together, we make love our home." },
+      { t: "A Great-Grandmother's Love", p: "A tribute to great-grandma: hugs, warmth and stories that cross generations, to treasure forever.", cover: "Hard", size: "M", tag: "Love Across Generations", quote: "Great-grandma's hug holds all my love." },
       { t: "Christmas With Tata And Meme", p: "A family Christmas: the warmth of grandma and grandpa, twinkling lights and a big hug to treasure forever.", cover: "Hard", size: "M", tag: "Family Christmas", quote: "Christmas feels warmer with the ones we love." },
-      { t: "Nano And His Adventures", p: "A sea adventure all his own: the wind in his ears, the blue ocean and the joy of exploring beside the ones he loves, to treasure forever.", cover: "Hard", size: "M", tag: "Adventure and sea", quote: "Wind in his ears, sea ahead — the adventure has begun!" },
-      { t: "Maya, My Loving Dog", p: "A heartwarming friendship between a girl and her dog: care, affection and companionship on every page.", cover: "Soft", size: "M", tag: "Friendship and care", quote: "Love and care, every day." },
-      { t: "Mako, My Loyal Friend", p: "A baby and his loyal dog: loyalty, protection and affection in a friendship all their own.", cover: "Soft", size: "M", tag: "Friendship and loyalty", quote: "Loyal love, every day." },
+      { t: "Nano And His Adventures", p: "A sea adventure all his own: the wind in his ears, the blue ocean and the joy of exploring beside the ones he loves, to treasure forever.", cover: "Hard", size: "M", tag: "Adventure and Sea", quote: "Wind in his ears, sea ahead — the adventure has begun!" },
+      { t: "Maya, My Loving Dog", p: "A heartwarming friendship between a girl and her dog: care, affection and companionship on every page.", cover: "Soft", size: "M", tag: "Friendship and Care", quote: "Love and care, every day." },
+      { t: "Mako, My Loyal Friend", p: "A baby and his loyal dog: loyalty, protection and affection in a friendship all their own.", cover: "Soft", size: "M", tag: "Friendship and Loyalty", quote: "Loyal love, every day." },
       { t: "Ester's Special Birthday", p: "Candles, hugs and a wish from the heart: your child's birthday becomes a story all their own.", cover: "Hard", size: "M", tag: "Birthday", quote: "One more year of happiness!" },
-      { t: "Raquel And Dad: Adventures Forever", p: "Hand in hand with dad, every path becomes a memory — an adventure to keep forever.", cover: "Hard", size: "M", tag: "Dad and me", quote: "Together, the adventure never ends." },
+      { t: "Raquel And Dad: Adventures Forever", p: "Hand in hand with dad, every path becomes a memory — an adventure to keep forever.", cover: "Hard", size: "M", tag: "Dad and Me", quote: "Together, the adventure never ends." },
       { t: "Rebeca, The Little Great Heroine", p: "Cape in the wind and courage in her heart: your child saves the day with kindness.", cover: "Hard", size: "M", tag: "Superheroes", quote: "Being a hero starts with a smile." },
       { t: "Abigail On A Space Adventure", p: "Rockets, planets and curiosity: a starry journey with your child at the helm.", cover: "Hard", size: "M", tag: "Space", quote: "Courage, curiosity and discovery!" },
       { t: "Miriam And The Secrets Of The Deep Sea", p: "Turtles, coral and friendship: your child explores the ocean with care and wonder.", cover: "Hard", size: "M", tag: "Under the Sea", quote: "Caring for the sea is caring for friends." },
       { t: "Noé In The Land Of Dinosaurs", p: "Fossils, giant friends and courage: a prehistoric expedition with your child.", cover: "Hard", size: "M", tag: "Dinosaurs", quote: "Discovering together is the best adventure." },
-      { t: "An Aunt's Love", p: "An aunt's tenderness on every page: a hug, a laugh, and a love the family keeps forever.", cover: "Hard", size: "M", tag: "Aunt's love", quote: "An aunt's hug never ends." },
-      { t: "David, The Shepherd Boy", p: "A boy, his harp and the sheep: courage and faith in a story to keep forever.", cover: "Hard", size: "M", tag: "Faith and courage", quote: "Small in the field, great in heart." },
-      { t: "My Dad, My Hero", p: "Dad and baby, side by side: protection, care, and a hero who belongs to the family.", cover: "Hard", size: "M", tag: "Dad the hero", quote: "My hero has Dad's arms." },
-      { t: "Enzo, My Favorite Cousin", p: "Two cousins, one hug and the sea: a friendship the family gives, to keep forever.", cover: "Hard", size: "M", tag: "Cousin love", quote: "A cousin is the friend family gives us." },
-      { t: "Lucas And His Friend Max", p: "A boy and his dog: care, walks and a friendship to keep forever.", cover: "Hard", size: "M", tag: "Loyal friend", quote: "Max is a friend for every hour." },
+      { t: "An Aunt's Love", p: "An aunt's tenderness on every page: a hug, a laugh, and a love the family keeps forever.", cover: "Hard", size: "M", tag: "Aunt's Love", quote: "An aunt's hug never ends." },
+      { t: "David, The Shepherd Boy", p: "A boy, his harp and the sheep: courage and faith in a story to keep forever.", cover: "Hard", size: "M", tag: "Faith and Courage", quote: "Small in the field, great in heart." },
+      { t: "My Dad, My Hero", p: "Dad and baby, side by side: protection, care, and a hero who belongs to the family.", cover: "Hard", size: "M", tag: "Dad the Hero", quote: "My hero has Dad's arms." },
+      { t: "Enzo, My Favorite Cousin", p: "Two cousins, one hug and the sea: a friendship the family gives, to keep forever.", cover: "Hard", size: "M", tag: "Cousin Love", quote: "A cousin is the friend family gives us." },
+      { t: "Lucas And His Friend Max", p: "A boy and his dog: care, walks and a friendship to keep forever.", cover: "Hard", size: "M", tag: "Loyal Friend", quote: "Max is a friend for every hour." },
       { t: "Esther And The Superpowers Of Hygiene", p: "Clean hands, brushed teeth and a smile: hygiene habits that become superpowers.", cover: "Hard", size: "M", tag: "Hygiene", quote: "Taking care of yourself is a superpower." },
-      { t: "Little Builder, Big Entrepreneur", p: "A hard hat, blocks and a plan on paper: build, try again and watch the idea stand up.", cover: "Hard", size: "M", tag: "Build and create", quote: "Small hands, big ideas." },
-      { t: "My Favorite Hero, The Firefighter", p: "A siren, courage and a real hero: the firefighter who looks after the city and the family.", cover: "Hard", size: "M", tag: "Real heroes", quote: "My hero protects everyone." },
-      { t: "My Favorite Hero, The Police Officer", p: "A uniform, care and a hero of the city: the officer who protects the people we love.", cover: "Hard", size: "M", tag: "Real heroes", quote: "My hero looks after us every day." },
+      { t: "Little Builder, Big Entrepreneur", p: "A hard hat, blocks and a plan on paper: build, try again and watch the idea stand up.", cover: "Hard", size: "M", tag: "Build and Create", quote: "Small hands, big ideas." },
+      { t: "My Favorite Hero, The Firefighter", p: "A siren, courage and a real hero: the firefighter who looks after the city and the family.", cover: "Hard", size: "M", tag: "Real Heroes", quote: "My hero protects everyone." },
+      { t: "My Favorite Hero, The Police Officer", p: "A uniform, care and a hero of the city: the officer who protects the people we love.", cover: "Hard", size: "M", tag: "Real Heroes", quote: "My hero looks after us every day." },
       { t: "My Favorite Hero, The Spider", p: "A web in the garden and a tiny friendship: discovering nature with care and wonder.", cover: "Hard", size: "M", tag: "Pets", quote: "Even the smallest friend can be a hero." },
-      { t: "A Special Aunt, One Of A Kind", p: "A walk, a hug and a laugh: the aunt who turns any day into a memory to keep.", cover: "Hard", size: "M", tag: "Aunt's love", quote: "With aunt, every day becomes an outing." },
-      { t: "Grandpa's Love, My Safe Harbor", p: "Grandpa's arms, the lake and a hug that never ends: a safe harbor just for the family.", cover: "Hard", size: "M", tag: "Grandpa's love", quote: "In grandpa's arms, I find my safe harbor." },
+      { t: "A Special Aunt, One Of A Kind", p: "A walk, a hug and a laugh: the aunt who turns any day into a memory to keep.", cover: "Hard", size: "M", tag: "Aunt's Love", quote: "With aunt, every day becomes an outing." },
+      { t: "Grandpa's Love, My Safe Harbor", p: "Grandpa's arms, the lake and a hug that never ends: a safe harbor just for the family.", cover: "Hard", size: "M", tag: "Grandpa's Love", quote: "In grandpa's arms, I find my safe harbor." },
       { t: "Happy Easter", p: "Eggs, flowers and a little bunny in the garden: Easter becomes a story to keep.", cover: "Hard", size: "M", tag: "Easter", quote: "Easter is joy to share." },
-      { t: "Our Family", p: "Grandparents, parents and children together on the grass: the whole family's love in one story.", cover: "Hard", size: "M", tag: "Our family", quote: "Together, family is our place." },
+      { t: "Our Family", p: "Grandparents, parents and children together on the grass: the whole family's love in one story.", cover: "Hard", size: "M", tag: "Our Family", quote: "Together, family is our place." },
       { t: "My Great Adventure", p: "A boy, his dog and a castle on the horizon: every step on the trail teaches him to look, listen and care.", cover: "Hard", size: "M", tag: "Adventure", quote: "With a friend beside him, the world feels wonderful." },
       { t: "Bruno On An Animal Adventure", p: "A lion, a giraffe and a zebra all around: Bruno meets the animals and learns to care for each one.", cover: "Hard", size: "M", tag: "Animals", quote: "Small adventures, big discoveries." },
       { t: "Learning Savings With Gael", p: "A piggy bank, coins and a plan: Gael learns to save today so a dream can happen tomorrow.", cover: "Hard", size: "M", tag: "Savings", quote: "Every little coin helps the dream grow." },
-      { t: "Maria Jesus And Discipline In Field Hockey", p: "On the grass, practice and a smile: discipline and courage to reach the goal.", cover: "Hard", size: "M", tag: "Sport and courage", quote: "Practice, learn and smile." },
-      { t: "Four Generations Of Love, Our Greatest Treasure", p: "Great-grandparents, grandparents, parents and children in one hug: love that crosses generations, to treasure forever.", cover: "Hard", size: "M", tag: "Love across generations", quote: "Four generations, one love." },
-      { t: "Love One Another Sincerely", p: "The sincere love of 1 Peter 4:8, lived in the family: a biblical story to keep in the heart.", cover: "Hard", size: "M", tag: "Faith and love", quote: "Love covers a multitude of sins." },
-      { t: "My Nephews, My Joy", p: "Enzo, Davi and Aunt Ana: laughter, a hug and the joy of being an aunt, in a story just for the family.", cover: "Hard", size: "P", tag: "An aunt's joy", quote: "A nephew is joy the family gives us." },
-      { t: "Favorite Uncle, One Of A Kind", p: "An uncle who is amazing: an outing, a laugh and a love unlike any other.", cover: "Hard", size: "P", tag: "Uncle's love", quote: "Favorite uncle, you are amazing." },
+      { t: "Maria Jesus And Discipline In Field Hockey", p: "On the grass, practice and a smile: discipline and courage to reach the goal.", cover: "Hard", size: "M", tag: "Sport and Courage", quote: "Practice, learn and smile." },
+      { t: "Four Generations Of Love, Our Greatest Treasure", p: "Great-grandparents, grandparents, parents and children in one hug: love that crosses generations, to treasure forever.", cover: "Hard", size: "M", tag: "Love Across Generations", quote: "Four generations, one love." },
+      { t: "Love One Another Sincerely", p: "The sincere love of 1 Peter 4:8, lived in the family: a biblical story to keep in the heart.", cover: "Hard", size: "M", tag: "Faith and Love", quote: "Love covers a multitude of sins." },
+      { t: "My Nephews, My Joy", p: "Enzo, Davi and Aunt Ana: laughter, a hug and the joy of being an aunt, in a story just for the family.", cover: "Hard", size: "P", tag: "An Aunt's Joy", quote: "A nephew is joy the family gives us." },
+      { t: "Favorite Uncle, One Of A Kind", p: "An uncle who is amazing: an outing, a laugh and a love unlike any other.", cover: "Hard", size: "P", tag: "Uncle's Love", quote: "Favorite uncle, you are amazing." },
       { t: "Happy Birthday, Grace", p: "Candles, hugs and a day just for her: Grace's birthday becomes a story to keep.", cover: "Hard", size: "M", tag: "Birthday", quote: "One more year of joy, Grace!" },
-      { t: "Learning To Walk With Grace", p: "One step, then another: Grace finds the floor, her balance and the courage to keep going.", cover: "Hard", size: "P", tag: "First steps", quote: "One little step at a time." },
+      { t: "Learning To Walk With Grace", p: "One step, then another: Grace finds the floor, her balance and the courage to keep going.", cover: "Hard", size: "P", tag: "First Steps", quote: "One little step at a time." },
       { t: "Maria And The Secrets Of The Deep Sea", p: "A dive all her own: Maria discovers the secrets of the deep sea, with care and wonder.", cover: "Hard", size: "M", tag: "Under the Sea", quote: "Down deep, every secret becomes a friendship." },
-      { t: "Mommy And Me, A Gift God Gave To Me", p: "In Mommy's arms, love and protection: a gift from God becomes a story to keep.", cover: "Hard", size: "M", tag: "Mommy and me", quote: "A gift God gave to me." },
+      { t: "Mommy And Me, A Gift God Gave To Me", p: "In Mommy's arms, love and protection: a gift from God becomes a story to keep.", cover: "Hard", size: "M", tag: "Mommy and Me", quote: "A gift God gave to me." },
       { t: "Merry Christmas To All", p: "Lights on the tree and a hug for everyone: the family's Christmas becomes a story to keep.", cover: "Hard", size: "M", tag: "Family Christmas", quote: "Merry Christmas, to all." },
-      { t: "Grandpa, With You Life Is Always Lighter And Happier", p: "In grandpa's arms, a smile and the garden: with him, life feels lighter and happier.", cover: "Hard", size: "M", tag: "Grandpa and me", quote: "With you, life is lighter and happier." },
-      { t: "Thomas Doubted, But Jesus Embraced Him And Guarded His Heart", p: "Thomas's doubt meets Jesus's embrace: faith and care in a story to keep in the heart.", cover: "Hard", size: "M", tag: "Faith and care", quote: "Jesus embraced him and guarded his heart." },
-      { t: "Hands That Repair Engines, Hugs That Comfort The Soul", p: "In the garage, Dad fixes the engine and hugs his boy: care that comforts the soul.", cover: "Hard", size: "M", tag: "Dad in the garage", quote: "Hugs that comfort the soul." },
+      { t: "Grandpa, With You Life Is Always Lighter And Happier", p: "In grandpa's arms, a smile and the garden: with him, life feels lighter and happier.", cover: "Hard", size: "M", tag: "Grandpa and Me", quote: "With you, life is lighter and happier." },
+      { t: "Thomas Doubted, But Jesus Embraced Him And Guarded His Heart", p: "Thomas's doubt meets Jesus's embrace: faith and care in a story to keep in the heart.", cover: "Hard", size: "M", tag: "Faith and Care", quote: "Jesus embraced him and guarded his heart." },
+      { t: "Hands That Repair Engines, Hugs That Comfort The Soul", p: "In the garage, Dad fixes the engine and hugs his boy: care that comforts the soul.", cover: "Hard", size: "M", tag: "Dad in the Garage", quote: "Hugs that comfort the soul." },
       { t: "Ana On An Adventure Through Space", p: "With courage in her heart, Ana explores every constellation: a rocket, planets and a journey all her own.", cover: "Hard", size: "M", tag: "Space", quote: "With courage in her heart, Ana explores every constellation." },
       { t: "Happy Birthday, Matteo", p: "A cake, balloons and a teddy pilot: Matteo's birthday becomes a story to keep.", cover: "Hard", size: "M", tag: "Birthday", quote: "Happy birthday, Matteo!" },
-      { t: "Happy 90th Birthday, Nonna", p: "Balloons, orchids and her sons-in-law beside her: Nonna's 90th birthday becomes a story to keep.", cover: "Hard", size: "M", tag: "90th birthday", quote: "Happy 90th birthday, Nonna!" },
-      { t: "A Grandpa's Love Is Like A Well-Kept Engine", p: "In the garage, grandpa tends the engine and his grandson: a love that, like a well-kept engine, lasts forever.", cover: "Hard", size: "M", tag: "Grandpa's love", quote: "It lasts forever." },
+      { t: "Happy 90th Birthday, Nonna", p: "Balloons, orchids and her sons-in-law beside her: Nonna's 90th birthday becomes a story to keep.", cover: "Hard", size: "M", tag: "90th Birthday", quote: "Happy 90th birthday, Nonna!" },
+      { t: "A Grandpa's Love Is Like A Well-Kept Engine", p: "In the garage, grandpa tends the engine and his grandson: a love that, like a well-kept engine, lasts forever.", cover: "Hard", size: "M", tag: "Grandpa's Love", quote: "It lasts forever." },
       { t: "A Glow That Captivates, A Dancer At Heart", p: "Roses, ballet shoes and a glow on the stage: the dance becomes a story to keep.", cover: "Hard", size: "M", tag: "Ballet", quote: "A glow that captivates, a dancer at heart." },
-      { t: "A Love That Grows And Ennobles Me", p: "They used to travel together. Now she sets off and carries the love, the places and the dreams still ahead.", cover: "Hard", size: "M", tag: "Mother and daughter", quote: "A love that grows and ennobles me." },
+      { t: "A Love That Grows And Ennobles Me", p: "They used to travel together. Now she sets off and carries the love, the places and the dreams still ahead.", cover: "Hard", size: "M", tag: "Mother and Daughter", quote: "A love that grows and ennobles me." },
       { t: "Happy Birthday, Matteo!", p: "Today his birthday is here: Matteo flies high, with cake, balloons and his teddy pilot.", cover: "Hard", size: "M", tag: "Birthday", quote: "Happy birthday, Matteo!" },
-      { t: "Grandma, Your Sweetness Turns Life Into An Adventure", p: "By her side, every moment becomes a beautiful adventure, full of love and stories to keep.", cover: "Hard", size: "M", tag: "Grandma and me", quote: "Your sweetness turns life into an adventure." },
+      { t: "Grandma, Your Sweetness Turns Life Into An Adventure", p: "By her side, every moment becomes a beautiful adventure, full of love and stories to keep.", cover: "Hard", size: "M", tag: "Grandma and Me", quote: "Your sweetness turns life into an adventure." },
       { t: "Matteo, Mighty Motor, Giant Tractor", p: "On the green tractor, Matteo listens to the engine, watches the bucket lift the earth and learns that safety comes before play.", cover: "Hard", size: "M", tag: "Tractor", quote: "Mighty motor, giant tractor!" },
-      { t: "Test Book", p: "A trial book for checking a fifty-cent order. It is not a catalog gift.", cover: "Soft", size: "P", tag: "Order test", quote: "R$ 0,50." },
+      { t: "Test Book", p: "A trial book for checking a fifty-cent order. It is not a catalog gift.", cover: "Soft", size: "P", tag: "Order Test", quote: "R$ 0,50." },
       { t: "Merry Christmas, Family!", p: "The tree, the presents and Santa beside them: the whole family keeps Christmas in a story all their own.", cover: "Hard", size: "M", tag: "Family Christmas", quote: "Merry Christmas, family!" },
       { t: "Dinosaur Secrets, Enzo, From Past To Future", p: "Magnifying glass in hand, Enzo travels through time beside a triceratops and discovers the secrets of the dinosaurs.", cover: "Hard", size: "M", tag: "Dinosaurs", quote: "From the past to the future, the adventure goes on." },
       { t: "", p: "", cover: "Hard", size: "M", tag: "", quote: "" }, // Retired catalog slot.
@@ -1761,12 +1761,12 @@ const I18N = {
     ],
     faq_title: "Frequently Asked Questions", faq_sub: "Everything you need to know.",
     faq: [
-      { q: "How do I create a personalized book?", a: "Pick a theme, upload a photo of your child and add the name and a dedication. The AI turns the photo into illustrations and you see a preview before finishing." },
-      { q: "Can I see the book before?", a: "Yes! You get a full preview (cover and pages) before downloading or ordering the print." },
-      { q: "Are my child's photo and data safe?", a: "Yes. We use the photo you upload only to create the book and never share your data. Homepage examples are demos, separate from what you send." },
-      { q: "Digital or printed?", a: "You choose when you order: the printed book alone, the printed book with the digital version (E-Book in PDF and V-Book video) or digital only, with no printing and no shipping. The price of each option is in the Prices section, right below the books." },
-      { q: "Can I request changes?", a: "You can! Adjust the name, the dedication and regenerate the illustrations in the preview." },
-      { q: "What is the V-Book?", a: "Every page of your book comes to life, from the front cover to the back, in a video of about a minute and a half, ready for WhatsApp and social media. You don't need to do anything: it is ready on its own after you approve the complete book." },
+      { q: "How Do I Create a Personalized Book?", a: "Pick a theme, upload a photo of your child and add the name and a dedication. The AI turns the photo into illustrations and you see a preview before finishing." },
+      { q: "Can I See the Book Before?", a: "Yes! You get a full preview (cover and pages) before downloading or ordering the print." },
+      { q: "Are My Child's Photo and Data Safe?", a: "Yes. We use the photo you upload only to create the book and never share your data. Homepage examples are demos, separate from what you send." },
+      { q: "Digital or Printed?", a: "You choose when you order: the printed book alone, the printed book with the digital version (E-Book in PDF and V-Book video) or digital only, with no printing and no shipping. The price of each option is in the Prices section, right below the books." },
+      { q: "Can I Request Changes?", a: "You can! Adjust the name, the dedication and regenerate the illustrations in the preview." },
+      { q: "What Is the V-Book?", a: "Every page of your book comes to life, from the front cover to the back, in a video of about a minute and a half, ready for WhatsApp and social media. You don't need to do anything: it is ready on its own after you approve the complete book." },
     ],
     rev_title: "What Families Say", rev_sub: "Stories that became memories forever.",
     reviews: [
@@ -1789,37 +1789,37 @@ const I18N = {
     foot_copy: "© 2026 Story R Us — Where Memories Become Eternity.",
   },
   es: {
-    nav: ["Cómo funciona", "Libros", "Videos", "FAQ"],
+    nav: ["Cómo Funciona", "Libros", "Videos", "FAQ"],
     reviews_link: "Reseñas",
     videos_link: "Videos",
     my_books: "Mis Libros",
-    see_all_books: "Ver todos los libros",
-    view_all: "Ver todos",
+    see_all_books: "Ver Todos los Libros",
+    view_all: "Ver Todos",
     cat_empty: "Todavía no tenemos un ejemplo de este tema.",
     cats_label: "Libros",
     realistic_link: "Realista",
     cartoon_link: "Cartoon",
-    quick_links: "Accesos rápidos",
-    font_label: "Fuente del título",
-    explore: "Explorar ahora",
-    eyebrow: "Eterniza momentos. Regala a tu familia una historia inolvidable.",
-    h_pre: "Convierte una foto en una ", w1: "historia inolvidable", c1: ", donde tu hijo es el ", w2: "protagonista", h_suf: "!",
+    quick_links: "Accesos Rápidos",
+    font_label: "Fuente del Título",
+    explore: "Explorar Ahora",
+    eyebrow: "Eterniza Momentos. Regala a Tu Familia una Historia Inolvidable.",
+    h_pre: "Convierte una Foto en una ", w1: "Historia Inolvidable", c1: ", Donde Tu Hijo Es el ", w2: "Protagonista", h_suf: "!",
     lead: "Envías la foto y transformamos a tu hijo en un personaje ilustrado, creando una aventura personalizada especialmente para él — un libro para regalar a la familia y guardar para siempre.",
     cta_login: "Entrar",
-    cta_play: "Crear cuenta",
-    account: "Mi cuenta",
+    cta_play: "Crear Cuenta",
+    account: "Mi Cuenta",
     logout: "Salir",
-    orders: "Mis pedidos",
+    orders: "Mis Pedidos",
     users: "Usuarios",
-    hero_cta: "Crear mi libro",
-    cta_story: "Crear mi historia",
-    hero_sign: "Una foto. Una historia. Una memoria eterna.",
+    hero_cta: "Crear Mi Libro",
+    cta_story: "Crear Mi Historia",
+    hero_sign: "Una Foto. Una Historia. Una Memoria Eterna.",
     book_carousel: "Carrusel de libros",
     cats: [
       {
         name: "Temáticas",
         subs: ["Aventura", "Dinosaurios", "Fondo del Mar", "Espacio", "Princesas", "Superhéroes", "Deportes"],
-        feats: ["Princesas", "Aventura", "Cristobal y su deporte favorito"],
+        feats: ["Princesas", "Aventura", "Cristobal y su Deporte Favorito"],
       },
       {
         name: "Tú y Yo",
@@ -1829,23 +1829,23 @@ const I18N = {
       {
         name: "Ocasiones Especiales",
         subs: [
-          "Día Internacional de la Mujer · 8 de marzo",
-          "Día de la Suegra · 26 de marzo",
+          "Día Internacional de la Mujer · 8 de Marzo",
+          "Día de la Suegra · 26 de Marzo",
           "Pascua",
-          "Día de la Madre · 10 de mayo",
-          "Día Internacional de la Familia · 15 de mayo",
-          "Día del Hermano · 30 de mayo",
-          "Día de los Enamorados · 12 de junio",
-          "Día del Amigo · 20 de julio",
-          "Día de los Abuelos · 26 de julio",
-          "Día del Tío y de la Tía · 26 de julio",
-          "Día del Padre · 9 de agosto",
-          "Día de los Hijos · 11 de agosto",
-          "Independencia de Brasil · 7 de septiembre",
-          "Día Internacional de las Personas Mayores · 1 de octubre",
-          "Día de los Animales · 4 de octubre",
-          "Día del Niño · 12 de octubre",
-          "Navidad · 25 de diciembre",
+          "Día de la Madre · 10 de Mayo",
+          "Día Internacional de la Familia · 15 de Mayo",
+          "Día del Hermano · 30 de Mayo",
+          "Día de los Enamorados · 12 de Junio",
+          "Día del Amigo · 20 de Julio",
+          "Día de los Abuelos · 26 de Julio",
+          "Día del Tío y de la Tía · 26 de Julio",
+          "Día del Padre · 9 de Agosto",
+          "Día de los Hijos · 11 de Agosto",
+          "Independencia de Brasil · 7 de Septiembre",
+          "Día Internacional de las Personas Mayores · 1 de Octubre",
+          "Día de los Animales · 4 de Octubre",
+          "Día del Niño · 12 de Octubre",
+          "Navidad · 25 de Diciembre",
           "Cumpleaños",
         ],
         feats: ["Navidad", "Día de la Madre", "Día de los Abuelos", "Día del Padre"],
@@ -1856,46 +1856,46 @@ const I18N = {
         feats: ["Animales", "Higiene", "David, el Niño Pastor"],
       },
     ],
-    cat_below: "Eterniza momentos. Regala a tu familia una historia inolvidable.",
+    cat_below: "Eterniza Momentos. Regala a Tu Familia una Historia Inolvidable.",
     cat_below_lead: "Convierte una foto en un libro personalizado, donde tu hijo es el protagonista.",
-    trust: "Encantando a las familias de principio a fin",
+    trust: "Encantando a las Familias de Principio a Fin",
     ba_before: "ANTES", ba_after: "DESPUÉS", ba_caption: "Tú envías la foto. Nosotros creamos la magia.",
     ba_preview: "VISTA PREVIA",
-    ba_title: "Antes y después de verdad",
+    ba_title: "Antes y Después de Verdad",
     ba_sub: "Fotos reales convertidas en personajes ilustrados.",
-    ba_pairs: ["De la cuna a la aventura", "Una niña llena de imaginación", "Una sonrisa que se vuelve personaje", "De la foto al héroe de la historia", "Cualquiera puede ser protagonista"],
-    hiw_title: "Cómo funciona", hiw_sub: "Tú envías las fotos. Nosotros hacemos el libro, con tu hijo como personaje.",
+    ba_pairs: ["De la Cuna a la Aventura", "Una Niña Llena de Imaginación", "Una Sonrisa que se Vuelve Personaje", "De la Foto al Héroe de la Historia", "Cualquiera Puede Ser Protagonista"],
+    hiw_title: "Cómo Funciona", hiw_sub: "Tú envías las fotos. Nosotros hacemos el libro, con tu hijo como personaje.",
     hiw: [
-      { t: "Envía las fotos", p: "Del niño y de quien más entra en la historia." },
-      { t: "Creamos el libro", p: "Un personaje parecido a la foto y una historia solo de ustedes." },
-      { t: "El libro queda listo", p: "Páginas ilustradas para leer y guardar." },
+      { t: "Envía las Fotos", p: "Del niño y de quien más entra en la historia." },
+      { t: "Creamos el Libro", p: "Un personaje parecido a la foto y una historia solo de ustedes." },
+      { t: "El Libro Queda Listo", p: "Páginas ilustradas para leer y guardar." },
     ],
     hiw_main: [
-      { t: "Completa los datos", p: "Envía la información, elige el tema de la historia y envía fotos nítidas relacionadas con la historia que quieres crear." },
-      { t: "Acompaña la creación", p: "Creamos el personaje ilustrado a partir de las fotos enviadas. Desarrollamos una historia única y envolvente. Tú revisas y apruebas antes de que avancemos." },
-      { t: "Revisa y aprueba", p: "Revisa la vista previa, la portada y las páginas para aprobar. Tras tu confirmación, el libro se envía a producción." },
+      { t: "Completa los Datos", p: "Envía la información, elige el tema de la historia y envía fotos nítidas relacionadas con la historia que quieres crear." },
+      { t: "Acompaña la Creación", p: "Creamos el personaje ilustrado a partir de las fotos enviadas. Desarrollamos una historia única y envolvente. Tú revisas y apruebas antes de que avancemos." },
+      { t: "Revisa y Aprueba", p: "Revisa la vista previa, la portada y las páginas para aprobar. Tras tu confirmación, el libro se envía a producción." },
     ],
     passo_title: "Paso a Paso",
     passo: [
-      { t: "Envía la foto del protagonista", p: "Envía fotos nítidas de quien es el héroe de la historia. Con ellas conservamos el rostro, el cabello, los ojos y los rasgos del niño." },
-      { t: "Envía fotos de otros personajes", p: "Agrega fotos de familiares, animales o de quien más aparece en la historia." },
-      { t: "Revisa y aprueba", p: "Revisa la vista previa, la portada y las páginas. Cuando apruebes, el libro pasa a producción." },
+      { t: "Envía la Foto del Protagonista", p: "Envía fotos nítidas de quien es el héroe de la historia. Con ellas conservamos el rostro, el cabello, los ojos y los rasgos del niño." },
+      { t: "Envía Fotos de Otros Personajes", p: "Agrega fotos de familiares, animales o de quien más aparece en la historia." },
+      { t: "Revisa y Aprueba", p: "Revisa la vista previa, la portada y las páginas. Cuando apruebes, el libro pasa a producción." },
     ],
     hiw_foot: [
-      { t: "Envía la foto y define los detalles", p: "Elige el tema y el formato del libro." },
-      { t: "Creamos el personaje y la historia", p: "Historia, portada y páginas con el mismo rostro del niño." },
-      { t: "Recibes y apruebas el libro", p: "Mira la vista previa, aprueba y recibe el libro impreso." },
+      { t: "Envía la Foto y Define los Detalles", p: "Elige el tema y el formato del libro." },
+      { t: "Creamos el Personaje y la Historia", p: "Historia, portada y páginas con el mismo rostro del niño." },
+      { t: "Recibes y Apruebas el Libro", p: "Mira la vista previa, aprueba y recibe el libro impreso." },
     ],
     shot_sub: "Envía la foto y define los detalles.",
     shots: [
-      { t: "El niño", p: "De 3 a 5 fotos de frente, bien iluminadas, con el rostro completo. Sin filtro, sombrero ni gafas." },
-      { t: "Familia y mascotas", p: "2 o 3 fotos de cada persona, sola. De la mascota, una de frente y otra de cuerpo entero." },
-      { t: "Datos del libro", p: "Nombre, edad, tema e idioma: portugués, español o inglés." },
+      { t: "El Niño", p: "De 3 a 5 fotos de frente, bien iluminadas, con el rostro completo. Sin filtro, sombrero ni gafas." },
+      { t: "Familia y Mascotas", p: "2 o 3 fotos de cada persona, sola. De la mascota, una de frente y otra de cuerpo entero." },
+      { t: "Datos del Libro", p: "Nombre, edad, tema e idioma: portugués, español o inglés." },
     ],
-    shot_title: "Consejos para la foto perfecta",
+    shot_title: "Consejos para la Foto Perfecta",
     cartoon_shot_sub: "Envía una foto nítida del niño, con el rostro centrado.",
-    cartoon_shots: ["Nítida, bien iluminada y centrada", "Más de una persona en la foto", "Rostro de lado"],
-    cartoon_hiw_title: "Tú envías la foto",
+    cartoon_shots: ["Nítida, Bien Iluminada y Centrada", "Más de una Persona en la Foto", "Rostro de Lado"],
+    cartoon_hiw_title: "Tú Envías la Foto",
     cartoon_hiw_photo: "Una foto del niño ya basta para empezar.",
     hero_books: [
       "Martin, El Gran Arquero de Chile",
@@ -1905,25 +1905,25 @@ const I18N = {
       "Facundo Y El Motocross Con Cuidado",
     ],
     vid_title: "Videos", vid_sub: "La historia del libro cobra vida, página a página — perfecta para ver en familia.",
-    vid_dur: "~2 min", vid_cta: "Crear mi video",
+    vid_dur: "~2 min", vid_cta: "Crear Mi Video",
     videos: [
       { t: "Mi Papá, Mi Héroe", p: "Papá y el bebé lado a lado — cada página cobra movimiento suave." },
-      { t: "Sofia Y El Bosque Encantado", p: "Animalitos gentiles y luces de luciérnaga, con una banda suave." },
-      { t: "Matteo Y El Mundo De Los Dinosaurios", p: "Un viaje al valle de los dinosaurios, con voz y música." },
+      { t: "Sofia y el Bosque Encantado", p: "Animalitos gentiles y luces de luciérnaga, con una banda suave." },
+      { t: "Matteo y el Mundo de los Dinosaurios", p: "Un viaje al valle de los dinosaurios, con voz y música." },
     ],
     vid_soon: "Pronto",
-    book_badge: "Ejemplo real",
-    story_title: "Hojea nuestros libros",
+    book_badge: "Ejemplo Real",
+    story_title: "Hojea Nuestros Libros",
     story_sub: "Libros creados por la plataforma a partir de una sola foto — elige un ejemplo.",
     story_hint: "Haz clic en los laterales del libro (o usa las flechas) para pasar las páginas.",
-    chloe_title: "La Historia De Chloe",
-    fmt_title: "Elige el formato", fmt_sub: "Del mismo personaje, tres formas de guardar la historia.",
+    chloe_title: "La Historia de Chloe",
+    fmt_title: "Elige el Formato", fmt_sub: "Del mismo personaje, tres formas de guardar la historia.",
     formats: [
-      { t: "Libro en PDF", p: "Portada y páginas ilustradas, listas en la plataforma. El impreso tiene envío gratis en Chile.", feats: ["Portada + páginas ilustradas", "PDF al instante", "Personaje fiel a la foto"], cta: "Crear mi libro", badge: "Más querido" },
-      { t: "Video narrado", p: "La historia gana voz y música, perfecta para ver en familia.", feats: ["Narración encantadora", "Escenas ilustradas", "Fácil de compartir"], cta: "Crear mi video", badge: "" },
-      { t: "Animación", p: "El personaje cobra vida en una animación corta.", feats: ["Movimiento y magia", "Basada en tu historia", "Un regalo diferente"], cta: "Crear animación", badge: "" },
+      { t: "Libro en PDF", p: "Portada y páginas ilustradas, listas en la plataforma. El impreso tiene envío gratis en Chile.", feats: ["Portada + Páginas Ilustradas", "PDF al Instante", "Personaje Fiel a la Foto"], cta: "Crear Mi Libro", badge: "Más Querido" },
+      { t: "Video Narrado", p: "La historia gana voz y música, perfecta para ver en familia.", feats: ["Narración Encantadora", "Escenas Ilustradas", "Fácil de Compartir"], cta: "Crear Mi Video", badge: "" },
+      { t: "Animación", p: "El personaje cobra vida en una animación corta.", feats: ["Movimiento y Magia", "Basada en Tu Historia", "Un Regalo Diferente"], cta: "Crear Animación", badge: "" },
     ],
-    cat_title: "Nuestros libros", cat_sub: "Cada tema se transforma en una historia ilustrada, con tu hijo como protagonista de su propia historia.",
+    cat_title: "Nuestros Libros", cat_sub: "Cada tema se transforma en una historia ilustrada, con tu hijo como protagonista de su propia historia.",
     personalize: "Personalizar",
     a11y_theme: "Cambiar tema claro/oscuro",
     a11y_menu: "Menú",
@@ -1941,66 +1941,66 @@ const I18N = {
     privacy_link: "Privacidad",
     terms_link: "Términos",
     catalog: [
-      { t: "Martin, El Gran Arquero de Chile", p: "Arquero que cae, se levanta y defiende: coraje y perseverancia en el campo.", cover: "Hard", size: "M", tag: "Deporte y coraje", quote: "¡Caer, levantarse y seguir!" },
-      { t: "Emilia y los Primeros Pasos de la Bailarina", p: "Primeros pasos en el ballet con disciplina, equilibrio y confianza.", cover: "Soft", size: "M", tag: "Ballet y sueños", quote: "Pequeños pasos, grandes logros." },
-      { t: "Antonio y su Bicicleta", p: "Pedalear, aprender y explorar el mundo en pequeñas aventuras.", cover: "Soft", size: "M", tag: "Aventura y movimiento", quote: "¡Pedalear, aprender y sonreír!" },
-      { t: "Aprendiendo el Alfabeto con Sofia", p: "Letras y descubrimientos en el bosque, alfabetizar jugando.", cover: "Soft", size: "M", tag: "Alfabetizar jugando", quote: "Cada letra abre un mundo nuevo." },
-      { t: "Cristobal y su Deporte Favorito", p: "En el kayak: equilibrio, coraje y respeto por el río.", cover: "Hard", size: "M", tag: "Deporte y coraje", quote: "Pequeñas paladas, grandes conquistas." },
-      { t: "Nicolas, Mi Primer Amor", p: "Un momento de cariño eterno entre mamá e hijo, lleno de ternura para guardar para siempre.", cover: "Soft", size: "M", tag: "Amor de madre", quote: "¡Primer hijo, amor eterno!" },
-      { t: "El Amor de Mamá", p: "Pequeñas historias de un gran amor: la ternura de mamá en cada página, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor de madre", quote: "En los brazos de mamá, encuentro mi lugar." },
-      { t: "Mamá, Papá y Matteo", p: "Una celebración de la familia: el cariño de mamá y papá unidos en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Amor de familia", quote: "Juntos, hacemos del amor nuestro hogar." },
-      { t: "Amor de Bisabuela", p: "Un homenaje a la bisabuela: abrazos, cariño e historias que atraviesan generaciones, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor entre generaciones", quote: "El abrazo de la bisabuela guarda todo mi cariño." },
-      { t: "Navidad con Tata y Meme", p: "Una Navidad en familia: el cariño de la Meme y el Tata, luces en el árbol y un abrazo apretado para guardar para siempre.", cover: "Hard", size: "M", tag: "Navidad en familia", quote: "La Navidad es más linda junto a quienes amamos." },
-      { t: "Nano y sus Aventuras", p: "Una aventura marítima solo para él: viento en las orejas, mar azul y la alegría de explorar junto a quienes ama, para guardar para siempre.", cover: "Hard", size: "M", tag: "Aventura y mar", quote: "Viento en las orejas, mar por delante — ¡la aventura comenzó!" },
-      { t: "Maya, Mi Perrita Cariñosa", p: "Una amistad llena de cariño entre una niña y su perrita: cuidado, afecto y compañía en cada página.", cover: "Soft", size: "M", tag: "Amistad y cuidado", quote: "Amor y cuidado, todos los días." },
-      { t: "Mako, Mi Amigo Fiel", p: "Un bebé y su perro fiel: lealtad, protección y cariño en una amistad solo de ellos.", cover: "Soft", size: "M", tag: "Amistad y lealtad", quote: "Amor fiel, todos los días." },
+      { t: "Martin, El Gran Arquero de Chile", p: "Arquero que cae, se levanta y defiende: coraje y perseverancia en el campo.", cover: "Hard", size: "M", tag: "Deporte y Coraje", quote: "¡Caer, levantarse y seguir!" },
+      { t: "Emilia y los Primeros Pasos de la Bailarina", p: "Primeros pasos en el ballet con disciplina, equilibrio y confianza.", cover: "Soft", size: "M", tag: "Ballet y Sueños", quote: "Pequeños pasos, grandes logros." },
+      { t: "Antonio y su Bicicleta", p: "Pedalear, aprender y explorar el mundo en pequeñas aventuras.", cover: "Soft", size: "M", tag: "Aventura y Movimiento", quote: "¡Pedalear, aprender y sonreír!" },
+      { t: "Aprendiendo el Alfabeto con Sofia", p: "Letras y descubrimientos en el bosque, alfabetizar jugando.", cover: "Soft", size: "M", tag: "Alfabetizar Jugando", quote: "Cada letra abre un mundo nuevo." },
+      { t: "Cristobal y su Deporte Favorito", p: "En el kayak: equilibrio, coraje y respeto por el río.", cover: "Hard", size: "M", tag: "Deporte y Coraje", quote: "Pequeñas paladas, grandes conquistas." },
+      { t: "Nicolas, Mi Primer Amor", p: "Un momento de cariño eterno entre mamá e hijo, lleno de ternura para guardar para siempre.", cover: "Soft", size: "M", tag: "Amor de Madre", quote: "¡Primer hijo, amor eterno!" },
+      { t: "El Amor de Mamá", p: "Pequeñas historias de un gran amor: la ternura de mamá en cada página, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor de Madre", quote: "En los brazos de mamá, encuentro mi lugar." },
+      { t: "Mamá, Papá y Matteo", p: "Una celebración de la familia: el cariño de mamá y papá unidos en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Amor de Familia", quote: "Juntos, hacemos del amor nuestro hogar." },
+      { t: "Amor de Bisabuela", p: "Un homenaje a la bisabuela: abrazos, cariño e historias que atraviesan generaciones, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor Entre Generaciones", quote: "El abrazo de la bisabuela guarda todo mi cariño." },
+      { t: "Navidad con Tata y Meme", p: "Una Navidad en familia: el cariño de la Meme y el Tata, luces en el árbol y un abrazo apretado para guardar para siempre.", cover: "Hard", size: "M", tag: "Navidad en Familia", quote: "La Navidad es más linda junto a quienes amamos." },
+      { t: "Nano y sus Aventuras", p: "Una aventura marítima solo para él: viento en las orejas, mar azul y la alegría de explorar junto a quienes ama, para guardar para siempre.", cover: "Hard", size: "M", tag: "Aventura y Mar", quote: "Viento en las orejas, mar por delante — ¡la aventura comenzó!" },
+      { t: "Maya, Mi Perrita Cariñosa", p: "Una amistad llena de cariño entre una niña y su perrita: cuidado, afecto y compañía en cada página.", cover: "Soft", size: "M", tag: "Amistad y Cuidado", quote: "Amor y cuidado, todos los días." },
+      { t: "Mako, Mi Amigo Fiel", p: "Un bebé y su perro fiel: lealtad, protección y cariño en una amistad solo de ellos.", cover: "Soft", size: "M", tag: "Amistad y Lealtad", quote: "Amor fiel, todos los días." },
       { t: "El Cumpleaños Especial de Ester", p: "Velas, abrazos y un deseo en el corazón: el cumpleaños de tu hijo se vuelve una historia solo de él.", cover: "Hard", size: "M", tag: "Cumpleaños", quote: "¡Un año más de felicidad!" },
-      { t: "Raquel y Papá: Aventuras para Siempre", p: "De la mano con papá, cada camino se vuelve recuerdo — una aventura para guardar para siempre.", cover: "Hard", size: "M", tag: "Papá y yo", quote: "Juntos, la aventura nunca termina." },
+      { t: "Raquel y Papá: Aventuras para Siempre", p: "De la mano con papá, cada camino se vuelve recuerdo — una aventura para guardar para siempre.", cover: "Hard", size: "M", tag: "Papá y Yo", quote: "Juntos, la aventura nunca termina." },
       { t: "Rebeca, La Pequeña Gran Heroína", p: "Capa al viento y coraje en el pecho: tu hijo salva el día con el corazón.", cover: "Hard", size: "M", tag: "Superhéroes", quote: "Ser héroe empieza con una sonrisa." },
       { t: "Abigail en una Aventura por el Espacio", p: "Cohetes, planetas y curiosidad: un viaje estelar con tu hijo al mando.", cover: "Hard", size: "M", tag: "Espacio", quote: "¡Coraje, curiosidad y descubrimientos!" },
       { t: "Miriam y los Secretos del Fondo del Mar", p: "Tortugas, corales y amistad: tu hijo explora el océano con cuidado y encanto.", cover: "Hard", size: "M", tag: "Fondo del Mar", quote: "Cuidar el mar es cuidar a los amigos." },
       { t: "Noé en la Tierra de los Dinosaurios", p: "Fósiles, amigos gigantes y coraje: una expedición prehistórica con tu hijo.", cover: "Hard", size: "M", tag: "Dinosaurios", quote: "Descubrir juntos es la mejor aventura." },
-      { t: "El Amor de la Tía", p: "El cariño de la tía en cada página: abrazo, risa y un amor que la familia guarda para siempre.", cover: "Hard", size: "M", tag: "Amor de tía", quote: "El abrazo de la tía no se acaba." },
-      { t: "David, El Niño Pastor", p: "Un niño, su arpa y las ovejas: coraje y fe en una historia para guardar para siempre.", cover: "Hard", size: "M", tag: "Fe y coraje", quote: "Pequeño en el campo, grande de corazón." },
-      { t: "Mi Papá, Mi Héroe", p: "Papá y el bebé, lado a lado: protección, cariño y un héroe solo de la familia.", cover: "Hard", size: "M", tag: "Papá héroe", quote: "Mi héroe tiene los brazos de papá." },
-      { t: "Enzo, Mi Primo Favorito", p: "Dos primos, un abrazo y el mar: amistad que da la familia, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor de primo", quote: "El primo es el amigo que da la familia." },
-      { t: "Lucas y su Amigo Max", p: "Un niño y su perro: cuidado, paseos y una amistad para guardar para siempre.", cover: "Hard", size: "M", tag: "Amigo fiel", quote: "Max es el amigo de todas las horas." },
+      { t: "El Amor de la Tía", p: "El cariño de la tía en cada página: abrazo, risa y un amor que la familia guarda para siempre.", cover: "Hard", size: "M", tag: "Amor de Tía", quote: "El abrazo de la tía no se acaba." },
+      { t: "David, El Niño Pastor", p: "Un niño, su arpa y las ovejas: coraje y fe en una historia para guardar para siempre.", cover: "Hard", size: "M", tag: "Fe y Coraje", quote: "Pequeño en el campo, grande de corazón." },
+      { t: "Mi Papá, Mi Héroe", p: "Papá y el bebé, lado a lado: protección, cariño y un héroe solo de la familia.", cover: "Hard", size: "M", tag: "Papá Héroe", quote: "Mi héroe tiene los brazos de papá." },
+      { t: "Enzo, Mi Primo Favorito", p: "Dos primos, un abrazo y el mar: amistad que da la familia, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor de Primo", quote: "El primo es el amigo que da la familia." },
+      { t: "Lucas y su Amigo Max", p: "Un niño y su perro: cuidado, paseos y una amistad para guardar para siempre.", cover: "Hard", size: "M", tag: "Amigo Fiel", quote: "Max es el amigo de todas las horas." },
       { t: "Esther y los Superpoderes de la Higiene", p: "Manos limpias, dientes cepillados y una sonrisa: hábitos de higiene que se vuelven superpoderes.", cover: "Hard", size: "M", tag: "Higiene", quote: "Cuidarse es un superpoder." },
-      { t: "Pequeño Constructor, Gran Emprendedor", p: "Casco, bloques y un plano en el papel: construir, intentar de nuevo y ver la idea de pie.", cover: "Hard", size: "M", tag: "Construir y crear", quote: "Manos pequeñas, grandes ideas." },
-      { t: "Mi Héroe Favorito, El Bombero", p: "Sirena, coraje y un héroe de verdad: el bombero que cuida la ciudad y la familia.", cover: "Hard", size: "M", tag: "Héroes de verdad", quote: "Mi héroe protege a todo el mundo." },
-      { t: "Mi Héroe Favorito, El Policía", p: "Uniforme, cuidado y un héroe de la ciudad: el policía que protege a quienes amamos.", cover: "Hard", size: "M", tag: "Héroes de verdad", quote: "Mi héroe cuida de nosotros todos los días." },
+      { t: "Pequeño Constructor, Gran Emprendedor", p: "Casco, bloques y un plano en el papel: construir, intentar de nuevo y ver la idea de pie.", cover: "Hard", size: "M", tag: "Construir y Crear", quote: "Manos pequeñas, grandes ideas." },
+      { t: "Mi Héroe Favorito, El Bombero", p: "Sirena, coraje y un héroe de verdad: el bombero que cuida la ciudad y la familia.", cover: "Hard", size: "M", tag: "Héroes de Verdad", quote: "Mi héroe protege a todo el mundo." },
+      { t: "Mi Héroe Favorito, El Policía", p: "Uniforme, cuidado y un héroe de la ciudad: el policía que protege a quienes amamos.", cover: "Hard", size: "M", tag: "Héroes de Verdad", quote: "Mi héroe cuida de nosotros todos los días." },
       { t: "Mi Héroe Favorito, La Araña", p: "Una tela en el jardín y una amistad pequeña: descubrir la naturaleza con cuidado y encanto.", cover: "Hard", size: "M", tag: "Mascotas", quote: "Hasta el amigo más pequeño puede ser un héroe." },
-      { t: "Una Tía Especial, No Hay Otra Igual", p: "Paseo, abrazo y risa: la tía que convierte cualquier día en un recuerdo para guardar.", cover: "Hard", size: "M", tag: "Amor de tía", quote: "Con la tía, todo día se vuelve paseo." },
-      { t: "El Amor del Abuelo, Mi Puerto Seguro", p: "Los brazos del abuelo, el lago y un abrazo que no se acaba: un puerto seguro solo de la familia.", cover: "Hard", size: "M", tag: "Amor de abuelo", quote: "En los brazos del abuelo, encuentro mi puerto seguro." },
+      { t: "Una Tía Especial, No Hay Otra Igual", p: "Paseo, abrazo y risa: la tía que convierte cualquier día en un recuerdo para guardar.", cover: "Hard", size: "M", tag: "Amor de Tía", quote: "Con la tía, todo día se vuelve paseo." },
+      { t: "El Amor del Abuelo, Mi Puerto Seguro", p: "Los brazos del abuelo, el lago y un abrazo que no se acaba: un puerto seguro solo de la familia.", cover: "Hard", size: "M", tag: "Amor de Abuelo", quote: "En los brazos del abuelo, encuentro mi puerto seguro." },
       { t: "Feliz Pascua", p: "Huevos, flores y un conejito en el jardín: la Pascua del niño se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Pascua", quote: "Pascua es alegría para compartir." },
-      { t: "Nuestra Familia", p: "Abuelos, padres y niños juntos en el césped: el cariño de toda la familia en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Nuestra familia", quote: "Juntos, la familia es nuestro lugar." },
+      { t: "Nuestra Familia", p: "Abuelos, padres y niños juntos en el césped: el cariño de toda la familia en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Nuestra Familia", quote: "Juntos, la familia es nuestro lugar." },
       { t: "Mi Gran Aventura", p: "Un niño, su perro y un castillo en el horizonte: cada paso del camino enseña a ver, oír y cuidar.", cover: "Hard", size: "M", tag: "Aventura", quote: "Con un amigo al lado, el mundo encanta." },
       { t: "Bruno en una Aventura Animal", p: "León, jirafa y cebra alrededor: Bruno conoce a los animales y aprende a cuidar de cada uno.", cover: "Hard", size: "M", tag: "Animales", quote: "Pequeñas aventuras, grandes descubrimientos." },
       { t: "Aprendiendo Economía con Gael", p: "Alcancía, monedas y un plan: Gael aprende a guardar hoy para cumplir un sueño mañana.", cover: "Hard", size: "M", tag: "Economía", quote: "Cada monedita ayuda a crecer el sueño." },
-      { t: "Maria Jesus y la Disciplina en el Hockey sobre Césped", p: "En el césped, entrenamiento y una sonrisa: disciplina y coraje para llegar al gol.", cover: "Hard", size: "M", tag: "Deporte y coraje", quote: "Entrenar, aprender y sonreír." },
-      { t: "Cuatro Generaciones de Amor, Nuestro Mayor Tesoro", p: "Bisabuelos, abuelos, padres y niños en un mismo abrazo: el amor que atraviesa generaciones, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor entre generaciones", quote: "Cuatro generaciones, un solo amor." },
-      { t: "Ámense Sinceramente Unos a Otros", p: "El amor sincero de 1 Pedro 4:8, vivido en familia: una historia bíblica para guardar en el corazón.", cover: "Hard", size: "M", tag: "Fe y amor", quote: "El amor cubre multitud de pecados." },
-      { t: "Mis Sobrinos, Mi Alegría", p: "Enzo, Davi y la tía Ana: risa, abrazo y la alegría de ser tía, en una historia solo de la familia.", cover: "Hard", size: "P", tag: "Alegría de tía", quote: "El sobrino es alegría que da la familia." },
-      { t: "Tío Favorito y sin Igual", p: "Un tío que es sensacional: paseo, risa y un amor que no tiene otro igual.", cover: "Hard", size: "P", tag: "Amor de tío", quote: "Tío favorito, eres sensacional." },
+      { t: "Maria Jesus y la Disciplina en el Hockey sobre Césped", p: "En el césped, entrenamiento y una sonrisa: disciplina y coraje para llegar al gol.", cover: "Hard", size: "M", tag: "Deporte y Coraje", quote: "Entrenar, aprender y sonreír." },
+      { t: "Cuatro Generaciones de Amor, Nuestro Mayor Tesoro", p: "Bisabuelos, abuelos, padres y niños en un mismo abrazo: el amor que atraviesa generaciones, para guardar para siempre.", cover: "Hard", size: "M", tag: "Amor Entre Generaciones", quote: "Cuatro generaciones, un solo amor." },
+      { t: "Ámense Sinceramente Unos a Otros", p: "El amor sincero de 1 Pedro 4:8, vivido en familia: una historia bíblica para guardar en el corazón.", cover: "Hard", size: "M", tag: "Fe y Amor", quote: "El amor cubre multitud de pecados." },
+      { t: "Mis Sobrinos, Mi Alegría", p: "Enzo, Davi y la tía Ana: risa, abrazo y la alegría de ser tía, en una historia solo de la familia.", cover: "Hard", size: "P", tag: "Alegría de Tía", quote: "El sobrino es alegría que da la familia." },
+      { t: "Tío Favorito y sin Igual", p: "Un tío que es sensacional: paseo, risa y un amor que no tiene otro igual.", cover: "Hard", size: "P", tag: "Amor de Tío", quote: "Tío favorito, eres sensacional." },
       { t: "Feliz Cumpleaños, Grace", p: "Velas, abrazos y un día solo de ella: el cumpleaños de Grace se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Cumpleaños", quote: "¡Un año más de alegría, Grace!" },
-      { t: "Aprendiendo a Caminar con Grace", p: "Un paso, y luego otro: Grace descubre el suelo, el equilibrio y el coraje de seguir.", cover: "Hard", size: "P", tag: "Primeros pasos", quote: "Un pasito a la vez." },
+      { t: "Aprendiendo a Caminar con Grace", p: "Un paso, y luego otro: Grace descubre el suelo, el equilibrio y el coraje de seguir.", cover: "Hard", size: "P", tag: "Primeros Pasos", quote: "Un pasito a la vez." },
       { t: "Maria y los Secretos del Fondo del Mar", p: "Una inmersión solo de ella: Maria descubre los secretos del fondo del mar, con cuidado y encanto.", cover: "Hard", size: "M", tag: "Fondo del Mar", quote: "Allá en el fondo, cada secreto se vuelve amistad." },
-      { t: "Mamá y Yo, El Regalo que Dios me Dio", p: "En los brazos de mamá, amor y protección: un regalo de Dios se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Mamá y yo", quote: "El regalo que Dios me dio." },
-      { t: "Feliz Navidad a Todos", p: "Luces en el árbol y un abrazo para todos: la Navidad de la familia se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Navidad en familia", quote: "Feliz Navidad, para todos." },
-      { t: "Abuelo, Contigo la Vida Siempre Es Más Ligera y Feliz", p: "En los brazos del abuelo, una sonrisa y el jardín: con él, la vida es más ligera y feliz.", cover: "Hard", size: "M", tag: "Abuelo y yo", quote: "Contigo, la vida es más ligera y feliz." },
-      { t: "Tomás Dudó, Pero Jesús Lo Abrazó y Guardó su Corazón", p: "La duda de Tomás encuentra el abrazo de Jesús: fe y cuidado en una historia para guardar en el corazón.", cover: "Hard", size: "M", tag: "Fe y cuidado", quote: "Jesús lo abrazó y guardó su corazón." },
-      { t: "Manos que Reparan Motores, Abrazos que Reconfortan el Alma", p: "En el taller, papá repara el motor y abraza a su hijo: un cuidado que reconforta el alma.", cover: "Hard", size: "M", tag: "Papá en el taller", quote: "Abrazos que reconfortan el alma." },
+      { t: "Mamá y Yo, El Regalo que Dios me Dio", p: "En los brazos de mamá, amor y protección: un regalo de Dios se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Mamá y Yo", quote: "El regalo que Dios me dio." },
+      { t: "Feliz Navidad a Todos", p: "Luces en el árbol y un abrazo para todos: la Navidad de la familia se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Navidad en Familia", quote: "Feliz Navidad, para todos." },
+      { t: "Abuelo, Contigo la Vida Siempre Es Más Ligera y Feliz", p: "En los brazos del abuelo, una sonrisa y el jardín: con él, la vida es más ligera y feliz.", cover: "Hard", size: "M", tag: "Abuelo y Yo", quote: "Contigo, la vida es más ligera y feliz." },
+      { t: "Tomás Dudó, Pero Jesús Lo Abrazó y Guardó su Corazón", p: "La duda de Tomás encuentra el abrazo de Jesús: fe y cuidado en una historia para guardar en el corazón.", cover: "Hard", size: "M", tag: "Fe y Cuidado", quote: "Jesús lo abrazó y guardó su corazón." },
+      { t: "Manos que Reparan Motores, Abrazos que Reconfortan el Alma", p: "En el taller, papá repara el motor y abraza a su hijo: un cuidado que reconforta el alma.", cover: "Hard", size: "M", tag: "Papá en el Taller", quote: "Abrazos que reconfortan el alma." },
       { t: "Ana en una Aventura por el Espacio", p: "Con coraje en el corazón, Ana explora cada constelación: un cohete, planetas y un viaje solo de ella.", cover: "Hard", size: "M", tag: "Espacio", quote: "Con coraje en el corazón, Ana explora cada constelación." },
       { t: "Feliz Cumpleaños, Matteo", p: "Torta, globos y un osito aviador: el cumpleaños de Matteo se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Cumpleaños", quote: "¡Feliz cumpleaños, Matteo!" },
-      { t: "Felices 90 Años, Nonna", p: "Globos, orquídeas y los yernos al lado: los 90 años de Nonna se vuelven una historia para guardar.", cover: "Hard", size: "M", tag: "90 años", quote: "¡Felices 90 años, Nonna!" },
-      { t: "El Amor del Abuelo Es Como un Motor Bien Cuidado", p: "En el taller, el abuelo cuida el motor y a su nieto: un amor que, como un motor bien cuidado, dura para siempre.", cover: "Hard", size: "M", tag: "Amor de abuelo", quote: "Dura para siempre." },
+      { t: "Felices 90 Años, Nonna", p: "Globos, orquídeas y los yernos al lado: los 90 años de Nonna se vuelven una historia para guardar.", cover: "Hard", size: "M", tag: "90 Años", quote: "¡Felices 90 años, Nonna!" },
+      { t: "El Amor del Abuelo Es Como un Motor Bien Cuidado", p: "En el taller, el abuelo cuida el motor y a su nieto: un amor que, como un motor bien cuidado, dura para siempre.", cover: "Hard", size: "M", tag: "Amor de Abuelo", quote: "Dura para siempre." },
       { t: "Un Brillo que Fascina, Alma de Bailarina", p: "Rosas, zapatillas y un brillo en el escenario: la danza se vuelve una historia para guardar.", cover: "Hard", size: "M", tag: "Ballet", quote: "Un brillo que fascina, alma de bailarina." },
-      { t: "Un Amor que Crece y me Ennoblece", p: "Antes viajaban juntas. Hoy ella parte y se lleva el amor, los lugares y los sueños que aún van a soñar.", cover: "Hard", size: "M", tag: "Madre e hija", quote: "Un amor que crece y me ennoblece." },
+      { t: "Un Amor que Crece y me Ennoblece", p: "Antes viajaban juntas. Hoy ella parte y se lleva el amor, los lugares y los sueños que aún van a soñar.", cover: "Hard", size: "M", tag: "Madre e Hija", quote: "Un amor que crece y me ennoblece." },
       { t: "¡Feliz Cumpleaños, Matteo!", p: "Hoy llegó su cumpleaños: Matteo vuela alto, entre la torta, los globos y su osito aviador.", cover: "Hard", size: "M", tag: "Cumpleaños", quote: "¡Feliz cumpleaños, Matteo!" },
-      { t: "Abuela, Tu Dulzura Convierte la Vida en una Aventura", p: "A su lado, cada momento se convierte en una gran aventura, llena de amor e historias para guardar.", cover: "Hard", size: "M", tag: "Abuela y yo", quote: "Tu dulzura convierte la vida en una aventura." },
+      { t: "Abuela, Tu Dulzura Convierte la Vida en una Aventura", p: "A su lado, cada momento se convierte en una gran aventura, llena de amor e historias para guardar.", cover: "Hard", size: "M", tag: "Abuela y Yo", quote: "Tu dulzura convierte la vida en una aventura." },
       { t: "Matteo, Motor Potente, Tractor Gigante", p: "En el tractor verde, Matteo escucha el motor, ve la pala levantar la tierra y aprende que la seguridad viene antes de jugar.", cover: "Hard", size: "M", tag: "Tractor", quote: "Motor potente, tractor gigante." },
-      { t: "Libro de Prueba", p: "Libro de prueba para revisar un pedido de cincuenta centavos. No es un regalo del catálogo.", cover: "Soft", size: "P", tag: "Prueba de pedido", quote: "R$ 0,50." },
-      { t: "¡Feliz Navidad, Familia!", p: "El árbol, los regalos y Papá Noel al lado: toda la familia guarda la Navidad en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Navidad en familia", quote: "¡Feliz Navidad, familia!" },
+      { t: "Libro de Prueba", p: "Libro de prueba para revisar un pedido de cincuenta centavos. No es un regalo del catálogo.", cover: "Soft", size: "P", tag: "Prueba de Pedido", quote: "R$ 0,50." },
+      { t: "¡Feliz Navidad, Familia!", p: "El árbol, los regalos y Papá Noel al lado: toda la familia guarda la Navidad en una historia solo de ellos.", cover: "Hard", size: "M", tag: "Navidad en Familia", quote: "¡Feliz Navidad, familia!" },
       { t: "Secretos del Dinosaurio, Enzo, Del Pasado al Futuro", p: "Con una lupa en la mano, Enzo cruza el tiempo junto a un triceratops y descubre los secretos de los dinosaurios.", cover: "Hard", size: "M", tag: "Dinosaurios", quote: "Del pasado al futuro, la aventura sigue." },
       { t: "", p: "", cover: "Hard", size: "M", tag: "", quote: "" }, // Retired catalog slot.
       { t: "Sofia, la Princesa que Cultivaba la Bondad", p: "Sofia y un amigo plantan y cuidan juntos un jardín, descubriendo cómo los pequeños gestos hacen florecer la bondad.", cover: "Hard", size: "M", tag: "Princesas", quote: "Los pequeños cuidados hacen florecer la bondad." },
@@ -2012,24 +2012,24 @@ const I18N = {
       {"t": "Davi, el Crack de Brasil", "p": "Davi entrena en el estadio, respeta a sus amigos y descubre que cada pase y cada gesto de unión ayudan al equipo a crecer.", "cover": "Hard", "size": "M", "tag": "Fútbol", "quote": "Con dedicación y unión, el equipo juega con el corazón."},
       ...catalogPublication.map((book) => book.locales.es),
     ],
-    promise_title: "Un regalo personalizado para eternizar momentos inolvidables.",
+    promise_title: "Un Regalo Personalizado para Eternizar Momentos Inolvidables.",
     promise_sub: "De la foto a la vista previa final, cada detalle se crea con cariño, dando vida a un regalo único para toda la vida.",
     promise: [
-      { t: "Privacidad de la foto", p: "La foto que envías se usa solo para crear el libro — nunca para promoción. Los ejemplos de esta página son demostraciones de la plataforma." },
-      { t: "Impresión pensada como regalo", p: "Preparado para verse hermoso en las manos, en la lectura en familia y al momento de entregarlo." },
-      { t: "Vista previa antes de avanzar", p: "Ves la portada y las páginas y entiendes lo que estás creando antes de finalizar." },
-      { t: "Entrega sin complicaciones", p: "El E-Book y el V-Book, si los eliges, quedan listos en la plataforma. El libro impreso tiene envío gratis en Chile." },
+      { t: "Privacidad de la Foto", p: "La foto que envías se usa solo para crear el libro — nunca para promoción. Los ejemplos de esta página son demostraciones de la plataforma." },
+      { t: "Impresión Pensada Como Regalo", p: "Preparado para verse hermoso en las manos, en la lectura en familia y al momento de entregarlo." },
+      { t: "Vista Previa Antes de Avanzar", p: "Ves la portada y las páginas y entiendes lo que estás creando antes de finalizar." },
+      { t: "Entrega sin Complicaciones", p: "El E-Book y el V-Book, si los eliges, quedan listos en la plataforma. El libro impreso tiene envío gratis en Chile." },
     ],
-    faq_title: "Preguntas frecuentes", faq_sub: "Todo lo que necesitas saber.",
+    faq_title: "Preguntas Frecuentes", faq_sub: "Todo lo que necesitas saber.",
     faq: [
-      { q: "¿Cómo creo un libro personalizado?", a: "Elige un tema, envía una foto del niño y agrega el nombre y una dedicatoria. La IA transforma la foto en ilustraciones y ves la vista previa antes de finalizar." },
-      { q: "¿Puedo ver el libro antes?", a: "¡Sí! Recibes una vista previa completa (portada y páginas) antes de descargar o pedir la impresión." },
-      { q: "¿La foto y los datos del niño están seguros?", a: "Sí. Usamos la foto que envías solo para crear el libro y no compartimos tus datos. Los ejemplos de la página inicial son demostraciones, separados de lo que tú envías." },
-      { q: "¿Recibo digital o impreso?", a: "Eliges en el pedido: solo el libro impreso, el impreso con la versión digital (E-Book en PDF y V-Book en video) o solo la versión digital, sin impresión y sin envío. El precio de cada opción está en la sección Precios, justo debajo de los libros." },
-      { q: "¿Puedo pedir cambios?", a: "¡Puedes! Ajusta el nombre, la dedicatoria y regenera las ilustraciones en la vista previa hasta que quede a tu gusto." },
-      { q: "¿Qué es el V-Book?", a: "Cada página de tu libro cobra vida, de la portada a la contraportada, en un video de cerca de un minuto y medio, listo para WhatsApp y redes sociales. No tienes que hacer nada: queda lista sola después de aprobar el libro completo." },
+      { q: "¿Cómo Creo un Libro Personalizado?", a: "Elige un tema, envía una foto del niño y agrega el nombre y una dedicatoria. La IA transforma la foto en ilustraciones y ves la vista previa antes de finalizar." },
+      { q: "¿Puedo Ver el Libro Antes?", a: "¡Sí! Recibes una vista previa completa (portada y páginas) antes de descargar o pedir la impresión." },
+      { q: "¿La Foto y los Datos del Niño Están Seguros?", a: "Sí. Usamos la foto que envías solo para crear el libro y no compartimos tus datos. Los ejemplos de la página inicial son demostraciones, separados de lo que tú envías." },
+      { q: "¿Recibo Digital o Impreso?", a: "Eliges en el pedido: solo el libro impreso, el impreso con la versión digital (E-Book en PDF y V-Book en video) o solo la versión digital, sin impresión y sin envío. El precio de cada opción está en la sección Precios, justo debajo de los libros." },
+      { q: "¿Puedo Pedir Cambios?", a: "¡Puedes! Ajusta el nombre, la dedicatoria y regenera las ilustraciones en la vista previa hasta que quede a tu gusto." },
+      { q: "¿Qué Es el V-Book?", a: "Cada página de tu libro cobra vida, de la portada a la contraportada, en un video de cerca de un minuto y medio, listo para WhatsApp y redes sociales. No tienes que hacer nada: queda lista sola después de aprobar el libro completo." },
     ],
-    rev_title: "Lo que dicen las familias", rev_sub: "Historias que se volvieron recuerdos para siempre.",
+    rev_title: "Lo Que Dicen las Familias", rev_sub: "Historias que se volvieron recuerdos para siempre.",
     reviews: [
       { q: "Mi hijo pide leer su libro todas las noches. ¡Emocionante verlo como héroe!", name: "Ana C." },
       { q: "Envié una foto y recibí un libro hermoso. Se volvió el regalo de cumpleaños de la abuela.", name: "Rafael M." },
@@ -2042,10 +2042,10 @@ const I18N = {
       { q: "Cada domingo el papá lo lee con él. Los dos se reconocen en cada página.", name: "Thiago A." },
       { q: "Hicimos el libro de los primos. Se rieron al verse juntos en la misma historia.", name: "Larissa M." },
     ],
-    features: ["Historias personalizadas", "Conexión en familia", "Recuerdos que quedan para siempre", "Un regalo inolvidable"],
-    band_title: "¿Listo para ser el protagonista?",
+    features: ["Historias Personalizadas", "Conexión en Familia", "Recuerdos que Quedan para Siempre", "Un Regalo Inolvidable"],
+    band_title: "¿Listo para Ser el Protagonista?",
     band_sub: "Envía tu foto y recibe una historia única, creada solo para ti.",
-    band_cta: "Crear mi cuenta",
+    band_cta: "Crear Mi Cuenta",
     tagline: "Hecho con amor. Creado para encantar.",
     foot_copy: "© 2026 Story R Us — Donde los recuerdos se vuelven eternos.",
   },
@@ -2354,7 +2354,7 @@ const FORMAT_COPY: Record<Lang, {
     priceHard: "R$ 259",
     priceSoft: "R$ 229",
     freight: "Frete não incluído.",
-    allPrices: "Ver todos os valores",
+    allPrices: "Ver Todos os Valores",
     hardText: "Resistente e durável. Utilizada em edições especiais ou colecionáveis.",
     softText: "Leve e flexível. Comum em livros e edições econômicas.",
   },
@@ -2366,7 +2366,7 @@ const FORMAT_COPY: Record<Lang, {
     priceHard: "R$ 259",
     priceSoft: "R$ 229",
     freight: "Prices in Brazilian reais (BRL). Shipping not included.",
-    allPrices: "See all prices",
+    allPrices: "See All Prices",
     hardText: "Sturdy and durable. Used for special or collectible editions.",
     softText: "Light and flexible. Common in books and economical editions.",
   },
@@ -2378,7 +2378,7 @@ const FORMAT_COPY: Record<Lang, {
     priceHard: "$95.990",
     priceSoft: "$88.990",
     freight: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
-    allPrices: "Ver todos los precios",
+    allPrices: "Ver Todos los Precios",
     hardText: "Resistente y duradera. Utilizada en ediciones especiales o de colección.",
     softText: "Ligera y flexible. Común en libros y ediciones económicas.",
   },
@@ -2414,20 +2414,20 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "O livro em PDF, com o mesmo visual em qualquer tela: celular, tablet ou computador. Bom para compartilhar e usar em lembranças de aniversário, chá de bebê, noivado e casamento.",
-        rows: [["Junto com o livro impresso", "+ R$ 29"], ["Só o E-Book, sem impressão", "R$ 177"]],
+        rows: [["Junto com o Livro Impresso", "+ R$ 29"], ["Só o E-Book, sem Impressão", "R$ 177"]],
         note: "Fica pronto na plataforma, sem frete.",
       },
       {
         tag: "V-Book",
         title: "Vídeo Book",
         lead: "O livro em vídeo: a história animada, página por página, para assistir e compartilhar.",
-        rows: [["Junto com o livro impresso", "+ R$ 109"], ["Só o V-Book, sem impressão", "R$ 289"]],
+        rows: [["Junto com o Livro Impresso", "+ R$ 109"], ["Só o V-Book, sem Impressão", "R$ 289"]],
         note: "Fica pronto na plataforma, sem frete.",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
-      rows: [["Junto com o livro impresso", "+ R$ 119"], ["Só digital, sem impressão", "R$ 299"]],
+      rows: [["Junto com o Livro Impresso", "+ R$ 119"], ["Só Digital, sem Impressão", "R$ 299"]],
       note: "Sem o livro impresso, o valor já inclui a criação do livro.",
     },
     cta: "Criar",
@@ -2448,20 +2448,20 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "The book as a PDF, with the same look on any screen: phone, tablet or computer. Good to share and to use in birthday, baby shower, engagement and wedding keepsakes.",
-        rows: [["With the printed book", "+ R$ 29"], ["E-Book only, no printing", "R$ 177"]],
+        rows: [["With the Printed Book", "+ R$ 29"], ["E-Book Only, No Printing", "R$ 177"]],
         note: "Ready on the platform, no shipping.",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "The book as a video: the animated story, page by page, to watch and share.",
-        rows: [["With the printed book", "+ R$ 109"], ["V-Book only, no printing", "R$ 289"]],
+        rows: [["With the Printed Book", "+ R$ 109"], ["V-Book Only, No Printing", "R$ 289"]],
         note: "Ready on the platform, no shipping.",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
-      rows: [["With the printed book", "+ R$ 119"], ["Digital only, no printing", "R$ 299"]],
+      rows: [["With the Printed Book", "+ R$ 119"], ["Digital Only, No Printing", "R$ 299"]],
       note: "Without the printed book, the price already includes creating the book.",
     },
     cta: "Create",
@@ -2482,20 +2482,20 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "El libro en PDF, con el mismo aspecto en cualquier pantalla: móvil, tableta u ordenador. Bueno para compartir y usar en recuerdos de cumpleaños, baby shower, compromiso y boda.",
-        rows: [["Junto con el libro impreso", "+ $5.990"], ["Solo el E-Book, sin impresión", "$41.990"]],
+        rows: [["Junto con el Libro Impreso", "+ $5.990"], ["Solo el E-Book, sin Impresión", "$41.990"]],
         note: "Queda listo en la plataforma, sin envío.",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "El libro en video: la historia animada, página a página, para ver y compartir.",
-        rows: [["Junto con el libro impreso", "+ $25.990"], ["Solo el V-Book, sin impresión", "$66.990"]],
+        rows: [["Junto con el Libro Impreso", "+ $25.990"], ["Solo el V-Book, sin Impresión", "$66.990"]],
         note: "Queda listo en la plataforma, sin envío.",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
-      rows: [["Junto con el libro impreso", "+ $27.990"], ["Solo digital, sin impresión", "$68.990"]],
+      rows: [["Junto con el Libro Impreso", "+ $27.990"], ["Solo Digital, sin Impresión", "$68.990"]],
       note: "Sin el libro impreso, el precio ya incluye la creación del libro.",
     },
     cta: "Crear",
@@ -2514,9 +2514,9 @@ export type CatalogCardBook = {
   quote?: string;
 };
 const BOOK_PAGE_COPY: Record<Lang, { summary: string; details: string; cover: string; page: string; photo: string }> = {
-  pt: { summary: "Resumo da história", details: "Detalhes do livro", cover: "Capa", page: "Página", photo: "Foto" },
+  pt: { summary: "Resumo da História", details: "Detalhes do Livro", cover: "Capa", page: "Página", photo: "Foto" },
   en: { summary: "Story Summary", details: "Book Details", cover: "Cover", page: "Page", photo: "Photo" },
-  es: { summary: "Resumen de la historia", details: "Detalles del libro", cover: "Portada", page: "Página", photo: "Foto" },
+  es: { summary: "Resumen de la Historia", details: "Detalles del Libro", cover: "Portada", page: "Página", photo: "Foto" },
 };
 /** Galeria manual da página do livro: capa, página e foto disponíveis. */
 function coverImageStyle(file: string): CSSProperties | undefined {
@@ -2590,7 +2590,7 @@ function BookImageGallery({
     </div>
   );
 }
-const SCRATCH_COPY: Record<Lang, string> = { pt: "ou criar do zero", en: "or start from scratch", es: "o crear desde cero" };
+const CREATE_COPY: Record<Lang, string> = { pt: "Criar", en: "Create", es: "Crear" };
 export function CatalogBookCard({
   book,
   lang,
@@ -2698,15 +2698,18 @@ export function CatalogBookCard({
       {personalize}
     </Link>
   );
-  // "Personalizar este livro ou criar do zero" (André, 17/12/2026): o link abre o Estúdio sem modelo.
-  const scratch = (
-    <Link
-      to={studioEntryHref(modo === "cartoon" ? "/app?modo=cartoon" : "/app")}
-      className="cat-scratch"
-      data-testid="catalog-from-scratch"
-    >
-      {SCRATCH_COPY[lang]}
-    </Link>
+  // Botão azul "Criar" ao lado do Personalizar (André, 29/12/2026): abre o Estúdio sem modelo.
+  const actions = (
+    <div className="cat-actions">
+      {go}
+      <Link
+        to={studioEntryHref(modo === "cartoon" ? "/app?modo=cartoon" : "/app")}
+        className="kbtn kbtn-blue cat-create"
+        data-testid="catalog-create"
+      >
+        {CREATE_COPY[lang]}
+      </Link>
+    </div>
   );
   if (layout === "page") {
     const series =
@@ -2736,8 +2739,7 @@ export function CatalogBookCard({
             <h2>{pageCopy.details}</h2>
             {notes}
           </section>
-          {go}
-          {scratch}
+          {actions}
         </div>
       </article>
     );
@@ -2757,8 +2759,7 @@ export function CatalogBookCard({
         {showStory && book.story ? <p className="cat-story" data-testid="book-story">{book.story}</p> : null}
         {showStory && book.quote ? <p className="cat-quote">{book.quote}</p> : null}
         {notes}
-        {go}
-        {scratch}
+        {actions}
       </div>
     </div>
   );
@@ -3143,7 +3144,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
     return "fredoka";
   });
   const t = I18N[lang];
-  const promiseWord = lang === "en" ? "Gift" : "regalo";
+  const promiseWord = lang === "en" ? "Gift" : "Regalo";
   const [promiseBefore, promiseAfter] = t.promise_title.split(promiseWord);
   const [session, setSession] = useState<LandingSession>(() =>
     getToken() || clerkWillProvideSession() ? { status: "loading" } : { status: "out" },
@@ -3736,81 +3737,83 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
       <PhotoSteps lang={lang} example={variant === "cartoon" ? "cartoon" : "father"} />
       <div className="passo-cta">
         <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-steps-cta">
-          {{ pt: "Crie seu livro", en: "Create Your Book", es: "Crea tu libro" }[lang]}
+          {{ pt: "Crie Seu Livro", en: "Create Your Book", es: "Crea Tu Libro" }[lang]}
         </Link>
       </div>
 
       {/* VALORES — todos os preços num só lugar */}
-      <section className="ksection" id="valores" data-testid="landing-prices">
-        <h2 className="ktitle reveal">{PRICES_COPY[lang].title}</h2>
-        <p
-          className="ksub reveal locale-copy"
-          data-copy-a={PRICES_COPY[lang === "pt" ? "en" : "pt"].sub}
-          data-copy-b={PRICES_COPY[lang === "es" ? "en" : "es"].sub}
-        >
-          <span>{PRICES_COPY[lang].sub}</span>
-        </p>
-        <div className="price-grid">
-          {PRICES_COPY[lang].groups.map((group) => (
-            <div className="price-card reveal" key={group.tag}>
-              <span className="price-tag">{group.tag}</span>
-              <h3>{group.title}</h3>
-              <p className="price-lead">{group.lead}</p>
-              {group.book ? (
-                // Mesmo visual do card do catálogo: tamanho num quadro e as capas com o valor no botão amarelo.
-                <div className="cat-notes price-book" data-testid="landing-prices-book">
-                  <div className="cat-notes-sizes">
-                    <p className="cat-note-line cat-notes-format">
-                      <span className="cat-notes-lead">{FORMAT_COPY[lang].pages}</span>
-                      <span>{FORMAT_COPY[lang].sizeM}</span>
-                    </p>
+      <section className="ksection ksection-como" id="valores" data-testid="landing-prices">
+        <div className="como-panel">
+          <h2 className="ktitle reveal">{PRICES_COPY[lang].title}</h2>
+          <p
+            className="ksub reveal locale-copy"
+            data-copy-a={PRICES_COPY[lang === "pt" ? "en" : "pt"].sub}
+            data-copy-b={PRICES_COPY[lang === "es" ? "en" : "es"].sub}
+          >
+            <span>{PRICES_COPY[lang].sub}</span>
+          </p>
+          <div className="price-grid">
+            {PRICES_COPY[lang].groups.map((group) => (
+              <div className="price-card reveal" key={group.tag}>
+                <span className="price-tag">{group.tag}</span>
+                <h3>{group.title}</h3>
+                <p className="price-lead">{group.lead}</p>
+                {group.book ? (
+                  // Mesmo visual do card do catálogo: tamanho num quadro e as capas com o valor no botão amarelo.
+                  <div className="cat-notes price-book" data-testid="landing-prices-book">
+                    <div className="cat-notes-sizes">
+                      <p className="cat-note-line cat-notes-format">
+                        <span className="cat-notes-lead">{FORMAT_COPY[lang].pages}</span>
+                        <span>{FORMAT_COPY[lang].sizeM}</span>
+                      </p>
+                    </div>
+                    <div className="cat-note-grid">
+                      {(["hard", "soft"] as const).map((choice) => (
+                        <div key={choice} className="cat-note-line">
+                          <span className="cat-opt">
+                            <span className="cover-pill is-on" data-testid={`landing-price-${choice}`}>{coverPill(FORMAT_COPY[lang], choice)}</span>
+                          </span>
+                          {/* Reserva a altura do idioma mais longo, como no card do catálogo. */}
+                          <p
+                            className="locale-copy"
+                            data-copy-a={FORMAT_COPY[lang === "pt" ? "en" : "pt"][choice === "hard" ? "hardText" : "softText"]}
+                            data-copy-b={FORMAT_COPY[lang === "es" ? "en" : "es"][choice === "hard" ? "hardText" : "softText"]}
+                          >
+                            <span>{choice === "hard" ? FORMAT_COPY[lang].hardText : FORMAT_COPY[lang].softText}</span>
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="cat-note-grid">
-                    {(["hard", "soft"] as const).map((choice) => (
-                      <div key={choice} className="cat-note-line">
-                        <span className="cat-opt">
-                          <span className="cover-pill is-on" data-testid={`landing-price-${choice}`}>{coverPill(FORMAT_COPY[lang], choice)}</span>
-                        </span>
-                        {/* Reserva a altura do idioma mais longo, como no card do catálogo. */}
-                        <p
-                          className="locale-copy"
-                          data-copy-a={FORMAT_COPY[lang === "pt" ? "en" : "pt"][choice === "hard" ? "hardText" : "softText"]}
-                          data-copy-b={FORMAT_COPY[lang === "es" ? "en" : "es"][choice === "hard" ? "hardText" : "softText"]}
-                        >
-                          <span>{choice === "hard" ? FORMAT_COPY[lang].hardText : FORMAT_COPY[lang].softText}</span>
-                        </p>
+                ) : (
+                  <dl className="price-box">
+                    {group.rows.map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
                       </div>
                     ))}
-                  </div>
-                </div>
-              ) : (
-                <dl className="price-box">
-                  {group.rows.map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              <p className="price-note">{group.note}</p>
-            </div>
-          ))}
-        </div>
-        <div className="price-combo reveal" data-testid="landing-prices-combo">
-          <strong>{PRICES_COPY[lang].combo.title}</strong>
-          <dl>
-            {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+                  </dl>
+                )}
+                <p className="price-note">{group.note}</p>
               </div>
             ))}
-          </dl>
-          <p>{PRICES_COPY[lang].combo.note}</p>
-        </div>
-        <div className="price-cta">
-          <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-prices-cta">{PRICES_COPY[lang].cta}</Link>
+          </div>
+          <div className="price-combo reveal" data-testid="landing-prices-combo">
+            <strong>{PRICES_COPY[lang].combo.title}</strong>
+            <dl>
+              {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{PRICES_COPY[lang].combo.note}</p>
+          </div>
+          <div className="price-cta">
+            <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-prices-cta">{PRICES_COPY[lang].cta}</Link>
+          </div>
         </div>
       </section>
 
@@ -3831,7 +3834,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         <h2 className="ktitle reveal promise-heading">
           {lang === "pt" ? (
             <>
-              Um <span className="promise-mark">presente</span> personalizado para eternizar momentos inesquecíveis.
+              Um <span className="promise-mark">Presente</span> Personalizado para Eternizar Momentos Inesquecíveis.
             </>
           ) : (
             <>{promiseBefore}<span className="promise-mark">{promiseWord}</span>{promiseAfter}</>

@@ -91,3 +91,5 @@
   .kid .st-invite { display: block; }
   .st-sep { display: none; }
 }
+/* Celular pequeno: o título cabe em duas linhas, como em inglês e espanhol. */
+@media (max-width: 340px) { .kid #estilos .ktitle { font-size: 1.75rem; } }

@@ -4,9 +4,9 @@ import type { CatalogCardBook, catalogSections } from "./Landing";
 import type { Lang } from "./i18n/lang";
 
 const COPY = {
-  pt: { more: "Mostrar mais livros", next: "Próxima data", empty: "Nenhum livro disponível nesta seleção.", reset: "Limpar filtros", catalog: "Ver todo o catálogo", create: "Criar minha história" },
-  en: { more: "Show more books", next: "Coming up", empty: "No books available in this selection.", reset: "Clear filters", catalog: "View the full catalog", create: "Create my story" },
-  es: { more: "Mostrar más libros", next: "Próxima fecha", empty: "No hay libros disponibles en esta selección.", reset: "Borrar filtros", catalog: "Ver todo el catálogo", create: "Crear mi historia" },
+  pt: { more: "Mostrar Mais Livros", next: "Próxima Data", empty: "Nenhum livro disponível nesta seleção.", reset: "Limpar Filtros", catalog: "Ver Todo o Catálogo", create: "Criar Minha História" },
+  en: { more: "Show More Books", next: "Coming Up", empty: "No books available in this selection.", reset: "Clear Filters", catalog: "View the Full Catalog", create: "Create My Story" },
+  es: { more: "Mostrar Más Libros", next: "Próxima Fecha", empty: "No hay libros disponibles en esta selección.", reset: "Borrar Filtros", catalog: "Ver Todo el Catálogo", create: "Crear Mi Historia" },
 };
 
 type Sections = ReturnType<typeof catalogSections>;

@@ -52,17 +52,17 @@ test("Studio requires preview, story and face approvals in the browser", async (
     return json({ detail: "Unexpected test endpoint" }, 404);
   });
   await page.goto("/app?project=master-browser", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("Aprova a história?", { exact: true })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: "Gostei, continuar com meu livro" })).toHaveCount(0);
+  await expect(page.getByText("Aprova a História?", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: "Gostei, Continuar com Meu Livro" })).toHaveCount(0);
   expect(calls).toHaveLength(0);
-  for (const label of ["Capa", "Livro aberto", "Segurando o livro"]) {
+  for (const label of ["Capa", "Livro Aberto", "Segurando o Livro"]) {
     const trigger = page.getByRole("button", { name: `Ampliar ${label}`, exact: true });
     await trigger.click();
     const viewer = page.getByRole("dialog", { name: label, exact: true });
     await expect(viewer).toBeVisible();
     await expect(viewer.getByRole("img", { name: label, exact: true })).toBeVisible();
-    await viewer.getByRole("button", { name: "Ver detalhes", exact: true }).click();
-    await expect(viewer.getByRole("button", { name: "Ajustar à tela", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await viewer.getByRole("button", { name: "Ver Detalhes", exact: true }).click();
+    await expect(viewer.getByRole("button", { name: "Ajustar à Tela", exact: true })).toHaveAttribute("aria-pressed", "true");
     await page.keyboard.press("Escape");
     await expect(viewer).toHaveCount(0);
     await expect(trigger).toBeFocused();
@@ -70,17 +70,17 @@ test("Studio requires preview, story and face approvals in the browser", async (
   expect(calls).toHaveLength(0); // Enlarging never requests generation or approval.
   await page.screenshot({ path: testInfo.outputPath("studio-desktop.png"), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "Ampliar Livro aberto", exact: true }).click();
-  const mobileViewer = page.getByRole("dialog", { name: "Livro aberto", exact: true });
+  await page.getByRole("button", { name: "Ampliar Livro Aberto", exact: true }).click();
+  const mobileViewer = page.getByRole("dialog", { name: "Livro Aberto", exact: true });
   await expect(mobileViewer).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("preview-expanded-mobile.png") });
   await mobileViewer.getByRole("button", { name: "Fechar", exact: true }).click();
   await expect(mobileViewer).toHaveCount(0);
   await page.screenshot({ path: testInfo.outputPath("studio-mobile.png"), fullPage: true });
   // Aprovar a história já aprova a prévia e abre o pedido (um clique só).
-  await page.getByRole("button", { name: "Sim, aprovo", exact: true }).click();
+  await page.getByRole("button", { name: "Sim, Aprovo", exact: true }).click();
   expect(calls.some((call) => call.endsWith("/avatar"))).toBe(false);
-  await expect(page.getByText("Pedido em cotação", { exact: true })).toBeVisible();
+  await expect(page.getByText("Pedido em Cotação", { exact: true })).toBeVisible();
   expect(calls.some((call) => call.endsWith("/story"))).toBe(false);
   paid = true;
   p.purchase_flow.stage = "generating_book";
@@ -88,12 +88,12 @@ test("Studio requires preview, story and face approvals in the browser", async (
   p.book_profile.stage = "avatar_ready";
   character = image;
   await page.reload();
-  await expect(page.getByText("Este é o rosto?", { exact: true })).toBeVisible();
+  await expect(page.getByText("Este É o Rosto?", { exact: true })).toBeVisible();
   expect(calls.some((call) => call.endsWith("/pages/next"))).toBe(false);
-  await page.getByRole("button", { name: "Sim, aprovo", exact: true }).click();
+  await page.getByRole("button", { name: "Sim, Aprovo", exact: true }).click();
   await expect(page.getByText("Próxima?", { exact: true })).toBeVisible();
-  const pages = page.getByRole("region", { name: "Páginas do livro", exact: true });
+  const pages = page.getByRole("region", { name: "Páginas do Livro", exact: true });
   await expect(pages.getByRole("img", { name: "Página 1", exact: true })).toHaveCount(1);
   expect(calls.filter((call) => call.endsWith("/pages/next"))).toHaveLength(1);
-  await expect(pages.getByRole("button", { name: "Melhorar esta página" })).toHaveCount(1);
+  await expect(pages.getByRole("button", { name: "Melhorar Esta Página" })).toHaveCount(1);
 });

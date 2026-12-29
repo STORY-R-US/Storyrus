@@ -6,17 +6,17 @@ const COPY = {
   pt: {
     warming: "Estamos preparando sua conexão. Isso pode levar até um minuto e meio. Aguarde…",
     failed: "Não foi possível conectar agora. Sua sessão foi mantida.",
-    retry: "Tentar novamente",
+    retry: "Tentar Novamente",
   },
   en: {
     warming: "We’re preparing your connection. This may take up to a minute and a half. Please wait…",
     failed: "We couldn’t connect right now. You’re still signed in.",
-    retry: "Try again",
+    retry: "Try Again",
   },
   es: {
     warming: "Estamos preparando tu conexión. Puede tardar hasta un minuto y medio. Espera…",
     failed: "No pudimos conectar ahora. Tu sesión se ha conservado.",
-    retry: "Intentar de nuevo",
+    retry: "Intentar de Nuevo",
   },
 };
 

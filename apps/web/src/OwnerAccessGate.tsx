@@ -56,7 +56,7 @@ export function OwnerAccessGate({
             disabled={loading}
             onClick={onRetrySession}
           >
-            {loading ? "Abrindo…" : "Tentar de novo"}
+            {loading ? "Abrindo…" : "Tentar de Novo"}
           </button>
           <p className="muted" style={{ marginTop: "1rem" }}>
             <button
@@ -65,10 +65,10 @@ export function OwnerAccessGate({
               data-testid="owner-access-show-password"
               onClick={() => setShowPassword(true)}
             >
-              Usar senha do painel
+              Usar Senha do Painel
             </button>
             {" · "}
-            <a href={`/entrar?next=${encodeURIComponent(loginNext)}`}>Trocar de conta</a>
+            <a href={`/entrar?next=${encodeURIComponent(loginNext)}`}>Trocar de Conta</a>
           </p>
         </div>
       </div>
@@ -95,16 +95,16 @@ export function OwnerAccessGate({
               disabled={loading}
               onClick={onRetrySession}
             >
-              Abrir com a sessão atual
+              Abrir com a Sessão Atual
             </button>
           </p>
         ) : null}
         {getToken() && loading && <p className="muted">Abrindo os pedidos…</p>}
         <details className="order-panel-secret">
-          <summary>Usar a senha do painel</summary>
+          <summary>Usar a Senha do Painel</summary>
           <form onSubmit={onSubmitPassword}>
             <label>
-              Senha do painel
+              Senha do Painel
               <input
                 type="password"
                 name="panel-secret"

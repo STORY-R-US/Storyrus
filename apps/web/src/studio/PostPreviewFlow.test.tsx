@@ -93,11 +93,11 @@ describe("continuação da prévia", () => {
       purchase_flow: { ...approved.purchase_flow, quoted_at: "2026-10-30" } });
     const checkout = vi.spyOn(api, "checkoutPrint");
     render(<Harness initial={approved} />);
-    expect(await screen.findByRole("button", { name: "Continuar para pagamento" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Salvar para depois" }));
-    expect(await screen.findByText("Pedido salvo. Você pode pagar agora ou retomar em Meus pedidos.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Salvar para depois" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Continuar para pagamento" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Continuar para Pagamento" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Salvar para Depois" }));
+    expect(await screen.findByText("Pedido salvo. Você pode pagar agora ou retomar em Meus Pedidos.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Salvar para Depois" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Continuar para Pagamento" })).toBeInTheDocument();
     expect(save).toHaveBeenCalledWith("p1");
     expect(checkout).not.toHaveBeenCalled();
   });
@@ -121,8 +121,8 @@ describe("continuação da prévia", () => {
       screen.getByRole("button", { name: /gostei, continuar/i }),
     );
     expect(approve).toHaveBeenCalledWith("p1");
-    expect(await screen.findByText("Pedido em cotação")).toBeInTheDocument();
-    expect(screen.getByText("Pela gráfica")).toBeInTheDocument();
+    expect(await screen.findByText("Pedido em Cotação")).toBeInTheDocument();
+    expect(screen.getByText("Pela Gráfica")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /calcular frete/i }),
     ).not.toBeInTheDocument();
@@ -213,7 +213,7 @@ describe("continuação da prévia", () => {
     expect(approve).toHaveBeenCalledOnce();
     expect(
       await screen.findByRole("heading", {
-        name: "Livro aprovado para impressão",
+        name: "Livro Aprovado para Impressão",
       }),
     ).toBeInTheDocument();
   });
@@ -377,8 +377,8 @@ describe("continuação da prévia", () => {
     expect(screen.getByText("R$ 206,00")).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: /só digital/i }));
     expect(choose).toHaveBeenLastCalledWith("p1", { fulfillment: "digital", ebook: true, video: false });
-    expect(await screen.findByText("Sem frete")).toBeInTheDocument();
-    expect(screen.queryByText("Endereço de entrega")).not.toBeInTheDocument();
+    expect(await screen.findByText("Sem Frete")).toBeInTheDocument();
+    expect(screen.queryByText("Endereço de Entrega")).not.toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: /e-book \(pdf\)/i })).toBeDisabled();
   });
 
