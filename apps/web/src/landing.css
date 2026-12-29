@@ -3441,7 +3441,6 @@ img.ex-tab-cover {
 #catalogo .cat-title::after { content: attr(data-title-b); }
 #catalogo .cat-card:not(.book-sheet) .cat-notes { margin-top: 4px; }
 #catalogo .cat-card:not(.book-sheet) .cat-note-grid { container-type: inline-size; }
-#catalogo .cat-card:not(.book-sheet) .cat-note-grid p { min-height: 3lh; }
 #catalogo .cat-body .cat-go { width: 136px; max-width: 100%; box-sizing: border-box; }
 #catalogo .cat-body .cat-create { width: 92px; box-sizing: border-box; }
 .howex-card figcaption p { min-height: 4lh; }
@@ -3491,9 +3490,6 @@ img.ex-tab-cover {
 }
 [data-theme="light"] .kid .khead .kcats .kcat-btn:hover,
 [data-theme="light"] .kid .khead .kcats .kcat-btn:focus-visible { background: #fff4d4; }
-@container (max-width: 250px) {
-  #catalogo .cat-card:not(.book-sheet) .cat-note-grid p { min-height: 4lh; }
-}
 @media (max-width: 760px) {
   .khero-intro h1 { min-height: 3lh; }
   .khero-intro .keyebrow { min-height: 64px; }
@@ -3558,7 +3554,6 @@ img.ex-tab-cover {
 .price-combo dt { color: #c5d0ea; font-size: .98rem; }
 .price-combo dd { margin: 0; color: var(--yellow); font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
 .price-combo p { grid-column: 1 / -1; margin: 0; color: #9fabce; font-size: .88rem; line-height: 1.45; }
-.price-cta { display: flex; justify-content: center; margin-top: 22px; }
 [data-theme="light"] .kid .price-covers li { border-color: #e6ebf5; }
 [data-theme="light"] .kid .price-covers strong, [data-theme="light"] .kid .price-combo > strong { color: var(--ink); }
 [data-theme="light"] .kid .price-covers span, [data-theme="light"] .kid .price-combo p { color: #6b6890; }
@@ -3705,7 +3700,10 @@ img.ex-tab-cover {
   margin-left: auto; padding: 4px 12px; border-radius: 999px;
   background: var(--group, #f0b429); color: #14203f; font-size: .85rem; font-weight: 800; white-space: nowrap;
 }
-.catalog-shelf.is-lead .catalog-bar { box-shadow: 0 0 0 1px color-mix(in srgb, var(--group, #f0b429) 70%, transparent), 0 0 22px color-mix(in srgb, var(--group, #f0b429) 28%, transparent); }
+/* Todos os temas com a mesma luz dourada dos botões do menu (André, 29/12/2026). */
+.kid:not(.studio-app) .catalog-bar {
+  box-shadow: 0 0 0 1px rgba(244,183,64,.5), 0 0 22px rgba(244,183,64,.32);
+}
 [data-theme="light"] .kid .catalog-bar {
   background: linear-gradient(90deg, color-mix(in srgb, var(--group, #7aa2ff) 30%, #fff), color-mix(in srgb, var(--group, #7aa2ff) 10%, #fff));
   color: #1f3568;
@@ -3773,3 +3771,35 @@ img.ex-tab-cover {
 .hero-series-inner:has(> .hero-shot:nth-child(2) img[data-wide="1"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hero-series-inner > .hero-shot:nth-child(2):has(img[data-wide="1"]) { aspect-ratio: 2 / 1; }
 .hero-series-inner > .hero-shot:nth-child(2) img { object-fit: cover; object-position: 50% 50%; }
+
+/* ---------- Textos gerais centralizados no site (André, 29/12/2026) ---------- */
+/* Valores */
+.price-grid, .price-combo { text-align: center; }
+.price-tag { align-self: center; }
+.price-card .price-lead, .price-card .price-note, .price-combo p { text-wrap: balance; }
+.price-card dl.price-box > div { flex-direction: column; align-items: center; gap: 2px; }
+.price-combo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; }
+.price-combo dl { justify-content: center; }
+.price-combo dl > div { flex-wrap: wrap; justify-content: center; gap: 2px 10px; }
+.kid .price-go { align-self: center; justify-content: center; margin-top: 14px; max-width: 100%; box-sizing: border-box; text-align: center; }
+[data-theme="light"] .kid .price-book .cat-notes-format { color: #6b6890; } /* "20 × 20 cm" ficava quase invisível no tema claro */
+@media (max-width: 360px) { .kid .price-go { padding-inline: 14px; font-size: 1rem; } }
+/* Cards dos livros (vitrine, catálogo e página do livro) e o card Livro Impresso */
+.cat-body, .cat-notes, .book-page-card, .catalog-shelf, .catalog-featured { text-align: center; }
+.cat-notes-sizes .cat-notes-format { justify-content: center; }
+.cat-note-grid .cat-note-line { flex-direction: column; align-items: center; gap: 6px; }
+.cat-note-grid .cat-note-line .cat-opt { margin-top: 0; }
+.cat-note-grid .cat-note-line p { width: 100%; text-wrap: balance; }
+.cat-note-line p, .cat-notes-sizes .cat-note-extras { text-align: center; }
+.kid .catalog-bar { justify-content: center; text-align: center; }
+.catalog-bar-note { margin-left: 0; }
+.catalog-subgroup-title { text-align: center; }
+.book-page .book-tag { align-self: center; }
+.book-page .book-sheet .cat-actions { justify-content: center; }
+/* Vídeos, avaliações, perguntas, frase abaixo do carrossel e faixa de atributos */
+.vid-card figcaption, .rev-card, .faq-q, .faq-a p { text-align: center; }
+.vid-card figcaption p, .rev-card blockquote, .faq-a p { text-wrap: balance; }
+.rev-card figcaption { justify-content: center; }
+.faq-q { padding-left: 54px; } /* a seta à direita ocupa o mesmo espaço: a pergunta fica no centro */
+.khero-after .keyebrow { text-align: center; }
+.feat { justify-content: center; text-align: center; }

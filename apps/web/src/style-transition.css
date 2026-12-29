@@ -1,27 +1,43 @@
-/* Foto original, transição Realista e transição Cartoon — 15/12/2026 */
-.kid #estilos .ktitle { margin-bottom: 20px; }
-.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; }
-.st-card {
-  display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden;
-  border: 2px solid #26315a; border-radius: 22px; background: #172140; text-align: center;
+/* Uma foto, duas opções: três molduras lado a lado, depois do Passo a Passo — 29/12/2026 */
+.st-section { text-align: center; }
+.st-section:has(.st-zoom) { z-index: 400; } /* de perto, cobre também o menu do topo */
+.kid .st-section .ktitle { min-height: 0; margin-bottom: 12px; }
+.kid .st-lead { max-width: 44em; margin: 0 auto 12px; color: #b9c3e2; font-size: 1.12rem; font-weight: 500; line-height: 1.55; text-wrap: balance; }
+.kid .st-tap { margin: 0 0 20px; color: var(--yellow); font-size: 1rem; font-weight: 600; }
+/* As imagens têm o mesmo tamanho e ficam na mesma coluna das de Como Funciona e Passo a Passo (André, 29/12/2026):
+   21,5px e 46px descontam o quadro, as setas e as bordas de lá e a moldura daqui. */
+.st-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; padding: 0 21.5px; }
+.kid .st-frame {
+  position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; overflow: hidden; cursor: zoom-in;
+  box-sizing: border-box; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 8px; background: #0b1226; font: inherit;
+  /* a mesma luz do menu superior */
+  box-shadow: 0 0 0 1px rgba(244, 183, 64, .35), 0 0 24px rgba(244, 183, 64, .28);
+  transition: box-shadow .2s ease, transform .2s ease;
 }
-.kid .st-card h3 { margin: 0; padding: 14px 12px 12px; color: #fff; font-size: 1.2rem; line-height: 1.25; }
-.st-media {
-  position: relative; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; border: 0;
-  overflow: hidden; background: #0b1226; font: inherit;
-}
-.st-media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
-/* duas linhas reservadas: PT, EN e ES ocupam o mesmo espaço */
-.st-card figcaption { padding: 14px 16px 18px; color: #b9c2dc; font-weight: 600; font-size: 1rem; line-height: 1.45; min-height: 2.9em; text-wrap: balance; }
-.st-note { margin: 18px 0 0; text-align: center; color: #9fabce; font-size: .95rem; line-height: 1.45; }
-/* "Arraste e compare" em amarelo, do mesmo tamanho da nota (Ana, 16/12/2026) */
+.kid .st-frame:hover, .kid .st-frame:focus-visible { box-shadow: 0 0 0 1px rgba(244, 183, 64, .6), 0 0 34px rgba(244, 183, 64, .5); transform: translateY(-2px); }
+.kid .st-frame:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.st-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.st-frame::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(8, 13, 32, .82)); }
+.st-name { position: absolute; left: 10px; right: 10px; bottom: 14px; z-index: 1; color: #fff; font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.st-frame-foto .st-name { color: var(--yellow); }
+.kid .st-note { margin: 16px 0 0; color: #9fabce; font-size: .95rem; line-height: 1.45; }
 .kid .st-invite { color: var(--yellow); font-weight: 700; }
 
-/* Posição em que o rosto da arte cai em cima do rosto da foto. */
-.st-realista { --from: translate(-84.73%, -3.26%) rotate(-13.01deg) scale(2.39); --delay: 0s; }
-.st-cartoon { --from: translate(-61.6%, 1.03%) rotate(-10.93deg) scale(1.99); --delay: -.9s; }
+/* Imagem de perto */
+.st-zoom { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; overflow: auto; background: rgba(5, 9, 24, .84); }
+.st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 12px; background: #172140; text-align: center; }
+.kid .st-zoom-box h3 { margin: 0; padding: 14px 16px 2px; color: #fff; font-size: 1.3rem; }
+.kid .st-zoom-box p { margin: 0; padding: 0 18px 18px; color: #b9c2dc; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+.kid .st-zoom-close {
+  position: absolute; top: 10px; left: 10px; z-index: 3; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgba(11, 18, 38, .72); color: #fff; box-shadow: none; cursor: pointer;
+}
+.st-zoom-close svg { width: 22px; height: 22px; }
+.kid .st-zoom-close:focus-visible { outline: 3px solid var(--yellow); }
+.st-media { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: #0b1226; }
+.st-media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+
 /* Sem animação ou arrastando: a linha fica em --pos, com a arte à esquerda e a foto à direita. */
-.st-art { transform: var(--from); transform-origin: 0 0; }
 .st-photo { clip-path: inset(0 0 0 var(--pos)); }
 .st-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 18px 4px rgba(244, 183, 64, .75); }
 .st-knob {
@@ -45,20 +61,18 @@
 .st-toggle:focus-visible { outline: 3px solid var(--yellow); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .st-art, .st-photo, .st-line {
-    animation-duration: 9s; animation-delay: var(--delay); animation-iteration-count: infinite;
+  .st-photo, .st-line {
+    animation-duration: 8s; animation-iteration-count: infinite;
     animation-timing-function: linear; animation-play-state: paused;
   }
-  .st-art { animation-name: st-art; }
   .st-photo { animation-name: st-photo; }
   .st-line { animation-name: st-line; }
-  .is-running .st-art, .is-running .st-photo, .is-running .st-line { animation-play-state: running; }
-  .is-manual .st-art, .is-manual .st-photo, .is-manual .st-line { animation: none; }
+  .is-running .st-photo, .is-running .st-line { animation-play-state: running; }
+  .is-manual .st-photo, .is-manual .st-line { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kid .st-toggle { display: none; } }
-/* foto -> a linha passa e revela a arte -> a cena abre -> volta para a foto */
-/* Começa dividido ao meio (metade arte, metade foto): a foto nunca cobre o card inteiro,
-   então os três cards não ficam iguais (Ana, 16/12/2026). */
+/* foto -> a linha passa e revela a arte -> volta para a foto. As três imagens têm o mesmo enquadramento. */
+/* Começa dividido ao meio: metade arte, metade foto. */
 @keyframes st-photo {
   0%, 14% { clip-path: inset(0 0 0 50%); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
   38% { clip-path: inset(0 0 0 100%); opacity: 1; }
@@ -74,22 +88,20 @@
   93.1% { left: 50%; opacity: 0; }
   100% { left: 50%; opacity: 1; }
 }
-@keyframes st-art {
-  0%, 44% { transform: var(--from); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66%, 100% { transform: translate(0%, 0%) rotate(0deg) scale(1); }
-}
 
 /* Botão logo abaixo do Passo a passo */
 .passo-cta { display: flex; justify-content: center; padding: 0 22px 40px; }
 
+[data-theme="light"] .kid .st-lead { color: #4f4c74; }
+[data-theme="light"] .kid .st-tap { color: #8a5a00; }
 [data-theme="light"] .kid .st-note { color: #6b6890; }
 
+@media (max-width: 900px) { .st-row { gap: 22px; padding: 0; } }
 @media (max-width: 760px) {
-  .st-grid { grid-template-columns: 1fr; gap: 16px; }
-  .st-note { min-height: 2.9em; }
-  /* No celular não cabe numa linha: o convite fica sozinho na primeira. */
-  .kid .st-invite { display: block; }
-  .st-sep { display: none; }
+  /* Continuam lado a lado no celular; de perto, é só tocar. */
+  .st-row { gap: 9px; }
+  .kid .st-frame { border-width: 3px; border-radius: 6px; }
+  .st-name { left: 3px; right: 3px; bottom: 6px; font-size: clamp(.8rem, 3.7vw, 1.2rem); }
+  .kid .st-lead { font-size: 1.05rem; }
 }
-/* Celular pequeno: o título cabe em duas linhas, como em inglês e espanhol. */
-@media (max-width: 340px) { .kid #estilos .ktitle { font-size: 1.75rem; } }
+@media (prefers-reduced-motion: reduce) { .kid .st-frame { transition: none; } .kid .st-frame:hover { transform: none; } }

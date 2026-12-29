@@ -90,6 +90,12 @@ const HERO_STRIP: { name: string; cover: HeroAsset; page: HeroAsset; photo: Hero
     photo: heroAsset("foto-meupai-heroi.png"),
   },
   {
+    name: "Meme e Tata",
+    cover: heroAsset("capa-natalmemetata.png", "capa-natalmemetata-en.png", "capa-natalmemetata-es.png"),
+    page: heroAsset("pagina-natalmemetata.jpg", "pagina-natalmemetata-en.jpg", "pagina-natalmemetata-es.jpg"),
+    photo: heroAsset("foto-natalmemetata.jpg", "foto-natalmemetata-en.jpg", "foto-natalmemetata-es.jpg"),
+  },
+  {
     name: "Amor de Bisavó",
     cover: heroAsset("capa-amordebisavo.jpg", "capa-amordebisavo-en.jpg", "capa-amordebisavo-es.jpg"),
     page: heroAsset("pagina-amordebisavo.jpg", "pagina-amordebisavo-en.jpg", "pagina-amordebisavo-es.jpg"),
@@ -144,12 +150,6 @@ const HERO_STRIP: { name: string; cover: HeroAsset; page: HeroAsset; photo: Hero
     photo: heroAsset("foto-esther-higiene.png"),
   },
   {
-    name: "Meme e Tata",
-    cover: heroAsset("capa-natalmemetata.png", "capa-natalmemetata-en.png", "capa-natalmemetata-es.png"),
-    page: heroAsset("pagina-natalmemetata.jpg", "pagina-natalmemetata-en.jpg", "pagina-natalmemetata-es.jpg"),
-    photo: heroAsset("foto-natalmemetata.jpg", "foto-natalmemetata-en.jpg", "foto-natalmemetata-es.jpg"),
-  },
-  {
     name: "Matteo, Força no Motor, Gigante o Trator",
     cover: heroAsset("capa-matteo-trator.jpg", "capa-matteo-trator-en.jpg", "capa-matteo-trator-es.jpg"),
     page: heroAsset("pagina-matteo-trator.jpg", "pagina-matteo-trator-en.jpg", "pagina-matteo-trator-es.jpg"),
@@ -172,12 +172,6 @@ const HERO_STRIP: { name: string; cover: HeroAsset; page: HeroAsset; photo: Hero
     cover: heroAsset("capa-nanoaventuras.png", "capa-nanoaventuras-en.png", "capa-nanoaventuras-es.png"),
     page: heroAsset("pagina-nanoaventuras.jpg", "pagina-nanoaventuras-en.jpg", "pagina-nanoaventuras-es.jpg"),
     photo: heroAsset("foto-nanoaventuras.jpg", "foto-nanoaventuras-en.jpg", "foto-nanoaventuras-es.jpg"),
-  },
-  {
-    name: "Feliz Natal, Família",
-    cover: heroAsset("capa-feliz-natal-familia.png", "capa-feliz-natal-familia-en.png", "capa-feliz-natal-familia-es.png"),
-    page: heroAsset("pagina-feliz-natal-familia.png", "pagina-feliz-natal-familia-en.png", "pagina-feliz-natal-familia-es.png"),
-    photo: heroAsset("foto-feliz-natal-familia.png", "foto-feliz-natal-familia-en.png", "foto-feliz-natal-familia-es.png"),
   },
   {
     name: "Segredos Do Dinossauro, Enzo",
@@ -714,6 +708,8 @@ const CATALOG_THEMES = [
 ];
 /** Fora do site. O índice permanece no catálogo para não deslocar /livro dos demais. */
 const HIDDEN_BOOK_INDEXES = new Set([3, 13, 16, 17, 32, 48, 50, 58, 61]);
+/** Só no catálogo, fora da página principal e da Cartoon: Feliz Natal, Família (André, 29/12/2026). */
+const HOME_CATALOG_SKIP = new Set([59]);
 /** Vitrine em linhas de 3: família, fé e esportes; depois capas da mesma família de cor. */
 const HOME_CATALOG_ORDER = [
   21, 30, 22,
@@ -730,7 +726,7 @@ const HOME_CATALOG_ORDER = [
   24, 41, 42,
   51, 55, 35,
   45, 58,
-  10, 59, 60,
+  10, 60,
   61, 62,
   63,
   64,
@@ -2059,7 +2055,7 @@ function exampleName(name: string, lang: Lang): string {
     "Lucas e seu amigo Max": 23, "Esther e os Superpoderes da Higiene": 24,
     "Matteo, Força no Motor, Gigante o Trator": 57, "Feliz 90 Anos, Nonna": 51,
     "Maria e os Segredos do Fundo do Mar": 43, "Nano e suas Aventuras": 10,
-    "Feliz Natal, Família": 59, "Segredos Do Dinossauro, Enzo": 60,
+    "Segredos Do Dinossauro, Enzo": 60,
   };
   return lang !== "pt" && index[name] !== undefined ? I18N[lang].catalog[index[name]].t : name;
 }
@@ -2395,8 +2391,8 @@ function coverPill(copy: (typeof FORMAT_COPY)[Lang], choice: "hard" | "soft", te
 }
 // Seção "Valores" da landing: os mesmos preços de FORMAT_COPY e de PRICE_EXTRA_* / PRICE_DIGITAL_* (config.py / Render).
 // Três formatos: P-Book (impresso), E-Book (PDF) e V-Book (vídeo).
-type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; book?: boolean; note: string };
-type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string }; cta: string };
+type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; book?: boolean; note: string; cta: string };
+type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string; cta: string } };
 const PRICES_COPY: Record<Lang, PricesCopy> = {
   pt: {
     title: "Valores",
@@ -2409,28 +2405,31 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         rows: [],
         book: true,
         note: "Frete não incluído.",
+        cta: "Criar Livro Impresso",
       },
       {
         tag: "E-Book",
         title: "PDF",
         lead: "O livro em PDF, com o mesmo visual em qualquer tela: celular, tablet ou computador. Bom para compartilhar e usar em lembranças de aniversário, chá de bebê, noivado e casamento.",
         rows: [["Junto com o Livro Impresso", "+ R$ 29"], ["Só o E-Book, sem Impressão", "R$ 177"]],
-        note: "Fica pronto na plataforma, sem frete.",
+        note: "Disponível diretamente na plataforma, sem custo de frete.",
+        cta: "Criar PDF",
       },
       {
         tag: "V-Book",
         title: "Vídeo Book",
         lead: "O livro em vídeo: a história animada, página por página, para assistir e compartilhar.",
         rows: [["Junto com o Livro Impresso", "+ R$ 109"], ["Só o V-Book, sem Impressão", "R$ 289"]],
-        note: "Fica pronto na plataforma, sem frete.",
+        note: "Disponível diretamente na plataforma, sem custo de frete.",
+        cta: "Criar Livro em Vídeo",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
       rows: [["Junto com o Livro Impresso", "+ R$ 119"], ["Só Digital, sem Impressão", "R$ 299"]],
       note: "Sem o livro impresso, o valor já inclui a criação do livro.",
+      cta: "Criar os Dois",
     },
-    cta: "Criar",
   },
   en: {
     title: "Prices",
@@ -2443,28 +2442,31 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         rows: [],
         book: true,
         note: "Prices in Brazilian reais (BRL). Shipping not included.",
+        cta: "Create Printed Book",
       },
       {
         tag: "E-Book",
         title: "PDF",
         lead: "The book as a PDF, with the same look on any screen: phone, tablet or computer. Good to share and to use in birthday, baby shower, engagement and wedding keepsakes.",
         rows: [["With the Printed Book", "+ R$ 29"], ["E-Book Only, No Printing", "R$ 177"]],
-        note: "Ready on the platform, no shipping.",
+        note: "Available directly on the platform, with no shipping cost.",
+        cta: "Create PDF",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "The book as a video: the animated story, page by page, to watch and share.",
         rows: [["With the Printed Book", "+ R$ 109"], ["V-Book Only, No Printing", "R$ 289"]],
-        note: "Ready on the platform, no shipping.",
+        note: "Available directly on the platform, with no shipping cost.",
+        cta: "Create Video Book",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
       rows: [["With the Printed Book", "+ R$ 119"], ["Digital Only, No Printing", "R$ 299"]],
       note: "Without the printed book, the price already includes creating the book.",
+      cta: "Create Both",
     },
-    cta: "Create",
   },
   es: {
     title: "Precios",
@@ -2477,28 +2479,31 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         rows: [],
         book: true,
         note: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
+        cta: "Crear Libro Impreso",
       },
       {
         tag: "E-Book",
         title: "PDF",
         lead: "El libro en PDF, con el mismo aspecto en cualquier pantalla: móvil, tableta u ordenador. Bueno para compartir y usar en recuerdos de cumpleaños, baby shower, compromiso y boda.",
         rows: [["Junto con el Libro Impreso", "+ $5.990"], ["Solo el E-Book, sin Impresión", "$41.990"]],
-        note: "Queda listo en la plataforma, sin envío.",
+        note: "Disponible directamente en la plataforma, sin costo de envío.",
+        cta: "Crear PDF",
       },
       {
         tag: "V-Book",
         title: "Video Book",
         lead: "El libro en video: la historia animada, página a página, para ver y compartir.",
         rows: [["Junto con el Libro Impreso", "+ $25.990"], ["Solo el V-Book, sin Impresión", "$66.990"]],
-        note: "Queda listo en la plataforma, sin envío.",
+        note: "Disponible directamente en la plataforma, sin costo de envío.",
+        cta: "Crear Libro en Video",
       },
     ],
     combo: {
       title: "E-Book + V-Book",
       rows: [["Junto con el Libro Impreso", "+ $27.990"], ["Solo Digital, sin Impresión", "$68.990"]],
       note: "Sin el libro impreso, el precio ya incluye la creación del libro.",
+      cta: "Crear los Dos",
     },
-    cta: "Crear",
   },
 };
 export type CatalogCardBook = {
@@ -3175,7 +3180,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
   });
   const catalogBooks = t.catalog
         .map((c, i) => ({ c, i }))
-        .filter(({ i }) => !HIDDEN_BOOK_INDEXES.has(i) && (variant === "cartoon"
+        .filter(({ i }) => !HIDDEN_BOOK_INDEXES.has(i) && !HOME_CATALOG_SKIP.has(i) && (variant === "cartoon"
           ? Boolean(CARTOON_COVER[i]) && Boolean(catalogCoverFile(i, "pt", "cartoon"))
           : Boolean(catalogCoverFile(i, "pt", "photo"))))
         .sort((a, b) => {
@@ -3732,14 +3737,14 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         </div>
       </section>
 
-      <StyleTransition lang={lang} />
-
       <PhotoSteps lang={lang} example={variant === "cartoon" ? "cartoon" : "father"} />
       <div className="passo-cta">
         <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-steps-cta">
           {{ pt: "Crie Seu Livro", en: "Create Your Book", es: "Crea Tu Libro" }[lang]}
         </Link>
       </div>
+
+      <StyleTransition lang={lang} />
 
       {/* VALORES — todos os preços num só lugar */}
       <section className="ksection ksection-como" id="valores" data-testid="landing-prices">
@@ -3796,6 +3801,8 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                   </dl>
                 )}
                 <p className="price-note">{group.note}</p>
+                {/* Um botão em cada formato (André, 29/12/2026). O formato é escolhido no pedido, depois da prévia. */}
+                <Link to={createHref} className="kbtn kbtn-primary price-go" data-testid="landing-price-create">{group.cta}</Link>
               </div>
             ))}
           </div>
@@ -3810,9 +3817,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
               ))}
             </dl>
             <p>{PRICES_COPY[lang].combo.note}</p>
-          </div>
-          <div className="price-cta">
-            <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-prices-cta">{PRICES_COPY[lang].cta}</Link>
+            <Link to={createHref} className="kbtn kbtn-primary price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
           </div>
         </div>
       </section>
