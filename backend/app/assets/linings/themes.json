@@ -1,0 +1,1401 @@
+{
+ "themes": {
+  "nautico": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "barco-branco",
+    "farol",
+    "barco-amarelo",
+    "aviao-de-papel",
+    "veleiro",
+    "barco-azul",
+    "ancora"
+   ],
+   "small": [
+    "p-estrela-mar",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "natal": {
+   "background": "#FBF0DC",
+   "dots": "#E5C07A",
+   "big": [
+    "bola-vermelha",
+    "azevinho",
+    "estrela-grande",
+    "presente-natal",
+    "sino",
+    "bola-dourada",
+    "floco-grande",
+    "bola-verde"
+   ],
+   "small": [
+    "p-estrela",
+    "p-floco-dourado",
+    "p-coracao",
+    "p-floco"
+   ]
+  },
+  "pascoa": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "ovo-rosa",
+    "rabbit",
+    "tulip",
+    "ovo-azul",
+    "butterfly",
+    "carrot",
+    "ovo-amarelo"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-lilas",
+    "p-estrela-branca"
+   ]
+  },
+  "aniversario": {
+   "background": "#F9D7E1",
+   "dots": "#FFFFFF",
+   "big": [
+    "birthday-cake",
+    "balloon",
+    "wrapped-gift",
+    "cupcake",
+    "party-popper",
+    "crown",
+    "confetti-ball"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-lilas"
+   ]
+  },
+  "espaco": {
+   "background": "#C3CDEE",
+   "dots": "#FFFFFF",
+   "big": [
+    "rocket",
+    "ringed-planet",
+    "sparkles",
+    "globe-showing-americas",
+    "satellite",
+    "crescent-moon",
+    "telescope"
+   ],
+   "small": [
+    "p-estrela",
+    "p-estrela-branca",
+    "p-coracao-lilas",
+    "p-estrela"
+   ]
+  },
+  "dinossauros": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "sauropod",
+    "volcano",
+    "palm-tree",
+    "t-rex",
+    "bone",
+    "herb",
+    "egg"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-verde",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "mar": {
+   "background": "#BDE6E8",
+   "dots": "#FFFFFF",
+   "big": [
+    "fish",
+    "spiral-shell",
+    "turtle",
+    "coral",
+    "dolphin",
+    "crab",
+    "octopus"
+   ],
+   "small": [
+    "p-estrela-mar",
+    "p-coracao-azul",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "praia": {
+   "background": "#F8E6C4",
+   "dots": "#FFFFFF",
+   "big": [
+    "umbrella-on-ground",
+    "spiral-shell",
+    "ice-cream",
+    "sailboat",
+    "sun",
+    "palm-tree",
+    "crab"
+   ],
+   "small": [
+    "p-estrela-mar",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "esporte": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "soccer-ball",
+    "trophy",
+    "running-shoe",
+    "sports-medal",
+    "running-shirt",
+    "stopwatch",
+    "goal-net"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "hoquei": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "field-hockey",
+    "trophy",
+    "running-shoe",
+    "sports-medal",
+    "running-shirt",
+    "stopwatch",
+    "goal-net"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "passeio": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "bicycle",
+    "deciduous-tree",
+    "kite",
+    "sun-behind-small-cloud",
+    "butterfly",
+    "house-with-garden",
+    "sunflower"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "bailarina": {
+   "background": "#F9D7E1",
+   "dots": "#FFFFFF",
+   "big": [
+    "ballet-shoes",
+    "ribbon",
+    "crown",
+    "musical-notes",
+    "rose",
+    "sparkles",
+    "dress"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-lilas",
+    "p-estrela-branca"
+   ]
+  },
+  "princesa": {
+   "background": "#DDD3F2",
+   "dots": "#FFFFFF",
+   "big": [
+    "crown",
+    "castle",
+    "rose",
+    "magic-wand",
+    "gem-stone",
+    "ribbon",
+    "butterfly"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-lilas",
+    "p-estrela-branca"
+   ]
+  },
+  "heroi": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "shield",
+    "high-voltage",
+    "glowing-star",
+    "estrela-grande",
+    "sports-medal",
+    "rocket",
+    "trophy"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "bombeiro": {
+   "background": "#FBDCC4",
+   "dots": "#FFFFFF",
+   "big": [
+    "fire-engine",
+    "fire-extinguisher",
+    "rescue-workers-helmet",
+    "fire",
+    "ladder",
+    "shield",
+    "house"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "policial": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "police-car",
+    "shield",
+    "vertical-traffic-light",
+    "glowing-star",
+    "helicopter",
+    "flashlight",
+    "house"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca",
+    "p-coracao"
+   ]
+  },
+  "cachorro": {
+   "background": "#F8E6C4",
+   "dots": "#FFFFFF",
+   "big": [
+    "dog-face",
+    "bone",
+    "paw-prints",
+    "soccer-ball",
+    "dog",
+    "house",
+    "heart-with-ribbon"
+   ],
+   "small": [
+    "p-coracao-coral",
+    "p-estrela",
+    "p-coracao-rosa",
+    "p-estrela-branca"
+   ]
+  },
+  "gato": {
+   "background": "#FBDCC4",
+   "dots": "#FFFFFF",
+   "big": [
+    "cat-face",
+    "yarn",
+    "paw-prints",
+    "fish",
+    "cat",
+    "house",
+    "heart-with-ribbon"
+   ],
+   "small": [
+    "p-coracao-coral",
+    "p-estrela",
+    "p-coracao-rosa",
+    "p-estrela-branca"
+   ]
+  },
+  "animais": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "lion",
+    "palm-tree",
+    "elephant",
+    "parrot",
+    "giraffe",
+    "leaf-fluttering-in-wind",
+    "monkey"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-verde",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "fazenda": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "tractor",
+    "sunflower",
+    "cow",
+    "sheaf-of-rice",
+    "rooster",
+    "house-with-garden",
+    "ewe"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-verde"
+   ]
+  },
+  "aventura": {
+   "background": "#F8E6C4",
+   "dots": "#FFFFFF",
+   "big": [
+    "compass",
+    "mountain",
+    "backpack",
+    "camping",
+    "world-map",
+    "evergreen-tree",
+    "hiking-boot"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-verde",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "viagem": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "airplane",
+    "luggage",
+    "world-map",
+    "camera",
+    "compass",
+    "globe-showing-americas",
+    "palm-tree"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "jardim": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "sunflower",
+    "butterfly",
+    "tulip",
+    "lady-beetle",
+    "potted-plant",
+    "honeybee",
+    "blossom"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-verde",
+    "p-estrela-branca"
+   ]
+  },
+  "planeta": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "globe-showing-americas",
+    "seedling",
+    "droplet",
+    "recycling-symbol",
+    "deciduous-tree",
+    "sun",
+    "leaf-fluttering-in-wind"
+   ],
+   "small": [
+    "p-coracao-verde",
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca"
+   ]
+  },
+  "familia": {
+   "background": "#F9D7E1",
+   "dots": "#FFFFFF",
+   "big": [
+    "house-with-garden",
+    "two-hearts",
+    "bouquet",
+    "love-letter",
+    "framed-picture",
+    "balloon",
+    "sun-behind-small-cloud"
+   ],
+   "small": [
+    "p-coracao-coral",
+    "p-estrela",
+    "p-coracao-rosa",
+    "p-estrela-branca"
+   ]
+  },
+  "bebe": {
+   "background": "#BDE6E8",
+   "dots": "#FFFFFF",
+   "big": [
+    "teddy-bear",
+    "baby-bottle",
+    "cloud",
+    "front-facing-baby-chick",
+    "socks",
+    "rainbow",
+    "footprints"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca"
+   ]
+  },
+  "noite": {
+   "background": "#C3CDEE",
+   "dots": "#FFFFFF",
+   "big": [
+    "crescent-moon",
+    "cloud",
+    "owl",
+    "teddy-bear",
+    "sparkles",
+    "open-book",
+    "bed"
+   ],
+   "small": [
+    "p-estrela",
+    "p-estrela-branca",
+    "p-coracao-lilas",
+    "p-estrela"
+   ]
+  },
+  "motores": {
+   "background": "#FBDCC4",
+   "dots": "#FFFFFF",
+   "big": [
+    "racing-car",
+    "wrench",
+    "wheel",
+    "gear",
+    "toolbox",
+    "automobile",
+    "nut-and-bolt"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "construcao": {
+   "background": "#F8E6C4",
+   "dots": "#FFFFFF",
+   "big": [
+    "building-construction",
+    "hammer",
+    "rescue-workers-helmet",
+    "brick",
+    "toolbox",
+    "straight-ruler",
+    "house"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "aprender": {
+   "background": "#FBF0DC",
+   "dots": "#E5C07A",
+   "big": [
+    "open-book",
+    "pencil",
+    "puzzle-piece",
+    "backpack",
+    "abacus",
+    "input-latin-letters",
+    "crayon"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "artes": {
+   "background": "#FBF0DC",
+   "dots": "#E5C07A",
+   "big": [
+    "artist-palette",
+    "crayon",
+    "rainbow",
+    "paintbrush",
+    "framed-picture",
+    "butterfly",
+    "pencil"
+   ],
+   "small": [
+    "p-coracao-lilas",
+    "p-estrela",
+    "p-coracao-coral",
+    "p-coracao-verde"
+   ]
+  },
+  "musica": {
+   "background": "#DDD3F2",
+   "dots": "#FFFFFF",
+   "big": [
+    "musical-notes",
+    "guitar",
+    "drum",
+    "trumpet",
+    "violin",
+    "maracas",
+    "musical-keyboard"
+   ],
+   "small": [
+    "p-coracao-lilas",
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca"
+   ]
+  },
+  "poupanca": {
+   "background": "#CFE9D3",
+   "dots": "#FFFFFF",
+   "big": [
+    "pig-face",
+    "coin",
+    "seedling",
+    "calendar",
+    "money-bag",
+    "glowing-star",
+    "basket"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-verde",
+    "p-estrela-branca",
+    "p-coracao-coral"
+   ]
+  },
+  "comida": {
+   "background": "#FBDCC4",
+   "dots": "#FFFFFF",
+   "big": [
+    "red-apple",
+    "carrot",
+    "banana",
+    "strawberry",
+    "ear-of-corn",
+    "watermelon",
+    "grapes"
+   ],
+   "small": [
+    "p-coracao-verde",
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca"
+   ]
+  },
+  "higiene": {
+   "background": "#BDE6E8",
+   "dots": "#FFFFFF",
+   "big": [
+    "bathtub",
+    "toothbrush",
+    "bubbles",
+    "soap",
+    "duck",
+    "sponge",
+    "droplet"
+   ],
+   "small": [
+    "p-coracao-azul",
+    "p-estrela-branca",
+    "p-estrela",
+    "p-coracao-coral"
+   ]
+  },
+  "emocoes": {
+   "background": "#DDD3F2",
+   "dots": "#FFFFFF",
+   "big": [
+    "smiling-face-with-smiling-eyes",
+    "rainbow",
+    "two-hearts",
+    "cloud",
+    "speech-balloon",
+    "sun",
+    "balloon"
+   ],
+   "small": [
+    "p-coracao-coral",
+    "p-estrela",
+    "p-coracao-azul",
+    "p-coracao-verde"
+   ]
+  },
+  "cidade": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "vertical-traffic-light",
+    "bus",
+    "bicycle",
+    "school",
+    "automobile",
+    "deciduous-tree",
+    "stop-sign"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  },
+  "cuidados": {
+   "background": "#BDE6E8",
+   "dots": "#FFFFFF",
+   "big": [
+    "adhesive-bandage",
+    "stethoscope",
+    "ambulance",
+    "heart-with-ribbon",
+    "thermometer",
+    "hospital",
+    "telephone-receiver"
+   ],
+   "small": [
+    "p-coracao",
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca"
+   ]
+  },
+  "fe": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "dove",
+    "open-book",
+    "ewe",
+    "rainbow",
+    "sheaf-of-rice",
+    "glowing-star",
+    "herb"
+   ],
+   "small": [
+    "p-coracao-coral",
+    "p-estrela",
+    "p-coracao-azul",
+    "p-estrela-branca"
+   ]
+  },
+  "casamento": {
+   "background": "#F9D7E1",
+   "dots": "#FFFFFF",
+   "big": [
+    "ring",
+    "bouquet",
+    "two-hearts",
+    "dove",
+    "love-letter",
+    "rose",
+    "ribbon"
+   ],
+   "small": [
+    "p-coracao-rosa",
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca"
+   ]
+  },
+  "historias": {
+   "background": "#BFDFF3",
+   "dots": "#FFFFFF",
+   "big": [
+    "open-book",
+    "balloon",
+    "rainbow",
+    "teddy-bear",
+    "kite",
+    "sun-behind-small-cloud",
+    "rocket"
+   ],
+   "small": [
+    "p-estrela",
+    "p-coracao-coral",
+    "p-estrela-branca",
+    "p-coracao-azul"
+   ]
+  }
+ },
+ "catalog": {
+  "0": "esporte",
+  "1": "bailarina",
+  "2": "passeio",
+  "4": "esporte",
+  "5": "familia",
+  "6": "familia",
+  "7": "familia",
+  "8": "familia",
+  "9": "natal",
+  "10": "aventura",
+  "11": "cachorro",
+  "12": "cachorro",
+  "14": "familia",
+  "15": "heroi",
+  "18": "dinossauros",
+  "19": "familia",
+  "20": "fe",
+  "21": "heroi",
+  "22": "familia",
+  "23": "cachorro",
+  "24": "higiene",
+  "25": "construcao",
+  "26": "bombeiro",
+  "27": "policial",
+  "28": "heroi",
+  "29": "familia",
+  "30": "nautico",
+  "31": "pascoa",
+  "33": "aventura",
+  "34": "animais",
+  "35": "poupanca",
+  "36": "hoquei",
+  "37": "familia",
+  "38": "fe",
+  "39": "familia",
+  "40": "familia",
+  "41": "aniversario",
+  "42": "passeio",
+  "43": "mar",
+  "44": "familia",
+  "45": "natal",
+  "46": "familia",
+  "47": "fe",
+  "49": "espaco",
+  "51": "aniversario",
+  "52": "motores",
+  "53": "bailarina",
+  "54": "familia",
+  "55": "aniversario",
+  "56": "familia",
+  "57": "fazenda",
+  "58": "historias",
+  "59": "natal",
+  "60": "dinossauros",
+  "61": "familia",
+  "62": "princesa",
+  "63": "jardim",
+  "64": "passeio",
+  "65": "noite",
+  "66": "artes",
+  "67": "casamento",
+  "68": "esporte",
+  "69": "dinossauros",
+  "70": "dinossauros",
+  "71": "mar",
+  "72": "mar",
+  "73": "praia",
+  "74": "espaco",
+  "75": "espaco",
+  "76": "espaco",
+  "77": "princesa",
+  "78": "princesa",
+  "79": "princesa",
+  "80": "heroi",
+  "81": "familia",
+  "82": "familia",
+  "83": "bebe",
+  "84": "bebe",
+  "85": "bebe",
+  "86": "casamento",
+  "87": "casamento",
+  "88": "familia",
+  "89": "familia",
+  "90": "familia",
+  "91": "esporte",
+  "92": "pascoa",
+  "93": "pascoa",
+  "94": "fe",
+  "95": "natal",
+  "96": "aniversario",
+  "97": "artes",
+  "98": "artes",
+  "99": "comida",
+  "100": "higiene",
+  "101": "higiene",
+  "102": "higiene",
+  "103": "emocoes",
+  "104": "emocoes",
+  "105": "emocoes",
+  "106": "noite",
+  "107": "noite",
+  "108": "noite",
+  "109": "aprender",
+  "110": "aprender",
+  "111": "construcao",
+  "112": "aprender",
+  "113": "aprender",
+  "114": "aprender",
+  "115": "poupanca",
+  "116": "poupanca",
+  "117": "poupanca",
+  "118": "bebe",
+  "119": "fe",
+  "120": "fe",
+  "121": "fe",
+  "122": "fe",
+  "123": "fe",
+  "124": "familia",
+  "125": "emocoes",
+  "126": "aprender",
+  "127": "aprender",
+  "128": "cidade",
+  "129": "cuidados",
+  "130": "jardim",
+  "131": "animais",
+  "132": "jardim",
+  "133": "planeta",
+  "134": "planeta",
+  "135": "planeta",
+  "136": "artes",
+  "137": "musica",
+  "138": "artes",
+  "139": "aprender",
+  "140": "comida",
+  "141": "higiene",
+  "142": "noite",
+  "143": "comida",
+  "144": "aprender",
+  "145": "aprender",
+  "146": "poupanca",
+  "147": "aprender"
+ },
+ "words": {
+  "natal": [
+   "natal",
+   "navidad",
+   "natalin",
+   "noel",
+   "christmas",
+   "santa",
+   "xmas"
+  ],
+  "pascoa": [
+   "pascoa",
+   "pascua",
+   "easter",
+   "coelh",
+   "conejo",
+   "bunny"
+  ],
+  "aniversario": [
+   "aniversari",
+   "cumplean",
+   "birthday",
+   "parabens"
+  ],
+  "casamento": [
+   "casament",
+   "boda",
+   "wedding",
+   "alianca",
+   "noiv",
+   "novios",
+   "bride"
+  ],
+  "bombeiro": [
+   "bombeir",
+   "bomber",
+   "firefight"
+  ],
+  "policial": [
+   "policia",
+   "police"
+  ],
+  "hoquei": [
+   "hockey",
+   "hoquei"
+  ],
+  "bailarina": [
+   "bailarin",
+   "ballet",
+   "bale",
+   "ballerina"
+  ],
+  "princesa": [
+   "princes",
+   "reino",
+   "reina",
+   "rainha",
+   "castel",
+   "castillo",
+   "castle",
+   "princess",
+   "queen",
+   "fada",
+   "hada",
+   "fairy",
+   "unicorni",
+   "unicorn"
+  ],
+  "dinossauros": [
+   "dinossaur",
+   "dinosaur",
+   "dino"
+  ],
+  "espaco": [
+   "espaco",
+   "espacial",
+   "espacio",
+   "space",
+   "planetas",
+   "planets",
+   "foguete",
+   "cohete",
+   "rocket",
+   "astronaut",
+   "estrelas",
+   "estrellas",
+   "stars",
+   "marte",
+   "galaxia",
+   "galaxy"
+  ],
+  "nautico": [
+   "barco",
+   "barqu",
+   "barca",
+   "veleiro",
+   "velero",
+   "barcos",
+   "boat",
+   "boats",
+   "sailboat",
+   "pescari",
+   "pesca",
+   "pescar",
+   "fishing",
+   "marinheir",
+   "marinero",
+   "sailor",
+   "pirata",
+   "pirate",
+   "navio",
+   "porto",
+   "puerto",
+   "lago",
+   "lake"
+  ],
+  "mar": [
+   "mar",
+   "oceano",
+   "ocean",
+   "sea",
+   "mermaid",
+   "sereia",
+   "sirena",
+   "recife",
+   "arrecife",
+   "reef",
+   "peixe",
+   "peces",
+   "pez",
+   "fish",
+   "tartarug",
+   "tortug",
+   "turtle",
+   "baleia",
+   "ballena",
+   "whale",
+   "golfinh",
+   "delfin",
+   "dolphin"
+  ],
+  "praia": [
+   "praia",
+   "playa",
+   "beach",
+   "areia",
+   "arena",
+   "surf"
+  ],
+  "cachorro": [
+   "cachorr",
+   "cao",
+   "perro",
+   "perrito",
+   "dog",
+   "puppy"
+  ],
+  "gato": [
+   "gato",
+   "gata",
+   "gatinh",
+   "gatito",
+   "cat",
+   "kitten"
+  ],
+  "fazenda": [
+   "fazenda",
+   "granja",
+   "farm",
+   "trator",
+   "tractor",
+   "cavalo",
+   "caballo",
+   "horse",
+   "vaca",
+   "cow"
+  ],
+  "animais": [
+   "animais",
+   "animal",
+   "animales",
+   "animals",
+   "zoo",
+   "selva",
+   "jungle",
+   "safari",
+   "leao",
+   "leon",
+   "lion",
+   "elefante",
+   "elephant",
+   "girafa",
+   "jirafa",
+   "giraffe",
+   "floresta",
+   "amazonia"
+  ],
+  "esporte": [
+   "futebol",
+   "futbol",
+   "football",
+   "soccer",
+   "goleir",
+   "arquero",
+   "goalkeeper",
+   "craque",
+   "gol",
+   "esport",
+   "deport",
+   "sport",
+   "basquet",
+   "basketball",
+   "volei",
+   "voley",
+   "natacao",
+   "campea",
+   "campeon",
+   "champion",
+   "judo",
+   "tenis",
+   "tennis"
+  ],
+  "motores": [
+   "carro",
+   "carros",
+   "corrida",
+   "carrera",
+   "car",
+   "cars",
+   "race",
+   "motor",
+   "motores",
+   "engine",
+   "moto",
+   "mecanic",
+   "mechanic",
+   "caminha",
+   "camion",
+   "truck"
+  ],
+  "construcao": [
+   "constru",
+   "build",
+   "builder",
+   "obra",
+   "pedreir"
+  ],
+  "viagem": [
+   "viagem",
+   "viaje",
+   "travel",
+   "trip",
+   "aviao",
+   "avion",
+   "airplane",
+   "plane",
+   "voo",
+   "vuelo"
+  ],
+  "aventura": [
+   "aventur",
+   "adventur",
+   "explor",
+   "montanh",
+   "montana",
+   "mountain",
+   "acampa",
+   "camping",
+   "trilha"
+  ],
+  "musica": [
+   "music",
+   "canta",
+   "cancao",
+   "cancion",
+   "sing",
+   "song",
+   "danca",
+   "baile",
+   "dance",
+   "instrument"
+  ],
+  "artes": [
+   "cores",
+   "colores",
+   "colors",
+   "colours",
+   "pint",
+   "paint",
+   "arte",
+   "artist",
+   "desenh",
+   "dibuj",
+   "draw"
+  ],
+  "comida": [
+   "comida",
+   "food",
+   "fruta",
+   "fruit",
+   "cozinh",
+   "cocin",
+   "cook",
+   "chef",
+   "aliment",
+   "receita",
+   "receta",
+   "bolo"
+  ],
+  "jardim": [
+   "jardi",
+   "garden",
+   "flor",
+   "flores",
+   "flower",
+   "horta",
+   "huerta",
+   "borbolet",
+   "maripos",
+   "butterfl",
+   "semente",
+   "semilla",
+   "seed"
+  ],
+  "planeta": [
+   "planeta",
+   "planet",
+   "recicl",
+   "recycl",
+   "natureza",
+   "naturaleza",
+   "nature",
+   "terra",
+   "tierra",
+   "earth",
+   "agua",
+   "water"
+  ],
+  "noite": [
+   "noite",
+   "noche",
+   "night",
+   "dormir",
+   "sleep",
+   "lua",
+   "luna",
+   "moon",
+   "sonho",
+   "sueno",
+   "dream"
+  ],
+  "bebe": [
+   "bebe",
+   "baby",
+   "nasc",
+   "nacim",
+   "newborn",
+   "born",
+   "sorriso"
+  ],
+  "higiene": [
+   "higiene",
+   "hygiene",
+   "dente",
+   "diente",
+   "teeth",
+   "banho",
+   "bano",
+   "bath",
+   "penico"
+  ],
+  "poupanca": [
+   "econom",
+   "poup",
+   "ahorr",
+   "saving",
+   "dinheiro",
+   "dinero",
+   "money",
+   "cofrinho"
+  ],
+  "emocoes": [
+   "emoc",
+   "emotion",
+   "raiva",
+   "rabia",
+   "anger",
+   "medo",
+   "miedo",
+   "fear",
+   "sentiment",
+   "feeling"
+  ],
+  "heroi": [
+   "superhero",
+   "super-hero",
+   "heroi",
+   "heroe",
+   "hero",
+   "heroina",
+   "superpoder"
+  ],
+  "fe": [
+   "deus",
+   "dios",
+   "god",
+   "jesus",
+   "biblia",
+   "bible",
+   "oracao",
+   "oracion",
+   "prayer",
+   "fe",
+   "faith",
+   "pastor",
+   "anjo",
+   "angel"
+  ],
+  "passeio": [
+   "bicicleta",
+   "bici",
+   "bike",
+   "bicycle",
+   "passeio",
+   "paseo",
+   "parque",
+   "park"
+  ],
+  "aprender": [
+   "escola",
+   "escuela",
+   "school",
+   "aprend",
+   "learn",
+   "numero",
+   "number",
+   "letra",
+   "letter",
+   "alfabeto",
+   "alphabet",
+   "contar"
+  ],
+  "familia": [
+   "familia",
+   "family",
+   "amor",
+   "love",
+   "mae",
+   "mama",
+   "madre",
+   "mom",
+   "mother",
+   "pai",
+   "papa",
+   "padre",
+   "dad",
+   "father",
+   "vovo",
+   "avo",
+   "abuel",
+   "grand",
+   "irma",
+   "herman",
+   "brother",
+   "sister",
+   "tio",
+   "tia",
+   "uncle",
+   "aunt",
+   "primo",
+   "prima",
+   "cousin"
+  ]
+ }
+}
