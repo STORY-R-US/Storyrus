@@ -1,6 +1,4 @@
 /* Azul do "US" do logo no lugar do verde: selecionado, concluído e campo em foco (André, 29/12/2026). */
-:root { --logo-us: #8fc0f0; --logo-us-deep: #3a5fae; --logo-us-ink: #14203f; }
-[data-theme="light"] { --logo-us: #3a5fae; --logo-us-ink: #fff; }
 /* Estúdio (/app) — mesma superfície visual da landing (.kid), sem alterar landing.css */
 
 .studio-app.kid {

@@ -1,15 +1,17 @@
 /* Uma foto, duas opções: três molduras lado a lado, depois do Passo a Passo — 29/12/2026 */
-.st-section { text-align: center; }
+.st-section { text-align: left; }
 .st-section:has(.st-zoom) { z-index: 400; } /* de perto, cobre também o menu do topo */
-.kid .st-section .ktitle { min-height: 0; margin-bottom: 12px; }
-.kid .st-lead { max-width: 44em; margin: 0 auto 12px; color: #b9c3e2; font-size: 1.12rem; font-weight: 500; line-height: 1.55; text-wrap: balance; }
+.kid .st-section .ktitle { max-width: 14em; min-height: 0; margin-bottom: 12px; }
+.kid .st-lead { max-width: 38em; margin: 0 0 12px; color: #b9c3e2; font-size: 1.12rem; font-weight: 500; line-height: 1.55; }
 .kid .st-tap { margin: 0 0 20px; color: var(--yellow); font-size: 1rem; font-weight: 600; }
+/* No Estúdio os outros quadros não têm a luz; este tem a borda dourada como na página principal. */
+.studio-app #estilos .como-panel { border-color: rgba(244,183,64,.45); box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 22px rgba(244,183,64,.24), 0 16px 36px rgba(0,0,0,.35); }
 /* As imagens têm o mesmo tamanho e ficam na mesma coluna das de Como Funciona e Passo a Passo (André, 29/12/2026):
-   21,5px e 46px descontam o quadro, as setas e as bordas de lá e a moldura daqui. */
-.st-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; padding: 0 21.5px; }
+   46px e -2px descontam as setas e as bordas de lá e a moldura daqui. */
+.st-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; margin: 0 -2px; }
 .kid .st-frame {
   position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; overflow: hidden; cursor: zoom-in;
-  box-sizing: border-box; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 8px; background: #0b1226; font: inherit;
+  box-sizing: border-box; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 20px; background: #0b1226; font: inherit;
   /* a mesma luz do menu superior */
   box-shadow: 0 0 0 1px rgba(244, 183, 64, .35), 0 0 24px rgba(244, 183, 64, .28);
   transition: box-shadow .2s ease, transform .2s ease;
@@ -18,14 +20,14 @@
 .kid .st-frame:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .st-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .st-frame::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(8, 13, 32, .82)); }
-.st-name { position: absolute; left: 10px; right: 10px; bottom: 14px; z-index: 1; color: #fff; font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.st-name { position: absolute; left: 18px; right: 12px; bottom: 14px; z-index: 1; color: #fff; font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; line-height: 1.15; text-align: left; }
 .st-frame-foto .st-name { color: var(--yellow); }
 .kid .st-note { margin: 16px 0 0; color: #9fabce; font-size: .95rem; line-height: 1.45; }
 .kid .st-invite { color: var(--yellow); font-weight: 700; }
 
 /* Imagem de perto */
 .st-zoom { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; overflow: auto; background: rgba(5, 9, 24, .84); }
-.st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 12px; background: #172140; text-align: center; }
+.st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 24px; background: #172140; text-align: center; }
 .kid .st-zoom-box h3 { margin: 0; padding: 14px 16px 2px; color: #fff; font-size: 1.3rem; }
 .kid .st-zoom-box p { margin: 0; padding: 0 18px 18px; color: #b9c2dc; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
 .kid .st-zoom-close {
@@ -89,19 +91,17 @@
   100% { left: 50%; opacity: 1; }
 }
 
-/* Botão logo abaixo do Passo a passo */
-.passo-cta { display: flex; justify-content: center; padding: 0 22px 40px; }
-
 [data-theme="light"] .kid .st-lead { color: #4f4c74; }
 [data-theme="light"] .kid .st-tap { color: #8a5a00; }
 [data-theme="light"] .kid .st-note { color: #6b6890; }
 
-@media (max-width: 900px) { .st-row { gap: 22px; padding: 0; } }
+@media (max-width: 900px) { .st-row { gap: 22px; margin: 0; } }
 @media (max-width: 760px) {
   /* Continuam lado a lado no celular; de perto, é só tocar. */
   .st-row { gap: 9px; }
-  .kid .st-frame { border-width: 3px; border-radius: 6px; }
-  .st-name { left: 3px; right: 3px; bottom: 6px; font-size: clamp(.8rem, 3.7vw, 1.2rem); }
+  .kid .st-frame { border-width: 3px; border-radius: 13px; }
+  .kid #estilos .como-panel { padding-inline: 12px; }
+  .st-name { left: 6px; right: 0; bottom: 6px; font-size: clamp(.68rem, 3.3vw, 1.2rem); }
   .kid .st-lead { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { .kid .st-frame { transition: none; } .kid .st-frame:hover { transform: none; } }

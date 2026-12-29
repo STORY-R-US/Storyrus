@@ -126,20 +126,22 @@ export function StyleTransition({ lang }: { lang: Lang }) {
   const [zoom, setZoom] = useState<Frame | null>(null);
   const close = useCallback(() => setZoom(null), []);
   return (
-    <section className="ksection st-section" id="estilos" data-testid="landing-styles">
-      <h2 className="ktitle">{t.title}</h2>
-      <p className="st-lead">{t.lead}</p>
-      <p className="st-tap">{t.tap}</p>
-      <div className="st-row">
-        {FRAMES.map((frame) => (
-          <button type="button" key={frame} className={`st-frame st-frame-${frame}`} aria-label={`${t.open}: ${t[frame][0]}`} aria-haspopup="dialog"
-            onClick={() => setZoom(frame)} data-testid={`landing-style-${frame}`}>
-            <img src={exUrl(FRAME_IMG[frame])} alt="" loading="lazy" draggable={false} />
-            <span className="st-name">{t[frame][0]}</span>
-          </button>
-        ))}
+    <section className="ksection ksection-como st-section" id="estilos" data-testid="landing-styles">
+      <div className="como-panel">
+        <h2 className="ktitle">{t.title}</h2>
+        <p className="st-lead">{t.lead}</p>
+        <p className="st-tap">{t.tap}</p>
+        <div className="st-row">
+          {FRAMES.map((frame) => (
+            <button type="button" key={frame} className={`st-frame st-frame-${frame}`} aria-label={`${t.open}: ${t[frame][0]}`} aria-haspopup="dialog"
+              onClick={() => setZoom(frame)} data-testid={`landing-style-${frame}`}>
+              <img src={exUrl(FRAME_IMG[frame])} alt="" loading="lazy" draggable={false} />
+              <span className="st-name">{t[frame][0]}</span>
+            </button>
+          ))}
+        </div>
+        <p className="st-note">{t.note}</p>
       </div>
-      <p className="st-note">{t.note}</p>
       {zoom ? <ZoomDialog frame={zoom} lang={lang} onClose={close} /> : null}
     </section>
   );

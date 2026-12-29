@@ -800,7 +800,7 @@ const NAV_CAT_META = [
   },
   {
     id: "voce-e-eu",
-    color: "#b48ad4",
+    color: "#ffffff", // branco no lugar do roxo (André, 29/12/2026)
     subs: [
       { href: "/app?tema=mothers_day" },
       { href: "/app?tema=fathers_day" },
@@ -3738,11 +3738,6 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
       </section>
 
       <PhotoSteps lang={lang} example={variant === "cartoon" ? "cartoon" : "father"} />
-      <div className="passo-cta">
-        <Link to={createHref} className="kbtn kbtn-primary big" data-testid="landing-steps-cta">
-          {{ pt: "Crie Seu Livro", en: "Create Your Book", es: "Crea Tu Libro" }[lang]}
-        </Link>
-      </div>
 
       <StyleTransition lang={lang} />
 
@@ -3802,7 +3797,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                 )}
                 <p className="price-note">{group.note}</p>
                 {/* Um botão em cada formato (André, 29/12/2026). O formato é escolhido no pedido, depois da prévia. */}
-                <Link to={createHref} className="kbtn kbtn-primary price-go" data-testid="landing-price-create">{group.cta}</Link>
+                <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{group.cta}</Link>
               </div>
             ))}
           </div>
@@ -3817,7 +3812,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
               ))}
             </dl>
             <p>{PRICES_COPY[lang].combo.note}</p>
-            <Link to={createHref} className="kbtn kbtn-primary price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
+            <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
           </div>
         </div>
       </section>
