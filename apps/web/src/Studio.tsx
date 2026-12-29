@@ -1316,7 +1316,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       <main id="studio-main" className="studio-page" aria-busy={busy || undefined}>
         {!orderSent && <StudioIntro lang={lang} />}
         {!orderSent && <PhotoSteps lang={lang} example="studio" />}
-        {!orderSent && <StyleTransition lang={lang} />}
+        {!orderSent && <StyleTransition lang={lang} books={false} />}
         {project && assets?.photos_authorized === false && (
           <MediaReauthorization projectId={project.id} lang={lang}
             onAuthorized={() => void api.getAssets(project.id).then(setAssets).catch(() => {})} />

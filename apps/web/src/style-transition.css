@@ -30,6 +30,7 @@
 .st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 5px solid; border-color: #f6c95f #d99a2b #c8871f #eab244; border-radius: 24px; background: #172140; text-align: center; }
 .kid .st-zoom-box h3 { margin: 0; padding: 14px 16px 2px; color: #fff; font-size: 1.3rem; }
 .kid .st-zoom-box p { margin: 0; padding: 0 18px 18px; color: #b9c2dc; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+.kid .st-books { margin: 0 16px 20px; padding: 12px 22px; font-size: 1rem; justify-content: center; }
 .kid .st-zoom-close {
   position: absolute; top: 10px; left: 10px; z-index: 3; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: rgba(11, 18, 38, .72); color: #fff; box-shadow: none; cursor: pointer;

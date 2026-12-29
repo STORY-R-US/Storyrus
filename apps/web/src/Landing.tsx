@@ -3264,14 +3264,17 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
     };
   }, []);
 
+  // Realista e Cartoon, no menu, abrem direto em "Nossos Livros" daquele estilo (André, 29/12/2026).
+  // Depende da navegação inteira: o clique repetido no mesmo botão também leva até lá.
+  const { hash, key: navigation } = useLocation();
   useEffect(() => {
-    const id = window.location.hash.replace("#", "");
+    const id = hash.replace("#", "");
     const el = id ? document.getElementById(id) : null;
     if (!el) return;
     const offset = (headerRef.current?.getBoundingClientRect().height ?? 0) + 12;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top });
-  }, []);
+  }, [hash, navigation, variant]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -3359,11 +3362,11 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
             <div className="khead-bar-inner">
               <nav className="kcats" aria-label={t.cats_label}>
                 <CatalogMenus lang={lang} variant={variant} only="livros" onNavigate={closeNav} />
-                <Link to="/" className="kcat-btn" style={{ "--cat": "#7aa2ff" } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
+                <Link to="/#catalogo" className="kcat-btn" style={{ "--cat": "#7aa2ff" } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
                   <span className="kcat-dot" style={{ background: "#7aa2ff", boxShadow: "0 0 10px rgba(122,162,255,.95)" }} />
                   {t.realistic_link}
                 </Link>
-                <Link to="/cartoon" className="kcat-btn" style={{ "--cat": "#3ecf8e" } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
+                <Link to="/cartoon#catalogo" className="kcat-btn" style={{ "--cat": "#3ecf8e" } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
                   <span className="kcat-dot" style={{ background: "#3ecf8e", boxShadow: "0 0 10px rgba(62,207,142,.95)" }} />
                   {t.cartoon_link}
                 </Link>
@@ -3571,8 +3574,8 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
           </div>
           <div className="kmobile-section">
             <p className="kmobile-label">{t.quick_links}</p>
-            <Link className="kmobile-link" to="/" onClick={closeNav}>{t.realistic_link}</Link>
-            <Link className="kmobile-link" to="/cartoon" onClick={closeNav}>{t.cartoon_link}</Link>
+            <Link className="kmobile-link" to="/#catalogo" onClick={closeNav}>{t.realistic_link}</Link>
+            <Link className="kmobile-link" to="/cartoon#catalogo" onClick={closeNav}>{t.cartoon_link}</Link>
             <a className="kmobile-link" href="#como" onClick={closeNav}>{t.passo_title}</a>
             <a className="kmobile-link" href="#videos" onClick={closeNav}>{t.videos_link}</a>
             <a className="kmobile-link" href="#reviews" onClick={closeNav}>{t.reviews_link}</a>

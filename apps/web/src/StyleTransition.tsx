@@ -16,6 +16,7 @@ const COPY = {
     realista: ["Realista", "O rosto de cada um continua real e o cenário vira ilustração."],
     cartoon: ["Cartoon", "As pessoas e o cenário viram desenho animado."],
     note: "Exemplo ilustrativo. O resultado varia de acordo com a foto.",
+    books: { realista: "Ver Livros em Realista", cartoon: "Ver Livros em Cartoon" },
     drag: "Arraste e compare", open: "Ver de perto", close: "Fechar",
     pause: "Pausar animação", play: "Continuar animação", compare: "Comparar a foto com o estilo",
   },
@@ -27,6 +28,7 @@ const COPY = {
     realista: ["Realistic", "The faces stay real and the scene is illustrated."],
     cartoon: ["Cartoon", "The people and the scene become a cartoon."],
     note: "Illustrative example. Results vary with the photo.",
+    books: { realista: "See Realistic Books", cartoon: "See Cartoon Books" },
     drag: "Drag and compare", open: "Closer look", close: "Close",
     pause: "Pause animation", play: "Resume animation", compare: "Compare the photo with the style",
   },
@@ -38,6 +40,7 @@ const COPY = {
     realista: ["Realista", "El rostro de cada uno sigue real y el escenario se ilustra."],
     cartoon: ["Cartoon", "Las personas y el escenario se vuelven dibujo animado."],
     note: "Ejemplo ilustrativo. El resultado varía según la foto.",
+    books: { realista: "Ver Libros en Realista", cartoon: "Ver Libros en Cartoon" },
     drag: "Desliza y compara", open: "Ver de cerca", close: "Cerrar",
     pause: "Pausar animación", play: "Continuar animación", compare: "Comparar la foto con el estilo",
   },
@@ -45,6 +48,8 @@ const COPY = {
 
 const FRAMES = ["foto", "realista", "cartoon"] as const;
 type Frame = (typeof FRAMES)[number];
+/** "Nossos Livros" de cada estilo, o mesmo destino dos botões Realista e Cartoon do menu. */
+const BOOKS_HREF = { realista: "/#catalogo", cartoon: "/cartoon#catalogo" } as const;
 const FRAME_IMG: Record<Frame, string> = {
   foto: "estilo-pai-foto.webp", realista: "estilo-pai-realista.webp", cartoon: "estilo-pai-cartoon.webp",
 };
@@ -80,7 +85,7 @@ function TransitionMedia({ style, label, compare, toggle, paused, onToggle }: {
 }
 
 /** Imagem de perto. Em Realista e Cartoon, a linha passa pela foto e a pessoa pode arrastar. */
-function ZoomDialog({ frame, lang, onClose }: { frame: Frame; lang: Lang; onClose: () => void }) {
+function ZoomDialog({ frame, lang, books, onClose }: { frame: Frame; lang: Lang; books: boolean; onClose: () => void }) {
   const t = COPY[lang];
   const [name, text] = t[frame];
   const [paused, setPaused] = useState(false);
@@ -89,13 +94,13 @@ function ZoomDialog({ frame, lang, onClose }: { frame: Frame; lang: Lang; onClos
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    return () => opener?.focus();
+    return () => opener?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { onClose(); return; }
       if (event.key !== "Tab") return;
-      const items = [...boxRef.current!.querySelectorAll<HTMLElement>("button, input")];
+      const items = [...boxRef.current!.querySelectorAll<HTMLElement>("button, input, a[href]")];
       const last = items[items.length - 1];
       if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); items[0].focus(); }
@@ -115,13 +120,15 @@ function ZoomDialog({ frame, lang, onClose }: { frame: Frame; lang: Lang; onClos
               paused={paused} onToggle={() => setPaused((value) => !value)} />}
         <h3>{name}</h3>
         <p>{text}{frame === "foto" ? null : <> <span className="st-invite">{t.drag}.</span></>}</p>
+        {books && frame !== "foto" ? <a className="kbtn kbtn-blue st-books" href={BOOKS_HREF[frame]} onClick={onClose} data-testid="landing-style-books">{t.books[frame]}</a> : null}
       </div>
     </div>
   );
 }
 
-/** Uma foto e, ao lado, a mesma criança em Realista e em Cartoon. */
-export function StyleTransition({ lang }: { lang: Lang }) {
+/** Uma foto e, ao lado, a mesma família em Realista e em Cartoon.
+ *  `books={false}` no Estúdio: sair para a vitrine perderia o que a pessoa já preencheu. */
+export function StyleTransition({ lang, books = true }: { lang: Lang; books?: boolean }) {
   const t = COPY[lang];
   const [zoom, setZoom] = useState<Frame | null>(null);
   const close = useCallback(() => setZoom(null), []);
@@ -142,7 +149,7 @@ export function StyleTransition({ lang }: { lang: Lang }) {
         </div>
         <p className="st-note">{t.note}</p>
       </div>
-      {zoom ? <ZoomDialog frame={zoom} lang={lang} onClose={close} /> : null}
+      {zoom ? <ZoomDialog frame={zoom} lang={lang} books={books} onClose={close} /> : null}
     </section>
   );
 }

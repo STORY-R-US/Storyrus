@@ -46,6 +46,17 @@ describe("uma foto, duas opções: Realista e Cartoon", () => {
     expect(dialog).not.toHaveTextContent("Arraste e compare");
   });
 
+  it("de perto, Realista e Cartoon levam a Nossos Livros do estilo, menos no Estúdio", () => {
+    const { rerender } = render(<StyleTransition lang="pt" />);
+    fireEvent.click(screen.getByTestId("landing-style-realista"));
+    expect(screen.getByRole("link", { name: "Ver Livros em Realista" })).toHaveAttribute("href", "/#catalogo");
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    fireEvent.click(screen.getByTestId("landing-style-cartoon"));
+    expect(screen.getByRole("link", { name: "Ver Livros em Cartoon" })).toHaveAttribute("href", "/cartoon#catalogo");
+    rerender(<StyleTransition lang="pt" books={false} />);
+    expect(screen.queryByTestId("landing-style-books")).toBeNull();
+  });
+
   it("de perto, deixa pausar, arrastar e depois volta a animar", () => {
     vi.useFakeTimers();
     try {
