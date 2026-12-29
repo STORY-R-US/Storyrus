@@ -423,7 +423,8 @@ async def test_complete_integrated_preview_and_print_pages(reference_studio, mon
     if page_count == 16:
         db.refresh(project)
         pdf = PdfReader(io.BytesIO(store[project.ebook_url]))
-        assert len(pdf.pages) == 18  # cover, sixteen integrated pages, back cover
+        # Capa flexível: capa, reverso com a estampa, dezesseis páginas e contracapa.
+        assert len(pdf.pages) == 19
     if model == "family":
         revised = story.replace(passages[1], "Lia rega a flor com carinho.")
         book_profile.update(project, stories={"pt-BR": revised})
@@ -1282,8 +1283,9 @@ async def test_complete_flow_requires_each_approval_and_keeps_16_paired_pages(st
     assert p.book_profile["stage"] == "book_ready"
     assert p.book_approved_at is None
     pdf = PdfReader(io.BytesIO(store[p.ebook_url]))
-    assert len(pdf.pages) == 18  # cover + 16 interior + back
-    assert round(float(pdf.pages[1].mediabox.width) * 2.54 / 72) == 21
+    assert len(pdf.pages) == 19  # capa + reverso + 16 do miolo + contracapa
+    assert round(float(pdf.pages[1].mediabox.width) * 2.54 / 72) == 42
+    assert round(float(pdf.pages[2].mediabox.width) * 2.54 / 72) == 21
     # 06/12/2026: a marca da contracapa sai da arte limpa no padrão atual, e a
     # contracapa antiga (marca gravada na arte) é refeita na próxima montagem.
     from app.workers.handlers.master_book import _assets

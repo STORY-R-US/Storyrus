@@ -231,6 +231,7 @@ def _outlined(layer: Image.Image, stroke: int) -> Image.Image:
 # 15/12/2026 (Ana, card "LOGO FINAL APROVADO OPCAO - A"): logo novo, com o livro
 # aberto no lugar da estrela do R. 16/12/2026 (André): "o logo não é azul é só esse",
 # ou seja, o logo A nas cores dele (versão de fundo claro), igual em todos os livros.
+# 24/12/2026 (card da Ana): "livros personalizados" no azul do "US", só na contracapa.
 # Uma arte por idioma (brand/contracapa-marca-*.png); a posição e o tamanho seguem
 # os da referência, em larguras do logo (W).
 BRAND_INK = (33, 37, 61)
@@ -299,53 +300,51 @@ def _wordmark(width: int, language: str | None) -> tuple[Image.Image, float]:
     return layer, tuple(value * unit / _MARK_WORD for value in _MARK_ORIGIN)
 
 
+# Cartão do QR (24/12/2026, André: "o quadrado do QR code está desproporcional"): a mesma
+# folga em volta do QR. Medidas na unidade da referência (px, ver `_ref`).
+QR_SIDE, QR_PAD, QR_GAP = 98.0, 12.0, 8.5
+QR_VISIT, QR_LINE_GAP, QR_SITE, QR_BOTTOM = 7.2, 5.0, 88.0, 9.5
+
+
 def _qr_card(width: int, visit: str) -> Image.Image:
-    """Cartão branco da referência: QR com o livro do R, "visite nosso site" e o site."""
+    """Cartão branco: QR com o livro do R, "visite nosso site" e o site."""
     unit = width * BACK_WORD_WIDTH
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    card_w = round(unit * _ref(142))
-    card_h = round(unit * _ref(153))
+    qr_side = round(unit * _ref(QR_SIDE))
+    pad = round(unit * _ref(QR_PAD))
+    card_w = qr_side + pad * 2
+    # "VISITE NOSSO SITE" em Poppins e "storyrus.ai" em Nunito Black.
+    small = ImageFont.truetype(str(BRAND_TAG_FONT), 100)
+    cap = probe.textbbox((0, 0), "V", font=small)
+    small = ImageFont.truetype(
+        str(BRAND_TAG_FONT), max(6, round(100 * unit * _ref(QR_VISIT) / (cap[3] - cap[1])))
+    )
+    cap = probe.textbbox((0, 0), "V", font=small)
+    letter = small.size * 0.1
+    site = _fit_font(BRAND_SITE_FONT, "storyrus.ai", unit * _ref(QR_SITE), probe)
+    box = probe.textbbox((0, 0), "storyrus.ai", font=site)
+    visit_top = pad + qr_side + unit * _ref(QR_GAP)
+    site_top = visit_top + (cap[3] - cap[1]) + unit * _ref(QR_LINE_GAP)
+    card_h = round(site_top + (box[3] - box[1]) + unit * _ref(QR_BOTTOM))
     card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(card)
     draw.rounded_rectangle(
         (0, 0, card_w - 1, card_h - 1), radius=round(card_w * 0.1), fill=(255, 255, 255, 255)
     )
-    qr_side = round(unit * _ref(98))
-    qx = (card_w - qr_side) // 2
-    qy = round(unit * _ref(185 - 177))
     qr = Image.open(QR_H).convert("RGBA").resize((qr_side, qr_side), Image.Resampling.NEAREST)
-    card.alpha_composite(qr, (qx, qy))
+    card.alpha_composite(qr, (pad, pad))
     # Livro do R no meio do QR, sobre uma folga branca (QR com correção alta).
     book = round(qr_side * 0.32)
-    cxq, cyq = qx + qr_side // 2, qy + qr_side // 2
+    middle = pad + qr_side // 2
     mark = _book_r(book)
     plate = mark.getchannel("A").resize((round(book * 1.16),) * 2, Image.Resampling.LANCZOS)
     plate = plate.point(lambda v: 255 if v > 20 else 0)
-    card.paste((255, 255, 255, 255), (cxq - plate.width // 2, cyq - plate.height // 2), plate)
-    card.alpha_composite(mark, (cxq - book // 2, cyq - book // 2))
-    # "VISITE NOSSO SITE": Poppins, letra de 7/142 do cartão, topo em 294.
-    small = ImageFont.truetype(str(BRAND_TAG_FONT), 100)
-    cap = probe.textbbox((0, 0), "V", font=small)
-    small = ImageFont.truetype(
-        str(BRAND_TAG_FONT), max(6, round(100 * unit * _ref(7.2) / (cap[3] - cap[1])))
-    )
-    cap = probe.textbbox((0, 0), "V", font=small)
-    letter = small.size * 0.1
-    small_w = _spaced(probe, visit, small, letter)
-    _draw_spaced(
-        draw,
-        visit,
-        small,
-        (card_w - small_w) / 2,
-        unit * _ref(294 - 177) - cap[1],
-        letter,
-        BRAND_INK,
-    )
-    # "storyrus.ai": Nunito Black, 92/142 do cartão, topo do "t" em 306.
-    site = _fit_font(BRAND_SITE_FONT, "storyrus.ai", unit * _ref(92), probe)
-    box = probe.textbbox((0, 0), "storyrus.ai", font=site)
+    card.paste((255, 255, 255, 255), (middle - plate.width // 2, middle - plate.height // 2), plate)
+    card.alpha_composite(mark, (middle - book // 2, middle - book // 2))
+    visit_w = _spaced(probe, visit, small, letter)
+    _draw_spaced(draw, visit, small, (card_w - visit_w) / 2, visit_top - cap[1], letter, BRAND_INK)
     draw.text(
-        ((card_w - (box[2] - box[0])) / 2 - box[0], unit * _ref(306 - 177) - box[1]),
+        ((card_w - (box[2] - box[0])) / 2 - box[0], site_top - box[1]),
         "storyrus.ai",
         font=site,
         fill=BRAND_INK,
@@ -400,16 +399,44 @@ def pdf(
     *,
     size_cm: int,
     page_count: int | None = None,
+    opening: bytes | None = None,
+    closing: bytes | None = None,
 ) -> bytes:
-    """Capa, miolo (16 ou 20 páginas) e contracapa, cada uma em sangria de 5 mm.
+    """Livro completo, na ordem de leitura: capa, guarda, miolo, guarda e contracapa.
 
-    `pages` pode ser um gerador (com `page_count`): cada página é lida e
+    `opening` e `closing` são as folhas de duas páginas abertas (`lining_spreads`): na capa
+    dura, a guarda do início e a do final; na capa flexível, só o reverso, depois da capa.
+    `pages` (16 ou 20) pode ser um gerador (com `page_count`): cada página é lida e
     gravada no PDF uma de cada vez, sem segurar o miolo inteiro na memória.
     """
     count = len(pages) if page_count is None else page_count  # type: ignore[arg-type]
     if count not in (16, 20):
         raise ValueError("O miolo precisa ter exatamente 16 ou 20 paginas")
-    return _pages_pdf(itertools.chain([cover], pages, [back]), size_cm=size_cm)
+    before = [cover] if opening is None else [cover, opening]
+    after = [back] if closing is None else [closing, back]
+    return _pages_pdf(itertools.chain(before, pages, after), size_cm=size_cm)
+
+
+def lining_spreads(project, *, cover_type: str | None, size_cm: int) -> tuple[bytes, bytes | None]:
+    """Folhas de abertura e de fechamento do livro completo, no tema da história.
+
+    Mesmo desenho dos arquivos da gráfica, na definição do PDF do livro. Livro só digital
+    segue a capa dura: guarda no início e no final.
+    """
+    from app.workers import lining
+
+    soft = cover_type == "soft"
+    theme = lining.theme_for(project)
+
+    def spread(*, last: bool = False) -> bytes:
+        with lining.sheet(theme, trim_mm=size_cm * 10.0, soft_cover=soft, last=last) as sheet:
+            width = round(sheet.width * TARGET_PX / sheet.height)
+            with sheet.resize((width, TARGET_PX), Image.Resampling.LANCZOS) as small:
+                out = io.BytesIO()
+                small.save(out, "PNG")
+                return out.getvalue()
+
+    return spread(), None if soft else spread(last=True)
 
 
 def covers_pdf(back: bytes, front: bytes, *, size_cm: int, title: str = "") -> bytes:
@@ -581,7 +608,9 @@ def dedication_page(text: str, language: str | None = None) -> bytes:
 
 
 def _pages_pdf(frames: Iterable[bytes], *, size_cm: int, title: str = "") -> bytes:
-    from reportlab.lib.utils import ImageReader
+    import os
+    import tempfile
+
     from reportlab.pdfgen.canvas import Canvas
 
     # 20 cm de corte + 5 mm de sangria de cada lado = 210 mm.
@@ -591,19 +620,24 @@ def _pages_pdf(frames: Iterable[bytes], *, size_cm: int, title: str = "") -> byt
     if title:
         canvas.setTitle(f"STORY R US - {title}")
     canvas.setAuthor("STORY R US")
-    for data in frames:
-        with Image.open(io.BytesIO(data)) as original, original.convert("RGB") as rgb:
-            frame = (
-                rgb.resize((TARGET_PX, TARGET_PX), Image.Resampling.LANCZOS)
-                if rgb.size != (TARGET_PX, TARGET_PX)
-                else rgb
-            )
-            with frame, io.BytesIO() as encoded:
-                frame.save(encoded, "JPEG", quality=92)
-                encoded.seek(0)
-                canvas.drawImage(ImageReader(encoded), 0, 0, side, side)
-        canvas.showPage()
-    canvas.save()
+    # O JPEG vai por arquivo: o ReportLab copia os bytes para o PDF sem descomprimir a
+    # página (com 24 páginas, descomprimir passava de 300 MB no servidor de 512).
+    with tempfile.TemporaryDirectory(prefix="livro-") as folder:
+        for number, data in enumerate(frames):
+            path = os.path.join(folder, f"{number:03d}.jpg")
+            with Image.open(io.BytesIO(data)) as original, original.convert("RGB") as rgb:
+                # Guarda e reverso são folhas de duas páginas abertas; o resto é quadrado.
+                spread = rgb.width > rgb.height * 1.5
+                width = round(rgb.width * TARGET_PX / rgb.height) if spread else TARGET_PX
+                size = (width, TARGET_PX)
+                frame = rgb.resize(size, Image.Resampling.LANCZOS) if rgb.size != size else rgb
+                with frame:
+                    frame.save(path, "JPEG", quality=92)
+            wide = side * width / TARGET_PX
+            canvas.setPageSize((wide, side))
+            canvas.drawImage(path, 0, 0, wide, side)
+            canvas.showPage()
+        canvas.save()
     return output.getvalue()
 
 

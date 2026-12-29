@@ -2151,12 +2151,21 @@ async def page(db, job, project):
                         size_cm,
                     )
             title = profile["locales"][language]["title"]
+            opening = closing = None
+            try:
+                opening, closing = book_render.lining_spreads(
+                    project, cover_type=project.cover_type, size_cm=size_cm
+                )
+            except Exception:  # noqa: BLE001 - a estampa nunca segura o livro
+                logger.exception("lining_failed project=%s", project.id)
             blob = book_render.pdf(
                 cover_bytes,
                 (storage.get_bytes(a.storage_key) for a in pages),
                 back_bytes,
                 size_cm=size_cm,
                 page_count=len(pages),
+                opening=opening,
+                closing=closing,
             )
             key = _store(
                 db,

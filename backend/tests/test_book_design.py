@@ -112,7 +112,7 @@ def test_every_page_keeps_text_and_illustration_together_at_the_top(model):
     assert raw["interior"]["mode"] in {"text_left", "text_right"}
     design = book_design.resolve({"book_design": raw})
     assert design["interior"]["mode"] == "two_scenes"
-    assert design["interior"]["region"] == [0.09, 0.055, 0.91, 0.31]
+    assert design["interior"]["region"] == book_design.STANDARD_INTERIOR["region"]
     assert design["interior"]["alignment"] == "center"
     assert design["interior"]["catalog_mode"] == raw["interior"]["mode"]
     assert book_design.preview_interior(design)["mode"] == "two_scenes"
@@ -140,7 +140,7 @@ def test_catalog_pairs_are_no_longer_split_in_the_book_pipeline():
     raw = book_design.snapshot("catalog-realistic-9")
     profile = {"editorial": editorial_profile.snapshot(), "book_design": raw}
     policy = editorial_profile.policy(profile)
-    assert policy["referenceComposition"]["bodyRegion"] == [0.09, 0.055, 0.91, 0.31]
+    assert policy["referenceComposition"]["bodyRegion"] == book_design.STANDARD_INTERIOR["region"]
     assert policy["typography"]["bodyAlignment"] == "center"
 
 

@@ -559,13 +559,16 @@ def _shop_attachments(db, project, order) -> list[tuple[str, bytes]]:
 
 
 def _shop_lining(project, order, *, cover_type, size_cm: int) -> list[tuple[str, bytes]]:
-    """Guardas (capa dura) ou reverso (capa flexível). Um erro aqui não segura o livro."""
-    from app.workers import print_shop
+    """Guardas (capa dura) ou reverso (capa flexível), com a estampa do tema da história.
+
+    Um erro aqui não segura o livro.
+    """
+    from app.workers import lining, print_shop
 
     try:
         return print_shop.lining_files(
             order.code,
-            language=(project.language or "pt-BR").strip(),
+            theme=lining.theme_for(project),
             cover_type=cover_type,
             size_cm=size_cm,
             title=_book_title(project),
@@ -671,7 +674,10 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
             total = len(covers) + len(interior) + extra
             if total <= SHOP_ATTACHMENTS_MAX_BYTES:
                 cover_name, interior_name = print_shop.file_names(
-                    order.code, cover_type=cover_type, spine_mm=spine
+                    order.code,
+                    cover_type=cover_type,
+                    spine_mm=spine,
+                    stretched=cover_type == "hard" and not (front_extended and back_extended),
                 )
                 return [(cover_name, covers), (interior_name, interior), *lining]
             logger.warning(
@@ -701,13 +707,14 @@ def _shop_pdfs(db, project, order) -> list[tuple[str, bytes]] | None:
 def _shop_lining_note(names: list[str]) -> str:
     if any("_Guarda_" in name for name in names):
         return (
-            " O terceiro e o quarto são as guardas do início e do final: cada uma é uma folha de "
-            "duas páginas abertas, com dobra no centro e sangria de 5 mm."
+            " O terceiro e o quarto são as guardas do início e do final, com a estampa clara da "
+            "história: cada uma é uma folha de duas páginas abertas, com dobra no centro e "
+            "sangria de 5 mm."
         )
     if any("_Reverso_" in name for name in names):
         return (
-            " O terceiro é o reverso da capa (lado de dentro), com sobra para a lombada: "
-            "centralize a arte e corte o excesso dos lados."
+            " O terceiro é o reverso da capa (lado de dentro), com a estampa clara da história e "
+            "sobra para a lombada: centralize a arte e corte o excesso dos lados."
         )
     return ""
 
@@ -734,9 +741,14 @@ def _shop_main_files_note(cover_name: str) -> str:
             "O primeiro anexo traz a contracapa e a capa em páginas separadas, "
             f"com sangria de {bleed}, em 300 dpi. "
         )
+    if "_BORDA_ESTICADA_" in cover_name:
+        first += (
+            "ATENÇÃO, equipe: a IA não continuou a cena da capa ou da contracapa, e a sangria de "
+            "2 cm saiu com a borda esticada. Refaça a capa antes de mandar para a gráfica. "
+        )
     return first + (
         "O segundo é o miolo: dedicatória na primeira página, sem espelhar as páginas, "
-        "sangria de 5 mm, em 300 dpi."
+        "sangria de 5 mm, em 300 dpi, com o texto a 12 mm ou mais do corte."
     )
 
 

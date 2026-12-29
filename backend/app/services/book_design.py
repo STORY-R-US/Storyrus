@@ -129,13 +129,17 @@ def snapshot(model_id, *, version=None):
 # "Natal" de 20 páginas). Nenhum livro usa mais página só de texto + página só de imagem.
 STANDARD_INTERIOR = {
     "mode": "two_scenes",
-    "region": [0.09, 0.055, 0.91, 0.31],
+    # 28/12/2026 (André): o texto nasce a uns 14 mm do corte (a arte passa 5 mm dele). A IA
+    # costuma escrever um pouco acima do pedido; com 0.055 ele chegava a encostar no corte.
+    "region": [0.09, 0.09, 0.91, 0.345],
     "alignment": "center",
     "font_ratio": 0.038,
     "description": (
         "Every interior page is one full-bleed story scene with its own short passage. "
         "The passage sits centered near the top, in naturally quiet scenery (sky, wall, "
         "soft background), and the characters and action fill the lower part of the page. "
+        "The page is trimmed after printing: the first line starts about 9% below the top edge "
+        "and no letter comes closer than 9% to any edge, with plain scenery continuing past it. "
         "Never a text-only page, never an illustration-only page, no box, band or panel "
         "behind the text."
     ),
