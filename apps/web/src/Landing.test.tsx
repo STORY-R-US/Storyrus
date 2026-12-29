@@ -1061,6 +1061,25 @@ describe("Catálogo e página do livro", () => {
     expect(document.body).not.toHaveTextContent(/criar do zero/i);
   });
 
+  it("tema e subtema do catálogo são botões que mostram só os livros daquele tema", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={["/catalogo?modo=cartoon"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    await screen.findByRole("heading", { name: /nossos livros/i }, { timeout: 15000 });
+    const shelf = document.querySelector('.catalog-shelf[data-shelf="educativo"]') as HTMLElement;
+    expect(within(shelf).getByRole("link", { name: "Educativo" })).toHaveAttribute("href", "/catalogo?modo=cartoon#educativo");
+    const biblico = catalogMenuSections("pt", "cartoon").find((section) => section.id === "educativo")!.subs.find((sub) => sub.id === "biblico")!;
+    await user.click(within(shelf).getByRole("link", { name: "Bíblico" }));
+    expect(await screen.findByRole("heading", { name: "Educativo — Bíblico" })).toBeInTheDocument();
+    expect(new Set([...document.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href"))))
+      .toEqual(new Set(biblico.books.map((book) => `/livro/${book.catalogI}?modo=cartoon`)));
+    await user.click(screen.getByRole("button", { name: "Limpar Filtros" }));
+    expect(document.querySelectorAll(".catalog-shelf").length).toBe(4);
+  });
+
   it("abre a categoria ocasiões especiais com os livros das datas", async () => {
     render(
       <MemoryRouter initialEntries={["/catalogo/ocasioes"]}>

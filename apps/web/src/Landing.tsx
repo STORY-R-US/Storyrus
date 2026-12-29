@@ -3827,7 +3827,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
         <h2 className="ktitle reveal">{t.cat_title}</h2>
         <p className="ksub reveal">{t.cat_sub}</p>
         <CatalogBrowser books={catalogBooks} lang={lang}
-          featuredShelf={{ id: "esportes", name: { pt: "Esportes", en: "Sports", es: "Deportes" }[lang], indexes: [68, 4, 36] }}
+          featuredShelf={{ id: "esportes", name: { pt: "Esportes", en: "Sports", es: "Deportes" }[lang], indexes: [68, 4, 36], href: `${catalogBase}#aventuras-sport` }}
           renderBook={(book) => (
           <CatalogBookCard book={book} lang={lang} personalize={t.personalize}
             modo={variant === "cartoon" ? "cartoon" : "realista"} />

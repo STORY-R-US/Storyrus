@@ -133,6 +133,15 @@ describe("Studio — dados da criança", () => {
   });
 });
 
+describe("Studio — uma foto, duas opções", () => {
+  it("aparece logo abaixo dos passos, antes do formulário", async () => {
+    render(<Studio />);
+    const section = await screen.findByTestId("landing-styles");
+    expect(section.previousElementSibling).toHaveAttribute("id", "passo");
+    expect(within(section).getByRole("heading", { name: "Uma Foto, Duas Opções" })).toBeInTheDocument();
+  });
+});
+
 describe("Studio — gênero padrão", () => {
   it("abre com Feminino já acionado", async () => {
     const user = userEvent.setup();

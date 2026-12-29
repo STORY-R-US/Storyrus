@@ -1,5 +1,5 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 import type { CatalogCardBook, catalogSections } from "./Landing";
 import type { Lang } from "./i18n/lang";
 
@@ -14,6 +14,7 @@ type Shelf = { id: string; name: string; color: string; note?: string; books: Ca
 /** As datas comemorativas abrem o catálogo, com a mais próxima em destaque. */
 const LEAD_SECTION = "ocasioes";
 const bookKey = (book: CatalogCardBook) => book.catalogI ?? book.t;
+const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 /** Uma faixa por categoria, igual ao menu do topo: mesmas categorias, temas, nomes e livros.
  *  Um livro aparece em todos os temas a que pertence (André, 17/12/2026), como no menu. */
@@ -40,7 +41,7 @@ function catalogShelves(sections: Sections, nextLabel: string): Shelf[] {
 /** One inventory, shared by all locales; pagination never repeats a book. */
 export function CatalogBrowser({ books, sections = [], subSections, aliases = [], hash = "", showAll = false, featuredShelf, lang, renderBook }: {
   books: CatalogCardBook[];
-  featuredShelf?: { id: string; name: string; indexes: number[] };
+  featuredShelf?: { id: string; name: string; indexes: number[]; href: string };
   sections?: Sections;
   /** Temas e subtemas das faixas (os do menu); sem isso, usa os de `sections`. */
   subSections?: Sections;
@@ -54,8 +55,16 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
 }) {
   const [group, setGroup] = useState(hash.replace(/^#/, ""));
   const [more, setLimit] = useState(12);
+  const { search } = useLocation();
+  /** Tema e subtema são botões, como no menu do topo: ao tocar, ficam só os livros daquele tema. */
+  const themeLink = (id: string) => ({ to: `/catalogo${search}#${id}`, onClick: () => { setGroup(id); setLimit(12); toTop(); } });
   const limit = showAll ? Number.POSITIVE_INFINITY : more;
-  useEffect(() => { setGroup(hash.replace(/^#/, "")); setLimit(12); }, [hash]);
+  const lastHash = useRef(hash);
+  useEffect(() => {
+    setGroup(hash.replace(/^#/, "")); setLimit(12);
+    // Tema escolhido no menu com o catálogo já aberto: a lista nova começa do alto.
+    if (lastHash.current !== hash) { lastHash.current = hash; toTop(); }
+  }, [hash]);
   const t = COPY[lang];
   const options = [
     ...sections.flatMap((section) => [
@@ -84,12 +93,12 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
       if (!visible.length) return null;
       return <section className={`catalog-shelf${shelf.note ? " is-lead" : ""}`} key={shelf.id} data-shelf={shelf.id} style={{ "--group": shelf.color } as CSSProperties}>
         <h2 className="catalog-bar">
-          <span className="catalog-bar-name">{shelf.name}</span>
+          <Link className="catalog-bar-name" {...themeLink(shelf.id)}>{shelf.name}</Link>
           {shelf.note && <span className="catalog-bar-note">{shelf.note}</span>}
         </h2>
         <div className="cat-grid catalog-subs">
           {visible.map((sub) => <div className={`catalog-subgroup span-${Math.min(sub.books.length, 3)}`} key={sub.id} data-sub={sub.id}>
-            {sub.name ? <h3 className="catalog-subgroup-title">{sub.name}</h3> : <span className="catalog-subgroup-title" aria-hidden="true">&nbsp;</span>}
+            {sub.name ? <h3 className="catalog-subgroup-title"><Link className="theme-btn" {...themeLink(`${shelf.id}-${sub.id}`)}>{sub.name}</Link></h3> : <span className="catalog-subgroup-title" aria-hidden="true">&nbsp;</span>}
             {sub.books.map(card)}
           </div>)}
         </div>
@@ -98,13 +107,13 @@ export function CatalogBrowser({ books, sections = [], subSections, aliases = []
       if (!featuredShelf || !featuredKeys.has(bookKey(book))) return card(book);
       if (bookKey(book) !== bookKey(featuredBooks[0])) return null;
       return <section className="catalog-featured" key={featuredShelf.id} data-shelf={featuredShelf.id} aria-labelledby={`shelf-${featuredShelf.id}`}>
-        <h3 className="catalog-bar" id={`shelf-${featuredShelf.id}`}><span className="catalog-bar-name">{featuredShelf.name}</span></h3>
+        <h3 className="catalog-bar" id={`shelf-${featuredShelf.id}`}><Link className="catalog-bar-name" to={featuredShelf.href}>{featuredShelf.name}</Link></h3>
         <div className="cat-grid">{featuredBooks.map(card)}</div>
       </section>;
     })}</div> : <p className="kcat-empty">{t.empty}</p>}
     <div className="catalog-actions">
       {matches.length > limit && <button type="button" className="kbtn" data-testid="catalog-more" onClick={() => setLimit((value) => value + 12)}>{t.more}</button>}
-      {selected && <button type="button" className="kbtn" onClick={() => { setGroup(""); setLimit(12); }}>{t.reset}</button>}
+      {selected && <button type="button" className="kbtn" onClick={() => { setGroup(""); setLimit(12); toTop(); }}>{t.reset}</button>}
       {!matches.length && <><Link to="/catalogo" className="kbtn">{t.catalog}</Link><Link to="/app" className="kbtn kbtn-primary">{t.create}</Link></>}
     </div>
   </div>;
