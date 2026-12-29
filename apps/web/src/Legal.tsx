@@ -5,6 +5,7 @@ import { applyDocumentLang, useResolvedLang } from "./i18n/lang";
 import { LEGAL_CONTACT, legalDocument, legalLang, type LegalBlock } from "./legalCopy";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
 import { SiteBackNav } from "./SiteBackNav";
+import { AdConsentReview } from "./AdConsent";
 import "./landing.css";
 
 function Block({ block }: { block: LegalBlock }) {
@@ -76,6 +77,7 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
         {doc.blocks.map((block, index) => (
           <Block key={`${block.type}-${index}`} block={block} />
         ))}
+        {kind === "privacy" && <AdConsentReview />}
         {kind === "privacy" && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
             <Link className="kbtn kbtn-soft" to="/meus-pedidos">{lang === "pt" ? "Revisar ou apagar projetos" : lang === "en" ? "Review or delete projects" : "Revisar o borrar proyectos"}</Link>

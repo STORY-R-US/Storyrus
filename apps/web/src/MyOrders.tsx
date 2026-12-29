@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { accountAccess, accountGateHref } from "./Auth";
+import { reportPendingPurchase } from "./adMeasurement";
 import { api, getToken } from "./api";
 import type { Project } from "./types";
 import { SiteBackNav } from "./SiteBackNav";
@@ -195,6 +196,7 @@ export function MyOrders() {
           setProjects(next);
           setError(null);
           setGate("ok");
+          void reportPendingPurchase();
         }
       } catch (err) {
         if (!cancelled) {

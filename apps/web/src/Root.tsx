@@ -4,6 +4,7 @@ import { Exemplos } from "./Exemplos";
 import { Legal } from "./Legal";
 import { NotFound } from "./NotFound";
 import { BackendStatus } from "./BackendStatus";
+import { AdConsent } from "./AdConsent";
 
 const Landing = lazy(() =>
   import("./Landing").then((m) => ({ default: m.Landing })),
@@ -105,6 +106,7 @@ export function Root() {
     <BrowserRouter>
       <BackendStatus />
       <AppRoutes />
+      <AdConsent />
     </BrowserRouter>
   );
 }
