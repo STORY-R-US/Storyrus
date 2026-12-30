@@ -19,7 +19,7 @@ export type LegalDoc = {
 
 const privacyPt: LegalDoc = {
   title: "Política de Privacidade",
-  updated: "Última atualização: 29 de dezembro de 2026.",
+  updated: "Última atualização: 30 de dezembro de 2026.",
   home: "Início",
   back: "Voltar à Página Inicial",
   blocks: [
@@ -183,7 +183,7 @@ const termsPt: LegalDoc = {
 
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
-  updated: "Last updated: December 29, 2026.",
+  updated: "Last updated: December 30, 2026.",
   home: "Home",
   back: "Back to Home",
   blocks: [
@@ -321,7 +321,7 @@ const termsEn: LegalDoc = {
 
 const privacyEs: LegalDoc = {
   title: "Política de Privacidad",
-  updated: "Última actualización: 29 de diciembre de 2026.",
+  updated: "Última actualización: 30 de diciembre de 2026.",
   home: "Inicio",
   back: "Volver al Inicio",
   blocks: [

@@ -51,9 +51,9 @@ describe("Adult-only privacy information", () => {
     expect(text).toContain("OpenAI");
     expect(text).toContain("info@storyrus.ai");
     const updated = {
-      pt: "Última atualização: 29 de dezembro de 2026.",
-      en: "Last updated: December 29, 2026.",
-      es: "Última actualización: 29 de diciembre de 2026.",
+      pt: "Última atualização: 30 de dezembro de 2026.",
+      en: "Last updated: December 30, 2026.",
+      es: "Última actualización: 30 de diciembre de 2026.",
     };
     expect(doc.updated).toBe(updated[lang]);
   });
