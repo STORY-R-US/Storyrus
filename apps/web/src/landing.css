@@ -3580,7 +3580,9 @@ img.ex-tab-cover {
 @media (max-width: 360px) {
   #valores .price-card { padding-inline: 12px; }
   #valores .price-book :is(.cat-notes-sizes, .cat-note-grid) { padding-inline: 8px; }
-  /* Em espanhol a linha é mais comprida: menor nos três idiomas para caber sem quebrar. */
+}
+/* Em espanhol a linha é mais comprida: menor nos três idiomas para caber sem quebrar. */
+@media (max-width: 360px), (min-width: 901px) and (max-width: 1100px) {
   #valores .price-book .cat-notes-format { column-gap: 8px; }
   #valores .price-book .cat-notes-format span { font-size: .84rem; }
 }
