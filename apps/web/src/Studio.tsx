@@ -2,6 +2,7 @@ import { PhotoSteps } from "./Landing";
 import { StyleTransition } from "./StyleTransition";
 import { InternalReviewNotice } from "./studio/InternalReviewNotice";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { trackPreviewRequested } from "./adMeasurement";
 import { api } from "./api";
 import { PRIVACY_NOTICE } from "./privacyNotice";
 import { StudioIntro, studioDesignCopy } from "./studio/StudioIntro";
@@ -851,6 +852,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         brief: brief.slice(0, 2000) || undefined,
         catalog_design_id: selectedCatalogId || (p.book_profile?.version === 1 ? "auto" : undefined),
       });
+      if (!p.test_mode && !p.book_profile?.test_mode) trackPreviewRequested(p.id);
       try {
         setJobs(await api.listJobs(p.id));
       } catch {

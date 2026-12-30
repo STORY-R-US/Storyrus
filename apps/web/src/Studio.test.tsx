@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { App } from "./App";
+import { AD_CONSENT_KEY, resetAdMeasurementForTests, setAdConsent } from "./adMeasurement";
 import { api, setToken } from "./api";
 import { ProgressList, Studio } from "./Studio";
 import type { Job } from "./types";
@@ -656,6 +657,8 @@ describe("Revisão do projeto", () => {
 describe("Prévia automática", () => {
   it("dispara startPreview com brief ao gerar o livro", async () => {
     state.credits = 20;
+    vi.stubEnv("VITE_META_PIXEL_ID", "123456789012345");
+    setAdConsent("granted");
     const preview = vi.spyOn(api, "startPreview");
     const user = userEvent.setup();
     render(<Studio />);
@@ -678,6 +681,12 @@ describe("Prévia automática", () => {
       expect.any(String),
       expect.objectContaining({ brief: expect.stringMatching(/Lila|estrelas|espaço/i) }),
     );
+    // A medição conta o pedido de prévia, sem o nome da criança nem o texto da história.
+    await waitFor(() => expect(JSON.stringify(window.fbq?.queue)).toContain("Lead"));
+    expect(JSON.stringify(window.fbq?.queue)).not.toMatch(/Lila|estrelas|espaço/i);
+    resetAdMeasurementForTests();
+    localStorage.removeItem(AD_CONSENT_KEY);
+    vi.unstubAllEnvs();
     expect(screen.getByTestId("studio-preview-building")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /projeto criado/i })).toBeInTheDocument();
     expect(screen.getByTestId("studio-preview-eta")).toHaveTextContent(/previsão: cerca de \d/i);

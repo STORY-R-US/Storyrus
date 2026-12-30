@@ -19,7 +19,7 @@ export type LegalDoc = {
 
 const privacyPt: LegalDoc = {
   title: "Política de Privacidade",
-  updated: "Última atualização: 2 de novembro de 2026.",
+  updated: "Última atualização: 29 de dezembro de 2026.",
   home: "Início",
   back: "Voltar à Página Inicial",
   blocks: [
@@ -45,8 +45,12 @@ const privacyPt: LegalDoc = {
     { type: "h", text: "Para Que Usamos" },
     {
       type: "p",
-      text: "Usamos os dados necessários para criar e entregar o livro, manter a conta, enviar comunicações sobre o serviço, atender solicitações e preparar a impressão e a entrega quando pedidas. A autorização do Estúdio cobre o livro; ela não autoriza automaticamente voz, vídeo, publicação ou publicidade. Não vendemos dados pessoais, não fazemos publicidade segmentada e não usamos os arquivos enviados para nossa própria divulgação ou treinamento de modelos.",
+      text: "Usamos os dados necessários para criar e entregar o livro, manter a conta, enviar comunicações sobre o serviço, atender solicitações e preparar a impressão e a entrega quando pedidas. A autorização do Estúdio cobre o livro; ela não autoriza automaticamente voz, vídeo, publicação ou publicidade. Não vendemos dados pessoais e não usamos os arquivos enviados para nossa própria divulgação ou treinamento de modelos.",
     },
+    { type: "h", text: "Anúncios e Medição" },
+    { type: "p", text: "Anunciamos a Story R Us em redes sociais, como Instagram e Facebook. O público é escolhido dentro dessas plataformas por critérios como região, idade e interesses. Os anúncios são dirigidos a adultos, nunca a crianças ou adolescentes. Não enviamos às plataformas listas de clientes, fotos, nomes, idades ou histórias dos livros." },
+    { type: "p", text: "Se você aceitar no aviso de cookies, o Pixel da Meta nos mostra se um anúncio trouxe uma visita, um pedido de prévia, o início de um pagamento ou uma compra. Nesse caso, a Meta recebe o tipo de ação, o endereço da página (no Estúdio, ele inclui o código do projeto), o valor e a moeda do pedido, um código do pedido e dados técnicos, como IP, navegador e identificadores de cookies. A Meta pode ligar essas informações a uma conta sua nas redes dela e tratá-las conforme a própria política. Não enviamos seu nome, e-mail, telefone ou endereço." },
+    { type: "p", text: "Esse uso depende do seu consentimento. Se você recusar, o Pixel não é carregado e o site funciona da mesma forma. Quando a medição estiver em uso, você pode mudar a escolha a qualquer momento no fim desta página." },
     { type: "h", text: "Base e Finalidade" },
     {
       type: "p",
@@ -109,7 +113,7 @@ const privacyPt: LegalDoc = {
     {"type":"h","text":"Processamento de Imagens e Informações Sensíveis"},
     {"type":"p","text":"As fotos podem passar por processamento automatizado e comparação de semelhança para manter a aparência nas ilustrações. Essa comparação não verifica a identidade ou a idade do adulto. Não pedimos documento da criança, localização exata, escola ou informações de saúde para criar um livro. Use apenas o primeiro nome ou apelido e a idade necessária à história."},
     { type: "h", text: "Sessão, Preferências e Serviços do Navegador" },
-    { type: "p", text: "O navegador pode guardar informações de sessão e preferências de idioma e aparência em cookies ou armazenamento local. Sem uma preferência de idioma salva, há uma consulta ao serviço ipapi.co para sugerir o idioma com base no país do IP; no preenchimento do cadastro, a mesma consulta sugere o país do endereço. O serviço recebe os dados técnicos dessa conexão. Você pode mudar o idioma e o país manualmente. As fontes do site são carregadas do Google Fonts, que também recebe os dados técnicos necessários à conexão. Apagar os dados do navegador pode encerrar a sessão ou remover preferências, mas não exclui os projetos guardados na conta." },
+    { type: "p", text: "O navegador pode guardar informações de sessão e preferências de idioma e aparência em cookies ou armazenamento local. Sem uma preferência de idioma salva, há uma consulta ao serviço ipapi.co para sugerir o idioma com base no país do IP; no preenchimento do cadastro, a mesma consulta sugere o país do endereço. O serviço recebe os dados técnicos dessa conexão. Você pode mudar o idioma e o país manualmente. As fontes do site são carregadas do Google Fonts, que também recebe os dados técnicos necessários à conexão. Cookies de medição de anúncios só são gravados se você aceitar, como explica a seção Anúncios e Medição. Apagar os dados do navegador pode encerrar a sessão ou remover preferências, mas não exclui os projetos guardados na conta." },
     { type: "h", text: "Acesso e Segurança" },
     { type: "p", text: "O acesso aos projetos depende da conta e das permissões do serviço; a equipe autorizada pode acessá-los para operação e atendimento. Os arquivos são disponibilizados por links de acesso temporário quando esse mecanismo de armazenamento é utilizado. Não publique nem compartilhe links privados. Nenhum sistema oferece segurança absoluta; informe suspeitas de acesso indevido pelo contato desta política." },
     { type: "h", text: "Contato" },
@@ -179,7 +183,7 @@ const termsPt: LegalDoc = {
 
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
-  updated: "Last updated: November 2, 2026.",
+  updated: "Last updated: December 29, 2026.",
   home: "Home",
   back: "Back to Home",
   blocks: [
@@ -205,8 +209,12 @@ const privacyEn: LegalDoc = {
     { type: "h", text: "How We Use It" },
     {
       type: "p",
-      text: "We use necessary information to create and deliver the book, maintain your account, send service communications, provide support and arrange printing and delivery when requested. The Studio authorization covers the book; it does not automatically authorize voice, video, publication or advertising. We do not sell personal information, run targeted advertising or use uploaded files for our own promotion or model training.",
+      text: "We use necessary information to create and deliver the book, maintain your account, send service communications, provide support and arrange printing and delivery when requested. The Studio authorization covers the book; it does not automatically authorize voice, video, publication or advertising. We do not sell personal information or use uploaded files for our own promotion or model training.",
     },
+    { type: "h", text: "Advertising and Measurement" },
+    { type: "p", text: "We advertise Story R Us on social networks such as Instagram and Facebook. The audience is chosen inside those platforms by criteria such as region, age and interests. Our ads are aimed at adults, never at children or teenagers. We do not send the platforms customer lists, photos, names, ages or book stories." },
+    { type: "p", text: "If you accept in the cookie notice, the Meta Pixel shows us whether an ad brought a visit, a preview request, the start of a payment or a purchase. In that case Meta receives the type of action, the page address (in the Studio, it includes the project code), the order value and currency, an order code and technical information such as IP, browser and cookie identifiers. Meta may link this information to an account you hold on its networks and handle it under its own policy. We do not send your name, email, phone or address." },
+    { type: "p", text: "This use depends on your consent. If you decline, the Pixel is not loaded and the site works the same way. When measurement is in use, you can change your choice at any time at the end of this page." },
     { type: "h", text: "Purposes and Legal Grounds" },
     { type: "p", text: "Account and order information is processed to provide the service and perform the contract. Information may also be kept to meet legal obligations or exercise rights. Using photos in a book requires the specific authorization shown to the adult before upload. Consent-based processing can be withdrawn. Children's information requires attention to their best interests; an adult's declaration of age does not remove that protection. Brazilian LGPD rights and legal requirements apply where relevant." },
     { type: "h", text: "Processors" },
@@ -253,7 +261,7 @@ const privacyEn: LegalDoc = {
     {"type":"h","text":"Image Processing and Sensitive Information"},
     {"type":"p","text":"Photos may undergo automated processing and similarity comparison to maintain appearance in illustrations. This does not verify the adult's identity or age. A child's identity documents, precise location, school and health information are not needed for a book. Use a first name or nickname and the age needed for the story."},
     { type: "h", text: "Session, Preferences and Browser Services" },
-    { type: "p", text: "Your browser may keep session information and language and appearance preferences in cookies or local storage. Without a saved language preference, ipapi.co is queried to suggest a language from the IP country; when you fill in your account details, the same query suggests the address country. That service receives technical connection information. You can change the language and the country manually. Site fonts are loaded from Google Fonts, which also receives the technical information needed for the connection. Clearing browser data may end your session or remove preferences but does not delete projects stored in your account." },
+    { type: "p", text: "Your browser may keep session information and language and appearance preferences in cookies or local storage. Without a saved language preference, ipapi.co is queried to suggest a language from the IP country; when you fill in your account details, the same query suggests the address country. That service receives technical connection information. You can change the language and the country manually. Site fonts are loaded from Google Fonts, which also receives the technical information needed for the connection. Ad measurement cookies are saved only if you accept, as explained under Advertising and Measurement. Clearing browser data may end your session or remove preferences but does not delete projects stored in your account." },
     { type: "h", text: "Access and Security" },
     { type: "p", text: "Project access depends on the account and service permissions; authorized staff may access projects for operation and support. Files are provided through temporary access links when that storage mechanism is used. Do not publish or share private links. No system offers absolute security; report suspected unauthorized access through our privacy contact." },
     { type: "h", text: "Contact" },
@@ -313,7 +321,7 @@ const termsEn: LegalDoc = {
 
 const privacyEs: LegalDoc = {
   title: "Política de Privacidad",
-  updated: "Última actualización: 2 de noviembre de 2026.",
+  updated: "Última actualización: 29 de diciembre de 2026.",
   home: "Inicio",
   back: "Volver al Inicio",
   blocks: [
@@ -339,8 +347,12 @@ const privacyEs: LegalDoc = {
     { type: "h", text: "Para Qué los Usamos" },
     {
       type: "p",
-      text: "Usamos los datos necesarios para crear y entregar el libro, mantener la cuenta, enviar comunicaciones del servicio, atender solicitudes y preparar la impresión y entrega solicitadas. La autorización del Estudio cubre el libro; no autoriza automáticamente voz, vídeo, publicación ni publicidad. No vendemos datos personales, no hacemos publicidad segmentada ni usamos los archivos enviados para nuestra propia promoción o entrenamiento de modelos.",
+      text: "Usamos los datos necesarios para crear y entregar el libro, mantener la cuenta, enviar comunicaciones del servicio, atender solicitudes y preparar la impresión y entrega solicitadas. La autorización del Estudio cubre el libro; no autoriza automáticamente voz, vídeo, publicación ni publicidad. No vendemos datos personales ni usamos los archivos enviados para nuestra propia promoción o entrenamiento de modelos.",
     },
+    { type: "h", text: "Anuncios y Medición" },
+    { type: "p", text: "Anunciamos Story R Us en redes sociales, como Instagram y Facebook. El público se elige dentro de esas plataformas por criterios como región, edad e intereses. Los anuncios se dirigen a adultos, nunca a niños ni adolescentes. No enviamos a las plataformas listas de clientes, fotos, nombres, edades ni historias de los libros." },
+    { type: "p", text: "Si aceptas en el aviso de cookies, el Píxel de Meta nos muestra si un anuncio trajo una visita, una solicitud de vista previa, el inicio de un pago o una compra. En ese caso, Meta recibe el tipo de acción, la dirección de la página (en el Estudio, incluye el código del proyecto), el valor y la moneda del pedido, un código del pedido y datos técnicos, como IP, navegador e identificadores de cookies. Meta puede vincular esta información a una cuenta tuya en sus redes y tratarla según su propia política. No enviamos tu nombre, correo, teléfono ni dirección." },
+    { type: "p", text: "Este uso depende de tu consentimiento. Si lo rechazas, el Píxel no se carga y el sitio funciona igual. Cuando la medición esté en uso, puedes cambiar tu elección en cualquier momento al final de esta página." },
     { type: "h", text: "Finalidades y Bases Legales" },
     { type: "p", text: "Tratamos los datos de cuenta y pedido para prestar el servicio y ejecutar el contrato. Podemos conservar información para cumplir obligaciones legales o ejercer derechos. El uso de las fotos en el libro exige la autorización específica que se presenta al adulto antes del envío. El consentimiento puede retirarse cuando sea la base del tratamiento. Los datos de menores requieren atención a su interés superior; la declaración de mayoría de edad del adulto no elimina esa protección. La LGPD brasileña se aplica cuando corresponda." },
     { type: "h", text: "Proveedores" },
@@ -376,7 +388,7 @@ const privacyEs: LegalDoc = {
     {"type":"h","text":"Tratamiento de Imágenes e Información Sensible"},
     {"type":"p","text":"Las fotos pueden procesarse automáticamente y compararse para conservar la apariencia en las ilustraciones. Esto no verifica la identidad ni la edad del adulto. No necesitamos documentos, ubicación exacta, escuela o datos de salud del menor. Usa el nombre o apodo y la edad necesaria para la historia."},
     { type: "h", text: "Sesión, Preferencias y Servicios del Navegador" },
-    { type: "p", text: "El navegador puede guardar información de sesión y preferencias de idioma y apariencia en cookies o almacenamiento local. Sin una preferencia de idioma guardada, se consulta ipapi.co para sugerir el idioma según el país de la IP; al completar el registro, la misma consulta sugiere el país de la dirección. Ese servicio recibe los datos técnicos de la conexión. Puedes cambiar el idioma y el país manualmente. Las fuentes se cargan desde Google Fonts, que también recibe los datos técnicos necesarios para la conexión. Borrar los datos del navegador puede cerrar la sesión o eliminar preferencias, pero no borra los proyectos guardados en la cuenta." },
+    { type: "p", text: "El navegador puede guardar información de sesión y preferencias de idioma y apariencia en cookies o almacenamiento local. Sin una preferencia de idioma guardada, se consulta ipapi.co para sugerir el idioma según el país de la IP; al completar el registro, la misma consulta sugiere el país de la dirección. Ese servicio recibe los datos técnicos de la conexión. Puedes cambiar el idioma y el país manualmente. Las fuentes se cargan desde Google Fonts, que también recibe los datos técnicos necesarios para la conexión. Las cookies de medición de anuncios solo se guardan si aceptas, como explica la sección Anuncios y Medición. Borrar los datos del navegador puede cerrar la sesión o eliminar preferencias, pero no borra los proyectos guardados en la cuenta." },
     { type: "h", text: "Acceso y Seguridad" },
     { type: "p", text: "El acceso a proyectos depende de la cuenta y los permisos del servicio; el personal autorizado puede acceder para operación y atención. Los archivos se facilitan mediante enlaces temporales cuando se utiliza ese mecanismo de almacenamiento. No publiques ni compartas enlaces privados. Ningún sistema ofrece seguridad absoluta; comunica posibles accesos indebidos mediante nuestro contacto de privacidad." },
     { type: "h", text: "Cambios" },
