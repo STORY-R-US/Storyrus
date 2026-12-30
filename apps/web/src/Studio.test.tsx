@@ -60,6 +60,12 @@ it("não reapresenta erro antigo de IA depois de uma nova prévia genérica conc
   expect(screen.queryByText(/insufficient_quota/)).not.toBeInTheDocument();
 });
 
+async function addCharacter(user: ReturnType<typeof userEvent.setup>, name: string) {
+  await user.click(screen.getByTestId("studio-cast-add"));
+  const names = screen.getAllByTestId("studio-cast-name");
+  await user.type(names[names.length - 1], name);
+}
+
 async function openBook(_user: ReturnType<typeof userEvent.setup>) {
   expect(screen.queryByTestId("studio-client")).not.toBeInTheDocument();
   await screen.findByRole("checkbox", { name: /responsável legal/i });
@@ -227,7 +233,7 @@ describe("Studio — ordem dos campos", () => {
     await openBook(user);
 
     const name = screen.getByLabelText(/nome do protagonista/i);
-    const extras = screen.getByTestId("studio-extra-names");
+    const extras = screen.getByTestId("studio-cast-add");
     const dedication = screen.getByLabelText(/dedicatória/i);
     const title = screen.getByLabelText(/título do livro/i);
     const theme = screen.getByLabelText(/insira o tema desejado/i);
@@ -241,9 +247,9 @@ describe("Studio — ordem dos campos", () => {
     const summary = screen.getByTestId("studio-summary");
 
     expect(earlier(artStyle, name)).toBe(true);
-    expect(earlier(name, extras)).toBe(true);
-    expect(earlier(extras, photos)).toBe(true);
-    expect(earlier(photos, theme)).toBe(true);
+    expect(earlier(name, photos)).toBe(true);
+    expect(earlier(photos, extras)).toBe(true);
+    expect(earlier(extras, theme)).toBe(true);
     expect(earlier(theme, title)).toBe(true);
     expect(earlier(title, dedication)).toBe(true);
     expect(earlier(dedication, summary)).toBe(true);
@@ -403,15 +409,15 @@ describe("Studio — tema do banner", () => {
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /15 × 15 cm/i })).not.toBeInTheDocument();
     expect(screen.getByTestId("studio-format")).toHaveTextContent("20 × 20 cm · 20 Páginas");
-    // A capa é escolhida só no pedido, junto com o preço.
-    expect(screen.queryByRole("button", { name: /capa flexível/i })).not.toBeInTheDocument();
+    // A capa é escolhida aqui (30/12); o preço continua no pedido.
+    expect(screen.getByRole("button", { name: /^capa flexível$/i, pressed: true })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^capa dura$/i, pressed: false })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^cartoon$/i, pressed: true })).toBeInTheDocument();
     expect(screen.queryByLabelText(/^quantidade de livros$/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/selecionar foto do protagonista/i)).toBeInTheDocument();
-    expect(screen.getByText(/quem vai aparecer no livro\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/quem são os personagens\?/i)).toBeInTheDocument();
     expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/envie as fotos/i);
-    expect(screen.getByTestId("studio-photo-drop")).toHaveTextContent(/várias pessoas juntas/i);
-    expect(screen.getByTestId("studio-extra-names")).toBeInTheDocument();
+    expect(screen.getByTestId("studio-cast-add")).toBeInTheDocument();
   });
 
   it("manda o livro escolhido e os outros nomes no pedido, sem o bloco do dono", async () => {
@@ -428,7 +434,8 @@ describe("Studio — tema do banner", () => {
 
     await user.type(screen.getByLabelText(/nome do pai/i), "Lia");
     await user.type(screen.getByLabelText(/idade do pai/i), "4");
-    await user.type(screen.getByTestId("studio-extra-names"), "Vovó, Totó");
+    await addCharacter(user, "Vovó");
+    await addCharacter(user, "Totó");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["x"], "foto.jpg", { type: "image/jpeg" }),
@@ -476,9 +483,9 @@ describe("Studio — tema do banner", () => {
       new File(["a"], "frente.jpg", { type: "image/jpeg" }),
       new File(["b"], "sorriso.jpg", { type: "image/jpeg" }),
     ]);
-    expect(screen.getByText("frente.jpg")).toBeInTheDocument();
-    expect(screen.getByText("sorriso.jpg")).toBeInTheDocument();
-    expect(screen.getByText(/2 fotos selecionadas/i)).toBeInTheDocument();
+    expect(screen.getByAltText("frente.jpg")).toBeInTheDocument();
+    expect(screen.getByAltText("sorriso.jpg")).toBeInTheDocument();
+    expect(screen.getAllByTestId("studio-cast-card")[0]).toHaveTextContent(/2 fotos/i);
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
     await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
@@ -535,7 +542,7 @@ describe("Studio — tema do banner", () => {
     expect(screen.getByLabelText(/idade do pet/i)).toBeInTheDocument();
     expect(screen.queryByLabelText(/nome do protagonista/i)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^feminino$/i, pressed: true })).toBeInTheDocument();
-    expect(screen.getByText(/quem vai aparecer no livro\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/quem são os personagens\?/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^masculino$/i }));
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
@@ -702,7 +709,7 @@ describe("Prévia automática", () => {
     expect(document.title).toBe("Story R Us - Projeto Criado");
   });
 
-  it("envia a foto marcada como outra pessoa como personagem com nome (quem é quem)", async () => {
+  it("envia a foto do cartão de outro personagem com o nome dele", async () => {
     state.credits = 20;
     const upload = vi.spyOn(api, "uploadPhoto");
     const extra = vi.spyOn(api, "uploadExtraCharacter").mockResolvedValue({});
@@ -714,23 +721,15 @@ describe("Prévia automática", () => {
     await user.type(screen.getByLabelText(/^idade$/i), "5");
     await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
     await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
-    await user.type(screen.getByTestId("studio-extra-names"), "Tata e Meme");
-    await user.upload(screen.getByTestId("studio-photo-input"), [
-      new File(["a"], "lila.jpg", { type: "image/jpeg" }),
-      new File(["b"], "tata.jpg", { type: "image/jpeg" }),
-    ]);
-    expect(screen.getByTestId("studio-photo-who-hint")).toHaveTextContent(/3 a 5 fotos/i);
-    const selects = screen.getAllByTestId("studio-photo-who");
-    expect(selects).toHaveLength(2);
-    expect(Array.from((selects[0] as HTMLSelectElement).options).map((o) => o.text)).toEqual([
-      "Lila",
-      "Tata",
-      "Meme",
-      "Várias Pessoas (Marcar na Foto)",
-    ]);
-    await user.selectOptions(selects[1], "Tata");
-    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Lila \(protagonista\): 1 foto/);
-    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Meme: sem foto/);
+    await addCharacter(user, "Tata");
+    await addCharacter(user, "Meme");
+    await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
+    await user.upload(screen.getAllByTestId("studio-cast-photo-input")[0], new File(["b"], "tata.jpg", { type: "image/jpeg" }));
+    const cards = screen.getAllByTestId("studio-cast-card");
+    expect(cards).toHaveLength(3);
+    expect(cards[0]).toHaveTextContent(/protagonista.*lila.*1 foto/i);
+    expect(cards[1]).toHaveTextContent(/1 foto/i);
+    expect(cards[2]).toHaveTextContent(/sem foto: o rosto será inventado/i);
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
     await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
@@ -755,9 +754,9 @@ describe("Prévia automática", () => {
     await user.type(screen.getByLabelText(/^idade$/i), "5");
     await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
     await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
-    await user.type(screen.getByTestId("studio-extra-names"), "Tata");
-    await user.upload(screen.getByTestId("studio-photo-input"), new File(["g"], "grupo.jpg", { type: "image/jpeg" }));
-    await user.selectOptions(screen.getByTestId("studio-photo-who"), "__group__");
+    expect(screen.queryByTestId("studio-group-photo")).not.toBeInTheDocument();
+    await addCharacter(user, "Tata");
+    await user.upload(screen.getByTestId("studio-group-photo-input"), new File(["g"], "grupo.jpg", { type: "image/jpeg" }));
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
 
@@ -772,7 +771,7 @@ describe("Prévia automática", () => {
     await user.click(area);
     await user.click(within(screen.getByTestId("studio-photo-tag-chooser")).getByRole("button", { name: "Tata" }));
     expect(screen.getByTestId("studio-photo-tagger")).toHaveTextContent("Marcados: Lila, Tata.");
-    expect(screen.getByTestId("studio-people-summary")).toHaveTextContent(/Tata: 1 foto/);
+    expect(screen.getAllByTestId("studio-cast-card")[1]).toHaveTextContent(/1 foto/);
 
     await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
     await screen.findByTestId("studio-order-sent");
@@ -792,17 +791,80 @@ describe("Prévia automática", () => {
     await user.type(screen.getByLabelText(/^idade$/i), "5");
     await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
     await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
-    await user.type(screen.getByTestId("studio-extra-names"), "Tata");
+    await addCharacter(user, "Tata");
     await user.upload(
-      screen.getByTestId("studio-photo-input"),
+      screen.getByTestId("studio-cast-photo-input"),
       new File(["b"], "tata.jpg", { type: "image/jpeg" }),
     );
-    await user.selectOptions(screen.getByTestId("studio-photo-who"), "Tata");
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
     await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
-    expect(await screen.findByText(/marque pelo menos uma foto de lila/i)).toBeInTheDocument();
+    expect(await screen.findByTestId("studio-error-photo")).toHaveTextContent(/selecione a foto/i);
     expect(screen.queryByTestId("studio-order-sent")).not.toBeInTheDocument();
+  });
+
+  it("cartão com foto e sem nome, ou com nome repetido, avisa no próprio cartão (30/12)", async () => {
+    const create = vi.spyOn(api, "createProject");
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+
+    await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
+    await user.type(screen.getByLabelText(/^idade$/i), "5");
+    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
+    await user.click(screen.getByTestId("studio-cast-add"));
+    await user.upload(screen.getByTestId("studio-cast-photo-input"), new File(["b"], "tata.jpg", { type: "image/jpeg" }));
+    await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    expect(await screen.findByTestId("studio-error-extraName")).toHaveTextContent(/escreva o nome/i);
+
+    await user.type(screen.getByTestId("studio-cast-name"), "lila");
+    expect(screen.getByTestId("studio-error-extraName")).toHaveTextContent(/já existe um personagem/i);
+    await user.clear(screen.getByTestId("studio-cast-name"));
+    await user.type(screen.getByTestId("studio-cast-name"), "Tata");
+    expect(screen.queryByTestId("studio-error-extraName")).not.toBeInTheDocument();
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it("tirar o personagem tira as fotos dele, e o limite de fotos avisa (30/12)", async () => {
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+    const files = (who: string, n: number) =>
+      Array.from({ length: n }, (_, i) => new File([who], `${who}${i}.jpg`, { type: "image/jpeg" }));
+
+    await user.upload(screen.getByTestId("studio-photo-input"), files("lila", 5));
+    await addCharacter(user, "Tata");
+    await user.upload(screen.getByTestId("studio-cast-photo-input"), files("tata", 4));
+    expect(screen.getAllByTestId("studio-cast-card")[1]).toHaveTextContent(/3 fotos/);
+    expect(screen.getByTestId("studio-photo-limit")).toHaveTextContent(/até 8 fotos/i);
+
+    await user.click(screen.getByRole("button", { name: /tirar personagem: tata/i }));
+    expect(screen.getAllByTestId("studio-cast-card")).toHaveLength(1);
+    expect(screen.queryByAltText("tata0.jpg")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("studio-photo-limit")).not.toBeInTheDocument();
+    await user.upload(screen.getByTestId("studio-photo-input"), files("outra", 3));
+    expect(screen.getAllByTestId("studio-cast-card")[0]).toHaveTextContent(/8 fotos/);
+  });
+
+  it("manda no pedido a capa escolhida nas especificações (30/12)", async () => {
+    state.credits = 10;
+    const create = vi.spyOn(api, "createProject");
+    const user = userEvent.setup();
+    render(<Studio />);
+    await openBook(user);
+    expect(screen.getByRole("heading", { name: /^especificações do livro$/i })).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
+    await user.type(screen.getByLabelText(/^idade$/i), "5");
+    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
+    await user.click(screen.getByRole("button", { name: /^capa flexível$/i }));
+    expect(screen.getByTestId("studio-summary")).toHaveTextContent(/capa flexível/i);
+    await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
+    await user.click(screen.getByRole("button", { name: /gerar prévia/i }));
+    await screen.findByTestId("studio-order-sent");
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ coverType: "soft" }));
   });
 
   it("mantém falha interna 500 em revisão sem pedir repetição", async () => {

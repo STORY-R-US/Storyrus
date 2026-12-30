@@ -221,18 +221,6 @@
   white-space: nowrap;
 }
 
-.studio-app .studio-photo-list .studio-photo-who {
-  width: 100%;
-  min-height: 40px;
-  padding: 0.35rem 0.5rem;
-  border-radius: 10px;
-  border: 1.5px solid var(--studio-input-border);
-  background: var(--studio-input-bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9rem;
-}
-
 .studio-app .studio-photo-list button {
   justify-self: start;
   border: 0;
@@ -373,29 +361,6 @@
   border-radius: 999px;
   background: rgba(244, 183, 64, 0.16);
   color: var(--ink);
-}
-
-.studio-app .studio-people-summary {
-  margin-top: 0.85rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 12px;
-  background: var(--studio-input-bg);
-}
-
-.studio-app .studio-people-summary p {
-  margin: 0 0 0.3rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.studio-app .studio-people-summary ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  color: var(--ink);
-}
-
-.studio-app .studio-people-summary li.is-missing {
-  color: var(--studio-muted);
 }
 
 .studio-app .studio-upload-row input[type="file"] {
@@ -2705,4 +2670,49 @@
   .studio-app .studio-details-box { padding: 14px 12px; }
   .studio-app .studio-details-box .studio-choice { min-width: 0; max-width: 100%; box-sizing: border-box; }
   .studio-app .studio-details-box .studio-actions { flex-wrap: wrap; }
+}
+
+/* 30/12 — Passo 2: um cartão por personagem (nome e fotos), no formato do Passo a Passo. */
+.studio-app .studio-cast { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.studio-app .studio-cast-card { position: relative; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; border: 1.5px solid var(--studio-surface-border); background: var(--studio-surface); }
+.studio-app .studio-cast-num { position: absolute; top: 10px; left: 10px; z-index: 3; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #f5c84b; color: #1a2340; font-family: 'Baloo 2', sans-serif; font-weight: 800; pointer-events: none; }
+.studio-app .studio-cast-media { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--studio-input-bg); border-bottom: 1.5px dashed #7a9cab; }
+.studio-app .studio-cast-media.has-photo { border-bottom-style: solid; border-bottom-color: var(--studio-surface-border); }
+.studio-app .studio-cast-media.is-invalid { box-shadow: inset 0 0 0 2px var(--coral); }
+.studio-app .studio-cast-media:focus-within, .studio-app .studio-group-add:focus-within { outline: 3px solid var(--logo-us); outline-offset: -3px; }
+.studio-app .studio-cast-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.studio-app .studio-cast-media > input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.studio-app .studio-cast-empty { display: grid; justify-items: center; gap: 4px; padding: 12px; text-align: center; color: var(--studio-muted); font-size: .84rem; }
+.studio-app .studio-cast-empty::before { content: '↑'; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; border: 1px solid var(--studio-input-border); color: var(--logo-us); font: 24px/1 sans-serif; }
+.studio-app .studio-cast-empty b { color: var(--ink); font-family: 'Baloo 2', sans-serif; font-size: 1.1rem; }
+.studio-app .studio-cast-more { position: absolute; right: 10px; bottom: 10px; padding: 5px 12px; border-radius: 999px; background: #14203fd9; color: #fff; font-size: .8rem; font-weight: 700; }
+.studio-app .studio-cast-body { display: grid; gap: 8px; align-content: start; padding: 14px; }
+.studio-app .studio-cast-role { font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--studio-label); }
+.studio-app .studio-cast-name { color: var(--ink); font-family: 'Baloo 2', sans-serif; font-size: 1.15rem; line-height: 1.25; overflow-wrap: anywhere; }
+.studio-app .studio-cast-name.is-empty { color: var(--studio-muted); font-size: .95rem; font-weight: 600; }
+.studio-app .studio-cast-body > input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--studio-input-border); background: var(--studio-input-bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.studio-app .studio-cast-body > input.is-invalid { border-color: var(--coral); }
+.studio-app .studio-cast-count { min-height: 1.2em; color: var(--studio-muted); font-size: .84rem; }
+.studio-app .studio-cast-body .field-error { margin: 0; }
+.studio-app .studio-cast-thumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.studio-app .studio-cast-thumbs li { position: relative; width: 52px; height: 52px; }
+.studio-app .studio-cast-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.studio-app .studio-cast-thumbs button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; padding: 0; border: 1px solid #14203f33; border-radius: 50%; background: #fff; color: #14203f; font-size: 1rem; font-weight: 800; line-height: 1; cursor: pointer; }
+.studio-app :is(.studio-cast-thumbs button, .studio-cast-remove, .studio-cast-remove:hover) { box-shadow: none !important; }
+.studio-app .studio-cast-remove { justify-self: start; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--studio-link); font: inherit; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.studio-app .studio-cast-add { min-width: 0; display: grid; }
+.studio-app .studio-cast-add button { display: grid; align-content: center; justify-items: center; gap: 6px; min-height: 180px; padding: 18px; border-radius: 22px; border: 2px dashed var(--logo-us); background: transparent; color: var(--studio-muted); font: inherit; font-size: .84rem; line-height: 1.5; text-align: center; cursor: pointer; }
+.studio-app .studio-cast-add button:hover:not(:disabled) { background: color-mix(in srgb, var(--logo-us) 12%, transparent); }
+.studio-app .studio-cast-add b { color: var(--ink); font-family: 'Baloo 2', sans-serif; font-size: 1.1rem; }
+.studio-app .studio-cast-plus { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--logo-us); color: var(--logo-us-ink); font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.studio-app .studio-group-photo { margin-top: 18px; padding: 16px; border-radius: 16px; border: 1px solid var(--studio-surface-border); }
+.studio-app .studio-group-photo > p { margin: 0 0 8px; }
+.studio-app .studio-group-title { color: var(--ink); font-weight: 800; }
+.studio-app .studio-group-add { position: relative; display: inline-flex; overflow: hidden; cursor: pointer; }
+.studio-app .studio-group-add input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.studio-app .studio-cover-hint { margin: 0; color: var(--studio-muted); font-size: .8rem; line-height: 1.5; }
+@media (max-width: 900px) { .studio-app .studio-cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) {
+  .studio-app .studio-cast { grid-template-columns: 1fr; }
+  .studio-app .studio-cast-add button { min-height: 120px; }
 }

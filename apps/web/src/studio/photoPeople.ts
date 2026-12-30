@@ -18,3 +18,23 @@ export function peopleNames(fields: string[], hero: string): string[] {
   }
   return names.slice(0, 6);
 }
+
+export type CastMember = {
+  id: string;
+  name: string;
+  /** Protagonista e acompanhante: o nome vem do passo 1. */
+  fixed: boolean;
+  hero?: boolean;
+};
+export type CastPhoto = { key: string; file: File; url: string; who: string };
+
+/** Dono das fotos com várias pessoas juntas. */
+export const GROUP_PHOTO = "__group__";
+export const HERO = "hero";
+/** Além do protagonista. É o mesmo limite de nomes de antes. */
+export const MAX_OTHERS = 6;
+
+/** Nome digitado no cartão: vírgula e barra separam nomes na lista que vai para a história. */
+export function castName(value: string): string {
+  return value.replace(/[,;/\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+}
