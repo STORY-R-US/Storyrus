@@ -52,9 +52,6 @@ export type StudioCopy = {
   photoDrop: string;
   photoDropHint: string;
   photoRemove: string;
-  photoSelected: (n: number) => string;
-  photoWho: string;
-  photoWhoHint: string;
   errPhotoHero: (name: string) => string;
   dedication: string;
   dedicationPh: string;
@@ -64,7 +61,6 @@ export type StudioCopy = {
   dedicationUse: string;
   dedicationUsed: string;
   dedicationSuggestions: (name: string) => string[];
-  bookSize: string;
   bookSizeM: string;
   bookSizeP: string;
   quantity: string;
@@ -73,7 +69,6 @@ export type StudioCopy = {
   quantityPackage: string;
   quantityCopiesHint: string;
   quantityPackageHint: string;
-  coverType: string;
   coverSoft: string;
   coverHard: string;
   artStyle: string;
@@ -400,7 +395,7 @@ const pt: StudioCopy = {
   demoCta: "Criar a Minha História",
   createTitle: "Crie a Sua História",
   projectLocked: "✓ Projeto criado — os campos ficam travados até você começar um novo livro.",
-  slogan: "Conte quem é o protagonista, escolha o tema e envie fotos nítidas. Em poucos minutos você recebe a prévia para aprovar.",
+  slogan: "Dê vida ao seu livro! Defina o protagonista, escolha o tema e envie fotos nítidas. Receba sua prévia para aprovação em poucos minutos.",
   pickThemes: "",
   pickThemesHint: "",
   groupDatas: "",
@@ -432,11 +427,8 @@ const pt: StudioCopy = {
   photoDrop: "Envie fotos nítidas do protagonista.",
   photoDropHint: "Pode incluir outras pessoas do livro, como a mãe ou o irmão.",
   photoRemove: "Remover",
-  photoSelected: (n) => (n === 1 ? "1 foto selecionada. Envie mais fotos da mesma pessoa, em outros ângulos: o personagem fica mais parecido." : `${n} fotos selecionadas. Usamos todas para deixar o personagem mais parecido.`),
   dedication: "Dedicatória (1ª Página do Livro)",
-  photoWho: "Quem É?",
-  photoWhoHint: "Marque quem aparece em cada foto. Para ficar mais parecido, mande de 3 a 5 fotos de cada pessoa: de frente, sorrindo, de lado e de corpo inteiro.",
-  errPhotoHero: (name) => `Marque pelo menos uma foto de ${name}.`,
+  errPhotoHero: (name) => `Envie pelo menos uma foto de ${name}.`,
   dedicationPh: "Ex.: Para a Lila, com todo o amor da mamãe.",
   dedicationSignHint: "Para assinar, termine com uma linha começando com travessão. Ex.: — Matteo",
   suggestDedication: "Sugerir Dedicatória com IA",
@@ -449,7 +441,6 @@ const pt: StudioCopy = {
     `Para ${name || "você"}, que transforma pequenos momentos em grandes aventuras. Com carinho, hoje e sempre.`,
     `Para ${name || "você"}, um livro para guardar, sonhar e descobrir. Que nunca faltem histórias bonitas no seu caminho.`,
   ],
-  bookSize: "Tamanho do Livro",
   bookSizeM: "M — 20 × 20 cm",
   bookSizeP: "P — 15 × 15 cm",
   quantity: "Quantidade de Livros",
@@ -458,7 +449,6 @@ const pt: StudioCopy = {
   quantityPackage: "Pacote",
   quantityCopiesHint: "Escolha de 2 a 10 exemplares.",
   quantityPackageHint: "Acima de 10 unidades.",
-  coverType: "Tipo de Capa",
   coverSoft: "Capa Flexível",
   coverHard: "Capa Dura",
   artStyle: "Estilo do Livro",
@@ -701,7 +691,7 @@ const en: StudioCopy = {
   demoCta: "Create My Story",
   createTitle: "Create Your Story",
   projectLocked: "✓ Project created — fields stay locked until you start a new book.",
-  slogan: "Tell us who the hero is, pick a theme and send clear photos. In a few minutes you get a preview to approve.",
+  slogan: "Bring your book to life! Choose the main character, pick a theme and send clear photos. Get your preview for approval in a few minutes.",
   pickThemes: "",
   pickThemesHint: "",
   groupDatas: "",
@@ -733,11 +723,8 @@ const en: StudioCopy = {
   photoDrop: "Send clear photos of the main character.",
   photoDropHint: "You can add other people from the book, like mom or a brother.",
   photoRemove: "Remove",
-  photoSelected: (n) => (n === 1 ? "1 photo selected. Add more photos of the same person from other angles: the character will look more like them." : `${n} photos selected. We use all of them to make the character look more like the real person.`),
   dedication: "Dedication (Book Page 1)",
-  photoWho: "Who Is It?",
-  photoWhoHint: "Mark who appears in each photo. For a closer likeness, send 3 to 5 photos of each person: facing the camera, smiling, in profile and full body.",
-  errPhotoHero: (name) => `Mark at least one photo of ${name}.`,
+  errPhotoHero: (name) => `Send at least one photo of ${name}.`,
   dedicationPh: "e.g. For Lila, with all of Mom's love.",
   dedicationSignHint: "To sign it, end with a line starting with a dash. E.g. — Matteo",
   suggestDedication: "Suggest Dedication with AI",
@@ -750,7 +737,6 @@ const en: StudioCopy = {
     `For ${name || "you"}, who turns small moments into great adventures. With love, today and always.`,
     `For ${name || "you"}, a book to treasure, dream and discover. May your journey always be filled with beautiful stories.`,
   ],
-  bookSize: "Book Size",
   bookSizeM: "M — 20 × 20 cm",
   bookSizeP: "P — 15 × 15 cm",
   quantity: "Number of Books",
@@ -759,7 +745,6 @@ const en: StudioCopy = {
   quantityPackage: "Package",
   quantityCopiesHint: "Choose from 2 to 10 copies.",
   quantityPackageHint: "More than 10 copies.",
-  coverType: "Cover Type",
   coverSoft: "Softcover",
   coverHard: "Hardcover",
   artStyle: "Book Style",
@@ -1002,7 +987,7 @@ const es: StudioCopy = {
   demoCta: "Crear Mi Historia",
   createTitle: "Crea Tu Historia",
   projectLocked: "✓ Proyecto creado — los campos quedan bloqueados hasta que inicies un libro nuevo.",
-  slogan: "Cuenta quién es el protagonista, elige el tema y envía fotos nítidas. En pocos minutos recibes la vista previa para aprobar.",
+  slogan: "¡Dale vida a tu libro! Define al protagonista, elige el tema y envía fotos nítidas. Recibe tu vista previa para aprobar en pocos minutos.",
   pickThemes: "",
   pickThemesHint: "",
   groupDatas: "",
@@ -1034,11 +1019,8 @@ const es: StudioCopy = {
   photoDrop: "Envía fotos nítidas del protagonista.",
   photoDropHint: "Puedes incluir a otras personas del libro, como mamá o un hermano.",
   photoRemove: "Quitar",
-  photoSelected: (n) => (n === 1 ? "1 foto seleccionada. Envía más fotos de la misma persona, desde otros ángulos: el personaje se parecerá más." : `${n} fotos seleccionadas. Usamos todas para que el personaje se parezca más.`),
   dedication: "Dedicatoria (1.ª Página del Libro)",
-  photoWho: "¿Quién Es?",
-  photoWhoHint: "Marca quién aparece en cada foto. Para que se parezca más, envía de 3 a 5 fotos de cada persona: de frente, sonriendo, de perfil y de cuerpo entero.",
-  errPhotoHero: (name) => `Marca al menos una foto de ${name}.`,
+  errPhotoHero: (name) => `Envía al menos una foto de ${name}.`,
   dedicationPh: "Ej.: Para Lila, con todo el amor de mamá.",
   dedicationSignHint: "Para firmarla, termina con una línea que empiece con raya. Ej.: — Matteo",
   suggestDedication: "Sugerir Dedicatoria con IA",
@@ -1051,7 +1033,6 @@ const es: StudioCopy = {
     `Para ${name || "ti"}, que transforma pequeños momentos en grandes aventuras. Con cariño, hoy y siempre.`,
     `Para ${name || "ti"}, un libro para guardar, soñar y descubrir. Que nunca falten historias bonitas en tu camino.`,
   ],
-  bookSize: "Tamaño del Libro",
   bookSizeM: "M — 20 × 20 cm",
   bookSizeP: "P — 15 × 15 cm",
   quantity: "Cantidad de Libros",
@@ -1060,8 +1041,7 @@ const es: StudioCopy = {
   quantityPackage: "Paquete",
   quantityCopiesHint: "Elige de 2 a 10 ejemplares.",
   quantityPackageHint: "Más de 10 unidades.",
-  coverType: "Tipo de Tapa",
-  coverSoft: "Tapa Blanda",
+  coverSoft: "Tapa Flexible",
   coverHard: "Tapa Dura",
   artStyle: "Estilo del Libro",
   artRealistic: "Realista",

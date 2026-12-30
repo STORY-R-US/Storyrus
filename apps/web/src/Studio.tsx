@@ -54,7 +54,8 @@ import {
 import "./landing.css";
 import "./studio.css";
 
-import { peopleNames } from "./studio/photoPeople";
+import { CastCards } from "./studio/CastCards";
+import { castName, GROUP_PHOTO, HERO, MAX_OTHERS, peopleNames, type CastMember, type CastPhoto } from "./studio/photoPeople";
 import { PhotoTagger, type PhotoTag } from "./studio/PhotoTagger";
 export { ProgressList } from "./studio/ProgressList";
 
@@ -178,6 +179,7 @@ type FieldKey =
   | "gender"
   | "alsoGender"
   | "photo"
+  | "extraName"
   | "consent"
   | "clientName"
   | "clientEmail"
@@ -193,6 +195,7 @@ const BOOK_FIELD_ORDER: FieldKey[] = [
   "title",
   "theme",
   "photo",
+  "extraName",
   "consent",
   "clientName",
   "clientEmail",
@@ -252,58 +255,44 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", format: "20 × 20 cm · 20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Quem É o Herói da História?", "Quem Vai Aparecer no Livro?", "Sobre o Que É a História?", "Qual Vai Ser o Título?", "Quer Escrever uma Dedicatória?", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", format: "20 × 20 cm · 20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Who Is the Hero of the Story?", "Who Will Be in the Book?", "What Is the Story About?", "What Will the Title Be?", "Would You Like to Write a Dedication?", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", format: "20 × 20 cm · 20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["¿Quién Es el Héroe de la Historia?", "¿Quién Aparecerá en el Libro?", "¿De Qué Trata la Historia?", "¿Cuál Será el Título?", "¿Quieres Escribir una Dedicatoria?", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "Vale para o livro impresso. O preço de cada capa aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Quem É o Herói da História?", "Quem São os Personagens?", "Sobre o Que É a História?", "Qual Vai Ser o Título?", "Quer Escrever uma Dedicatória?", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "For the printed book. The price of each cover is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Who Is the Hero of the Story?", "Who Are the Characters?", "What Is the Story About?", "What Will the Title Be?", "Would You Like to Write a Dedication?", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "Para el libro impreso. El precio de cada tapa aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["¿Quién Es el Héroe de la Historia?", "¿Quiénes Son los Personajes?", "¿De Qué Trata la Historia?", "¿Cuál Será el Título?", "¿Quieres Escribir una Dedicatoria?", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
 } as const;
 
-/** Passo 2: quem vai aparecer no livro e as fotos de cada um (09/12/2026). */
+/** Passo 2: os personagens do livro, um cartão para cada um (30/12/2026). */
 const PEOPLE = {
   pt: {
-    lead: "Envie fotos de cada personagem da história. Para ficar parecido, mande de 3 a 5 fotos de cada um, com o rosto bem visível.",
-    others: "Quem Mais Vai Aparecer? (Opcional)",
-    othersPh: "Ex.: Vovó Ana, irmão Theo",
-    othersHint: "Separe os nomes por vírgula. Depois, marque nas fotos quem é quem.",
-    drop: "Envie as Fotos",
-    dropHint: "Pode ser uma foto de cada pessoa ou uma foto com várias pessoas juntas.",
-    group: "Várias Pessoas (Marcar na Foto)",
-    hero: "protagonista",
-    count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
-    noPhoto: "sem foto: o rosto será inventado",
-    summary: "Fotos de Cada Pessoa",
+    lead: "Envie de 3 a 5 fotos nítidas de cada pessoa (com o rosto bem visível) para obter as ilustrações bem parecidas.",
+    group: "Tem uma Foto com Várias Pessoas Juntas?",
+    groupHint: "Envie aqui e toque em cada pessoa para dizer quem é.",
+    groupDrop: "Enviar Foto em Grupo",
     errGroup: "Na foto com várias pessoas, toque em cada pessoa e diga quem é.",
+    errName: "Escreva o nome deste personagem.",
+    errSameName: "Já existe um personagem com este nome. Use outro nome ou um apelido.",
+    limit: (n: number) => `Cabem até ${n} fotos no livro, somando todos os personagens. Para trocar, tire uma foto.`,
   },
   en: {
-    lead: "Send photos of each character in the story. For a closer likeness, send 3 to 5 photos of each one, with the face clearly visible.",
-    others: "Who Else Will Appear? (Optional)",
-    othersPh: "e.g. Grandma Ann, brother Theo",
-    othersHint: "Separate names with commas. Then mark who is who in the photos.",
-    drop: "Send the Photos",
-    dropHint: "One photo per person or one photo with several people together.",
-    group: "Several People (Tag in the Photo)",
-    hero: "main character",
-    count: (n: number) => (n === 1 ? "1 photo" : `${n} photos`),
-    noPhoto: "no photo: the face will be invented",
-    summary: "Photos of Each Person",
+    lead: "Send 3 to 5 clear photos of each person (with the face clearly visible) to get illustrations that really look like them.",
+    group: "Do You Have a Photo with Several People Together?",
+    groupHint: "Send it here and tap each person to say who it is.",
+    groupDrop: "Send Group Photo",
     errGroup: "In the photo with several people, tap each person and say who it is.",
+    errName: "Write this character's name.",
+    errSameName: "There is already a character with this name. Use another name or a nickname.",
+    limit: (n: number) => `The book takes up to ${n} photos, counting all characters. To change one, remove a photo.`,
   },
   es: {
-    lead: "Envía fotos de cada personaje de la historia. Para que se parezca, manda de 3 a 5 fotos de cada uno, con la cara bien visible.",
-    others: "¿Quién Más Aparecerá? (Opcional)",
-    othersPh: "Ej.: Abuela Ana, hermano Theo",
-    othersHint: "Separa los nombres con comas. Después, marca en las fotos quién es quién.",
-    drop: "Envía las Fotos",
-    dropHint: "Puede ser una foto de cada persona o una foto con varias personas juntas.",
-    group: "Varias Personas (Marcar en la Foto)",
-    hero: "protagonista",
-    count: (n: number) => (n === 1 ? "1 foto" : `${n} fotos`),
-    noPhoto: "sin foto: la cara será inventada",
-    summary: "Fotos de Cada Persona",
+    lead: "Envía de 3 a 5 fotos nítidas de cada persona (con la cara bien visible) para obtener ilustraciones muy parecidas.",
+    group: "¿Tienes una Foto con Varias Personas Juntas?",
+    groupHint: "Envíala aquí y toca a cada persona para decir quién es.",
+    groupDrop: "Enviar Foto en Grupo",
     errGroup: "En la foto con varias personas, toca a cada persona y di quién es.",
+    errName: "Escribe el nombre de este personaje.",
+    errSameName: "Ya hay un personaje con este nombre. Usa otro nombre o un apodo.",
+    limit: (n: number) => `Caben hasta ${n} fotos en el libro, sumando todos los personajes. Para cambiar, quita una foto.`,
   },
 } as const;
-/** Valor do "Quem é?" para foto com várias pessoas. */
-const GROUP_PHOTO = "__group__";
 
 const AI_HELP = {
   pt: { titleAi: "Sugerir Título com IA", titleAiAgain: "Outras 5 Ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema no passo anterior para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num Título para Usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
@@ -342,12 +331,10 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [clientDone, setClientDone] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [photos, setPhotos] = useState<{ key: string; file: File; url: string }[]>([]);
-  /** Quem aparece em cada foto (06/12/2026). Vazio = protagonista. */
-  const [photoWho, setPhotoWho] = useState<Record<string, string>>({});
+  const [photos, setPhotos] = useState<CastPhoto[]>([]);
+  const [photoLimitHit, setPhotoLimitHit] = useState(false);
   /** Foto com várias pessoas: quem é quem, marcado com um toque (09/12/2026). */
   const [photoTags, setPhotoTags] = useState<Record<string, PhotoTag[]>>({});
-  const [dragOver, setDragOver] = useState(false);
   const [childName, setChildName] = useState("");
   const [childAge, setChildAge] = useState<string>("");
   const [storyOutfit, setStoryOutfit] = useState("");
@@ -363,7 +350,10 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [selectedCatalogId, setSelectedCatalogId] = useState<string | null>(null);
   const [bookSize, setBookSize] = useState<"M" | "P">("M");
   const [coverType, setCoverType] = useState<"soft" | "hard">("hard");
-  const [extraNames, setExtraNames] = useState("");
+  /** Personagens que a família adicionou no passo 2, cada um com seu cartão. */
+  const [extras, setExtras] = useState<{ id: string; name: string }[]>([]);
+  const extraSeq = useRef(0);
+  const extraNames = extras.map((item) => castName(item.name)).filter(Boolean).join(", ");
   const [castWho, setCastWho] = useState<StudioWho>("child");
   const [gender, setGender] = useState<StudioGender | null>("f");
   const [alsoWho, setAlsoWho] = useState<StudioWho | null>(null);
@@ -694,7 +684,8 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     buyerGaps(next);
     const serverHasPhoto =
       (assets?.photo_count ?? 0) > 0 && project?.book_profile?.stage === "ficha";
-    if (photos.length === 0 && !serverHasPhoto) next.photo = true;
+    if (!photos.some((item) => item.who === HERO || item.who === GROUP_PHOTO) && !serverHasPhoto) next.photo = true;
+    if (extraNameError()) next.extraName = true;
     if (!agreed) next.consent = true;
     if (applyMissing(next, BOOK_FIELD_ORDER)) {
       setError(null);
@@ -713,16 +704,17 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     }
     const heroName = childName.trim();
     const everyone = [heroName, ...otherPeople].filter(Boolean);
-    const isGroup = (key: string) => otherPeople.length > 0 && photoWho[key] === GROUP_PHOTO;
     const tagsOf = (key: string) => (photoTags[key] ?? []).filter((tag) => everyone.includes(tag.name));
     // Fotos do protagonista e fotos com várias pessoas sobem como fotos principais;
     // na foto em grupo vai junto quem é quem (09/12/2026).
     const heroPhotos = photos
-      .filter((item) => isGroup(item.key) || !otherPeople.includes(photoWho[item.key] ?? ""))
-      .map((item) => ({ ...item, people: isGroup(item.key) ? tagsOf(item.key) : undefined }));
-    const extraPhotos = photos
-      .filter((item) => !isGroup(item.key) && otherPeople.includes(photoWho[item.key] ?? ""))
-      .map((item) => ({ ...item, who: photoWho[item.key] }));
+      .filter((item) => item.who === HERO || item.who === GROUP_PHOTO)
+      .map((item) => ({ ...item, people: item.who === GROUP_PHOTO ? tagsOf(item.key) : undefined }));
+    // As outras vão com o nome do personagem do cartão.
+    const extraPhotos = photos.flatMap((item) => {
+      const owner = cast.find((member) => member.id === item.who && !member.hero);
+      return owner ? [{ ...item, who: castName(owner.name) }] : [];
+    });
     if (heroPhotos.some((item) => item.people && item.people.length === 0)) {
       setError(PEOPLE[lang].errGroup);
       return;
@@ -749,7 +741,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         gender,
         languages,
         themeDescription: themeText.trim() || bookTitle,
-        characters: [extraNames.trim(), alsoName.trim()].filter(Boolean).join(", "),
+        characters: [extraNames, alsoName.trim()].filter(Boolean).join(", "),
         theme: temaId || themeText.trim(),
         childName,
         childTrait: childWay,
@@ -762,7 +754,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         coverType,
         language,
       });
-      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}:${photoWho[item.key] ?? ""}:${JSON.stringify(photoTags[item.key] ?? [])}`).join("|");
+      const signature = photos.map((item) => `${item.file.name}:${item.file.size}:${item.file.lastModified}:${item.who}:${JSON.stringify(photoTags[item.key] ?? [])}`).join("|");
       const serverHasPhoto = (assets?.photo_count ?? 0) > 0 && project?.book_profile?.stage === "ficha";
       const draft = draftRef.current;
       const sameDraft =
@@ -783,7 +775,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           gender: gender ?? undefined,
           languages,
           themeDescription: themeText.trim() || bookTitle,
-          characters: [extraNames.trim(), alsoName.trim()].filter(Boolean).join(", "),
+          characters: [extraNames, alsoName.trim()].filter(Boolean).join(", "),
           theme: temaId || themeText.trim(),
           childName,
           childTrait: childWay,
@@ -804,7 +796,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
         guardianConsent: agreed,
         language,
         themeLabel,
-        extraNames: extraNames.trim(),
+        extraNames: extraNames,
         gender: gender ?? undefined,
         subject: subjectCode(castWho),
         alsoName: alsoName.trim() || undefined,
@@ -1014,11 +1006,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       cur.forEach((item) => releasePreview(item.url));
       return [];
     });
-    setPhotoWho({});
+    setPhotoTags({}); setPhotoLimitHit(false);
     setOrderSent(false);
     setReviewDirty(false); setReviewOpen(false);
     window.history.replaceState({}, "", "/app");
-    setExtraNames("");
+    setExtras([]);
     setMediaConsent(false);
     setChildName("");
     setChildAge("");
@@ -1067,17 +1059,59 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   }
 
   const fieldsLocked = !!project && (orderSent || project.book_profile?.stage !== "ficha");
-  /** Outras pessoas do livro, pelos nomes dos campos acima, para marcar "Quem é?" em cada foto. */
-  const otherPeople = peopleNames([alsoName, extraNames], childName);
-  /** Quantas fotos mostram esta pessoa (sozinha ou marcada numa foto em grupo). */
-  function photosOf(name: string, hero: boolean) {
-    return photos.filter((item) => {
-      const who = photoWho[item.key] ?? "";
-      if (otherPeople.length > 0 && who === GROUP_PHOTO) {
-        return (photoTags[item.key] ?? []).some((tag) => tag.name === name);
+  const companions = peopleNames([alsoName], childName);
+  /** Quem aparece no livro: protagonista, acompanhante do passo 1 e os personagens adicionados. */
+  const cast: CastMember[] = [
+    { id: HERO, name: childName, fixed: true, hero: true },
+    ...(companions.length ? companions : alsoWho ? [""] : []).map((name, index) => ({ id: `also-${index}`, name, fixed: true })),
+    ...extras.map((item) => ({ ...item, fixed: false })),
+  ];
+  const otherPeople = [...new Set([...companions, ...extras.map((item) => castName(item.name))])].filter(Boolean);
+  const groupPhotos = photos.filter((item) => item.who === GROUP_PHOTO);
+  /** Quantas fotos mostram esta pessoa (no cartão dela ou marcada numa foto em grupo). */
+  function photosOf(member: CastMember) {
+    const name = member.hero ? childName.trim() : castName(member.name);
+    return photos.filter((item) => item.who === GROUP_PHOTO
+      ? Boolean(name) && (photoTags[item.key] ?? []).some((tag) => tag.name === name)
+      : item.who === member.id).length;
+  }
+  /** Cartão com foto e sem nome, ou com o nome de outro personagem. Cartão vazio é ignorado. */
+  function extraNameError(): { id: string; text: string } | null {
+    const same = (value: string) => castName(value).toLocaleLowerCase();
+    const seen = new Set([childName, ...companions].map(same).filter(Boolean));
+    for (const item of extras) {
+      const name = same(item.name);
+      if (!name) {
+        if (photos.some((photo) => photo.who === item.id)) return { id: item.id, text: PEOPLE[lang].errName };
+        continue;
       }
-      return hero ? !otherPeople.includes(who) : who === name;
-    }).length;
+      if (seen.has(name)) return { id: item.id, text: PEOPLE[lang].errSameName };
+      seen.add(name);
+    }
+    return null;
+  }
+  function addExtra() {
+    extraSeq.current += 1;
+    const id = `extra-${extraSeq.current}`;
+    setExtras((cur) => (cur.length >= MAX_OTHERS ? cur : [...cur, { id, name: "" }]));
+  }
+  function renameExtra(id: string, name: string) {
+    const before = castName(extras.find((item) => item.id === id)?.name ?? "");
+    const after = castName(name);
+    setExtras((cur) => cur.map((item) => (item.id === id ? { ...item, name } : item)));
+    // Quem já foi marcado numa foto em grupo continua marcado com o nome novo.
+    if (before && after && before !== after) {
+      setPhotoTags((cur) => Object.fromEntries(Object.entries(cur).map(([key, tags]) =>
+        [key, tags.map((tag) => (tag.name === before ? { ...tag, name: after } : tag))])));
+    }
+  }
+  function removeExtra(id: string) {
+    const name = castName(extras.find((item) => item.id === id)?.name ?? "");
+    photos.filter((item) => item.who === id).forEach((item) => releasePreview(item.url));
+    setPhotos((cur) => cur.filter((item) => item.who !== id));
+    setPhotoTags((cur) => Object.fromEntries(Object.entries(cur).map(([key, tags]) => [key, tags.filter((tag) => tag.name !== name)])));
+    setExtras((cur) => cur.filter((item) => item.id !== id));
+    setPhotoLimitHit(false);
   }
   const sitePrimary = lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR";
   const primaryLanguage = bookPrimary ?? sitePrimary;
@@ -1114,27 +1148,31 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     setClientDone(true);
   }
 
-  const addPhotos = useCallback((list: Iterable<File>) => {
+  const addPhotos = useCallback((list: Iterable<File>, who: string = HERO) => {
     const incoming = imageFiles(list);
     if (!incoming.length) return;
     if (incoming.some(unsupportedPhoto)) setError(t.errPhotoFormat);
+    const known = new Set(photos.map((item) => item.key));
+    const fresh = incoming.filter((file) => !known.has(`${who}|${photoKey(file)}`));
+    setPhotoLimitHit(photos.length + fresh.length > PHOTO_LIMIT);
     setPhotos((cur) => {
       const next = [...cur];
-      for (const file of incoming) {
+      for (const file of fresh) {
         if (next.length >= PHOTO_LIMIT) break;
-        const key = photoKey(file);
+        const key = `${who}|${photoKey(file)}`;
         if (next.some((item) => item.key === key)) continue;
-        next.push({ key, file, url: previewUrl(file) });
+        next.push({ key, file, url: previewUrl(file), who });
       }
       return next;
     });
+    if (who !== HERO && who !== GROUP_PHOTO) return;
     setMissing((cur) => {
       if (!cur.photo) return cur;
       const next = { ...cur };
       delete next.photo;
       return next;
     });
-  }, [t]);
+  }, [t, photos]);
 
   function removePhoto(key: string) {
     setPhotos((cur) => {
@@ -1142,6 +1180,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
       if (found) releasePreview(found.url);
       return cur.filter((item) => item.key !== key);
     });
+    setPhotoLimitHit(false);
   }
 
   useEffect(() => {
@@ -1723,10 +1762,28 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               </div>
             </div>
 
-            {/* A capa (dura ou flexível) é escolhida no pedido, junto com o preço. */}
-            <div className="studio-choice studio-format" role="group" aria-label={t.bookSize}>
-              <span className="studio-choice-label">{t.bookSize}</span>
+            <div className="studio-choice studio-format" role="group" aria-label={FLOW[lang].size}>
+              <span className="studio-choice-label">{FLOW[lang].size}</span>
               <p className="studio-format-fixed" data-testid="studio-format">{FLOW[lang].format}</p>
+            </div>
+            {/* O preço continua no pedido, que já abre com a capa escolhida aqui. */}
+            <div className="studio-choice studio-cover" role="group" aria-label={FLOW[lang].cover} data-testid="studio-cover">
+              <span className="studio-choice-label">{FLOW[lang].cover}</span>
+              <div className="studio-actions">
+                {(["hard", "soft"] as const).map((choice) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    className={coverType === choice ? "studio-pick is-on" : "studio-pick"}
+                    aria-pressed={coverType === choice}
+                    disabled={fieldsLocked}
+                    onClick={() => setCoverType(choice)}
+                  >
+                    {choice === "hard" ? t.coverHard : t.coverSoft}
+                  </button>
+                ))}
+              </div>
+              <p className="studio-cover-hint">{FLOW[lang].coverHint}</p>
             </div>
             </div>
           </section>
@@ -1837,125 +1894,62 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               <div className="studio-step" id="studio-step-photos">
               <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[1]}</h3>
               <p className="studio-people-lead">{PEOPLE[lang].lead}</p>
-              <label className="studio-field">
-                {PEOPLE[lang].others}
-                <input
-                  disabled={isDemo}
-                  value={extraNames}
-                  onChange={(e) => setExtraNames(e.target.value)}
-                  placeholder={PEOPLE[lang].othersPh}
-                  maxLength={300}
-                  data-testid="studio-extra-names"
-                />
-                <span className="muted">{PEOPLE[lang].othersHint}</span>
-              </label>
+              <CastCards
+                lang={lang}
+                members={cast}
+                photos={photos}
+                photoCount={photosOf}
+                disabled={isDemo}
+                heroPhotoLabel={t.ariaSelectPhoto}
+                heroInvalid={Boolean(missing.photo)}
+                heroError={fieldAlert("photo", t.errPhotoRequired)}
+                nameError={missing.extraName ? extraNameError() : null}
+                onName={renameExtra}
+                onAdd={addExtra}
+                onRemove={removeExtra}
+                onPhotos={(id, files) => addPhotos(files, id)}
+                onRemovePhoto={removePhoto}
+              />
+              {photoLimitHit && (
+                <p className="field-error" role="alert" data-testid="studio-photo-limit">{PEOPLE[lang].limit(PHOTO_LIMIT)}</p>
+              )}
               <div className="studio-block-photo">
-              <div
-                id="studio-field-photo"
-                tabIndex={-1}
-                className={
-                  missing.photo
-                    ? dragOver
-                      ? "studio-drop is-over is-invalid"
-                      : "studio-drop is-invalid"
-                    : dragOver
-                      ? "studio-drop is-over"
-                      : "studio-drop"
-                }
-                aria-invalid={missing.photo || undefined}
-                data-testid="studio-photo-drop"
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  if (!isDemo) setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragOver(false);
-                  if (!isDemo) addPhotos(e.dataTransfer.files);
-                }}
-              >
-                <input
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  disabled={isDemo}
-                  data-testid="studio-photo-input"
-                  aria-label={t.ariaSelectPhoto}
-                  onChange={(e) => {
-                    addPhotos(e.target.files ?? []);
-                    e.target.value = "";
-                  }}
-                />
-                <span className="studio-drop-title">{PEOPLE[lang].drop}</span>
-                <span className="studio-drop-hint">{PEOPLE[lang].dropHint}</span>
-              </div>
-              {fieldAlert("photo", t.errPhotoRequired)}
-              {photos.length > 0 ? (
-                <>
-                  <p className="muted field-hint">{t.photoSelected(photos.length)}</p>
-                  {otherPeople.length > 0 ? (
-                    <p className="muted field-hint" data-testid="studio-photo-who-hint">{t.photoWhoHint}</p>
-                  ) : null}
-                  <ul className="studio-photo-list">
-                    {photos.map((item) => {
-                      const group = otherPeople.length > 0 && photoWho[item.key] === GROUP_PHOTO;
-                      return (
-                        <li key={item.key} className={group ? "is-group" : undefined}>
-                          {group ? (
-                            <PhotoTagger
-                              url={item.url}
-                              names={[childName.trim(), ...otherPeople].filter(Boolean)}
-                              tags={photoTags[item.key] ?? []}
-                              onChange={(tags) => setPhotoTags((cur) => ({ ...cur, [item.key]: tags }))}
-                              lang={lang}
-                            />
-                          ) : (
-                            <img src={item.url} alt="" />
-                          )}
-                          <span>{item.file.name}</span>
-                          {otherPeople.length > 0 ? (
-                            <select
-                              className="studio-photo-who"
-                              aria-label={`${t.photoWho} ${item.file.name}`}
-                              data-testid="studio-photo-who"
-                              value={group ? GROUP_PHOTO : otherPeople.includes(photoWho[item.key] ?? "") ? photoWho[item.key] : ""}
-                              onChange={(e) => setPhotoWho((cur) => ({ ...cur, [item.key]: e.target.value }))}
-                            >
-                              <option value="">{childName.trim() || t.photoField}</option>
-                              {otherPeople.map((name) => (
-                                <option key={name} value={name}>{name}</option>
-                              ))}
-                              <option value={GROUP_PHOTO}>{PEOPLE[lang].group}</option>
-                            </select>
-                          ) : null}
-                          <button type="button" onClick={() => removePhoto(item.key)}>
-                            {t.photoRemove}
-                          </button>
+              {(otherPeople.length > 0 || groupPhotos.length > 0) && (
+                <div className="studio-group-photo" data-testid="studio-group-photo">
+                  <p className="studio-group-title">{PEOPLE[lang].group}</p>
+                  <p className="muted field-hint">{PEOPLE[lang].groupHint}</p>
+                  <label className="kbtn kbtn-soft studio-group-add">
+                    {PEOPLE[lang].groupDrop}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      disabled={isDemo}
+                      data-testid="studio-group-photo-input"
+                      onChange={(e) => {
+                        addPhotos(e.target.files ?? [], GROUP_PHOTO);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {groupPhotos.length > 0 && (
+                    <ul className="studio-photo-list">
+                      {groupPhotos.map((item) => (
+                        <li key={item.key} className="is-group">
+                          <PhotoTagger
+                            url={item.url}
+                            names={[childName.trim(), ...otherPeople].filter(Boolean)}
+                            tags={photoTags[item.key] ?? []}
+                            onChange={(tags) => setPhotoTags((cur) => ({ ...cur, [item.key]: tags }))}
+                            lang={lang}
+                          />
+                          <button type="button" onClick={() => removePhoto(item.key)}>{t.photoRemove}</button>
                         </li>
-                      );
-                    })}
-                  </ul>
-                  {otherPeople.length > 0 ? (
-                    <div className="studio-people-summary" data-testid="studio-people-summary">
-                      <p>{PEOPLE[lang].summary}</p>
-                      <ul>
-                        {[childName.trim(), ...otherPeople].filter(Boolean).map((name, index) => {
-                          const count = photosOf(name, index === 0 && name === childName.trim());
-                          return (
-                            <li key={name} className={count ? undefined : "is-missing"}>
-                              <b>{name}</b>
-                              {index === 0 && name === childName.trim() ? ` (${PEOPLE[lang].hero})` : ""}
-                              {": "}
-                              {count ? PEOPLE[lang].count(count) : PEOPLE[lang].noPhoto}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ) : null}
-                </>
-              ) : null}
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
               <details className="studio-privacy-notice">
                 <summary>🔒 {PRIVACY_NOTICE[lang].link}</summary>
                 <h4>{PRIVACY_NOTICE[lang].title}</h4>
@@ -2045,7 +2039,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                       age: childAge.trim() !== "" && !Number.isNaN(age) ? age : undefined,
                       language: primaryLanguage,
                       companion: alsoName.trim() || undefined,
-                      characters: extraNames.trim() || undefined,
+                      characters: extraNames || undefined,
                     })
                     .then((res) => setTitleIdeas(res.titles.map(tidyTitleCase)))
                     .catch((e: Error) => setTitleIdeasError(serviceUnavailable(e?.message) ? t.serviceUnavailable : AI_HELP[lang].titleAiFail))
@@ -2184,6 +2178,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
                 <div><dt>{FLOW[lang].titulo}</dt><dd>{bookTitle.trim() || FLOW[lang].sumSuggest}</dd></div>
                 {!onlyName && <div><dt>{FLOW[lang].dedicatoria}</dt><dd>{dedication.trim() || "—"}</dd></div>}
                 <div><dt>{t.artStyle}</dt><dd>{artMode === "cartoon" ? t.artCartoon : t.artRealistic} · {FLOW[lang].format}</dd></div>
+                <div><dt>{FLOW[lang].cover}</dt><dd>{coverType === "hard" ? t.coverHard : t.coverSoft}</dd></div>
                 <div><dt>{FLOW[lang].sumPhotos}</dt><dd>{photos.length}</dd></div>
               </dl>
               <label className={missing.consent ? "studio-consent is-invalid" : "studio-consent"}>
