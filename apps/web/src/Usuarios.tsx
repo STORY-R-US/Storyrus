@@ -322,17 +322,17 @@ export function Usuarios() {
                     >
                       <div className="usage-user-card-top">
                         <div>
-                          <strong>{user.full_name || "Sem nome"}</strong>
+                          <strong>{user.full_name || "Sem Nome"}</strong>
                           <p className="usage-user-email">{user.email}</p>
                         </div>
                         <span
                           className={`usage-badge${user.email_verified ? " is-ok" : ""}`}
                         >
-                          {user.email_verified ? "Verificado" : "Não verificado"}
+                          {user.email_verified ? "Verificado" : "Não Verificado"}
                         </span>
                       </div>
                       <p className="usage-user-meta">
-                        <span>{user.phone || "Sem telefone"}</span>
+                        <span>{user.phone || "Sem Telefone"}</span>
                         <span>
                           {user.project_count} projeto{user.project_count === 1 ? "" : "s"}
                         </span>
@@ -347,7 +347,7 @@ export function Usuarios() {
           {selectedId && detail ? (
             <section className="usage-panel usage-user-detail" data-testid="owner-user-detail">
               <form onSubmit={(ev) => void saveUser(ev)}>
-                <h2>Dados da conta</h2>
+                <h2>Dados da Conta</h2>
                 <p className="muted">
                   Cadastro {when(detail.created_at)} · {detail.project_count} projeto
                   {detail.project_count === 1 ? "" : "s"}
@@ -388,11 +388,11 @@ export function Usuarios() {
                       onChange={(e) => setField("email_verified", e.target.checked)}
                       data-testid="owner-user-verified"
                     />
-                    E-mail verificado
+                    E-mail Verificado
                   </label>
                   <p className="usage-user-section usage-span-2">Acesso</p>
                   <label>
-                    Nova senha
+                    Nova Senha
                     <input
                       type="password"
                       autoComplete="new-password"
@@ -403,7 +403,7 @@ export function Usuarios() {
                     />
                   </label>
                   <label>
-                    Confirmar nova senha
+                    Confirmar Nova Senha
                     <input
                       type="password"
                       autoComplete="new-password"
@@ -537,7 +537,7 @@ export function Usuarios() {
                         onClick={() => void deleteUser()}
                         data-testid="owner-user-delete-confirm"
                       >
-                        {deleting ? "Excluindo…" : "Confirmar exclusão"}
+                        {deleting ? "Excluindo…" : "Confirmar Exclusão"}
                       </button>
                       <button
                         type="button"
@@ -555,7 +555,7 @@ export function Usuarios() {
                       onClick={() => setConfirmDelete(true)}
                       data-testid="owner-user-delete"
                     >
-                      Excluir usuário
+                      Excluir Usuário
                     </button>
                   )}
                 </div>
@@ -566,7 +566,7 @@ export function Usuarios() {
               className="usage-panel usage-user-detail usage-user-empty"
               data-testid="owner-user-placeholder"
             >
-              <h2>Dados da conta</h2>
+              <h2>Dados da Conta</h2>
               <p className="muted">Clique numa conta na lista para ver e editar os dados.</p>
             </section>
           )}

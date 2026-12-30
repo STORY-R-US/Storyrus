@@ -36,7 +36,7 @@ describe("Pedidos", () => {
     expect(detail).toHaveTextContent("Idade");
     expect(detail).toHaveTextContent("6");
     expect(detail).toHaveTextContent("M — 20 × 20 cm");
-    expect(detail).toHaveTextContent("Capa dura");
+    expect(detail).toHaveTextContent("Capa Dura");
     expect(detail).toHaveTextContent("Realista");
     expect(detail).toHaveTextContent("SR-TESTE001");
     expect(detail).toHaveTextContent("AA123BR");
@@ -45,7 +45,7 @@ describe("Pedidos", () => {
       "href",
       "https://fotos.test/crianca.jpg",
     );
-    expect(screen.getByRole("link", { name: "Ir para o pedido" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ir para o Pedido" })).toHaveAttribute(
       "href",
       "/app?projeto=p1",
     );
@@ -99,14 +99,14 @@ describe("Pedidos", () => {
     await user.click(screen.getByRole("button", { name: /entrar/i }));
     expect(await screen.findByRole("button", { name: /livro de lia/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /livro de ana/i })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Criados por mim" }));
+    await user.click(screen.getByRole("button", { name: "Criados por Mim" }));
     expect(screen.getByRole("button", { name: /livro de lia/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /livro de ana/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Ir para o pedido" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ir para o Pedido" })).toHaveAttribute(
       "href",
       "/app?projeto=04bceafd-47c5-41db-a1a6-7d80192a110f",
     );
-    await user.click(screen.getByRole("button", { name: "Criados por outros" }));
+    await user.click(screen.getByRole("button", { name: "Criados por Outros" }));
     expect(screen.getByRole("button", { name: /livro de ana/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /livro de lia/i })).not.toBeInTheDocument();
   });
@@ -294,17 +294,17 @@ describe("Pedidos", () => {
       id: "marisa-order", project_id: "p-marisa", summary: "Livro\nNome: Marisa", created_at: new Date().toISOString(),
       generation_status: ready ? "ready" : "partial",
       generation_error: ready ? null : "Etapa editorial reading:integrated: GENERATION_OUTCOME_UNKNOWN",
-      book_files: [{kind: "cover", label:"Capa", url:"https://files.test/cover.png"}, ...(ready ? [{kind:"in_hand",label:"Livro na mão",url:"https://files.test/reading.png"}] : [])],
+      book_files: [{kind: "cover", label:"Capa", url:"https://files.test/cover.png"}, ...(ready ? [{kind:"in_hand",label:"Livro na Mão",url:"https://files.test/reading.png"}] : [])],
     }])));
     render(<Pedidos />);
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Em acompanhamento"));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Em Acompanhamento"));
     expect(document.body).not.toHaveTextContent("GENERATION_OUTCOME_UNKNOWN");
     expect(document.body).not.toHaveTextContent("Etapa editorial");
     expect(document.body).not.toHaveTextContent("Prévia incompleta");
     ready = true;
     window.dispatchEvent(new Event("focus"));
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Prévia pronta"));
-    expect(screen.getByRole("img", {name:"Livro na mão"})).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Prévia Pronta"));
+    expect(screen.getByRole("img", {name:"Livro na Mão"})).toBeInTheDocument();
     setToken(null);
   });
 

@@ -1,7 +1,7 @@
 const copy = {
-  pt: ["Sua prévia está em revisão interna", "Estamos conferindo os detalhes antes da entrega. Seu projeto está salvo; você não precisa alterar os textos, reenviar a foto ou repetir a criação. A prévia aparecerá aqui quando a revisão for concluída."],
-  en: ["Your preview is under internal review", "We are checking the details before delivery. Your project is saved; you do not need to change the text, upload the photo again or restart creation. Your preview will appear here when the review is complete."],
-  es: ["Tu vista previa está en revisión interna", "Estamos revisando los detalles antes de la entrega. Tu proyecto está guardado; no necesitas cambiar los textos, subir la foto de nuevo ni repetir la creación. La vista previa aparecerá aquí al finalizar la revisión."],
+  pt: ["Sua Prévia Está em Revisão Interna", "Estamos conferindo os detalhes antes da entrega. Seu projeto está salvo; você não precisa alterar os textos, reenviar a foto ou repetir a criação. A prévia aparecerá aqui quando a revisão for concluída."],
+  en: ["Your Preview Is Under Internal Review", "We are checking the details before delivery. Your project is saved; you do not need to change the text, upload the photo again or restart creation. Your preview will appear here when the review is complete."],
+  es: ["Tu Vista Previa Está en Revisión Interna", "Estamos revisando los detalles antes de la entrega. Tu proyecto está guardado; no necesitas cambiar los textos, subir la foto de nuevo ni repetir la creación. La vista previa aparecerá aquí al finalizar la revisión."],
 };
 export function InternalReviewNotice({ lang }: { lang: "pt" | "en" | "es" }) {
   const [title, detail] = copy[lang];

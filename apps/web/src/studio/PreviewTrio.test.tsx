@@ -33,7 +33,7 @@ describe("PreviewTrio", () => {
         inHandPresentation="book_only_fallback"
       />,
     );
-    expect(screen.getByText("Mockup do livro")).toBeInTheDocument();
+    expect(screen.getByText("Mockup do Livro")).toBeInTheDocument();
     expect(screen.getByText(/sem uma pessoa segurando/i)).toBeInTheDocument();
   });
 });

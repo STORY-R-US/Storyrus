@@ -396,13 +396,13 @@ test("avisos ficam nos campos e titulo opcional permite criar a previa", async (
   const state = makeState();
   await mockApi(page, state);
   await loginViaEntrar(page);
-  await expect(page.getByLabel("Padrão visual do livro")).toHaveCount(0);
+  await expect(page.getByLabel("Padrão Visual do Livro")).toHaveCount(0);
 
   await page.getByTestId("studio-generate-book").click();
   await expect(page.getByTestId("studio-error-name")).toHaveText("Preencha o nome.");
   await expect(page.getByTestId("studio-error-age")).toHaveText("Preencha a idade.");
   await expect(page.getByTestId("studio-error-title")).toHaveCount(0);
-  await expect(page.getByLabel("Título do livro")).toHaveValue("");
+  await expect(page.getByLabel("Título do Livro")).toHaveValue("");
   await expect(page.getByText("Se deixar em branco, sugerimos um título.")).toBeVisible();
   await expect(page.getByTestId("studio-error-theme")).toHaveText("Preencha o tema.");
   await expect(page.getByTestId("studio-error-photo")).toBeVisible();
@@ -410,9 +410,9 @@ test("avisos ficam nos campos e titulo opcional permite criar a previa", async (
   await expect(page.getByText("Preencha nome, título, tema e idade antes de continuar.")).toHaveCount(0);
   await expect(page.getByTestId("studio-order-sent")).toHaveCount(0);
 
-  await page.getByLabel("Nome do protagonista").fill("Lila");
+  await page.getByLabel("Nome do Protagonista").fill("Lila");
   await page.getByRole("spinbutton", { name: "Idade" }).fill("5");
-  await page.getByLabel("Insira o tema desejado").fill("Aventura no espaço");
+  await page.getByLabel("Insira o Tema Desejado").fill("Aventura no espaço");
   await page.getByTestId("studio-photo-input").setInputFiles({
     name: "foto.jpg",
     mimeType: "image/jpeg",
@@ -423,7 +423,7 @@ test("avisos ficam nos campos e titulo opcional permite criar a previa", async (
   await page.getByTestId("studio-generate-book").click();
   await expect(page.getByTestId("studio-order-sent")).toBeVisible();
   await expect(page.getByTestId("studio-preview-building")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Projeto criado" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projeto Criado" })).toBeVisible();
 });
 
 test("estúdio → projeto → foto gera personagem → história", async ({ page }) => {
@@ -431,11 +431,11 @@ test("estúdio → projeto → foto gera personagem → história", async ({ pag
   await mockApi(page, state);
   await loginViaEntrar(page);
 
-  await expect(page.getByLabel("Nome do protagonista")).toBeVisible();
-  await page.getByLabel("Nome do protagonista").fill("Lila");
+  await expect(page.getByLabel("Nome do Protagonista")).toBeVisible();
+  await page.getByLabel("Nome do Protagonista").fill("Lila");
   await page.getByRole("spinbutton", { name: "Idade" }).fill("5");
-  await page.getByLabel("Título do livro").fill("Lila e as estrelas");
-  await page.getByLabel("Insira o tema desejado").fill("Aventura no espaço");
+  await page.getByLabel("Título do Livro").fill("Lila e as estrelas");
+  await page.getByLabel("Insira o Tema Desejado").fill("Aventura no espaço");
   await page.getByRole("button", { name: "Feminino" }).click();
   await page.getByTestId("studio-photo-input").setInputFiles({
     name: "foto.jpg",
@@ -452,10 +452,10 @@ test("após gerar o livro mostra Projeto criado sem botões de crédito", async 
   await mockApi(page, state);
   await loginViaEntrar(page);
 
-  await page.getByLabel("Nome do protagonista").fill("Lila");
+  await page.getByLabel("Nome do Protagonista").fill("Lila");
   await page.getByRole("spinbutton", { name: "Idade" }).fill("5");
-  await page.getByLabel("Título do livro").fill("Lila e as estrelas");
-  await page.getByLabel("Insira o tema desejado").fill("Aventura no espaço");
+  await page.getByLabel("Título do Livro").fill("Lila e as estrelas");
+  await page.getByLabel("Insira o Tema Desejado").fill("Aventura no espaço");
   await page.getByRole("button", { name: "Feminino" }).click();
   await page.getByTestId("studio-photo-input").setInputFiles({
     name: "foto.jpg",
@@ -466,9 +466,9 @@ test("após gerar o livro mostra Projeto criado sem botões de crédito", async 
   await page.getByTestId("studio-generate-book").click();
   await expect(page.getByTestId("studio-order-sent")).toBeVisible();
   await expect(page.getByTestId("studio-preview-building")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Projeto criado" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projeto Criado" })).toBeVisible();
   await expect(page.getByTestId("studio-preview-eta")).toContainText("Previsão: cerca de");
-  await expect(page.getByText("Esta tela atualiza sozinha. Se precisar sair, acompanhe em Meus pedidos.")).toBeVisible();
+  await expect(page.getByText("Esta tela atualiza sozinha. Se precisar sair, acompanhe em Meus Pedidos.")).toBeVisible();
   await expect(page.getByTestId("studio-preview-step-AVATAR")).toBeVisible();
   await expect(page.getByTestId("studio-generate-preview")).toHaveCount(0);
 });
@@ -482,11 +482,11 @@ test("exemplo pronto mostra Prévia pronta", async ({ page }) => {
     }
   });
   await page.goto("/app?exemplo=dinosaurs");
-  await expect(page.getByRole("heading", { name: "Prévia pronta" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Prévia Pronta" })).toBeVisible();
   await expect(page.getByTestId("studio-preview-building")).toHaveCount(0);
   await expect(page.getByTestId("studio-story-result")).toBeVisible();
   await expect(page.getByTestId("studio-preview-trio")).toBeVisible();
-  await expect(page).toHaveTitle("Story R Us - Prévia pronta");
+  await expect(page).toHaveTitle("Story R Us - Prévia Pronta");
 });
 
 test("path inexistente mostra 404", async ({ page }) => {

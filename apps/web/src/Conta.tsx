@@ -15,6 +15,7 @@ import {
 import {
   COUNTRY_GROUPS,
   defaultCountry,
+  postalField,
   regionProfile,
   submitStreetNumber,
 } from "./signupRegions";
@@ -66,23 +67,23 @@ const COPY: Record<
   }
 > = {
   pt: {
-    title: "Meu perfil",
+    title: "Meu Perfil",
     lead: "Atualize nome, telefone e endereço usados nos pedidos.",
     accountSection: "Seus Dados",
-    addressSection: "Endereço de entrega",
+    addressSection: "Endereço de Entrega",
     email: "E-mail",
     emailHint: "O e-mail não pode ser alterado por aqui.",
-    fullName: "Nome completo",
+    fullName: "Nome Completo",
     phone: "Telefone / WhatsApp",
     country: "País",
     street: "Rua / Avenida",
     city: "Cidade",
-    save: "Salvar alterações",
+    save: "Salvar Alterações",
     busy: "Salvando…",
     saved: "Dados atualizados.",
-    studio: "Voltar ao estúdio",
+    studio: "Voltar ao Estúdio",
     logout: "Sair",
-    changePassword: "Alterar senha",
+    changePassword: "Alterar Senha",
     loading: "Carregando…",
     loadError: "Não foi possível carregar seu perfil.",
     saveError: "Não foi possível salvar. Tente de novo.",
@@ -107,7 +108,7 @@ const COPY: Record<
     save: "Save Changes",
     busy: "Saving…",
     saved: "Profile updated.",
-    studio: "Back To Studio",
+    studio: "Back to Studio",
     logout: "Log Out",
     changePassword: "Change Password",
     loading: "Loading…",
@@ -120,23 +121,23 @@ const COPY: Record<
     cepOk: "Address filled. Check it and add the number.",
   },
   es: {
-    title: "Mi perfil",
+    title: "Mi Perfil",
     lead: "Actualiza nombre, teléfono y dirección usados en los pedidos.",
     accountSection: "Tus Datos",
-    addressSection: "Dirección de envío",
+    addressSection: "Dirección de Envío",
     email: "Correo",
     emailHint: "El correo no se puede cambiar aquí.",
-    fullName: "Nombre completo",
+    fullName: "Nombre Completo",
     phone: "Teléfono / WhatsApp",
     country: "País",
     street: "Calle / Avenida",
     city: "Ciudad",
-    save: "Guardar cambios",
+    save: "Guardar Cambios",
     busy: "Guardando…",
     saved: "Datos actualizados.",
-    studio: "Volver al estudio",
+    studio: "Volver al Estudio",
     logout: "Salir",
-    changePassword: "Cambiar contraseña",
+    changePassword: "Cambiar Contraseña",
     loading: "Cargando…",
     loadError: "No se pudo cargar tu perfil.",
     saveError: "No se pudo guardar. Inténtalo de nuevo.",
@@ -228,6 +229,7 @@ export function Conta() {
 
   const region = regionProfile(form.country);
   const isUsLayout = region.layout === "us";
+  const postal = postalField(form.country);
   const postalLookupOn = gate === "ok" && supportsPostalLookup(form.country);
   const cepStatus = useCepLookup(
     form.postal_code,
@@ -248,7 +250,7 @@ export function Conta() {
   useEffect(() => {
     const previous = document.title;
     document.title =
-      siteTitle(lang === "en" ? "My Profile" : lang === "es" ? "Mi perfil" : "Meu perfil");
+      siteTitle(lang === "en" ? "My Profile" : lang === "es" ? "Mi Perfil" : "Meu Perfil");
     return () => {
       document.title = previous;
     };
@@ -291,7 +293,7 @@ export function Conta() {
   }, [attempt]);
 
   function onCountryChange(country: string) {
-    setForm((prev) => ({ ...prev, country, state: "", phone: reformatPhone(prev.phone, prev.country, country) }));
+    setForm((prev) => ({ ...prev, country, state: "", postal_code: "", phone: reformatPhone(prev.phone, prev.country, country) }));
   }
 
   function onPostalCodeChange(value: string) {
@@ -315,7 +317,7 @@ export function Conta() {
       const payload: ProfileUpdatePayload = {
         full_name: form.full_name.trim(),
         phone: form.phone.trim(),
-        postal_code: form.postal_code.trim(),
+        postal_code: form.postal_code.trim() || null,
         street: form.street.trim(),
         number: submitStreetNumber(form.country, form.number),
         complement: form.complement.trim() || null,
@@ -447,10 +449,7 @@ export function Conta() {
                     {region.postalLabel[lang]}
                     <input
                       type="text"
-                      required
-                      minLength={form.country === "US" ? 5 : 2}
-                      maxLength={form.country === "US" ? 5 : 16}
-                      inputMode={form.country === "US" ? "numeric" : undefined}
+                      {...postal}
                       autoComplete="postal-code"
                       placeholder={region.postalPlaceholder}
                       value={form.postal_code}
@@ -538,10 +537,7 @@ export function Conta() {
                     {region.postalLabel[lang]}
                     <input
                       type="text"
-                      required
-                      minLength={form.country === "BR" ? 8 : 2}
-                      maxLength={form.country === "BR" ? 9 : 16}
-                      inputMode={form.country === "BR" ? "numeric" : undefined}
+                      {...postal}
                       autoComplete="postal-code"
                       placeholder={region.postalPlaceholder}
                       value={form.postal_code}
@@ -678,8 +674,8 @@ export function Conta() {
               {busy ? t.busy : t.save}
             </button>
           </form>
-          <p className="auth-foot"><Link to="/meus-pedidos">{lang === "en" ? "My orders" : lang === "es" ? "Mis pedidos" : "Meus pedidos"}</Link></p>
-          <p className="auth-foot"><Link to={lang === "en" ? "/privacy" : "/privacidade"}>{lang === "en" ? "Privacy and deletion rights" : lang === "es" ? "Privacidad y eliminación de datos" : "Privacidade e exclusão de dados"}</Link></p>
+          <p className="auth-foot"><Link to="/meus-pedidos">{lang === "en" ? "My Orders" : lang === "es" ? "Mis Pedidos" : "Meus Pedidos"}</Link></p>
+          <p className="auth-foot"><Link to={lang === "en" ? "/privacy" : "/privacidade"}>{lang === "en" ? "Privacy and Deletion Rights" : lang === "es" ? "Privacidad y Eliminación de Datos" : "Privacidade e Exclusão de Dados"}</Link></p>
           <p className="auth-foot">
             <Link to="/app" data-testid="conta-studio">
               {t.studio}

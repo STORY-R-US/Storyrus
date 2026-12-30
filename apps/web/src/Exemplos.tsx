@@ -7,22 +7,22 @@ import "./landing.css";
 
 const COPY = {
   pt: {
-    home: "Início", title: "Exemplos da plataforma",
+    home: "Início", title: "Exemplos da Plataforma",
     intro: "As fotos, capas e vídeos que aparecem no site são demonstrações feitas pela Story R Us. Eles não são livros de clientes e ficam separados do que você envia no estúdio.",
     detail: "A vitrine com esses exemplos está na página inicial e na página de livros cartoon. A política de privacidade descreve o que fazemos com a foto que você envia de verdade.",
-    books: "Ver os livros", cartoon: "Livros Cartoon", privacy: "Privacidade",
+    books: "Ver os Livros", cartoon: "Livros Cartoon", privacy: "Privacidade",
   },
   en: {
     home: "Home", title: "Platform Examples",
     intro: "The photos, covers and videos on this website are demonstrations created by Story R Us. They are not customers' books and are kept separate from what you upload to the studio.",
     detail: "You can find these examples on the homepage and the cartoon books page. The privacy policy describes how we use the photo you actually upload.",
-    books: "View the books", cartoon: "Cartoon Books", privacy: "Privacy",
+    books: "View the Books", cartoon: "Cartoon Books", privacy: "Privacy",
   },
   es: {
-    home: "Inicio", title: "Ejemplos de la plataforma",
+    home: "Inicio", title: "Ejemplos de la Plataforma",
     intro: "Las fotos, portadas y videos del sitio son demostraciones creadas por Story R Us. No son libros de clientes y se mantienen separados de lo que envías al estudio.",
     detail: "Estos ejemplos están en la página de inicio y en la página de libros cartoon. La política de privacidad describe cómo usamos la foto que envías de verdad.",
-    books: "Ver los libros", cartoon: "Libros Cartoon", privacy: "Privacidad",
+    books: "Ver los Libros", cartoon: "Libros Cartoon", privacy: "Privacidad",
   },
 };
 

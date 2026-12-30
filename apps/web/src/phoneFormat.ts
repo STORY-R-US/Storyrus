@@ -4,8 +4,13 @@ import { regionProfile } from "./signupRegions";
 const DIAL_CODES: Record<string, string> = {
   BR: "55", US: "1", CA: "1", MX: "52", AR: "54", CL: "56", CO: "57", PE: "51", UY: "598",
   PY: "595", BO: "591", EC: "593", VE: "58", CR: "506", PA: "507", DO: "1", GT: "502",
-  PT: "351", ES: "34", FR: "33", IT: "39", DE: "49", GB: "44",
+  PT: "351", ES: "34", FR: "33", IT: "39", DE: "49", GB: "44", IE: "353", CH: "41", NL: "31",
+  BE: "32", SE: "46", NO: "47", DK: "45", FI: "358", PL: "48", AO: "244", MZ: "258", ZA: "27",
+  AU: "61", NZ: "64", JP: "81", KR: "82", CN: "86", IN: "91", SG: "65", AE: "971", IL: "972",
 };
+
+/** Países em que o zero inicial só vale para ligar de dentro do país: some depois do código. */
+const TRUNK_ZERO = new Set(["BR", "GB", "DE", "FR", "IE", "CH", "NL", "BE", "SE", "FI", "ZA", "AU", "NZ", "JP", "KR", "AE", "IL"]);
 
 export function dialCode(country: string): string | null {
   return DIAL_CODES[country.toUpperCase()] ?? null;
@@ -47,7 +52,8 @@ function nationalDigits(raw: string, country: string): string {
   // Número colado com o código do país e sem o "+": sobra dígito para o formato nacional.
   const mask = nationalMask(country, 99);
   const slots = mask ? mask.replace(/\D/g, "").length : 0;
-  return slots > 0 && digits.length > slots && digits.startsWith(dial) ? digits.slice(dial.length) : digits;
+  if (slots > 0 && digits.length > slots && digits.startsWith(dial)) digits = digits.slice(dial.length);
+  return TRUNK_ZERO.has(country.toUpperCase()) ? digits.replace(/^0+(?=\d)/, "") : digits;
 }
 
 /** Exemplo do campo, já com o código do país: "+55 (11) 99999-9999". */

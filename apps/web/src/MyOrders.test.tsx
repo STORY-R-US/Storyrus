@@ -32,7 +32,7 @@ describe("Meus pedidos", () => {
     render(<MemoryRouter><MyOrders /></MemoryRouter>);
     await screen.findByRole("heading", { name: "Lila" });
     await userEvent.click(screen.getByTestId("order-revoke"));
-    expect(await screen.findByRole("button", { name: "Novas gerações bloqueadas" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Novas Gerações Bloqueadas" })).toBeDisabled();
     expect(revoke).toHaveBeenCalledWith("p1");
     expect(remove).not.toHaveBeenCalled();
     expect(screen.getByRole("heading", { name: "Lila" })).toBeInTheDocument();
@@ -72,14 +72,14 @@ describe("Meus pedidos", () => {
     render(<MemoryRouter><MyOrders /></MemoryRouter>);
     const story = await screen.findByRole("heading", { name: "Joao Sonha com as Estrelas" });
     const storyCard = story.closest("article")!;
-    expect(storyCard).toHaveTextContent("Sua vez: aprovar a história");
+    expect(storyCard).toHaveTextContent("Sua Vez: Aprovar a História");
     expect(storyCard.querySelector("img")).toHaveAttribute("src", "https://cdn.test/capa.png");
-    expect(screen.getByRole("link", { name: /Ler a história/ })).toHaveAttribute("href", "/app?projeto=story");
-    expect(screen.getByText("Sua vez: escolher e pagar", { exact: true })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Ler a História/ })).toHaveAttribute("href", "/app?projeto=story");
+    expect(screen.getByText("Sua Vez: Escolher e Pagar", { exact: true })).toBeInTheDocument();
     const finished = screen.getByRole("heading", { name: /Concluídos/ }).closest("section")!;
     expect(finished).toHaveTextContent("Rodrigo no Mar");
-    expect(finished).toHaveTextContent("Aprovado para impressão");
-    const active = screen.getByRole("heading", { name: /Em andamento/ }).closest("section")!;
+    expect(finished).toHaveTextContent("Aprovado para Impressão");
+    const active = screen.getByRole("heading", { name: /Em Andamento/ }).closest("section")!;
     expect(active).not.toHaveTextContent("Rodrigo no Mar");
     // The family's turn comes before a quotation that is waiting for payment.
     const titles = [...active.querySelectorAll("h3")].map((node) => node.textContent);

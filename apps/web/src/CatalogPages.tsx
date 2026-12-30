@@ -67,8 +67,8 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
   const variant = cartoon ? "cartoon" : "photo";
   const catalogHref = cartoon ? "/catalogo?modo=cartoon" : "/catalogo";
   const links = [
-    { href: "/", label: copy.realistic, color: "#7aa2ff" },
-    { href: "/cartoon", label: copy.cartoon, color: "#3ecf8e" },
+    { href: "/#catalogo", label: copy.realistic, color: "#7aa2ff" },
+    { href: "/cartoon#catalogo", label: copy.cartoon, color: "#3ecf8e" },
     { href: "/#como", label: copy.passo, color: "#f08a4b" },
     { href: "/#videos", label: copy.videos, color: "#e07a9a" },
     { href: "/#reviews", label: copy.reviews, color: "#f4b740" },
@@ -89,7 +89,7 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
                       {item.label}
                     </Link>
                     {/* Educativo logo depois de Cartoon, como na home. */}
-                    {item.href === "/cartoon" && <CatalogMenus lang={lang} variant={variant} only="educativo" onNavigate={closeMenu} />}
+                    {item.href === "/cartoon#catalogo" && <CatalogMenus lang={lang} variant={variant} only="educativo" onNavigate={closeMenu} />}
                   </Fragment>
                 ))}
               </nav>

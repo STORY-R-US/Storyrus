@@ -13,10 +13,10 @@ describe("recover preview copy", () => {
     const generation = vi.spyOn(api, "startPreview");
     const onSaved = vi.fn();
     render(<PreviewCopyRecovery project={project} lang="pt" onSaved={onSaved} />);
-    fireEvent.click(screen.getByText("Revisar os textos antes de tentar novamente"));
+    fireEvent.click(screen.getByText("Revisar os Textos Antes de Tentar Novamente"));
     expect(saved).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("Título da capa"), { target: { value: "João no parque" } });
-    fireEvent.click(screen.getByRole("button", { name: "Salvar textos" }));
+    fireEvent.change(screen.getByLabelText("Título da Capa"), { target: { value: "João no parque" } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar Textos" }));
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith(project));
     expect(saved).toHaveBeenCalledWith("failed-book", { title: "João no parque", left: "Primeiro verso", right: "Segundo verso" });
     expect(generation).not.toHaveBeenCalled();
@@ -26,8 +26,8 @@ describe("recover preview copy", () => {
     vi.spyOn(api, "savePreviewCopy").mockRejectedValue(new Error("Encurte o título"));
     const onSaved = vi.fn();
     render(<PreviewCopyRecovery project={project} lang="pt" onSaved={onSaved} />);
-    fireEvent.click(screen.getByText("Revisar os textos antes de tentar novamente"));
-    fireEvent.click(screen.getByRole("button", { name: "Salvar textos" }));
+    fireEvent.click(screen.getByText("Revisar os Textos Antes de Tentar Novamente"));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar Textos" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Encurte o título");
     expect(onSaved).not.toHaveBeenCalled();
   });

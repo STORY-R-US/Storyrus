@@ -12,7 +12,7 @@ const COPY = {
   pt: {
     lead: "Toque no rosto de cada pessoa da foto e escolha quem é.",
     tapArea: "Foto com várias pessoas. Toque em uma pessoa para dizer quem é.",
-    who: "Quem é esta pessoa?",
+    who: "Quem É Esta Pessoa?",
     cancel: "Cancelar",
     remove: (name: string) => `Tirar a marcação de ${name}`,
     done: (names: string) => `Marcados: ${names}.`,
@@ -22,7 +22,7 @@ const COPY = {
   en: {
     lead: "Tap each person's face in the photo and choose who it is.",
     tapArea: "Photo with several people. Tap a person to say who it is.",
-    who: "Who is this person?",
+    who: "Who Is This Person?",
     cancel: "Cancel",
     remove: (name: string) => `Remove the tag for ${name}`,
     done: (names: string) => `Tagged: ${names}.`,
@@ -32,7 +32,7 @@ const COPY = {
   es: {
     lead: "Toca la cara de cada persona de la foto y elige quién es.",
     tapArea: "Foto con varias personas. Toca a una persona para decir quién es.",
-    who: "¿Quién es esta persona?",
+    who: "¿Quién Es Esta Persona?",
     cancel: "Cancelar",
     remove: (name: string) => `Quitar la marca de ${name}`,
     done: (names: string) => `Marcados: ${names}.`,

@@ -22,7 +22,7 @@ export function MediaReauthorization({ projectId, lang, onAuthorized }: {
         try { await api.authorizeBookMedia(projectId, confirmed); onAuthorized(); }
         catch (reason) { setError((reason as Error).message); }
         finally { setBusy(false); }
-      }}>{lang === "pt" ? "Confirmar autorização" : lang === "en" ? "Confirm authorization" : "Confirmar autorización"}</button>
+      }}>{lang === "pt" ? "Confirmar Autorização" : lang === "en" ? "Confirm Authorization" : "Confirmar Autorización"}</button>
       {error && <p className="studio-error" role="alert">{error}</p>}
     </div>
   </aside>;

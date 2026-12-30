@@ -85,7 +85,7 @@ describe("venda no Chile", () => {
     render(<PrintCheckout projectId="p1" />);
     expect(await screen.findByTestId("print-country")).toHaveValue("CL");
     expect(screen.getAllByText("$88.990").length).toBeGreaterThan(0);
-    expect(screen.getByText("Envío gratis")).toBeInTheDocument();
+    expect(screen.getByText("Envío Gratis")).toBeInTheDocument();
     expect(screen.getByText(/el libro físico, con envío gratis/)).toBeInTheDocument();
     expect(screen.queryByText("Cuotas")).not.toBeInTheDocument();
     expect(screen.queryByText(/R\$/)).not.toBeInTheDocument();
@@ -93,8 +93,8 @@ describe("venda no Chile", () => {
     expect(region).toHaveValue("RM");
     expect(within(region).getByRole("option", { name: "Metropolitana de Santiago" })).toBeInTheDocument();
     expect(screen.getByText("Comuna")).toBeInTheDocument();
-    expect(screen.getByLabelText("Código postal (opcional)")).not.toBeRequired();
-    await user.click(screen.getByRole("button", { name: "Continuar al pago" }));
+    expect(screen.getByLabelText("Código Postal (Opcional)")).not.toBeRequired();
+    await user.click(screen.getByRole("button", { name: "Continuar al Pago" }));
     expect(checkout).toHaveBeenCalledWith("p1", 1);
   });
 
@@ -113,7 +113,7 @@ describe("venda no Chile", () => {
     const user = userEvent.setup();
     render(<PrintCheckout projectId="p1" />);
     expect(await screen.findByText("Parcelas")).toBeInTheDocument();
-    expect(screen.getByText("Pela gráfica")).toBeInTheDocument();
+    expect(screen.getByText("Pela Gráfica")).toBeInTheDocument();
     await user.selectOptions(screen.getByTestId("print-country"), "CL");
     expect(setCountry).toHaveBeenCalledWith("p1", "CL");
     expect(await screen.findByText("Grátis")).toBeInTheDocument();

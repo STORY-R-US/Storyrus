@@ -3,9 +3,9 @@ import { api } from "../api";
 import type { Project } from "../types";
 
 const COPY = {
-  pt: { heading: "Revisar os textos antes de tentar novamente", hint: "Você pode encurtar o título ou os trechos. Salvar apenas corrige os textos; não gera imagens nem faz novas cobranças de geração.", title: "Título da capa", left: "Primeiro trecho", right: "Segundo trecho", save: "Salvar textos", saving: "Salvando…", saved: "Textos salvos. Use Tentar prévia de novo para continuar." },
-  en: { heading: "Review the text before retrying", hint: "You can shorten the title or passages. Saving only updates the text; it does not generate images or incur new generation charges.", title: "Cover title", left: "First passage", right: "Second passage", save: "Save text", saving: "Saving…", saved: "Text saved. Use Retry preview to continue." },
-  es: { heading: "Revisar los textos antes de reintentar", hint: "Puedes acortar el título o los fragmentos. Guardar solo corrige los textos; no genera imágenes ni produce nuevos cargos de generación.", title: "Título de la portada", left: "Primer fragmento", right: "Segundo fragmento", save: "Guardar textos", saving: "Guardando…", saved: "Textos guardados. Usa Reintentar vista previa para continuar." },
+  pt: { heading: "Revisar os Textos Antes de Tentar Novamente", hint: "Você pode encurtar o título ou os trechos. Salvar apenas corrige os textos; não gera imagens nem faz novas cobranças de geração.", title: "Título da Capa", left: "Primeiro Trecho", right: "Segundo Trecho", save: "Salvar Textos", saving: "Salvando…", saved: "Textos salvos. Use Tentar prévia de novo para continuar." },
+  en: { heading: "Review the Text Before Retrying", hint: "You can shorten the title or passages. Saving only updates the text; it does not generate images or incur new generation charges.", title: "Cover Title", left: "First Passage", right: "Second Passage", save: "Save Text", saving: "Saving…", saved: "Text saved. Use Retry preview to continue." },
+  es: { heading: "Revisar los Textos Antes de Reintentar", hint: "Puedes acortar el título o los fragmentos. Guardar solo corrige los textos; no genera imágenes ni produce nuevos cargos de generación.", title: "Título de la Portada", left: "Primer Fragmento", right: "Segundo Fragmento", save: "Guardar Textos", saving: "Guardando…", saved: "Textos guardados. Usa Reintentar vista previa para continuar." },
 };
 
 export function PreviewCopyRecovery({ project, lang, onSaved }: { project: Project; lang: "pt" | "en" | "es"; onSaved: (project: Project) => void }) {

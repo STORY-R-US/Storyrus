@@ -205,13 +205,71 @@ describe("Auth", () => {
     expect(screen.getByTestId("auth-state")).toHaveValue("CA");
   });
 
+  it("sugere o país pelo IP e já mostra CEP e telefone no formato dele", async () => {
+    const user = userEvent.setup();
+    const { http, HttpResponse } = await import("msw");
+    const { server } = await import("./test/server");
+    server.use(http.get(/https?:\/\/ipapi\.co\/country\/?/, () => HttpResponse.text("CL")));
+    localStorage.setItem("lang", "es");
+    asIncompleteProfile();
+    renderAuth("signup", "/app");
+    await waitFor(() => expect(screen.getByTestId("auth-country")).toHaveValue("CL"));
+    expect(screen.getByTestId("auth-phone")).toHaveAttribute("placeholder", "+56 9 1234 5678");
+    expect(screen.getByTestId("auth-postal-code")).not.toBeRequired();
+    expect(screen.getByTestId("auth-district")).toBeRequired();
+    await user.type(screen.getByTestId("auth-postal-code"), "83200001");
+    expect(screen.getByTestId("auth-postal-code")).toHaveValue("8320000");
+    await user.selectOptions(screen.getByTestId("auth-state"), "Metropolitana de Santiago");
+    // Trocar o idioma não muda o país que já foi definido.
+    await user.click(screen.getByTestId("auth-lang-en"));
+    expect(screen.getByTestId("auth-country")).toHaveValue("CL");
+  });
+
+  it("grava o cadastro do Chile sem código postal", async () => {
+    const user = userEvent.setup();
+    asIncompleteProfile();
+    renderAuth("signup", "/app");
+    expect(await screen.findByTestId("auth-form")).toBeInTheDocument();
+    await user.selectOptions(screen.getByTestId("auth-country"), "CL");
+    await user.type(screen.getByTestId("auth-full-name"), "Camila Rojas");
+    await user.type(screen.getByTestId("auth-phone"), "912345678");
+    expect(screen.getByTestId("auth-phone")).toHaveValue("+56 9 1234 5678");
+    await user.type(screen.getByTestId("auth-street"), "Av. Providencia");
+    await user.type(screen.getByTestId("auth-number"), "1234");
+    await user.type(screen.getByTestId("auth-district"), "Providencia");
+    await user.type(screen.getByTestId("auth-city"), "Santiago");
+    await user.selectOptions(screen.getByTestId("auth-state"), "RM");
+    await user.click(screen.getByTestId("auth-confirm-adult"));
+    await user.click(screen.getByTestId("auth-accept-terms"));
+    await user.click(screen.getByTestId("auth-submit"));
+    expect(await screen.findByTestId("studio-dest")).toBeInTheDocument();
+    expect(state.country).toBe("CL");
+    expect(state.stateUf).toBe("RM");
+  });
+
+  it("quem escolhe o país não perde a escolha quando o IP responde depois", async () => {
+    const user = userEvent.setup();
+    const { http, HttpResponse, delay } = await import("msw");
+    const { server } = await import("./test/server");
+    server.use(http.get(/https?:\/\/ipapi\.co\/country\/?/, async () => {
+      await delay(300);
+      return HttpResponse.text("US");
+    }));
+    asIncompleteProfile();
+    renderAuth("signup", "/app");
+    expect(await screen.findByTestId("auth-form")).toBeInTheDocument();
+    await user.selectOptions(screen.getByTestId("auth-country"), "PT");
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(screen.getByTestId("auth-country")).toHaveValue("PT");
+  });
+
   it("não busca CEP quando o país é México", async () => {
     const user = userEvent.setup();
     asIncompleteProfile();
     renderAuth("signup", "/app");
     expect(await screen.findByTestId("auth-form")).toBeInTheDocument();
     await user.selectOptions(screen.getByTestId("auth-country"), "MX");
-    await user.type(screen.getByTestId("auth-postal-code"), "01310100");
+    await user.type(screen.getByTestId("auth-postal-code"), "06600");
     expect(screen.queryByTestId("auth-cep-status")).not.toBeInTheDocument();
     expect(screen.getByTestId("auth-street")).toHaveValue("");
   });
@@ -235,10 +293,11 @@ describe("Auth", () => {
     expect(screen.getByTestId("auth-lang")).toBeInTheDocument();
     await user.click(screen.getByTestId("auth-lang-en"));
     expect(screen.getByTestId("auth-submit")).toHaveTextContent(/save and continue/i);
-    expect(screen.getByTestId("auth-country")).toHaveValue("US");
+    // O IP de teste é do Brasil: o idioma muda, o país continua o da pessoa.
+    expect(screen.getByTestId("auth-country")).toHaveValue("BR");
     await user.click(screen.getByTestId("auth-lang-es"));
     expect(screen.getByTestId("auth-submit")).toHaveTextContent(/guardar y continuar/i);
-    expect(screen.getByTestId("auth-country")).toHaveValue("MX");
+    expect(screen.getByTestId("auth-country")).toHaveValue("BR");
   });
 
   it("perfil completo segue para o destino", async () => {

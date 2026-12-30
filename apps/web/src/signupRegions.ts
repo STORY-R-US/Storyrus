@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n/lang";
+import { CL_REGIONS } from "./clRegions";
 
 export type CountryOption = {
   code: string;
@@ -19,6 +20,10 @@ export type RegionProfile = {
   layout: AddressLayout;
   postalLabel: Record<Lang, string>;
   postalPlaceholder: string;
+  /** Formatos do código postal, do mais curto ao mais longo: 0 = número, A = letra. Sem formato, fica como a pessoa digitou. */
+  postalFormats?: string[];
+  /** Países em que quase ninguém usa (ou não existe) código postal: o campo fica opcional. */
+  postalRequired: boolean;
   streetPlaceholder: Record<Lang, string>;
   numberLabel: Record<Lang, string>;
   numberPlaceholder: Record<Lang, string>;
@@ -186,11 +191,12 @@ function latam(overrides: Partial<RegionProfile> = {}): RegionProfile {
     layout: "latam",
     postalLabel: L("Código Postal", "Postal Code", "Código Postal"),
     postalPlaceholder: "00000",
+    postalRequired: true,
     streetPlaceholder: L("Rua, avenida…", "Street name", "Calle, avenida…"),
     numberLabel: L("Número", "Number", "Número"),
     numberPlaceholder: L("123", "123", "123"),
     numberRequired: true,
-    complementLabel: L("Complemento (opcional)", "Apt / Unit (Optional)", "Complemento (opcional)"),
+    complementLabel: L("Complemento (Opcional)", "Apt / Unit (Optional)", "Complemento (Opcional)"),
     showComplement: true,
     districtLabel: L("Bairro (Opcional)", "Neighborhood (Optional)", "Barrio (Opcional)"),
     showDistrict: true,
@@ -205,6 +211,7 @@ const PROFILES: Record<string, RegionProfile> = {
   BR: latam({
     postalLabel: L("CEP", "ZIP (CEP)", "CEP"),
     postalPlaceholder: "01310-100",
+    postalFormats: ["00000-000"],
     streetPlaceholder: L("Av. Paulista", "Av. Paulista", "Av. Paulista"),
     districtLabel: L("Bairro", "Neighborhood", "Barrio"),
     districtRequired: true,
@@ -216,11 +223,13 @@ const PROFILES: Record<string, RegionProfile> = {
     layout: "us",
     postalLabel: L("ZIP", "ZIP Code", "ZIP"),
     postalPlaceholder: "90210",
+    postalFormats: ["00000"],
+    postalRequired: true,
     streetPlaceholder: L("100 Rodeo Drive", "100 Rodeo Drive", "100 Rodeo Drive"),
-    numberLabel: L("Apto / Unidade (opcional)", "Apt / Suite (Optional)", "Apto / Unidad (opcional)"),
+    numberLabel: L("Apto / Unidade (Opcional)", "Apt / Suite (Optional)", "Apto / Unidad (Opcional)"),
     numberPlaceholder: L("Apto 4B", "Apt 4B", "Apto 4B"),
     numberRequired: false,
-    complementLabel: L("Complemento", "Apt / suite", "Complemento"),
+    complementLabel: L("Complemento", "Apt / Suite", "Complemento"),
     showComplement: false,
     districtLabel: L("Bairro", "Neighborhood", "Barrio"),
     showDistrict: false,
@@ -232,6 +241,7 @@ const PROFILES: Record<string, RegionProfile> = {
   MX: latam({
     postalLabel: L("Código Postal", "Postal Code", "Código Postal"),
     postalPlaceholder: "06600",
+    postalFormats: ["00000"],
     streetPlaceholder: L("Av. Reforma", "Av. Reforma", "Av. Reforma"),
     districtLabel: L("Colonia (Opcional)", "Colonia (Optional)", "Colonia (Opcional)"),
     stateLabel: L("Estado", "State", "Estado"),
@@ -240,7 +250,8 @@ const PROFILES: Record<string, RegionProfile> = {
   }),
   AR: latam({
     postalLabel: L("CPA / Código Postal", "Postal Code", "CPA / Código Postal"),
-    postalPlaceholder: "C1000",
+    postalPlaceholder: "1000",
+    postalFormats: ["0000", "A0000AAA"],
     streetPlaceholder: L("Av. Corrientes", "Av. Corrientes", "Av. Corrientes"),
     districtLabel: L("Barrio (Opcional)", "Barrio (Optional)", "Barrio (Opcional)"),
     stateLabel: L("Província", "Province", "Provincia"),
@@ -248,66 +259,85 @@ const PROFILES: Record<string, RegionProfile> = {
     phonePlaceholder: "11 1234-5678",
   }),
   CL: latam({
+    postalLabel: L("Código Postal (Opcional)", "Postal Code (Optional)", "Código Postal (Opcional)"),
     postalPlaceholder: "8320000",
-    districtLabel: L("Comuna (Opcional)", "Comuna (Optional)", "Comuna (Opcional)"),
+    postalFormats: ["0000000"],
+    postalRequired: false,
+    districtLabel: L("Comuna", "Comuna", "Comuna"),
+    districtRequired: true,
     stateLabel: L("Região", "Region", "Región"),
+    stateOptions: CL_REGIONS.map(([value, label]) => ({ value, label })),
     phonePlaceholder: "9 1234 5678",
   }),
   CO: latam({
     postalPlaceholder: "110111",
+    postalFormats: ["000000"],
     districtLabel: L("Barrio (Opcional)", "Barrio (Optional)", "Barrio (Opcional)"),
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "300 123 4567",
   }),
   PE: latam({
     postalPlaceholder: "15001",
+    postalFormats: ["00000"],
     districtLabel: L("Distrito (Opcional)", "District (Optional)", "Distrito (Opcional)"),
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "999 123 456",
   }),
   UY: latam({
     postalPlaceholder: "11000",
+    postalFormats: ["00000"],
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "94 123 456",
   }),
   PY: latam({
     postalPlaceholder: "1209",
+    postalFormats: ["0000", "000000"],
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "981 123 456",
   }),
   BO: latam({
+    postalLabel: L("Código Postal (Opcional)", "Postal Code (Optional)", "Código Postal (Opcional)"),
     postalPlaceholder: "0000",
+    postalRequired: false,
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "7 123 4567",
   }),
   EC: latam({
     postalPlaceholder: "170150",
+    postalFormats: ["000000"],
     stateLabel: L("Província", "Province", "Provincia"),
     phonePlaceholder: "99 123 4567",
   }),
   VE: latam({
     postalPlaceholder: "1010",
+    postalFormats: ["0000"],
     stateLabel: L("Estado", "State", "Estado"),
     phonePlaceholder: "412 123 4567",
   }),
   CR: latam({
     postalPlaceholder: "10101",
+    postalFormats: ["00000"],
     districtLabel: L("Distrito (Opcional)", "District (Optional)", "Distrito (Opcional)"),
     stateLabel: L("Província", "Province", "Provincia"),
     phonePlaceholder: "8888 1234",
   }),
   PA: latam({
+    postalLabel: L("Código Postal (Opcional)", "Postal Code (Optional)", "Código Postal (Opcional)"),
     postalPlaceholder: "0801",
+    postalFormats: ["0000"],
+    postalRequired: false,
     stateLabel: L("Província", "Province", "Provincia"),
     phonePlaceholder: "6000 1234",
   }),
   DO: latam({
     postalPlaceholder: "10101",
+    postalFormats: ["00000"],
     stateLabel: L("Província", "Province", "Provincia"),
     phonePlaceholder: "809 123 4567",
   }),
   GT: latam({
     postalPlaceholder: "01001",
+    postalFormats: ["00000"],
     stateLabel: L("Departamento", "Department", "Departamento"),
     phonePlaceholder: "5123 4567",
   }),
@@ -315,11 +345,13 @@ const PROFILES: Record<string, RegionProfile> = {
     layout: "us",
     postalLabel: L("Código Postal", "Postal Code", "Código Postal"),
     postalPlaceholder: "M5V 3L9",
+    postalFormats: ["A0A 0A0"],
+    postalRequired: true,
     streetPlaceholder: L("100 Queen St W", "100 Queen St W", "100 Queen St W"),
-    numberLabel: L("Apto / Unidade (opcional)", "Apt / Suite (Optional)", "Apto / Unidad (opcional)"),
+    numberLabel: L("Apto / Unidade (Opcional)", "Apt / Suite (Optional)", "Apto / Unidad (Opcional)"),
     numberPlaceholder: L("Apto 4B", "Apt 4B", "Apto 4B"),
     numberRequired: false,
-    complementLabel: L("Complemento", "Apt / suite", "Complemento"),
+    complementLabel: L("Complemento", "Apt / Suite", "Complemento"),
     showComplement: false,
     districtLabel: L("Bairro", "Neighborhood", "Barrio"),
     showDistrict: false,
@@ -327,6 +359,155 @@ const PROFILES: Record<string, RegionProfile> = {
     stateLabel: L("Província", "Province", "Provincia"),
     phonePlaceholder: "(416) 555-0123",
   },
+  PT: latam({
+    postalPlaceholder: "1000-001",
+    postalFormats: ["0000-000"],
+    stateLabel: L("Distrito", "District", "Distrito"),
+    phonePlaceholder: "912 345 678",
+  }),
+  ES: latam({
+    postalPlaceholder: "28001",
+    postalFormats: ["00000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "612 34 56 78",
+  }),
+  GB: latam({
+    postalPlaceholder: "SW1A 1AA",
+    stateLabel: L("Condado", "County", "Condado"),
+    phonePlaceholder: "7400 123456",
+  }),
+  DE: latam({
+    postalPlaceholder: "10115",
+    postalFormats: ["00000"],
+    phonePlaceholder: "1512 3456789",
+  }),
+  FR: latam({
+    postalPlaceholder: "75001",
+    postalFormats: ["00000"],
+    phonePlaceholder: "6 12 34 56 78",
+  }),
+  IT: latam({
+    postalPlaceholder: "00118",
+    postalFormats: ["00000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "312 345 6789",
+  }),
+  IE: latam({
+    postalPlaceholder: "D02 X285",
+    stateLabel: L("Condado", "County", "Condado"),
+    phonePlaceholder: "85 012 3456",
+  }),
+  CH: latam({
+    postalPlaceholder: "8001",
+    postalFormats: ["0000"],
+    stateLabel: L("Cantão", "Canton", "Cantón"),
+    phonePlaceholder: "78 123 45 67",
+  }),
+  NL: latam({
+    postalPlaceholder: "1012 AB",
+    postalFormats: ["0000 AA"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "6 12345678",
+  }),
+  BE: latam({
+    postalPlaceholder: "1000",
+    postalFormats: ["0000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "470 12 34 56",
+  }),
+  SE: latam({
+    postalPlaceholder: "111 22",
+    postalFormats: ["000 00"],
+    phonePlaceholder: "70 123 45 67",
+  }),
+  NO: latam({
+    postalPlaceholder: "0150",
+    postalFormats: ["0000"],
+    phonePlaceholder: "406 12 345",
+  }),
+  DK: latam({
+    postalPlaceholder: "1050",
+    postalFormats: ["0000"],
+    phonePlaceholder: "32 12 34 56",
+  }),
+  FI: latam({
+    postalPlaceholder: "00100",
+    postalFormats: ["00000"],
+    phonePlaceholder: "41 2345678",
+  }),
+  PL: latam({
+    postalPlaceholder: "00-001",
+    postalFormats: ["00-000"],
+    phonePlaceholder: "512 345 678",
+  }),
+  MZ: latam({
+    postalPlaceholder: "1100",
+    postalFormats: ["0000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "82 123 4567",
+  }),
+  ZA: latam({
+    postalPlaceholder: "8001",
+    postalFormats: ["0000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "71 123 4567",
+  }),
+  AU: latam({
+    postalPlaceholder: "2000",
+    postalFormats: ["0000"],
+    phonePlaceholder: "412 345 678",
+  }),
+  NZ: latam({
+    postalPlaceholder: "6011",
+    postalFormats: ["0000"],
+    phonePlaceholder: "21 123 4567",
+  }),
+  JP: latam({
+    postalPlaceholder: "100-0001",
+    postalFormats: ["000-0000"],
+    stateLabel: L("Província", "Prefecture", "Prefectura"),
+    phonePlaceholder: "90 1234 5678",
+  }),
+  KR: latam({
+    postalPlaceholder: "03187",
+    postalFormats: ["00000"],
+    phonePlaceholder: "10 1234 5678",
+  }),
+  CN: latam({
+    postalPlaceholder: "100000",
+    postalFormats: ["000000"],
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "131 2345 6789",
+  }),
+  IN: latam({
+    postalPlaceholder: "110001",
+    postalFormats: ["000000"],
+    phonePlaceholder: "81234 56789",
+  }),
+  SG: latam({
+    postalPlaceholder: "018956",
+    postalFormats: ["000000"],
+    phonePlaceholder: "8123 4567",
+  }),
+  IL: latam({
+    postalPlaceholder: "6100000",
+    postalFormats: ["0000000"],
+    phonePlaceholder: "50 234 5678",
+  }),
+  AO: latam({
+    postalLabel: L("Código Postal (Opcional)", "Postal Code (Optional)", "Código Postal (Opcional)"),
+    postalPlaceholder: "0000",
+    postalRequired: false,
+    stateLabel: L("Província", "Province", "Provincia"),
+    phonePlaceholder: "923 123 456",
+  }),
+  AE: latam({
+    postalLabel: L("Código Postal (Opcional)", "Postal Code (Optional)", "Código Postal (Opcional)"),
+    postalPlaceholder: "00000",
+    postalRequired: false,
+    stateLabel: L("Emirado", "Emirate", "Emirato"),
+    phonePlaceholder: "50 123 4567",
+  }),
 };
 
 export const COUNTRY_GROUPS: CountryGroup[] = [
@@ -404,6 +585,17 @@ export function defaultCountry(lang: Lang): string {
   if (lang === "en") return "US";
   if (lang === "es") return "MX";
   return "BR";
+}
+
+/** Campo do código postal conforme o país: limites, teclado e se é obrigatório. */
+export function postalField(country: string) {
+  const { postalFormats: formats, postalRequired } = regionProfile(country);
+  return {
+    required: postalRequired,
+    minLength: formats ? formats[0].length : 2,
+    maxLength: formats ? formats[formats.length - 1].length : 16,
+    inputMode: formats?.every((format) => !format.includes("A")) ? ("numeric" as const) : undefined,
+  };
 }
 
 /** US/CA: número de apto é opcional — o backend exige `number`, então enviamos n/a. */

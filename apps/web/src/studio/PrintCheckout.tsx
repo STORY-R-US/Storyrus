@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { trackCheckoutStarted, trackPaidOrder } from "../adMeasurement";
 import { api } from "../api";
 import { formatCep, useCepLookup, type CepStatus } from "../cepLookup";
 import type { PrintAddress, PrintCountry, PrintOrder, Project, PurchaseChoice } from "../types";
@@ -97,6 +98,7 @@ export function PrintCheckout({
       api.getProject(projectId),
     ]);
     setOrder(next);
+    trackPaidOrder(next);
     onProject?.(project);
   }, [projectId, onProject]);
   useEffect(() => {
@@ -106,6 +108,12 @@ export function PrintCheckout({
     }, 5000);
     return () => window.clearInterval(id);
   }, [order?.payment_status, refresh]);
+
+  function goToPayment(next: PrintOrder) {
+    if (!next.checkout_url) return;
+    trackCheckoutStarted(projectId, next);
+    window.location.assign(next.checkout_url);
+  }
 
   async function run(action: () => Promise<void>) {
     if (lock.current) return;
@@ -482,7 +490,7 @@ export function PrintCheckout({
                 void run(async () => {
                   const next = await api.checkoutPrint(projectId, chile ? 1 : installments);
                   setOrder(next);
-                  if (next.checkout_url) window.location.assign(next.checkout_url);
+                  goToPayment(next);
                 })
               }
             >
@@ -520,8 +528,7 @@ export function PrintCheckout({
                       chile ? 1 : installments,
                     );
                     setOrder(next);
-                    if (next.checkout_url)
-                      window.location.assign(next.checkout_url);
+                    goToPayment(next);
                   })
                 }
               >

@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Lilita+One&family=Playfair+Display:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap');
 
 /* ---------- base ---------- */
+/* Azul do "US" do logo, com a letra que dá leitura em cima dele (André, 29/12/2026). */
+:root { --logo-us: #8fc0f0; --logo-us-deep: #3a5fae; --logo-us-ink: #14203f; }
+[data-theme="light"] { --logo-us: #3a5fae; --logo-us-ink: #fff; }
 .kid {
   /* Paleta em sinergia com a logo/artes: marinho, dourado, teal, coral, azul-céu sobre creme */
   --blue: #7fb2e3;
@@ -306,6 +309,14 @@ a.kcat-btn:active {
 .kcat:focus-within .kcat-panel {
   display: grid;
 }
+/* Ponte invisível entre os botões e o painel: atravessar o vão não fecha o menu. */
+.kcat.open::after {
+  content: ""; position: absolute; left: var(--page-gutter); right: var(--page-gutter);
+  top: calc(100% - 24px); height: 24px; z-index: 44;
+}
+/* Ao passar para o outro menu, o anterior sai na hora, sem ficar por baixo. */
+.kcats:has(.kcat:hover) .kcat.open:not(:hover) .kcat-panel,
+.kcats:has(.kcat:hover) .kcat.open:not(:hover)::after { display: none; }
 .kcat-subs { list-style: none; margin: 0; padding: 0 8px 0 0; border-right: 1px solid #eef1f7; }
 .kcat-subs a {
   display: block; padding: 11px 12px; border-radius: 12px;
@@ -460,6 +471,7 @@ a.kcat-group-name.is-chip:focus-visible {
 .kbtn-primary { background: linear-gradient(135deg, var(--coral), var(--yellow)); }
 .kbtn-soft { background: linear-gradient(135deg, var(--blue), var(--mint)); }
 .kbtn-go { background: linear-gradient(135deg, var(--purple), var(--blue)); padding: 10px 18px; font-size: .95rem; box-shadow: 0 6px 16px rgba(58,95,174,.25); }
+.kbtn-blue { color: var(--logo-us-ink); background: var(--logo-us); }
 .kbtn.big { font-size: 1.25rem; padding: 18px 34px; }
 
 /* ---------- hero ---------- */
@@ -960,6 +972,16 @@ a.kcat-group-name.is-chip:focus-visible {
 }
 [data-theme="light"] .kid .como-panel .ktitle { color: var(--ink); }
 [data-theme="light"] .kid .como-panel .ksub { color: #6b6890; }
+/* Mesma luz dos botões do menu em volta de Como Funciona, Veja a Foto Virar Personagem,
+   Passo a Passo e Valores (André, 29/12/2026). */
+.kid:not(.studio-app) :is(#como, #estilos, #passo, #valores) .como-panel {
+  border-color: rgba(244,183,64,.45);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 22px rgba(244,183,64,.24), 0 16px 36px rgba(0,0,0,.35);
+}
+[data-theme="light"] .kid:not(.studio-app) :is(#como, #estilos, #passo, #valores) .como-panel {
+  border-color: rgba(244,183,64,.6);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 18px rgba(244,183,64,.3), 0 14px 32px rgba(31,53,104,.1);
+}
 [data-theme="light"] .kid .shot-tips {
   background: none;
   border: none;
@@ -1755,18 +1777,10 @@ img.ex-tab-cover {
 }
 .cat-price { font-family: 'Baloo 2', cursive; font-weight: 800; color: var(--yellow); font-size: 1.05rem; margin-bottom: 14px; }
 .cat-price span { display: block; font-size: .82rem; font-weight: 600; color: #9fabce; }
-.cat-body .cat-go { margin-top: auto; justify-content: center; }
-/* "ou criar do zero", logo abaixo do Personalizar */
-.kid .cat-body .cat-scratch {
-  align-self: center; margin-top: 8px; color: #9fc3f7; font-weight: 700; font-size: .85rem;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.kid .cat-body .cat-scratch:hover { color: var(--yellow); }
-[data-theme="light"] .kid .cat-body .cat-scratch { color: #3a5fae; }
-#catalogo .cat-body .cat-go {
-  align-self: center;
-  width: auto;
-  margin-top: 24px;
+/* Personalizar e Criar (azul), lado a lado */
+.cat-body .cat-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: auto; padding-top: 24px; }
+.cat-body :is(.cat-go, .cat-create) { justify-content: center; }
+#catalogo .cat-body :is(.cat-go, .cat-create) {
   padding: 7px 16px;
   font-size: .88rem;
   box-shadow: 0 5px 0 rgba(31,53,104,.12), 0 8px 14px rgba(58,95,174,.16);
@@ -1905,7 +1919,7 @@ img.ex-tab-cover {
   color: #9fabce;
   font-style: italic;
 }
-.book-page .book-sheet .cat-go { align-self: flex-start; }
+.book-page .book-sheet .cat-actions { justify-content: flex-start; }
 [data-theme="light"] .kid .book-page .book-sheet h1 { color: var(--ink); }
 [data-theme="light"] .kid .book-page .cat-story { color: #3a4160; }
 @media (max-width: 800px) {
@@ -3440,6 +3454,7 @@ img.ex-tab-cover {
 #catalogo .cat-card:not(.book-sheet) .cat-note-grid { container-type: inline-size; }
 #catalogo .cat-card:not(.book-sheet) .cat-note-grid p { min-height: 3lh; }
 #catalogo .cat-body .cat-go { width: 136px; max-width: 100%; box-sizing: border-box; }
+#catalogo .cat-body .cat-create { width: 92px; box-sizing: border-box; }
 .howex-card figcaption p { min-height: 4lh; }
 .howex-card .howex-lead h3 { min-height: 2lh; }
 .kcats .kcat-btn { width: 116px; box-sizing: border-box; justify-content: center; }
@@ -3530,7 +3545,7 @@ img.ex-tab-cover {
 .price-card .price-lead { margin: 0 0 12px; color: #9fabce; font-size: .95rem; line-height: 1.45; }
 .price-card dl { margin: 0; display: grid; gap: 0; }
 .price-card dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #26315a; }
-.price-card dt { color: #c5d0ea; font-size: .98rem; line-height: 1.35; min-width: 0; }
+.price-card dt { color: #c5d0ea; font-size: .92rem; line-height: 1.35; min-width: 0; }
 .price-card dd { margin: 0; color: var(--yellow); font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
 .price-card .price-note { margin: auto 0 0; padding-top: 12px; border-top: 1px solid #26315a; color: #9fabce; font-size: .88rem; line-height: 1.45; }
 [data-theme="light"] .kid .price-card { background: #fff; border-color: #e6ebf5; box-shadow: 0 12px 28px rgba(31,53,104,.08); }
@@ -3554,13 +3569,23 @@ img.ex-tab-cover {
 .price-combo dt { color: #c5d0ea; font-size: .98rem; }
 .price-combo dd { margin: 0; color: var(--yellow); font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
 .price-combo p { grid-column: 1 / -1; margin: 0; color: #9fabce; font-size: .88rem; line-height: 1.45; }
-.price-cta { display: flex; justify-content: center; margin-top: 22px; }
 [data-theme="light"] .kid .price-covers li { border-color: #e6ebf5; }
 [data-theme="light"] .kid .price-covers strong, [data-theme="light"] .kid .price-combo > strong { color: var(--ink); }
 [data-theme="light"] .kid .price-covers span, [data-theme="light"] .kid .price-combo p { color: #6b6890; }
 [data-theme="light"] .kid .price-combo { background: #fff; border-color: #e6ebf5; }
 [data-theme="light"] .kid .price-combo dt { color: #3d3a5c; }
 [data-theme="light"] .kid .price-combo dd { color: #0D2D6E; }
+/* Dentro do quadro iluminado, os cards usam toda a largura do celular. */
+@media (max-width: 760px) { #valores .como-panel { padding-inline: 10px; } }
+@media (max-width: 360px) {
+  #valores .price-card { padding-inline: 12px; }
+  #valores .price-book :is(.cat-notes-sizes, .cat-note-grid) { padding-inline: 8px; }
+}
+/* Em espanhol a linha é mais comprida: menor nos três idiomas para caber sem quebrar. */
+@media (max-width: 360px), (min-width: 901px) and (max-width: 1100px) {
+  #valores .price-book .cat-notes-format { column-gap: 8px; }
+  #valores .price-book .cat-notes-format span { font-size: .84rem; }
+}
 @media (max-width: 900px) { .price-combo { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; box-sizing: border-box; } }
 
 /* Capas sem o título embaixo: o título fica só para leitores de tela (menu de livros e cards do catálogo). */
@@ -3582,10 +3607,10 @@ img.ex-tab-cover {
 }
 .kid .kcat-panel-all { gap: 14px; padding: 16px 22px 18px; justify-items: center; }
 .kid .kcat-panel-all .kcat-groups {
-  grid-template-columns: repeat(var(--cols, 3), minmax(0, 250px));
-  justify-content: center; align-items: start; gap: 10px 14px; width: 100%;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 340px));
+  justify-content: center; align-items: start; gap: 10px 28px; width: 100%;
 }
-.kid .kcat-group { background: color-mix(in srgb, var(--group, #5aa6e8) 14%, #0b1226); padding: 10px 8px; }
+.kid .kcat-group { background: none; box-shadow: none; padding: 4px 0; }
 .kid .kcat-group-name { justify-content: center; margin: 0 2px 6px; }
 .kid .kcat-panel-all .kcat-subs a { text-align: center; padding: 5px 8px; }
 .kid .kcat-subs a { color: #d5def4; }
@@ -3596,14 +3621,13 @@ img.ex-tab-cover {
 .kid .kcat-panel .kcat-empty { color: #9fabce; }
 /* Tema claro: o painel acompanha o fundo claro da página. */
 [data-theme="light"] .kid .kcat-panel { background: #f3f8ff; border-color: #e6ebf5; box-shadow: 0 22px 48px rgba(31, 53, 104, .16); }
-[data-theme="light"] .kid .kcat-group { background: color-mix(in srgb, var(--group, #5aa6e8) 14%, #fff); }
 [data-theme="light"] .kid .kcat-subs a { color: #1f3568; }
 [data-theme="light"] .kid .kcat-subs a:hover,
 [data-theme="light"] .kid .kcat-subs a:focus-visible,
 [data-theme="light"] .kid .kcat-subs li.on a { background: #fff; color: #1f3568; }
 [data-theme="light"] .kid .kcat-panel .kcat-sub-date { color: #8a93b0; }
-.kid .kcat-groups.is-single { grid-template-columns: minmax(0, 760px); }
-.kid .kcat-groups.is-single .kcat-subs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px 6px; }
+.kid .kcat-panel-all .kcat-groups.is-single { grid-template-columns: minmax(0, 1130px); }
+.kid .kcat-groups.is-single .kcat-subs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .kid .kcat-panel-all .kcat-feats {
   /* 4 capas por tema, cada uma do mesmo tamanho da capa do carrossel (1/4 da faixa de até 1080px,
      menos os filetes de 2px): as 4 juntas têm a largura do carrossel. Não encolhe pela altura da tela;
@@ -3680,32 +3704,27 @@ img.ex-tab-cover {
 }
 .kmobile-link-cat { display: flex; align-items: center; gap: 8px; padding-left: 22px; }
 
-/* ---------- Catálogo: nome da categoria numa faixa da largura da página ---------- */
+/* ---------- Catálogo: faixa com o nome do tema escolhido ---------- */
 .catalog-shelf { margin: 36px 0 0; text-align: left; scroll-margin-top: 160px; }
 .catalog-featured { grid-column: 1 / -1; min-width: 0; text-align: left; }
 .catalog-browser > .catalog-shelf:first-child { margin-top: 22px; }
 .kid .catalog-bar {
   display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 14px;
   width: 100%; box-sizing: border-box; margin: 0 0 22px; padding: 12px 18px;
-  border-radius: 12px; border-left: 6px solid var(--group, #7aa2ff);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--group, #7aa2ff) 36%, #121a33), color-mix(in srgb, var(--group, #7aa2ff) 12%, #121a33));
-  color: #f3f6ff; font-size: 1.15rem; font-weight: 800; line-height: 1.25; letter-spacing: .01em; text-align: left;
+  /* Mesmo estilo dos botões do menu: fundo azul igual em todos os temas, luz dourada e o pontinho da cor (André, 29/12/2026). */
+  border-radius: 12px; background: #182343; box-shadow: 0 0 0 1px rgba(244,183,64,.5), 0 0 22px rgba(244,183,64,.32);
+  color: #e9eefb; font-size: 1.15rem; font-weight: 800; line-height: 1.25; letter-spacing: .01em; text-align: left;
 }
-.catalog-bar-note {
-  margin-left: auto; padding: 4px 12px; border-radius: 999px;
-  background: var(--group, #f0b429); color: #14203f; font-size: .85rem; font-weight: 800; white-space: nowrap;
+.catalog-bar-name::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%;
+  background: var(--group, #7aa2ff); vertical-align: .08em;
 }
-.catalog-shelf.is-lead .catalog-bar { box-shadow: 0 0 0 1px color-mix(in srgb, var(--group, #f0b429) 70%, transparent), 0 0 22px color-mix(in srgb, var(--group, #f0b429) 28%, transparent); }
-[data-theme="light"] .kid .catalog-bar {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--group, #7aa2ff) 30%, #fff), color-mix(in srgb, var(--group, #7aa2ff) 10%, #fff));
-  color: #1f3568;
-}
+[data-theme="light"] .kid .catalog-bar { background: #fff; color: #1f3568; }
 @media (max-width: 600px) {
   .kid .catalog-bar { font-size: 1rem; padding: 10px 14px; }
-  .catalog-bar-note { margin-left: 0; }
 }
 
-/* ---------- Catálogo: subcategorias dentro de cada faixa ---------- */
+/* ---------- Catálogo: os temas, sem a faixa da categoria principal (André, 29/12/2026) ---------- */
 .catalog-subs { grid-auto-flow: dense; }
 .catalog-subgroup {
   display: grid; grid-template-columns: subgrid; gap: 28px 22px; align-content: start; min-width: 0;
@@ -3714,12 +3733,10 @@ img.ex-tab-cover {
 .catalog-subgroup.span-2 { grid-column: span 2; }
 .catalog-subgroup.span-3 { grid-column: 1 / -1; }
 .catalog-subgroup-title {
-  grid-column: 1 / -1; margin: 0 0 -14px; padding: 0 2px 7px; min-width: 0;
-  color: #dbe5fb; font-size: 1rem; font-weight: 800; line-height: 1.3; text-align: left;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  border-bottom: 2px solid color-mix(in srgb, var(--group, #7aa2ff) 55%, transparent);
+  grid-column: 1 / -1; margin: 0 0 -10px; padding: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: flex-start; min-height: 40px;
+  font-size: 1rem; font-weight: 800; line-height: 1.3;
 }
-[data-theme="light"] .kid .catalog-subgroup-title { color: #1f3568; }
 @media (max-width: 560px) {
   .catalog-subgroup, .catalog-subgroup.span-2 { grid-column: 1 / -1; }
 }
@@ -3763,3 +3780,89 @@ img.ex-tab-cover {
 .hero-series-inner:has(> .hero-shot:nth-child(2) img[data-wide="1"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hero-series-inner > .hero-shot:nth-child(2):has(img[data-wide="1"]) { aspect-ratio: 2 / 1; }
 .hero-series-inner > .hero-shot:nth-child(2) img { object-fit: cover; object-position: 50% 50%; }
+
+/* ---------- Valores: um botão em cada bloco (André, 29/12/2026) ---------- */
+.kid .price-go { align-self: center; justify-content: center; margin-top: 14px; max-width: 100%; box-sizing: border-box; text-align: center; }
+.price-combo .price-go { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+[data-theme="light"] .kid .price-book .cat-notes-format { color: #6b6890; } /* "20 × 20 cm" ficava quase invisível no tema claro */
+@media (max-width: 360px) { .kid .price-go { padding-inline: 14px; font-size: 1rem; } }
+
+/* ---------- Temas e subtemas como botões, iguais aos do menu superior (André, 29/12/2026) ---------- */
+/* Fundo azul igual em todos, luz dourada e só o pontinho com a cor do tema. */
+.kid .theme-btn,
+.kid .kcat-panel-all .kcat-subs a,
+.kid .kmobile-sub-row > a {
+  display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; min-width: 0;
+  padding: 7px 12px; border: 0; border-radius: 11px; background: #182343; color: #e9eefb;
+  font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 14px rgba(244,183,64,.22);
+  transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.kid .theme-btn::before,
+.kid .kcat-panel-all .kcat-subs a::before,
+.kid .kmobile-sub-row > a::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--group, #7aa2ff); box-shadow: 0 0 8px var(--group, #7aa2ff);
+}
+.kid .theme-btn:hover, .kid .theme-btn:focus-visible,
+.kid .kcat-panel-all .kcat-subs a:hover, .kid .kcat-panel-all .kcat-subs a:focus-visible, .kid .kcat-panel-all .kcat-subs li.on a,
+.kid .kmobile-sub-row > a:hover, .kid .kmobile-sub-row > a:focus-visible {
+  background: #1f2d55; color: #fff; transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(244,183,64,.55), 0 0 24px rgba(244,183,64,.42);
+}
+/* No catálogo o tema é uma faixa da largura da página, com o nome à esquerda (André, 29/12/2026). */
+.kid .theme-btn {
+  width: 100%; box-sizing: border-box; min-height: 50px; padding: 10px 18px;
+  justify-content: flex-start; border-radius: 12px; font-size: 1.15rem; font-weight: 800; text-align: left;
+}
+@media (max-width: 600px) { .kid .theme-btn { min-height: 46px; padding: 10px 14px; font-size: 1rem; } }
+/* A faixa inteira do tema também é um botão. */
+.kid .catalog-bar { position: relative; }
+.kid a.catalog-bar-name { color: inherit; text-decoration: none; }
+.kid a.catalog-bar-name::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.kid .catalog-bar:has(a:hover), .kid .catalog-bar:has(a:focus-visible) {
+  background: #1f2d55; box-shadow: 0 0 0 1px rgba(244,183,64,.7), 0 0 28px rgba(244,183,64,.45);
+}
+.kid a.catalog-bar-name:focus-visible { outline: none; }
+.catalog-bar-name::before { box-shadow: 0 0 10px var(--group, #7aa2ff); }
+/* Painel do menu: botões em colunas, do mesmo tamanho. */
+.kid .kcat-panel-all .kcat-subs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; padding: 2px; }
+.kid .kcat-panel-all .kcat-subs li { display: grid; min-width: 0; }
+.kid .kcat-panel-all .kcat-subs a { min-height: 34px; padding: 5px 8px; font-size: .84rem; }
+.kid .is-single .kcat-subs a { padding-inline: 4px; font-size: .8rem; }
+.kid .kcat-group-name { margin: 0 2px 10px; }
+/* Celular */
+@media (max-width: 1099px) {
+  .kid .kmobile-cat { background: none; box-shadow: none; }
+  .kid .kmobile-cat-btn {
+    border: 0; border-radius: 11px; background: #182343;
+    box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 14px rgba(244,183,64,.22);
+  }
+  /* Fechado, sem espaço: senão a ponta do primeiro botão aparecia. */
+  .kid .kmobile-subs-inner { gap: 9px; padding: 0 4px 0 14px; }
+  .kid .kmobile-cat.open .kmobile-subs-inner { padding-block: 10px; }
+  .kid .kmobile-sub-row > a { min-height: 44px; font-size: .92rem; }
+  .kid .kmobile-section { gap: 9px; }
+  .kid :is(.kmobile-link, .kmobile-all) {
+    justify-content: center; border-radius: 11px; background: #182343;
+    box-shadow: 0 0 0 1px rgba(244,183,64,.35), 0 0 14px rgba(244,183,64,.22);
+  }
+  .kid :is(.kmobile-link, .kmobile-all):is(:hover, :focus-visible) { background: #1f2d55; }
+  [data-theme="light"] .kid :is(.kmobile-link, .kmobile-all) { background: #fff; }
+}
+[data-theme="light"] .kid .theme-btn,
+[data-theme="light"] .kid .kcat-panel-all .kcat-subs a,
+[data-theme="light"] .kid .kmobile-sub-row > a,
+[data-theme="light"] .kid .kmobile-cat-btn { background: #fff; color: #1f3568; }
+[data-theme="light"] .kid .theme-btn:hover, [data-theme="light"] .kid .theme-btn:focus-visible,
+[data-theme="light"] .kid .kcat-panel-all .kcat-subs a:hover, [data-theme="light"] .kid .kcat-panel-all .kcat-subs a:focus-visible,
+[data-theme="light"] .kid .kcat-panel-all .kcat-subs li.on a,
+[data-theme="light"] .kid .kmobile-sub-row > a:hover, [data-theme="light"] .kid .kmobile-sub-row > a:focus-visible,
+[data-theme="light"] .kid .catalog-bar:has(a:hover), [data-theme="light"] .kid .catalog-bar:has(a:focus-visible) { background: #fff8eb; color: #1f3568; }
+/* Você e Eu tem o pontinho branco: no tema claro ele ganha contorno para aparecer. */
+[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-dot,
+[data-theme="light"] .kid [style*="--group: #ffffff"] .theme-btn::before,
+[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-subs a::before,
+[data-theme="light"] .kid [style*="--group: #ffffff"] .kmobile-sub-row > a::before,
+[data-theme="light"] .kid [style*="--group: #ffffff"] .catalog-bar-name::before { box-shadow: 0 0 0 1.5px #1f3568 !important; }
+[data-theme="light"] .kid [style*="--group: #ffffff"] a.kcat-group-name.is-chip { border-color: rgba(31,53,104,.35); }

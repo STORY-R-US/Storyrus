@@ -7,7 +7,7 @@ export type Lang = "pt" | "en" | "es";
 export const LANGS: Lang[] = ["pt", "en", "es"];
 
 export const LANG_STORAGE_KEY = "lang";
-const LANG_CHANGE_EVENT = "storyrus:language";
+export const LANG_CHANGE_EVENT = "storyrus:language";
 
 const PT_COUNTRIES = new Set([
   "BR",
