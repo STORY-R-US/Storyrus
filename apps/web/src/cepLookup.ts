@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { regionProfile } from "./signupRegions";
 
 export type CepAddress = {
   postal_code: string;
@@ -28,10 +29,41 @@ export function formatCep(raw: string): string {
   return `${digits.slice(0, 5)}-${digits.slice(5)}`;
 }
 
+/** Encaixa o que foi digitado no formato: 0 = número, A = letra, o resto entra sozinho. Null se não couber. */
+function fitPostal(chars: string, format: string): string | null {
+  let out = "";
+  let pending = "";
+  let used = 0;
+  for (const slot of format) {
+    if (used >= chars.length) break;
+    if (slot !== "0" && slot !== "A") {
+      pending += slot;
+      continue;
+    }
+    if (!(slot === "0" ? /\d/ : /[A-Z]/).test(chars[used])) return null;
+    out += pending + chars[used];
+    pending = "";
+    used += 1;
+  }
+  return used === chars.length ? out : null;
+}
+
+/** Código postal no formato do país, enquanto a pessoa digita. */
 export function formatPostal(raw: string, country: string): string {
   if (country === "BR") return formatCep(raw);
   if (country === "US") return digitsZip(raw);
-  return raw;
+  const formats = regionProfile(country).postalFormats;
+  if (!formats) return raw.toUpperCase().slice(0, 16);
+  const allowed = formats.some((format) => format.includes("A")) ? /[^A-Z0-9]/g : /\D/g;
+  let chars = raw.toUpperCase().replace(allowed, "");
+  // O que não cabe em nenhum formato do país (letra no lugar de número, dígito a mais) não entra.
+  for (; chars; chars = chars.slice(0, -1)) {
+    for (const format of formats) {
+      const fitted = fitPostal(chars, format);
+      if (fitted !== null) return fitted;
+    }
+  }
+  return "";
 }
 
 export function viaCepUrl(cep: string): string {

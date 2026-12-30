@@ -113,7 +113,7 @@ describe("HTML por rota", () => {
   it("marca a página 404 com noindex", () => {
     const html = applyPageMeta(INDEX, NOT_FOUND_PAGE);
     expect(html).toContain('name="robots" content="noindex, nofollow"');
-    expect(html).toContain("Página não encontrada");
+    expect(html).toContain("Página Não Encontrada");
   });
 });
 

@@ -130,7 +130,7 @@ for (const master of [false, true]) {
     });
     await page.goto(`/app?projeto=${project.id}`);
     await expect(
-      page.getByRole("button", { name: "Gostei, continuar com meu livro" }),
+      page.getByRole("button", { name: "Gostei, Continuar com Meu Livro" }),
     ).toBeVisible();
     await page
       .getByTestId("purchase-flow")
@@ -138,13 +138,13 @@ for (const master of [false, true]) {
         path: `test-results/purchase-${master ? "master" : "legacy"}-preview.png`,
       });
     await page
-      .getByRole("button", { name: "Gostei, continuar com meu livro" })
+      .getByRole("button", { name: "Gostei, Continuar com Meu Livro" })
       .click();
     await expect(
-      page.getByText("Pedido em cotação", { exact: true }),
+      page.getByText("Pedido em Cotação", { exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Continuar para pagamento" }),
+      page.getByRole("button", { name: "Continuar para Pagamento" }),
     ).toHaveCount(0);
     await page
       .getByRole("button", { name: "Salvar cotação", exact: true })
@@ -156,7 +156,7 @@ for (const master of [false, true]) {
     });
     await page.reload();
     await expect(
-      page.getByText("Pedido em cotação", { exact: true }),
+      page.getByText("Pedido em Cotação", { exact: true }),
     ).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByTestId("purchase-flow").screenshot({
@@ -173,7 +173,7 @@ for (const master of [false, true]) {
       page.getByRole("heading", { name: "Lila e as estrelas" }),
     ).toBeVisible();
     await expect(
-      page.getByText("Sua vez: escolher e pagar", { exact: true }),
+      page.getByText("Sua Vez: Escolher e Pagar", { exact: true }),
     ).toBeVisible();
   });
 }
@@ -199,12 +199,12 @@ test("pedido acompanha recuperação sem expor diagnóstico nem pedir outra gera
     return route.fulfill({status:404,json:{detail:"Unexpected test route"}});
   });
   await page.goto("/pedidos");
-  await expect(page.getByRole("status")).toHaveText("Em acompanhamento");
+  await expect(page.getByRole("status")).toHaveText("Em Acompanhamento");
   await expect(page.locator("body")).not.toContainText("GENERATION_OUTCOME_UNKNOWN");
   await expect(page.locator("body")).not.toContainText("Prévia incompleta");
   ready = true;
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(page.getByRole("status")).toHaveText("Prévia pronta");
+  await expect(page.getByRole("status")).toHaveText("Prévia Pronta");
   await expect(page.getByRole("img", {name:"Livro na mão"})).toBeVisible();
   expect(purchases).toBe(0);
 });

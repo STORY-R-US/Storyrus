@@ -1,49 +1,82 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { existsSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { StyleTransition } from "./StyleTransition";
 
-describe("foto original, transição Realista e transição Cartoon", () => {
-  it.each([["pt", "Foto original", "Realista"], ["en", "Original photo", "Realistic"], ["es", "Foto original", "Realista"]] as const)(
-    "mostra os três cards na ordem em %s", (lang, photo, realista) => {
-      const { container } = render(<StyleTransition lang={lang} />);
-      expect([...container.querySelectorAll(".st-card h3")].map((title) => title.textContent)).toEqual([photo, realista, "Cartoon"]);
-      for (const style of ["realista", "cartoon"]) {
-        const files = [...screen.getByTestId(`landing-style-${style}`).querySelectorAll("img")].map((img) => img.getAttribute("src")!);
-        expect(files).toEqual([expect.stringContaining(`estilo-cena-${style}.webp`), expect.stringContaining("estilo-foto.webp")]);
-        for (const file of files) expect(existsSync(`public${file.slice(file.indexOf("/exemplos"))}`), file).toBe(true);
-      }
-    });
+const publicFile = (src: string) => `public${src.slice(src.indexOf("/exemplos"))}`;
 
-  it.each([["pt", "Arraste e compare"], ["en", "Drag and compare"], ["es", "Desliza y compara"]] as const)(
-    "convida a arrastar embaixo dos cards em %s", (lang, invite) => {
-      const { container } = render(<StyleTransition lang={lang} />);
-      const note = screen.getByTestId("landing-style-note");
-      expect(note.querySelector(".st-invite")).toHaveTextContent(invite);
-      expect(container.querySelector(".st-grid")!.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(container.querySelector("#estilos .ksub")).toBeNull();
-    });
-
-  it("deixa pausar e continuar a animação", () => {
-    render(<StyleTransition lang="pt" />);
-    const [first] = screen.getAllByRole("button", { name: "Pausar animação" });
-    fireEvent.click(first);
-    expect(screen.getAllByRole("button", { name: "Continuar animação" })).toHaveLength(2);
-    fireEvent.click(first);
-    expect(screen.getAllByRole("button", { name: "Pausar animação" })).toHaveLength(2);
+describe("uma foto, duas opções: Realista e Cartoon", () => {
+  it.each([
+    ["pt", "Uma Foto, Duas Opções", ["Foto Original", "Realista", "Cartoon"]],
+    ["en", "One Photo, Two Options", ["Original Photo", "Realistic", "Cartoon"]],
+    ["es", "Una Foto, Dos Opciones", ["Foto Original", "Realista", "Cartoon"]],
+  ] as const)("mostra a foto e as duas opções na mesma fileira em %s", (lang, title, names) => {
+    const { container } = render(<StyleTransition lang={lang} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(title);
+    const frames = [...container.querySelectorAll(".st-row > .st-frame")];
+    expect(frames.map((frame) => frame.textContent)).toEqual([...names]);
+    const files = frames.map((frame) => frame.querySelector("img")!.getAttribute("src")!);
+    expect(files.map((file) => file.split("/").pop())).toEqual(["estilo-pai-foto.webp", "estilo-pai-realista.webp", "estilo-pai-cartoon.webp"]);
+    for (const file of files) expect(existsSync(publicFile(file)), file).toBe(true);
   });
 
-  it("deixa arrastar só o card tocado e depois volta a animar", () => {
-    vi.useFakeTimers();
+  it("abre de perto, fecha com Esc, no botão e fora da imagem, e devolve o foco", () => {
     render(<StyleTransition lang="pt" />);
-    const range = screen.getByTestId("landing-style-realista-range");
-    const media = range.parentElement as HTMLElement;
-    fireEvent.change(range, { target: { value: "20" } });
-    expect(media).toHaveClass("is-manual");
-    expect(media.style.getPropertyValue("--pos")).toBe("20%");
-    expect(screen.getByTestId("landing-style-cartoon-range").parentElement).not.toHaveClass("is-manual");
-    act(() => { vi.advanceTimersByTime(4100); });
-    expect(media).not.toHaveClass("is-manual");
-    vi.useRealTimers();
+    const frame = screen.getByRole("button", { name: "Ver de perto: Realista" });
+    frame.focus();
+    fireEvent.click(frame);
+    expect(screen.getByRole("dialog", { name: "Realista" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fechar" })).toHaveFocus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(frame).toHaveFocus();
+    fireEvent.click(frame);
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(frame);
+    fireEvent.click(screen.getByTestId("landing-style-zoom"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("mostra a foto original de perto sem a linha de arrastar", () => {
+    render(<StyleTransition lang="pt" />);
+    fireEvent.click(screen.getByTestId("landing-style-foto"));
+    const dialog = screen.getByRole("dialog", { name: "Foto Original" });
+    expect(within(dialog).queryByRole("slider")).toBeNull();
+    expect(dialog).not.toHaveTextContent("Arraste e compare");
+  });
+
+  it("de perto, Realista e Cartoon levam a Nossos Livros do estilo, menos no Estúdio", () => {
+    const { rerender } = render(<StyleTransition lang="pt" />);
+    fireEvent.click(screen.getByTestId("landing-style-realista"));
+    expect(screen.getByRole("link", { name: "Ver Livros em Realista" })).toHaveAttribute("href", "/#catalogo");
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    fireEvent.click(screen.getByTestId("landing-style-cartoon"));
+    expect(screen.getByRole("link", { name: "Ver Livros em Cartoon" })).toHaveAttribute("href", "/cartoon#catalogo");
+    rerender(<StyleTransition lang="pt" books={false} />);
+    expect(screen.queryByTestId("landing-style-books")).toBeNull();
+  });
+
+  it("de perto, deixa pausar, arrastar e depois volta a animar", () => {
+    vi.useFakeTimers();
+    try {
+      render(<StyleTransition lang="pt" />);
+      fireEvent.click(screen.getByTestId("landing-style-cartoon"));
+      const dialog = screen.getByRole("dialog", { name: "Cartoon" });
+      expect(dialog).toHaveTextContent("Arraste e compare");
+      expect(dialog).toHaveClass("is-running");
+      fireEvent.click(screen.getByRole("button", { name: "Pausar animação" }));
+      expect(dialog).not.toHaveClass("is-running");
+      fireEvent.click(screen.getByRole("button", { name: "Continuar animação" }));
+      const range = screen.getByTestId("landing-style-cartoon-range");
+      const media = range.parentElement as HTMLElement;
+      fireEvent.change(range, { target: { value: "20" } });
+      expect(media).toHaveClass("is-manual");
+      expect(media.style.getPropertyValue("--pos")).toBe("20%");
+      act(() => { vi.advanceTimersByTime(4100); });
+      expect(media).not.toHaveClass("is-manual");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

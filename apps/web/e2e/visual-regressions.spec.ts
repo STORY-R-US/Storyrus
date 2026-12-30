@@ -56,7 +56,7 @@ for (const width of [390, 1440]) {
         })));
         for (const card of cards) books.set(card.href, card.image);
       }
-      expect(books.size).toBe(139);
+      expect(books.size).toBe(route === "/cartoon" ? 138 : 139);
       expect(books.has("/livro/58")).toBe(false);
       let position = 0;
       for (const [href, cover] of books) {

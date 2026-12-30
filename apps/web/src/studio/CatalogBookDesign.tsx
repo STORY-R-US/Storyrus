@@ -8,12 +8,12 @@ type Model = { name: string; sources: { cover: string; page: string; holding: st
 const MODELS: Record<Exclude<CatalogDesignId, "auto">, Model> = {
   family: { name: "Amor de Bisavó", sources: { cover: "capa-amordebisavo.jpg", page: "pagina-amordebisavo.jpg", holding: "foto-amordebisavo.jpg" } },
   adventure: { name: "Meu Pai, Meu Herói", sources: { cover: "capa-meupai-heroi.png", page: "pagina-meupai-heroi.png", holding: "foto-meupai-heroi.png" } },
-  cartoon: { name: "Amor de Mãe — cartoon", sources: { cover: "cartoon-capa-amordemae.jpg", page: "cartoon-pagina-amordemae.jpg", holding: "cartoon-foto-amordemae.jpg" } },
+  cartoon: { name: "Amor de Mãe — Cartoon", sources: { cover: "cartoon-capa-amordemae.jpg", page: "cartoon-pagina-amordemae.jpg", holding: "cartoon-foto-amordemae.jpg" } },
 };
 const COPY = {
-  pt: { title: "Padrão visual do livro", hint: "Este modelo define o conjunto: capa, título, texto, miolo e apresentação do livro nas mãos. A história e as pessoas serão as suas.", auto: "Padrão recomendado", sample: "Ver o modelo completo do Catálogo", cover: "Capa", page: "Livro aberto", holding: "Segurando o livro", enlarge: "Ampliar referência" },
-  en: { title: "Book visual design", hint: "This model defines the complete book: cover, title, text, interior and held-book presentation. The story and people will be yours.", auto: "Recommended design", sample: "View the complete catalog model", cover: "Cover", page: "Open book", holding: "Holding the book", enlarge: "Enlarge reference" },
-  es: { title: "Diseño visual del libro", hint: "Este modelo define el conjunto: portada, título, texto, interior y presentación en las manos. La historia y las personas serán las tuyas.", auto: "Diseño recomendado", sample: "Ver el modelo completo del Catálogo", cover: "Portada", page: "Libro abierto", holding: "Sosteniendo el libro", enlarge: "Ampliar referencia" },
+  pt: { title: "Padrão Visual do Livro", hint: "Este modelo define o conjunto: capa, título, texto, miolo e apresentação do livro nas mãos. A história e as pessoas serão as suas.", auto: "Padrão Recomendado", sample: "Ver o Modelo Completo do Catálogo", cover: "Capa", page: "Livro Aberto", holding: "Segurando o Livro", enlarge: "Ampliar Referência" },
+  en: { title: "Book Visual Design", hint: "This model defines the complete book: cover, title, text, interior and held-book presentation. The story and people will be yours.", auto: "Recommended Design", sample: "View the Complete Catalog Model", cover: "Cover", page: "Open Book", holding: "Holding the Book", enlarge: "Enlarge Reference" },
+  es: { title: "Diseño Visual del Libro", hint: "Este modelo define el conjunto: portada, título, texto, interior y presentación en las manos. La historia y las personas serán las tuyas.", auto: "Diseño Recomendado", sample: "Ver el Modelo Completo del Catálogo", cover: "Portada", page: "Libro Abierto", holding: "Sosteniendo el Libro", enlarge: "Ampliar Referencia" },
 };
 
 export function CatalogDesignSamples({ model, lang }: { model: Model; lang: Lang }) {

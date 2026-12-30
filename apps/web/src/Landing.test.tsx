@@ -1,6 +1,6 @@
 import { localizedExample } from "./localizedExamples";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { Landing, occasionDue, catalogSections, catalogEntry, catalogMenuSections } from "./Landing";
@@ -143,7 +143,7 @@ describe("Landing — promessa", () => {
     await screen.findByTestId("landing-hero-title");
     await user.click(screen.getByTestId("landing-lang-es"));
     const heading = screen.getByRole("heading", { name: /un regalo personalizado para eternizar momentos inolvidables\./i });
-    expect(heading.textContent).toBe("Un regalo personalizado para eternizar momentos inolvidables.");
+    expect(heading.textContent).toBe("Un Regalo Personalizado para Eternizar Momentos Inolvidables.");
     expect(within(heading).getByText(/^regalo$/i)).toHaveClass("promise-mark");
   });
 });
@@ -235,10 +235,11 @@ describe("Landing — catálogo", () => {
     expect(srcs.some((src) => src.includes(localizedExample("capa-nicolas-maefilho.jpg", "pt")))).toBe(false);
     expect(srcs.some((src) => src.includes(localizedExample("capa-matteo-aniversario.png", "pt")))).toBe(false);
     expect(srcs.some((src) => src.includes(localizedExample("capa-matteo-nas-nuvens.png", "pt")))).toBe(true);
-    expect(imgs).toHaveLength(139);
+    expect(imgs).toHaveLength(138);
     expect(srcs.some((src) => src.includes("capa-maos-motores"))).toBe(false);
     expect(srcs.some((src) => src.includes("capa-nanoaventuras"))).toBe(true);
-    expect(srcs.some((src) => src.includes(localizedExample("capa-feliz-natal-familia.png", "pt")))).toBe(true);
+    // Fora da página principal; continua no catálogo (André, 29/12/2026).
+    expect(srcs.some((src) => src.includes(localizedExample("capa-feliz-natal-familia.png", "pt")))).toBe(false);
     expect(srcs.some((src) => src.includes(localizedExample("capa-enzo-dinossauro.png", "pt")))).toBe(true);
     expect(srcs.some((src) => src.includes("pai-e-filha"))).toBe(false);
   });
@@ -263,11 +264,12 @@ describe("Landing — catálogo", () => {
     expect(within(cards[0]).getByText(/resistente e durável/i)).toBeInTheDocument();
     expect(within(cards[0]).getAllByRole("button", { name: /^SOFT/ })).toHaveLength(1);
     expect(within(cards[0]).getByText(/leve e flexível/i)).toBeInTheDocument();
-    expect(within(catalog).getAllByRole("button", { name: /^HARD/ })).toHaveLength(139);
-    expect(cards).toHaveLength(139);
+    expect(within(catalog).getAllByRole("button", { name: /^HARD/ })).toHaveLength(138);
+    expect(cards).toHaveLength(138);
     expect(cards.some((card) => card.textContent?.includes("Livro Teste"))).toBe(false);
     expect(within(catalog).getByText(/nano e suas aventuras/i)).toBeInTheDocument();
-    expect(within(catalog).getByText(/feliz natal, família/i)).toBeInTheDocument();
+    expect(within(catalog).queryByText(/feliz natal, família/i)).not.toBeInTheDocument();
+    expect(within(catalog).getByText(/natal com a meme e o tata/i)).toBeInTheDocument();
     expect(within(catalog).getByText(/segredos do dinossauro, enzo/i)).toBeInTheDocument();
     cards.forEach((card) => {
       expect(card).toHaveAttribute("data-format", "catalog");
@@ -357,7 +359,12 @@ describe("Landing — catálogo", () => {
     expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Livro 20 Páginas");
     expect(prices.textContent).toContain("Frete não incluído.");
     expect(prices.textContent).not.toContain("mesmo valor");
-    expect(within(prices).getByTestId("landing-prices-cta")).toHaveTextContent("Criar");
+    // Um botão em cada bloco e o texto do frete dos digitais (André, 29/12/2026).
+    expect(within(prices).queryByTestId("landing-prices-cta")).not.toBeInTheDocument();
+    expect(within(prices).getAllByTestId("landing-price-create").map((link) => link.textContent)).toEqual([
+      "Criar Livro Impresso", "Criar PDF", "Criar Livro em Vídeo", "Criar os Dois",
+    ]);
+    expect(within(prices).getAllByText("Disponível diretamente na plataforma, sem custo de frete.")).toHaveLength(2);
     for (const value of ["+ R$ 29", "R$ 177", "+ R$ 109", "R$ 289", "+ R$ 119", "R$ 299"]) {
       expect(within(prices).getByText(value)).toBeInTheDocument();
     }
@@ -433,7 +440,7 @@ describe("Landing — catálogo", () => {
     await screen.findByTestId("landing-hero-title");
 
     const personalize = screen.getAllByTestId("landing-personalize");
-    expect(personalize).toHaveLength(139);
+    expect(personalize).toHaveLength(138);
     expect(screen.queryAllByTestId("catalog-model-unavailable")).toHaveLength(0);
     const first = studioTarget(personalize[personalize.length - 3].getAttribute("href"));
     expect(first).toContain("tema=adventure");
@@ -443,7 +450,7 @@ describe("Landing — catálogo", () => {
     expect(first).toContain("modo=realista");
     expect(first).toContain("titulo=");
     expect(first).not.toContain("heroi=");
-    expect(first).toContain("Construir e criar");
+    expect(first).toContain("Construir e Criar");
     expect(studioTarget(personalize[personalize.length - 2].getAttribute("href"))).toContain("tema=superhero");
     expect(studioTarget(personalize[0].getAttribute("href"))).toContain("tema=fathers_day");
     const martin = personalize.find((link) => studioTarget(link.getAttribute("href")).includes("Martin, O Grande Goleiro"));
@@ -564,9 +571,10 @@ describe("Landing — menu mobile e abas do hero", () => {
     expect(cover).toHaveAttribute("src", expect.stringContaining(localizedExample("capa-meupai-heroi.png", "pt")));
     expect(screen.getByTestId("landing-hero-slide-1")).toHaveAttribute("src", expect.stringContaining("pagina-meupai-heroi.png"));
     expect(screen.getByTestId("landing-hero-slide-2")).toHaveAttribute("src", expect.stringContaining("foto-meupai-heroi.png"));
-    expect(screen.getByTestId("landing-hero-slide-3")).toHaveAttribute("data-src", expect.stringContaining(localizedExample("capa-amordebisavo.jpg", "pt")));
-    expect(screen.getByTestId("landing-hero-slide-4")).toHaveAttribute("data-src", expect.stringContaining("pagina-amordebisavo.jpg"));
-    expect(screen.getByTestId("landing-hero-slide-5")).toHaveAttribute("data-src", expect.stringContaining("foto-amordebisavo.jpg"));
+    // Meme e Tata é o segundo livro do carrossel (André, 29/12/2026).
+    expect(screen.getByTestId("landing-hero-slide-3")).toHaveAttribute("data-src", expect.stringContaining(localizedExample("capa-natalmemetata.png", "pt")));
+    expect(screen.getByTestId("landing-hero-slide-4")).toHaveAttribute("data-src", expect.stringContaining("pagina-natalmemetata.jpg"));
+    expect(screen.getByTestId("landing-hero-slide-5")).toHaveAttribute("data-src", expect.stringContaining("foto-natalmemetata.jpg"));
     expect(screen.getAllByRole("button", { name: "Nano e suas Aventuras" }).length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: "Pai e Filha: Uma Dupla que Brilha" })).not.toBeInTheDocument();
 
@@ -593,7 +601,7 @@ describe("Landing — menu mobile e abas do hero", () => {
     expect(heroSrcs.some((src) => src.includes(localizedExample("capa-nonna-90-anos.png", "pt")))).toBe(true);
     expect(heroSrcs.some((src) => src.includes(localizedExample("capa-maria-fundo-do-mar.png", "pt")))).toBe(true);
     expect(heroSrcs.some((src) => src.includes(localizedExample("capa-nanoaventuras.png", "pt")))).toBe(true);
-    expect(heroSrcs.some((src) => src.includes(localizedExample("capa-feliz-natal-familia.png", "pt")))).toBe(true);
+    expect(heroSrcs.some((src) => src.includes(localizedExample("capa-feliz-natal-familia.png", "pt")))).toBe(false);
     expect(heroSrcs.some((src) => src.includes(localizedExample("capa-enzo-dinossauro.png", "pt")))).toBe(true);
     expect(heroSrcs.some((src) => src.includes("pai-e-filha"))).toBe(false);
     expect(screen.getByTestId("landing-hero-flip")).toHaveAttribute("src", expect.stringContaining(localizedExample("capa-meupai-heroi.png", "pt")));
@@ -611,7 +619,7 @@ describe("Landing — menu mobile e abas do hero", () => {
 
     await user.click(screen.getByRole("button", { name: /próxima página/i }));
     await waitFor(() => {
-      expect(screen.getByTestId("landing-hero-flip")).toHaveAttribute("src", expect.stringContaining(localizedExample("capa-amordebisavo.jpg", "pt")));
+      expect(screen.getByTestId("landing-hero-flip")).toHaveAttribute("src", expect.stringContaining(localizedExample("capa-natalmemetata.png", "pt")));
     }, { timeout: 2200 });
     expect(screen.getByTestId("landing-hero-flip-dot-0")).toHaveAttribute("aria-selected", "true");
 
@@ -620,7 +628,7 @@ describe("Landing — menu mobile e abas do hero", () => {
 
     await user.click(screen.getByTestId("landing-lang-es"));
     const heroImgs = [...carousel.querySelectorAll("img")].map((img) => img.getAttribute("data-src") ?? "");
-    expect(heroImgs).toHaveLength(102); // same 17 book trios, with the carousel loop copy
+    expect(heroImgs).toHaveLength(96); // same 16 book trios, with the carousel loop copy
     expect(heroImgs.some((src) => src.includes(localizedExample("capa-meupai-heroi.png", "es")))).toBe(true);
     expect(heroImgs.some((src) => src.includes(localizedExample("capa-lucas-max.png", "es")))).toBe(true);
     expect(heroImgs.some((src) => src.includes(localizedExample("capa-esther-higiene.png", "es")))).toBe(true);
@@ -770,7 +778,7 @@ describe("Landing — CTAs e links", () => {
     renderLanding();
     await screen.findByTestId("landing-hero-title");
 
-    const order = ["como", "passo", "valores", "catalogo", "promessa", "videos", "reviews", "faq"];
+    const order = ["como", "passo", "estilos", "valores", "catalogo", "promessa", "videos", "reviews", "faq"];
     const nodes = order.map((id) => document.getElementById(id));
     expect(nodes.every(Boolean)).toBe(true);
     for (let i = 0; i < nodes.length - 1; i++) {
@@ -778,29 +786,53 @@ describe("Landing — CTAs e links", () => {
     }
 
     expect(screen.getByRole("link", { name: /@storyrusbr/i })).toHaveAttribute("href", "https://www.instagram.com/storyrusbr/");
-    expect(within(document.querySelector(".kcats") as HTMLElement).getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon");
+    expect(within(document.querySelector(".kcats") as HTMLElement).getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon#catalogo");
     expect(screen.getAllByText(/fotos nítidas relacionadas à história/i)).toHaveLength(1);
     expect(screen.queryByRole("heading", { name: /^a criança$/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/dicas para a foto perfeita/i)).not.toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { name: "Preencha os dados" })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { name: "Preencha os Dados" })).toHaveLength(1);
     expect(screen.queryByRole("heading", { name: /^dados do livro$/i })).not.toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: /acompanhe a criação/i })).toHaveLength(1);
     expect(screen.queryByRole("heading", { name: /envie a foto e defina os detalhes/i })).not.toBeInTheDocument();
     const como = document.getElementById("como") as HTMLElement;
     const firstHow = como.querySelector(".howex-card") as HTMLElement;
-    expect(firstHow.querySelector(".howex-lead")?.textContent).toBe("Preencha os dados");
+    expect(firstHow.querySelector(".howex-lead")?.textContent).toBe("Preencha os Dados");
     expect(firstHow.querySelector("figcaption")?.textContent).toMatch(/fotos nítidas relacionadas à história/i);
     for (const file of ["como-envia.jpg", "como-cria.jpg", "como-recebe.jpg"]) {
       expect(como.querySelector(`img[alt][src*="${file}"]`)).toBeTruthy();
     }
     const passo = document.getElementById("passo") as HTMLElement;
     expect(within(passo).getByRole("heading", { name: "Passo a Passo" })).toBeInTheDocument();
-    expect(within(passo).getByRole("heading", { name: "Envie a foto do protagonista" })).toBeInTheDocument();
-    expect(within(passo).getByRole("heading", { name: "Envie fotos dos outros personagens" })).toBeInTheDocument();
-    expect(within(passo).getByRole("heading", { name: "Revise e aprove" })).toBeInTheDocument();
+    expect(within(passo).getByRole("heading", { name: "Envie a Foto do Protagonista" })).toBeInTheDocument();
+    expect(within(passo).getByRole("heading", { name: "Envie Fotos dos Outros Personagens" })).toBeInTheDocument();
+    expect(within(passo).getByRole("heading", { name: "Revise e Aprove" })).toBeInTheDocument();
     expect(passo.querySelector(".howex-card figcaption")?.textContent).toMatch(/herói da história/i);
     for (const file of ["passo-meupai-protagonista-v3.png", "passo-meupai-familia-v3.png", "capa-meupai-heroi.png"]) {
       expect(passo.querySelector(`img[alt][src*="${file}"]`)).toBeTruthy();
+    }
+  });
+
+  it("o painel de Livros não some quando o mouse sai do botão a caminho dos temas", async () => {
+    renderLanding();
+    await screen.findByTestId("landing-hero-title");
+    const menu = document.querySelector("#cat-panel")!.closest(".kcat") as HTMLElement;
+    vi.useFakeTimers();
+    try {
+      fireEvent.mouseEnter(menu);
+      expect(menu).toHaveClass("open");
+      // Saiu por um instante e voltou: continua aberto.
+      fireEvent.mouseLeave(menu);
+      act(() => { vi.advanceTimersByTime(200); });
+      expect(menu).toHaveClass("open");
+      fireEvent.mouseEnter(menu);
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(menu).toHaveClass("open");
+      // Saiu de vez: fecha sozinho.
+      fireEvent.mouseLeave(menu);
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(menu).not.toHaveClass("open");
+    } finally {
+      vi.useRealTimers();
     }
   });
 
@@ -908,11 +940,11 @@ describe("Landing — CTAs e links", () => {
 
     expect(await screen.findByTestId("landing-hero-title")).toBeInTheDocument();
     const cartoonNav = document.querySelector(".kcats") as HTMLElement;
-    expect(within(cartoonNav).getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/");
-    expect(within(cartoonNav).getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon");
+    expect(within(cartoonNav).getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/#catalogo");
+    expect(within(cartoonNav).getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon#catalogo");
     expect(within(cartoonNav).getByRole("link", { name: /^passo a passo$/i })).toHaveAttribute("href", "#como");
     expect(within(cartoonNav).queryByRole("link", { name: /^como funciona$/i })).not.toBeInTheDocument();
-    expect(within(document.querySelector(".kmobile") as HTMLElement).getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/");
+    expect(within(document.querySelector(".kmobile") as HTMLElement).getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/#catalogo");
     expect(screen.queryByRole("heading", { name: /^educativo$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /^sentimentos$/i })).not.toBeInTheDocument();
     const cartoonGroups = [...document.querySelectorAll("#cat-panel .kcat-group-name")].map((el) => el.textContent ?? "");
@@ -932,7 +964,7 @@ describe("Landing — CTAs e links", () => {
     expect(screen.queryByRole("heading", { name: /dicas para a foto perfeita/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/você envia a foto/i)).not.toBeInTheDocument();
     const cartoonComo = document.getElementById("como") as HTMLElement;
-    expect(within(cartoonComo).getByRole("heading", { name: "Preencha os dados" })).toBeInTheDocument();
+    expect(within(cartoonComo).getByRole("heading", { name: "Preencha os Dados" })).toBeInTheDocument();
     expect(within(cartoonComo).queryByRole("heading", { name: /envie a foto e defina os detalhes/i })).not.toBeInTheDocument();
     expect(cartoonComo.querySelector(".howex-card figcaption")?.textContent).toMatch(/fotos nítidas relacionadas à história/i);
     for (const file of ["cartoon-como-dados.jpg", "cartoon-pagina-bisavo.jpg", "cartoon-capa-bisavo.jpg"]) {
@@ -949,7 +981,7 @@ describe("Landing — CTAs e links", () => {
     while (screen.queryByTestId("catalog-more")) fireEvent.click(screen.getByTestId("catalog-more"));
     const cards = [25, 26, 27].map(index => within(catalog).getAllByTestId("landing-catalog-card")
       .find(card => card.querySelector(`a[href="/livro/${index}?modo=cartoon"]`))!);
-    expect(screen.getAllByTestId("landing-catalog-card")).toHaveLength(139);
+    expect(screen.getAllByTestId("landing-catalog-card")).toHaveLength(138);
     expect(within(catalog).getByRole("img", { name: /amem-se sinceramente uns aos outros/i })).toHaveAttribute("src", expect.stringContaining(localizedExample("covers/cartoon-capa-amem-se-v1-pt.webp", "pt")));
     expect(within(catalog).getByText("Meu Pai, Meu Herói")).toBeInTheDocument();
     expect(within(catalog).getByText("Mako, Meu Amigo Fiel")).toBeInTheDocument();
@@ -991,8 +1023,8 @@ describe("Landing — CTAs e links", () => {
       expect(screen.getByTestId(`landing-review-cover-${i}`)).toHaveAttribute("src", expect.stringContaining(file));
     });
     expect(screen.queryByTestId("landing-review-cover-8")).not.toBeInTheDocument();
-    expect(within(document.getElementById("como") as HTMLElement).getAllByRole("heading", { name: "Preencha os dados" })).toHaveLength(1);
-    expect(within(document.getElementById("passo") as HTMLElement).getByRole("heading", { name: "Envie a foto do protagonista" })).toBeInTheDocument();
+    expect(within(document.getElementById("como") as HTMLElement).getAllByRole("heading", { name: "Preencha os Dados" })).toHaveLength(1);
+    expect(within(document.getElementById("passo") as HTMLElement).getByRole("heading", { name: "Envie a Foto do Protagonista" })).toBeInTheDocument();
   });
 });
 
@@ -1008,10 +1040,10 @@ describe("Catálogo e página do livro", () => {
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
     expect(screen.queryByTestId("site-back-nav")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^passo a passo$/i })).toHaveAttribute("href", "/#como");
-    expect(screen.getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /^realista$/i })).toHaveAttribute("href", "/#catalogo");
     expect(screen.getByRole("link", { name: /^vídeos$/i })).toHaveAttribute("href", "/#videos");
     expect(screen.getByRole("link", { name: /avaliações/i })).toHaveAttribute("href", "/#reviews");
-    expect(screen.getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon");
+    expect(screen.getByRole("link", { name: /^cartoon$/i })).toHaveAttribute("href", "/cartoon#catalogo");
     expect(screen.getByRole("link", { name: /^livros$/i })).toHaveAttribute("href", "/catalogo");
     expect(screen.getByRole("link", { name: /entrar/i })).toHaveAttribute("href", "/entrar");
     expect(screen.getByRole("link", { name: /criar conta/i })).toHaveAttribute("href", "/cadastro");
@@ -1019,8 +1051,11 @@ describe("Catálogo e página do livro", () => {
     // Um livro aparece em cada tema a que pertence (André, 17/12/2026).
     expect(screen.getAllByTestId("landing-catalog-card").length).toBeGreaterThan(139);
     expect(screen.queryByTestId("catalog-more")).not.toBeInTheDocument();
-    expect([...document.querySelectorAll(".catalog-shelf .catalog-bar-name")].map((el) => el.textContent)).toEqual(["Ocasiões Especiais", "Temáticas", "Você e Eu", "Educativo"]);
-    const subTitles = [...document.querySelectorAll("h3.catalog-subgroup-title")].map((el) => el.textContent);
+    // Só o tema aparece como título: a categoria principal não tem mais faixa (André, 29/12/2026).
+    expect(document.querySelectorAll(".catalog-bar").length).toBe(0);
+    expect(document.body).not.toHaveTextContent(/próxima data/i);
+    expect([...document.querySelectorAll(".catalog-shelf")].map((el) => el.getAttribute("aria-label"))).toEqual(["Ocasiões Especiais", "Temáticas", "Você e Eu", "Educativo"]);
+    const subTitles = [...document.querySelectorAll("h2.catalog-subgroup-title")].map((el) => el.textContent);
     for (const name of ["Natal", "Dinossauros", "Família", "Hora de Dormir"]) expect(subTitles).toContain(name);
     expect(screen.queryByTestId("catalog-category")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
@@ -1030,6 +1065,7 @@ describe("Catálogo e página do livro", () => {
     expect(new Set(links).size).toBe(139);
     expect(links).not.toContain("/livro/58");
     expect(links).toContain("/livro/53");
+    expect(links).toContain("/livro/59");
     // Cada tema tem os mesmos livros do menu do topo, sem repetir dentro do tema.
     for (const section of catalogMenuSections("pt")) {
       const shelf = document.querySelector(`.catalog-shelf[data-shelf="${section.id}"]`);
@@ -1044,11 +1080,31 @@ describe("Catálogo e página do livro", () => {
         expect(new Set(inGroup), `${section.id}/${sub.id}`).toEqual(new Set(sub.books.map((book) => `/livro/${book.catalogI}`)));
       }
     }
-    // "ou criar do zero" abre o Estúdio sem modelo.
-    const scratch = screen.getAllByTestId("catalog-from-scratch");
-    expect(scratch.length).toBe(screen.getAllByTestId("landing-catalog-card").length);
-    expect(studioTarget(scratch[0].getAttribute("href"))).toBe("/app");
-    expect(scratch[0]).toHaveTextContent("ou criar do zero");
+    // O botão "Criar" abre o Estúdio sem modelo.
+    const create = screen.getAllByTestId("catalog-create");
+    expect(create.length).toBe(screen.getAllByTestId("landing-catalog-card").length);
+    expect(studioTarget(create[0].getAttribute("href"))).toBe("/app");
+    expect(create[0]).toHaveTextContent(/^Criar$/);
+    expect(document.body).not.toHaveTextContent(/criar do zero/i);
+  });
+
+  it("os temas do catálogo são botões que mostram só os livros daquele tema", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={["/catalogo?modo=cartoon"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    await screen.findByRole("heading", { name: /nossos livros/i }, { timeout: 15000 });
+    const shelf = document.querySelector('.catalog-shelf[data-shelf="educativo"]') as HTMLElement;
+    expect(within(shelf).queryByRole("link", { name: "Educativo" })).not.toBeInTheDocument();
+    const biblico = catalogMenuSections("pt", "cartoon").find((section) => section.id === "educativo")!.subs.find((sub) => sub.id === "biblico")!;
+    await user.click(within(shelf).getByRole("link", { name: "Bíblico" }));
+    expect(await screen.findByRole("heading", { name: "Bíblico" })).toBeInTheDocument();
+    expect(new Set([...document.querySelectorAll(".cat-book-link")].map((a) => a.getAttribute("href"))))
+      .toEqual(new Set(biblico.books.map((book) => `/livro/${book.catalogI}?modo=cartoon`)));
+    await user.click(screen.getByRole("button", { name: "Limpar Filtros" }));
+    expect(document.querySelectorAll(".catalog-shelf").length).toBe(4);
   });
 
   it("abre a categoria ocasiões especiais com os livros das datas", async () => {

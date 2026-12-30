@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 const COPY = {
-  pt: { close: "Fechar", details: "Ver detalhes", fit: "Ajustar à tela" },
-  en: { close: "Close", details: "View details", fit: "Fit to screen" },
-  es: { close: "Cerrar", details: "Ver detalles", fit: "Ajustar a la pantalla" },
+  pt: { close: "Fechar", details: "Ver Detalhes", fit: "Ajustar à Tela" },
+  en: { close: "Close", details: "View Details", fit: "Fit to Screen" },
+  es: { close: "Cerrar", details: "Ver Detalles", fit: "Ajustar a la Pantalla" },
 };
 
 export function PreviewImageViewer({ src, title, lang, onClose }: {

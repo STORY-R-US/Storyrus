@@ -10,7 +10,7 @@ it("requires a fresh explicit choice before authorizing existing photos", async 
   const authorize = vi.spyOn(api, "authorizeBookMedia").mockResolvedValue(undefined);
   const complete = vi.fn();
   render(<MediaReauthorization projectId="existing" lang="pt" onAuthorized={complete} />);
-  const button = screen.getByRole("button", { name: "Confirmar autorização" });
+  const button = screen.getByRole("button", { name: "Confirmar Autorização" });
   expect(button).toBeDisabled();
   expect(authorize).not.toHaveBeenCalled();
   await userEvent.click(screen.getByRole("checkbox"));
@@ -24,7 +24,7 @@ it("keeps the authorization notice when saving fails", async () => {
   const complete = vi.fn();
   render(<MediaReauthorization projectId="existing" lang="pt" onAuthorized={complete} />);
   await userEvent.click(screen.getByRole("checkbox"));
-  await userEvent.click(screen.getByRole("button", { name: "Confirmar autorização" }));
+  await userEvent.click(screen.getByRole("button", { name: "Confirmar Autorização" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Tente novamente");
   expect(complete).not.toHaveBeenCalled();
 });

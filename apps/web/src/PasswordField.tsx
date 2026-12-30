@@ -13,15 +13,15 @@ type Props = {
 };
 
 const SHOW: Record<NonNullable<Props["lang"]>, string> = {
-  pt: "Mostrar senha",
+  pt: "Mostrar Senha",
   en: "Show Password",
-  es: "Mostrar contraseña",
+  es: "Mostrar Contraseña",
 };
 
 const HIDE: Record<NonNullable<Props["lang"]>, string> = {
-  pt: "Ocultar senha",
+  pt: "Ocultar Senha",
   en: "Hide Password",
-  es: "Ocultar contraseña",
+  es: "Ocultar Contraseña",
 };
 
 function IcEyeOpen() {

@@ -80,8 +80,8 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
         {kind === "privacy" && <AdConsentReview />}
         {kind === "privacy" && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-            <Link className="kbtn kbtn-soft" to="/meus-pedidos">{lang === "pt" ? "Revisar ou apagar projetos" : lang === "en" ? "Review or delete projects" : "Revisar o borrar proyectos"}</Link>
-            <a className="kbtn kbtn-soft" href={`mailto:${LEGAL_CONTACT}?subject=Privacidade`}>{lang === "pt" ? "Revogar autorização ou excluir conta" : lang === "en" ? "Withdraw authorization or delete account" : "Retirar autorización o borrar cuenta"}</a>
+            <Link className="kbtn kbtn-soft" to="/meus-pedidos">{lang === "pt" ? "Revisar ou Apagar Projetos" : lang === "en" ? "Review or Delete Projects" : "Revisar o Borrar Proyectos"}</Link>
+            <a className="kbtn kbtn-soft" href={`mailto:${LEGAL_CONTACT}?subject=Privacidade`}>{lang === "pt" ? "Revogar Autorização ou Excluir Conta" : lang === "en" ? "Withdraw Authorization or Delete Account" : "Retirar Autorización o Borrar Cuenta"}</a>
           </div>
         )}
         <p style={{ marginTop: 28 }}>

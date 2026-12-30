@@ -1,32 +1,13 @@
 import React, { useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { ClerkProvider, useAuth } from "@clerk/react";
-import { enUS, esES, ptBR } from "@clerk/localizations";
+import { clerkLocalization } from "./clerkCopy";
 import { Root } from "./Root";
 import { markClerkPresent, setClerkGetToken, setClerkSignOut } from "./api";
 import { warmBackend } from "./backendConnection";
 import "./styles.css";
 import "./studio.css";
 import { useResolvedLang } from "./i18n/lang";
-
-// The bundled Spanish locale omits the combined sign-in/sign-up heading.
-const clerkSpanish = {
-  ...esES,
-  signIn: {
-    ...esES.signIn,
-    start: {
-      ...esES.signIn?.start,
-      titleCombined: "Continuar en {{applicationName}}",
-      subtitleCombined: "Inicia sesión o crea una cuenta para continuar.",
-    },
-  },
-};
-
-function clerkLocalization(lang: string) {
-  if (lang === "en") return enUS;
-  if (lang === "es") return clerkSpanish;
-  return ptBR;
-}
 
 function ClerkBridge() {
   markClerkPresent();

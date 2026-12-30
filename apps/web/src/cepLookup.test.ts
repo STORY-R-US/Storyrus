@@ -129,3 +129,17 @@ describe("cepLookup", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
+
+describe("formatPostal por país", () => {
+  it("formata enquanto a pessoa digita e barra o que não cabe", () => {
+    expect(formatPostal("01310100", "BR")).toBe("01310-100");
+    expect(formatPostal("1000001", "PT")).toBe("1000-001");
+    expect(formatPostal("m5v3l9", "CA")).toBe("M5V 3L9");
+    expect(formatPostal("1012ab", "NL")).toBe("1012 AB");
+    expect(formatPostal("c1000aab", "AR")).toBe("C1000AAB");
+    expect(formatPostal("1425", "AR")).toBe("1425");
+    expect(formatPostal("83200009", "CL")).toBe("8320000");
+    expect(formatPostal("28a001", "ES")).toBe("28001");
+    expect(formatPostal("sw1a 1aa", "GB")).toBe("SW1A 1AA");
+  });
+});

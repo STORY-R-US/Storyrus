@@ -363,7 +363,6 @@ export type ProfileUpdatePayload = Partial<
     SignupPayload,
     | "full_name"
     | "phone"
-    | "postal_code"
     | "street"
     | "number"
     | "complement"
@@ -372,7 +371,7 @@ export type ProfileUpdatePayload = Partial<
     | "state"
     | "country"
   >
-> & { accept_terms?: boolean; confirm_adult?: boolean };
+> & { postal_code?: string | null; accept_terms?: boolean; confirm_adult?: boolean };
 
 export const api = {
   logout,

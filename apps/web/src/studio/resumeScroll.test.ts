@@ -13,7 +13,7 @@ describe("resumeTarget", () => {
 
   it("vai para o pedido quando a família já chegou nele", () => {
     document.body.innerHTML =
-      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary">Sim, aprovo</button></div><section id="pedido"></section>';
+      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary">Sim, Aprovo</button></div><section id="pedido"></section>';
     expect(resumeTarget()?.id).toBe("pedido");
   });
 
@@ -24,13 +24,13 @@ describe("resumeTarget", () => {
 
   it("vai para a história quando falta aprová-la", () => {
     document.body.innerHTML =
-      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary">Sim, aprovo</button></div>';
+      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary">Sim, Aprovo</button></div>';
     expect(resumeTarget()?.getAttribute("data-testid")).toBe("studio-master-story");
   });
 
   it("não rola para a história já aprovada ou em andamento", () => {
     document.body.innerHTML =
-      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary" disabled>Sim, aprovo</button></div>';
+      '<div data-testid="studio-master-story"><button class="kbtn kbtn-primary" disabled>Sim, Aprovo</button></div>';
     expect(resumeTarget()).toBeNull();
   });
 });

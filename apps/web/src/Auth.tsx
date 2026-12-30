@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { SignIn, SignUp, useAuth } from "@clerk/react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { staticPageMeta, usePageMeta } from "./pageMeta";
@@ -15,10 +15,12 @@ import {
 import {
   COUNTRY_GROUPS,
   defaultCountry,
+  postalField,
   regionProfile,
   submitStreetNumber,
 } from "./signupRegions";
 import { SiteBackNav } from "./SiteBackNav";
+import { detectVisitorCountry } from "./visitorCountry";
 import "./landing.css";
 
 export type AuthMode = "login" | "signup";
@@ -77,32 +79,32 @@ const COPY: Record<
 > = {
   pt: {
     loginTitle: "Entrar",
-    signupTitle: "Endereço de entrega",
+    signupTitle: "Endereço de Entrega",
     loginLead: "A sessão fica salva neste navegador. Na próxima visita você continua dentro, sem pedir o código de novo.",
     signupLead: "Primeira vez: Google, Apple, Facebook, Microsoft ou o código do e-mail. Quem já tem conta usa Entrar.",
     profileLead: "A conta já está criada. Estes dados ficam salvos para o envio do livro.",
-    accountSection: "Quem recebe",
-    addressSection: "Endereço de entrega",
+    accountSection: "Quem Recebe",
+    addressSection: "Endereço de Entrega",
     email: "E-mail",
-    password: "Senha (mín. 8)",
-    passwordConfirm: "Confirmar senha",
-    fullName: "Nome completo",
+    password: "Senha (Mín. 8)",
+    passwordConfirm: "Confirmar Senha",
+    fullName: "Nome Completo",
     phone: "Telefone / WhatsApp",
     country: "País",
     street: "Rua / Avenida",
     city: "Cidade",
     acceptTerms: "Li e aceito os",
     termsAnd: "e a",
-    terms: "Termos de uso",
-    privacy: "Política de privacidade",
+    terms: "Termos de Uso",
+    privacy: "Política de Privacidade",
     loginSubmit: "Entrar",
-    signupSubmit: "Salvar e continuar",
+    signupSubmit: "Salvar e Continuar",
     busy: "Aguarde…",
-    switchToSignup: "Criar uma conta",
-    switchToLogin: "Já tenho conta",
-    forgotPassword: "Esqueci a senha",
-    back: "Voltar ao início",
-    checkTitle: "Confirme o e-mail",
+    switchToSignup: "Criar uma Conta",
+    switchToLogin: "Já Tenho Conta",
+    forgotPassword: "Esqueci a Senha",
+    back: "Voltar ao Início",
+    checkTitle: "Confirme o E-mail",
     checkLead: "O código chegou no e-mail. Digite esse código na tela de entrar para abrir a conta.",
     checkHint: "Não achou? Olhe o spam. O assunto começa com o código da Story R Us.",
     passwordMismatch: "As senhas não coincidem.",
@@ -110,7 +112,7 @@ const COPY: Record<
     confirmAdult:
       "Declaro ter 18 anos ou mais. Esta conta é minha, como pai, mãe ou responsável. Pessoas menores de 18 anos não podem criar conta.",
     mustBeAdult: "Confirme que você tem 18 anos ou mais.",
-    resend: "Reenviar E-mail De Confirmação",
+    resend: "Reenviar E-mail de Confirmação",
     resendBusy: "Enviando…",
     resendOk: "Se a conta estiver pendente, enviamos um novo link.",
     langAria: "Idioma",
@@ -127,11 +129,11 @@ const COPY: Record<
   },
   en: {
     loginTitle: "Log In",
-    signupTitle: "Shipping address",
+    signupTitle: "Shipping Address",
     loginLead: "This browser keeps you signed in. Next time you come back, the code is not asked again.",
     signupLead: "First time: Google, Apple, Facebook, Microsoft, or the email code. If you already have an account, use Sign in.",
     profileLead: "The account is already created. These details stay saved for shipping.",
-    accountSection: "Who receives it",
+    accountSection: "Who Receives It",
     addressSection: "Shipping Address",
     email: "Email",
     password: "Password (Min. 8)",
@@ -146,13 +148,13 @@ const COPY: Record<
     terms: "Terms of Use",
     privacy: "Privacy Policy",
     loginSubmit: "Log In",
-    signupSubmit: "Save and continue",
+    signupSubmit: "Save and Continue",
     busy: "Please wait…",
-    switchToSignup: "Create An Account",
-    switchToLogin: "I Already Have An Account",
+    switchToSignup: "Create an Account",
+    switchToLogin: "I Already Have an Account",
     forgotPassword: "Forgot Password",
-    back: "Back To Home",
-    checkTitle: "Confirm your email",
+    back: "Back to Home",
+    checkTitle: "Confirm Your Email",
     checkLead: "The code is in your email. Enter it on the sign-in screen to open the account.",
     checkHint: "Can't find it? Check spam. The subject starts with your Story R Us code.",
     passwordMismatch: "Passwords do not match.",
@@ -177,32 +179,32 @@ const COPY: Record<
   },
   es: {
     loginTitle: "Entrar",
-    signupTitle: "Dirección de envío",
+    signupTitle: "Dirección de Envío",
     loginLead: "La sesión queda en este navegador. La próxima visita no vuelve a pedir el código.",
     signupLead: "Primera vez: Google, Apple, Facebook, Microsoft o el código del correo. Quien ya tiene cuenta usa Iniciar sesión.",
     profileLead: "La cuenta ya está creada. Estos datos quedan guardados para el envío.",
-    accountSection: "Quién recibe",
-    addressSection: "Dirección de envío",
+    accountSection: "Quién Recibe",
+    addressSection: "Dirección de Envío",
     email: "Correo",
-    password: "Contraseña (mín. 8)",
-    passwordConfirm: "Confirmar contraseña",
-    fullName: "Nombre completo",
+    password: "Contraseña (Mín. 8)",
+    passwordConfirm: "Confirmar Contraseña",
+    fullName: "Nombre Completo",
     phone: "Teléfono / WhatsApp",
     country: "País",
     street: "Calle / Avenida",
     city: "Ciudad",
     acceptTerms: "Acepto los",
     termsAnd: "y la",
-    terms: "Términos de uso",
-    privacy: "Política de privacidad",
+    terms: "Términos de Uso",
+    privacy: "Política de Privacidad",
     loginSubmit: "Entrar",
-    signupSubmit: "Guardar y continuar",
+    signupSubmit: "Guardar y Continuar",
     busy: "Espera…",
-    switchToSignup: "Crear una cuenta",
-    switchToLogin: "Ya tengo cuenta",
-    forgotPassword: "Olvidé la contraseña",
-    back: "Volver al inicio",
-    checkTitle: "Confirma tu correo",
+    switchToSignup: "Crear una Cuenta",
+    switchToLogin: "Ya Tengo Cuenta",
+    forgotPassword: "Olvidé la Contraseña",
+    back: "Volver al Inicio",
+    checkTitle: "Confirma Tu Correo",
     checkLead: "El código llegó al correo. Escríbelo en la pantalla de entrar para abrir la cuenta.",
     checkHint: "¿No lo ves? Revisa spam. El asunto empieza con el código de Story R Us.",
     passwordMismatch: "Las contraseñas no coinciden.",
@@ -210,7 +212,7 @@ const COPY: Record<
     confirmAdult:
       "Declaro tener 18 años o más. Esta cuenta es mía, como padre, madre o tutor. Los menores de 18 años no pueden crear una cuenta.",
     mustBeAdult: "Confirma que tienes 18 años o más.",
-    resend: "Reenviar correo de confirmación",
+    resend: "Reenviar Correo de Confirmación",
     resendBusy: "Enviando…",
     resendOk: "Si la cuenta está pendiente, enviamos un enlace nuevo.",
     langAria: "Idioma",
@@ -388,9 +390,12 @@ function AuthBody({
   const [busy, setBusy] = useState(false);
   const [me, setMe] = useState<MeUser | null>(null);
   const [meState, setMeState] = useState<"idle" | "loading" | "ready">("idle");
+  // País já definido (pelo IP, pela pessoa ou pelo perfil salvo): trocar o idioma não muda mais o país.
+  const countrySet = useRef(false);
 
   const region = regionProfile(signup.country);
   const isUsLayout = region.layout === "us";
+  const postal = postalField(signup.country);
   const postalLookupOn = supportsPostalLookup(signup.country);
 
   useEffect(() => {
@@ -443,6 +448,7 @@ function AuthBody({
   }
 
   useEffect(() => {
+    if (countrySet.current) return;
     setSignup((prev) => {
       const stillDefault = !prev.street && !prev.city && !prev.postal_code && !prev.state;
       if (!stillDefault) return prev;
@@ -452,8 +458,25 @@ function AuthBody({
     });
   }, [lang]);
 
+  // Cadastro novo: sugere o país pelo IP, e CEP e telefone já aparecem no formato dele.
+  const newProfile = Boolean(me && !me.full_name && !me.street);
+  useEffect(() => {
+    if (!newProfile || countrySet.current) return;
+    const ctrl = new AbortController();
+    void detectVisitorCountry(ctrl.signal).then((country) => {
+      if (!country || ctrl.signal.aborted || countrySet.current) return;
+      setSignup((prev) => {
+        if (prev.country === country || prev.postal_code || prev.street || prev.city || prev.state) return prev;
+        return { ...prev, country, phone: reformatPhone(prev.phone, prev.country, country) };
+      });
+      countrySet.current = true;
+    });
+    return () => ctrl.abort();
+  }, [newProfile]);
+
   useEffect(() => {
     if (!me?.full_name && !me?.street) return;
+    countrySet.current = Boolean(me.country);
     setSignup((prev) => {
       if (prev.full_name || prev.street) return prev;
       return {
@@ -478,7 +501,8 @@ function AuthBody({
   }
 
   function onCountryChange(country: string) {
-    setSignup((prev) => ({ ...prev, country, state: "", number: prev.number, phone: reformatPhone(prev.phone, prev.country, country) }));
+    countrySet.current = true;
+    setSignup((prev) => ({ ...prev, country, state: "", postal_code: "", phone: reformatPhone(prev.phone, prev.country, country) }));
   }
 
   function friendlyAuthError(raw: string): string {
@@ -516,7 +540,7 @@ function AuthBody({
       await api.updateMe({
         full_name: signup.full_name.trim(),
         phone: signup.phone.trim(),
-        postal_code: signup.postal_code.trim(),
+        postal_code: signup.postal_code.trim() || null,
         street: signup.street.trim(),
         number: submitStreetNumber(signup.country, signup.number),
         complement: signup.complement.trim() || null,
@@ -686,6 +710,29 @@ function AuthBody({
                 />
               </label>
             )}
+            {/* País antes do telefone e do endereço: os dois mudam de formato com ele (André, 29/12/2026). */}
+            {isSignup && (
+              <label className="auth-span-all">
+                {t.country}
+                <select
+                  required
+                  value={signup.country}
+                  onChange={(e) => onCountryChange(e.target.value)}
+                  data-testid="auth-country"
+                  autoComplete="country"
+                >
+                  {COUNTRY_GROUPS.map((group) => (
+                    <optgroup key={group.id} label={group.label[lang]}>
+                      {group.countries.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.label[lang]}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+            )}
             {isSignup && (
               <label className="auth-span-all">
                 {t.phone}
@@ -708,36 +755,13 @@ function AuthBody({
                   className={`auth-address auth-span-all${isUsLayout ? " auth-address-us" : ""}`}
                   data-testid="auth-address"
                 >
-                  <label className="auth-span-all">
-                    {t.country}
-                    <select
-                      required
-                      value={signup.country}
-                      onChange={(e) => onCountryChange(e.target.value)}
-                      data-testid="auth-country"
-                      autoComplete="country"
-                    >
-                      {COUNTRY_GROUPS.map((group) => (
-                        <optgroup key={group.id} label={group.label[lang]}>
-                          {group.countries.map((c) => (
-                            <option key={c.code} value={c.code}>
-                              {c.label[lang]}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
-                  </label>
                   {isUsLayout ? (
                     <>
                       <label>
                         {region.postalLabel[lang]}
                         <input
                           type="text"
-                          required
-                          minLength={signup.country === "US" ? 5 : 2}
-                          maxLength={signup.country === "US" ? 5 : 16}
-                          inputMode={signup.country === "US" ? "numeric" : undefined}
+                          {...postal}
                           autoComplete="postal-code"
                           placeholder={region.postalPlaceholder}
                           value={signup.postal_code}
@@ -825,10 +849,7 @@ function AuthBody({
                         {region.postalLabel[lang]}
                         <input
                           type="text"
-                          required
-                          minLength={signup.country === "BR" ? 8 : 2}
-                          maxLength={signup.country === "BR" ? 9 : 16}
-                          inputMode={signup.country === "BR" ? "numeric" : undefined}
+                          {...postal}
                           autoComplete="postal-code"
                           placeholder={region.postalPlaceholder}
                           value={signup.postal_code}

@@ -33,23 +33,23 @@ function nameOf(order: OrderTicket): string {
 }
 
 function generationLabel(order: OrderTicket): string {
-  const stages: Record<string, string> = { AVATAR: "Criando personagem", STORY: "Preparando história", EBOOK: "Gerando imagens" };
+  const stages: Record<string, string> = { AVATAR: "Criando Personagem", STORY: "Preparando História", EBOOK: "Gerando Imagens" };
   const labels: Record<string, string> = {
-    queued: "Na fila de geração", generating: order.generation_stage === "EBOOK" ? `Gerando imagens · ${order.generated_images ?? 0}/3` : stages[order.generation_stage ?? ""] ?? "Gerando prévia",
-    ready: "Prévia pronta", partial: "Em acompanhamento", failed: "Em acompanhamento", reviewing: "Em acompanhamento", demo: "Imagens de demonstração",
+    queued: "Na Fila de Geração", generating: order.generation_stage === "EBOOK" ? `Gerando imagens · ${order.generated_images ?? 0}/3` : stages[order.generation_stage ?? ""] ?? "Gerando Prévia",
+    ready: "Prévia Pronta", partial: "Em Acompanhamento", failed: "Em Acompanhamento", reviewing: "Em Acompanhamento", demo: "Imagens de Demonstração",
   };
-  return labels[order.generation_status ?? ""] ?? ((order.book_files ?? []).length ? "Prévia disponível" : "Aguardando geração");
+  return labels[order.generation_status ?? ""] ?? ((order.book_files ?? []).length ? "Prévia Disponível" : "Aguardando Geração");
 }
 
 function printDescription(order: OrderTicket): string {
   const labels: Record<string, string> = {
-    awaiting_spec: "Configuração da gráfica pendente", awaiting_pages: "Aguardando páginas para impressão",
-    awaiting_payment: "Pedido em cotação", generating_book: "Gerando livro completo", awaiting_customer_approval: "Aguardando revisão da família",
-    held: "Formato aguardando liberação", files_ready: "Arquivos prontos", sent_for_validation: "Pacote em validação",
-    digital_ready: "Só digital: nada vai para a gráfica",
-    approved: "Produção aprovada", rejected: "Ajustes solicitados pela gráfica",
+    awaiting_spec: "Configuração da Gráfica Pendente", awaiting_pages: "Aguardando Páginas para Impressão",
+    awaiting_payment: "Pedido em Cotação", generating_book: "Gerando Livro Completo", awaiting_customer_approval: "Aguardando Revisão da Família",
+    held: "Formato Aguardando Liberação", files_ready: "Arquivos Prontos", sent_for_validation: "Pacote em Validação",
+    digital_ready: "Só Digital: Nada Vai para a Gráfica",
+    approved: "Produção Aprovada", rejected: "Ajustes Solicitados pela Gráfica",
   };
-  return labels[order.print_status ?? ""] ?? "Aguardando preparação do impresso";
+  return labels[order.print_status ?? ""] ?? "Aguardando Preparação do Impresso";
 }
 
 function printRequirements(reason: string): string {
@@ -71,13 +71,13 @@ function OrderPreview({ order }: { order: OrderTicket }) {
   const slots = [
     ...(hasCharacter ? [{ kind: "character", label: "Personagem" }] : []),
     { kind: "cover", label: "Capa" },
-    { kind: "page_image", label: "Página 1" }, { kind: "in_hand", label: "Livro na mão" },
+    { kind: "page_image", label: "Página 1" }, { kind: "in_hand", label: "Livro na Mão" },
   ];
   const pdf = files.find((file) => file.kind === "ebook" || file.label === "PDF do livro");
   return (
     <section className="order-preview" aria-label="Prévia do livro">
       <div className="order-preview-heading">
-        <h3>Prévia do livro</h3>
+        <h3>Prévia do Livro</h3>
         <span className={`order-status is-${order.generation_status ?? "queued"}`} role="status">{generationLabel(order)}</span>
       </div>
       <p className="muted">Capa, uma página da história e o livro na mão.</p>
@@ -90,7 +90,7 @@ function OrderPreview({ order }: { order: OrderTicket }) {
                 <a href={file.url} target="_blank" rel="noreferrer" aria-label={`Abrir ${slot.label.toLowerCase()}`}>
                   <img src={file.url} alt={slot.label} loading="lazy" />
                 </a>
-              ) : <div className="order-preview-placeholder">{order.generation_status === "failed" ? "Imagem pendente" : "Aguardando imagem"}</div>}
+              ) : <div className="order-preview-placeholder">{order.generation_status === "failed" ? "Imagem Pendente" : "Aguardando Imagem"}</div>}
               <figcaption>{slot.label}</figcaption>
             </figure>
           );
@@ -98,7 +98,7 @@ function OrderPreview({ order }: { order: OrderTicket }) {
       </div>
       {(["partial", "failed", "reviewing"].includes(order.generation_status ?? "") || order.generation_error) && <p className="order-notice">Sua prévia está em acompanhamento interno. As imagens já concluídas estão preservadas e aparecerão aqui conforme a entrega avançar.</p>}
       {order.generation_status === "demo" && <p className="order-notice">Estas imagens foram criadas no modo de demonstração. A equipe pode gerar a prévia com OpenAI neste pedido.</p>}
-      {pdf && <a className="order-file-button" href={pdf.url} target="_blank" rel="noreferrer">PDF do livro <span>· prévia</span></a>}
+      {pdf && <a className="order-file-button" href={pdf.url} target="_blank" rel="noreferrer">PDF do Livro <span>· prévia</span></a>}
     </section>
   );
 }
@@ -124,7 +124,7 @@ function fieldsOf(order: OrderTicket): { label: string; value: string }[] {
   if (order.cover_type === "soft" || order.cover_type === "hard") {
     rows.push({
       label: "Capa",
-      value: order.cover_type === "soft" ? "Capa flexível" : "Capa dura",
+      value: order.cover_type === "soft" ? "Capa Flexível" : "Capa Dura",
     });
   }
   if (order.style) {
@@ -136,13 +136,13 @@ function fieldsOf(order: OrderTicket): { label: string; value: string }[] {
   if (order.print_code) rows.push({ label: "OS", value: order.print_code });
   if (order.print_status) {
     const labels: Record<string, string> = {
-      awaiting_spec: "Configuração da gráfica pendente",
-      awaiting_payment: "Pedido em cotação", generating_book: "Gerando livro completo", awaiting_customer_approval: "Aguardando revisão da família",
-      awaiting_pages: "Aguardando páginas",
-      held: "Formato ainda não liberado",
-      files_ready: "Arquivos prontos",
-      digital_ready: "Só digital",
-      sent_for_validation: "Enviado para validação",
+      awaiting_spec: "Configuração da Gráfica Pendente",
+      awaiting_payment: "Pedido em Cotação", generating_book: "Gerando Livro Completo", awaiting_customer_approval: "Aguardando Revisão da Família",
+      awaiting_pages: "Aguardando Páginas",
+      held: "Formato Ainda Não Liberado",
+      files_ready: "Arquivos Prontos",
+      digital_ready: "Só Digital",
+      sent_for_validation: "Enviado para Validação",
       approved: "Aprovado",
       rejected: "Recusado",
     };
@@ -150,8 +150,8 @@ function fieldsOf(order: OrderTicket): { label: string; value: string }[] {
   }
   if (order.payment_status) {
     const payment: Record<string, string> = {
-      unpaid: "A faturar",
-      pending: "Fatura em aberto",
+      unpaid: "A Faturar",
+      pending: "Fatura em Aberto",
       paid: "Faturado",
     };
     rows.push({ label: "Faturamento", value: payment[order.payment_status] ?? order.payment_status });
@@ -235,9 +235,9 @@ function OrderEditor({
 
   return (
     <form className="usage-user-form order-edit" onSubmit={submit} data-testid="order-edit">
-      <p className="usage-user-section usage-span-2">Editar pedido</p>
+      <p className="usage-user-section usage-span-2">Editar Pedido</p>
       <label>
-        Nome da criança
+        Nome da Criança
         <input value={form.child_name} onChange={(e) => set("child_name", e.target.value)} data-testid="order-edit-name" />
       </label>
       <label>
@@ -258,8 +258,8 @@ function OrderEditor({
       <label>
         Capa
         <select value={form.cover_type} onChange={(e) => set("cover_type", e.target.value)}>
-          <option value="soft">Capa flexível</option>
-          <option value="hard">Capa dura</option>
+          <option value="soft">Capa Flexível</option>
+          <option value="hard">Capa Dura</option>
         </select>
       </label>
       {order.print_order_id ? (
@@ -271,8 +271,8 @@ function OrderEditor({
           <label>
             Faturamento
             <select value={form.payment_status} onChange={(e) => set("payment_status", e.target.value)}>
-              <option value="unpaid">A faturar</option>
-              <option value="pending">Fatura em aberto</option>
+              <option value="unpaid">A Faturar</option>
+              <option value="pending">Fatura em Aberto</option>
               <option value="paid">Faturado</option>
             </select>
           </label>
@@ -318,7 +318,7 @@ function OrderEditor({
       )}
       <div className="usage-user-actions usage-span-2">
         <button type="submit" disabled={busy} data-testid="order-edit-save">
-          {busy ? "Salvando…" : "Salvar pedido"}
+          {busy ? "Salvando…" : "Salvar Pedido"}
         </button>
       </div>
     </form>
@@ -349,7 +349,7 @@ function PersonalOrders({
           </p>
         </div>
         <a className="link" href="/app">
-          Voltar ao estúdio
+          Voltar ao Estúdio
         </a>
       </header>
 
@@ -399,13 +399,13 @@ function PersonalOrders({
                     <figure key={url}>
                       <img src={url} alt="Foto enviada no pedido" />
                       <a href={url} target="_blank" rel="noreferrer">
-                        Abrir imagem
+                        Abrir Imagem
                       </a>
                     </figure>
                   ))}
                 </div>
               )}
-              <a className="btn" href={`/app?projeto=${encodeURIComponent(current.project_id)}`}>Continuar pedido</a>
+              <a className="btn" href={`/app?projeto=${encodeURIComponent(current.project_id)}`}>Continuar Pedido</a>
               <p className="muted">{when(current.created_at)}</p>
             </article>
           )}
@@ -712,7 +712,7 @@ export function Pedidos() {
         </div>
         <OwnerNav current="pedidos" />
         <button className="link" type="button" disabled={loading} onClick={() => void load(password)}>
-          {loading ? "Atualizando…" : "Atualizar pedidos"}
+          {loading ? "Atualizando…" : "Atualizar Pedidos"}
         </button>
         <button
           className="link"
@@ -752,8 +752,8 @@ export function Pedidos() {
         {(
           [
             ["all", "Todos"],
-            ["mine", "Criados por mim"],
-            ["others", "Criados por outros"],
+            ["mine", "Criados por Mim"],
+            ["others", "Criados por Outros"],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -818,7 +818,7 @@ export function Pedidos() {
                 className="order-open"
                 href={`/app?projeto=${encodeURIComponent(current.project_id)}`}
               >
-                Ir para o pedido
+                Ir para o Pedido
               </a>
               <OrderPreview order={current} />
               {current.payment_status !== "paid" && (
@@ -828,7 +828,7 @@ export function Pedidos() {
                   onClick={() => void generateImages()}
                 >
                   {generating ? "Iniciando geração…" : current.generation_status === "generating" || (current.generation_status === "queued" && current.generation_stage)
-                    ? "Geração em andamento" : current.image_provider === "openai" ? "Gerar novamente com OpenAI" : "Gerar imagens com OpenAI"}
+                    ? "Geração em Andamento" : current.image_provider === "openai" ? "Gerar Novamente com OpenAI" : "Gerar Imagens com OpenAI"}
                 </button>
               )}
               <OrderEditor order={current} busy={savingOrder} onSave={saveOrder} />
@@ -846,20 +846,20 @@ export function Pedidos() {
                     <figure key={url}>
                       <img src={url} alt="Foto enviada no pedido" />
                       <a href={url} target="_blank" rel="noreferrer">
-                        Abrir imagem
+                        Abrir Imagem
                       </a>
                     </figure>
                   ))}
                 </div>
               )}
               <section className="order-os" data-testid="order-os">
-                <h3>Ordem de serviço {current.print_code || "—"}</h3>
+                <h3>Ordem de Serviço {current.print_code || "—"}</h3>
                 <div className="order-workflow">
                   <div><span>Prévia</span><strong>{generationLabel(current)}</strong><p>As imagens e o PDF ficam salvos neste pedido.</p></div>
-                  <div><span>Faturamento</span><strong>{current.payment_status === "paid" ? "Faturado" : current.payment_status === "pending" ? "Fatura em aberto" : "A faturar"}</strong><p>{current.payment_status === "paid" ? "Pagamento confirmado." : "Faturamento do livro impresso."}</p></div>
+                  <div><span>Faturamento</span><strong>{current.payment_status === "paid" ? "Faturado" : current.payment_status === "pending" ? "Fatura em Aberto" : "A Faturar"}</strong><p>{current.payment_status === "paid" ? "Pagamento confirmado." : "Faturamento do livro impresso."}</p></div>
                   <div><span>Impressão</span><strong>{printDescription(current)}</strong><p>{current.print_status === "awaiting_spec" ? "O pacote de impressão depende das medidas e do padrão da gráfica." : "Acompanhe a preparação e a validação dos arquivos."}</p></div>
                 </div>
-                {current.block_reason && <details className="order-print-details"><summary>O que falta para impressão?</summary><p>{printRequirements(current.block_reason)}</p></details>}
+                {current.block_reason && <details className="order-print-details"><summary>O Que Falta para Impressão?</summary><p>{printRequirements(current.block_reason)}</p></details>}
               </section>
               <p className="muted">
                 Pedido recebido em {when(current.created_at)}
@@ -874,7 +874,7 @@ export function Pedidos() {
                       .catch((err: Error) => setError(err.message))
                   }
                 >
-                  Enviar para validação
+                  Enviar para Validação
                 </button>
               )}
               {current.print_order_id && current.print_status === "sent_for_validation" && (
@@ -888,7 +888,7 @@ export function Pedidos() {
                         .catch((err: Error) => setError(err.message))
                     }
                   >
-                    Aprovar produção
+                    Aprovar Produção
                   </button>
                   <button
                     type="button"
@@ -899,7 +899,7 @@ export function Pedidos() {
                         .catch((err: Error) => setError(err.message))
                     }
                   >
-                    Recusar produção
+                    Recusar Produção
                   </button>
                 </div>
               )}
@@ -920,7 +920,7 @@ export function Pedidos() {
                       })
                     }
                   >
-                    Baixar pacote
+                    Baixar Pacote
                   </button>
                 )}
               <div className="usage-user-danger" data-testid="order-danger">
@@ -937,7 +937,7 @@ export function Pedidos() {
                       onClick={() => void removeOrder()}
                       data-testid="order-delete-confirm"
                     >
-                      {deleting ? "Excluindo…" : "Confirmar exclusão"}
+                      {deleting ? "Excluindo…" : "Confirmar Exclusão"}
                     </button>
                     <button
                       type="button"
@@ -955,7 +955,7 @@ export function Pedidos() {
                     onClick={() => setConfirmDelete(true)}
                     data-testid="order-delete"
                   >
-                    Excluir pedido
+                    Excluir Pedido
                   </button>
                 )}
               </div>

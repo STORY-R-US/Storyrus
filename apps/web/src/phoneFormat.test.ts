@@ -28,6 +28,13 @@ describe("formatPhone", () => {
     expect(formatPhone("5512345678", "MX")).toBe("+52 55 1234 5678");
   });
 
+  it("tira o zero que só vale para ligar de dentro do país", () => {
+    expect(typed("0612345678", "FR")).toBe("+33 6 12 34 56 78");
+    expect(formatPhone("07400123456", "GB")).toBe("+44 7400 123456");
+    expect(formatPhone("011988887777", "BR")).toBe("+55 (11) 98888-7777");
+    expect(formatPhone("912345678", "PT")).toBe("+351 912 345 678");
+  });
+
   it("deixa apagar caractere por caractere", () => {
     let value = "+55 (11) 9";
     for (let i = 0; i < 12 && value; i += 1) {
