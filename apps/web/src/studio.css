@@ -2491,13 +2491,7 @@
 .studio-app .studio-dedication-choice { flex: none; color: var(--studio-accent); font-size: .78rem; font-weight: 800; white-space: nowrap; }
 
 /* Estúdio em blocos (24/11): detalhes em amarelo no topo, foto ao lado dos dados, resumo no fim. */
-.studio-app .studio-details-box { margin: 26px 0 8px; padding: 22px; border-radius: 20px; border: 2px solid #f5c84b; background: #f5c84b14; }
-.studio-app .studio-details-box > h3 { margin: 0 0 16px; color: #f5c84b; font-size: 1.2rem; font-weight: 700; }
-[data-theme="light"] .studio-app .studio-details-box { background: #fff7d6; border-color: #e9b72c; }
-[data-theme="light"] .studio-app .studio-details-box > h3 { color: #8a6400; }
-.studio-app .studio-details-box .studio-choices { margin-top: 0; }
 .studio-app .studio-pick-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-.studio-app .studio-format-fixed { margin: 10px 0 0; font-weight: 700; color: var(--ink); }
 .studio-app .studio-block-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; }
 .studio-app .studio-block-fields > * + * { margin-top: 18px; }
 .studio-app .studio-block-photo > * + * { margin-top: 14px; }
@@ -2667,9 +2661,6 @@
 @media (max-width: 540px) {
   .studio-app .studio-page { padding-left: 10px; padding-right: 10px; }
   .studio-app .studio-page > .studio-card { margin-left: 0; margin-right: 0; padding-left: 12px; padding-right: 12px; }
-  .studio-app .studio-details-box { padding: 14px 12px; }
-  .studio-app .studio-details-box .studio-choice { min-width: 0; max-width: 100%; box-sizing: border-box; }
-  .studio-app .studio-details-box .studio-actions { flex-wrap: wrap; }
 }
 
 /* 30/12 — Passo 2: um cartão por personagem (nome e fotos), no formato do Passo a Passo. */
@@ -2716,3 +2707,19 @@
   .studio-app .studio-cast { grid-template-columns: 1fr; }
   .studio-app .studio-cast-add button { min-height: 120px; }
 }
+
+/* 31/12 — Protagonista, tema e título num bloco só; especificações por último, com todos os botões iguais e menores. */
+.studio-app .studio-story-part { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--studio-surface-border); }
+.studio-app .studio-specs .studio-choices { margin-top: 0; gap: 12px; }
+.studio-app .studio-specs .studio-choice { min-width: 0; padding: 12px 14px 14px; gap: 8px; border-radius: 14px; }
+.studio-app .studio-specs .studio-choice :is(.studio-actions, .studio-actions.langs) { margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.studio-app .studio-specs :is(.studio-pick, .langs .studio-pick) { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 40px; min-height: 40px; padding: 0 6px; border-radius: 10px; font-size: .84rem; line-height: 1.1; text-align: center; white-space: nowrap; }
+.studio-app .studio-specs .studio-pick.is-fixed { cursor: default; }
+.studio-app .studio-specs .studio-cover-hint { margin: 12px 0 0; }
+@media (max-width: 1000px) { .studio-app .studio-specs .studio-choices { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) {
+  .studio-app .studio-specs .studio-choice { padding: 10px; }
+  .studio-app .studio-specs .studio-choice :is(.studio-actions, .studio-actions.langs) { gap: 6px; }
+  .studio-app .studio-specs :is(.studio-pick, .langs .studio-pick) { height: 44px; min-height: 44px; padding: 0 3px; font-size: .78rem; }
+}
+@media (max-width: 380px) { .studio-app .studio-specs :is(.studio-pick, .langs .studio-pick) { white-space: normal; font-size: .74rem; } }

@@ -7,8 +7,6 @@ const COPY = {
   es: { label: "Story R Us", title: "Transformamos Tu Historia en un Libro Único.", lead: "Reunimos a quienes amas y los momentos que marcaron tu vida en una obra exclusiva — hecha para regalar y coleccionar.", book: "Érase una Vez…", note: "Personas Inolvidables, Recuerdos Eternos.", characters: "Personajes e Historia", details: "Especificaciones del Libro", photos: "Fotos y Autorización", start: "Empezar Mi Libro" },
 };
 
-export function studioDesignCopy(lang: Lang) { return COPY[lang]; }
-
 export function StudioIntro({ lang }: { lang: Lang }) {
   const copy = COPY[lang];
   // Capa do livro "O Amor de Mãe" no idioma da página.

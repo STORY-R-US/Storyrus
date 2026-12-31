@@ -226,7 +226,7 @@ describe("Studio — ordem dos campos", () => {
     expect(screen.getByTestId("studio-generate-book")).toHaveTextContent("Gerar Prévia");
   });
 
-  it("mostra detalhes, dados com foto, tema, título, dedicatória, resumo e gerar nessa ordem", async () => {
+  it("mostra protagonista, tema e título num bloco só; depois dedicatória, fotos, especificações, resumo e gerar", async () => {
 
     const user = userEvent.setup();
     render(<Studio />);
@@ -246,13 +246,15 @@ describe("Studio — ordem dos campos", () => {
 
     const summary = screen.getByTestId("studio-summary");
 
-    expect(earlier(artStyle, name)).toBe(true);
-    expect(earlier(name, photos)).toBe(true);
-    expect(earlier(photos, extras)).toBe(true);
-    expect(earlier(extras, theme)).toBe(true);
+    expect(earlier(name, theme)).toBe(true);
     expect(earlier(theme, title)).toBe(true);
+    expect(title.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(theme.closest(".studio-step")).toBe(name.closest(".studio-step"));
     expect(earlier(title, dedication)).toBe(true);
-    expect(earlier(dedication, summary)).toBe(true);
+    expect(earlier(dedication, photos)).toBe(true);
+    expect(earlier(photos, extras)).toBe(true);
+    expect(earlier(extras, artStyle)).toBe(true);
+    expect(earlier(artStyle, summary)).toBe(true);
     expect(earlier(summary, generate)).toBe(true);
     expect(screen.getByRole("link", { name: /^educativo$/i })).toHaveAttribute("href", "/catalogo#educativo");
   });
@@ -408,7 +410,7 @@ describe("Studio — tema do banner", () => {
     expect(screen.getByLabelText(/idade do pai/i)).toHaveValue(null);
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /15 × 15 cm/i })).not.toBeInTheDocument();
-    expect(screen.getByTestId("studio-format")).toHaveTextContent("20 × 20 cm · 20 Páginas");
+    expect(screen.getByTestId("studio-format")).toHaveTextContent("20 × 20 cm20 Páginas");
     // A capa é escolhida aqui (30/12); o preço continua no pedido.
     expect(screen.getByRole("button", { name: /^capa flexível$/i, pressed: true })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^capa dura$/i, pressed: false })).toBeInTheDocument();
@@ -854,7 +856,7 @@ describe("Prévia automática", () => {
     const user = userEvent.setup();
     render(<Studio />);
     await openBook(user);
-    expect(screen.getByRole("heading", { name: /^especificações do livro$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /especificações do livro$/i })).toBeInTheDocument();
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
     await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");

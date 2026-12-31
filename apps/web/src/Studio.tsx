@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { trackPreviewRequested } from "./adMeasurement";
 import { api } from "./api";
 import { PRIVACY_NOTICE } from "./privacyNotice";
-import { StudioIntro, studioDesignCopy } from "./studio/StudioIntro";
+import { StudioIntro } from "./studio/StudioIntro";
 import { tidyTitleCase } from "./studio/titleCase";
 import { ProjectJourney } from "./studio/ProjectJourney";
 import { MediaReauthorization } from "./studio/MediaReauthorization";
@@ -255,12 +255,12 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "Vale para o livro impresso. O preço de cada capa aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Quem É o Herói da História?", "Quem São os Personagens?", "Sobre o Que É a História?", "Qual Vai Ser o Título?", "Quer Escrever uma Dedicatória?", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "For the printed book. The price of each cover is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Who Is the Hero of the Story?", "Who Are the Characters?", "What Is the Story About?", "What Will the Title Be?", "Would You Like to Write a Dedication?", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "Para el libro impreso. El precio de cada tapa aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["¿Quién Es el Héroe de la Historia?", "¿Quiénes Son los Personajes?", "¿De Qué Trata la Historia?", "¿Cuál Será el Título?", "¿Quieres Escribir una Dedicatoria?", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "A capa vale para o livro impresso. O preço de cada uma aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Protagonista, Tema e Título", "Quer Escrever uma Dedicatória?", "Quem São os Personagens?", "Especificações do Livro", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "The cover is for the printed book. The price of each one is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", pages: "20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Main Character, Theme and Title", "Would You Like to Write a Dedication?", "Who Are the Characters?", "Book Specifications", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "La tapa es para el libro impreso. El precio de cada una aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["Protagonista, Tema y Título", "¿Quieres Escribir una Dedicatoria?", "¿Quiénes Son los Personajes?", "Especificaciones del Libro", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
 } as const;
 
-/** Passo 2: os personagens do livro, um cartão para cada um (30/12/2026). */
+/** Passo das fotos: os personagens do livro, um cartão para cada um (30/12/2026). */
 const PEOPLE = {
   pt: {
     lead: "Envie de 3 a 5 fotos nítidas de cada pessoa (com o rosto bem visível) para obter as ilustrações bem parecidas.",
@@ -295,9 +295,9 @@ const PEOPLE = {
 } as const;
 
 const AI_HELP = {
-  pt: { titleAi: "Sugerir Título com IA", titleAiAgain: "Outras 5 Ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema no passo anterior para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num Título para Usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
-  en: { titleAi: "Suggest Title with AI", titleAiAgain: "5 More Ideas", titleAiLoading: "AI is thinking…", titleAiNeedTheme: "Write the theme in the previous step so AI can suggest a title.", titleAiFail: "Could not suggest right now. Try again or type a title.", titleAiPick: "Tap a Title to Use It", use: "Use", used: "Chosen", dedicationAiFail: "Showing ready-made ideas because AI did not answer right now." },
-  es: { titleAi: "Sugerir Título con IA", titleAiAgain: "Otras 5 Ideas", titleAiLoading: "La IA está pensando…", titleAiNeedTheme: "Escribe el tema en el paso anterior para que la IA sugiera un título.", titleAiFail: "No se pudo sugerir ahora. Inténtalo de nuevo o escribe el título.", titleAiPick: "Toca un Título para Usarlo", use: "Usar", used: "Elegido", dedicationAiFail: "Mostrando ideas listas porque la IA no respondió ahora." },
+  pt: { titleAi: "Sugerir Título com IA", titleAiAgain: "Outras 5 Ideias", titleAiLoading: "A IA está pensando…", titleAiNeedTheme: "Escreva o tema acima para a IA sugerir um título.", titleAiFail: "Não deu para sugerir agora. Tente de novo ou escreva o título.", titleAiPick: "Toque num Título para Usar", use: "Usar", used: "Escolhido", dedicationAiFail: "Mostrando sugestões prontas porque a IA não respondeu agora." },
+  en: { titleAi: "Suggest Title with AI", titleAiAgain: "5 More Ideas", titleAiLoading: "AI is thinking…", titleAiNeedTheme: "Write the theme above so AI can suggest a title.", titleAiFail: "Could not suggest right now. Try again or type a title.", titleAiPick: "Tap a Title to Use It", use: "Use", used: "Chosen", dedicationAiFail: "Showing ready-made ideas because AI did not answer right now." },
+  es: { titleAi: "Sugerir Título con IA", titleAiAgain: "Otras 5 Ideas", titleAiLoading: "La IA está pensando…", titleAiNeedTheme: "Escribe el tema arriba para que la IA sugiera un título.", titleAiFail: "No se pudo sugerir ahora. Inténtalo de nuevo o escribe el título.", titleAiPick: "Toca un Título para Usarlo", use: "Usar", used: "Elegido", dedicationAiFail: "Mostrando ideas listas porque la IA no respondió ahora." },
 } as const;
 
 /** Melhora a dedicatória escrita pela família sem IA: arruma espaços, maiúscula e ponto, cita o nome e fecha com carinho. */
@@ -350,7 +350,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   const [selectedCatalogId, setSelectedCatalogId] = useState<string | null>(null);
   const [bookSize, setBookSize] = useState<"M" | "P">("M");
   const [coverType, setCoverType] = useState<"soft" | "hard">("hard");
-  /** Personagens que a família adicionou no passo 2, cada um com seu cartão. */
+  /** Personagens que a família adicionou no passo das fotos, cada um com seu cartão. */
   const [extras, setExtras] = useState<{ id: string; name: string }[]>([]);
   const extraSeq = useRef(0);
   const extraNames = extras.map((item) => castName(item.name)).filter(Boolean).join(", ");
@@ -1271,11 +1271,10 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
   // Número de cada passo do formulário (fotos e dedicatória podem não aparecer).
   const stepNo = (() => {
     const hero = 1;
-    const photos = fieldsLocked ? 0 : hero + 1;
-    const theme = (photos || hero) + 1;
-    const title = theme + 1;
-    const dedication = onlyName ? 0 : title + 1;
-    return { hero, photos, theme, title, dedication, create: (dedication || title) + 1 };
+    const dedication = onlyName ? 0 : hero + 1;
+    const photos = fieldsLocked ? 0 : (dedication || hero) + 1;
+    const specs = (photos || dedication || hero) + 1;
+    return { hero, dedication, photos, specs, create: specs + 1 };
   })();
 
   return (
@@ -1718,76 +1717,6 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
 
           {showBook && (
           <>
-          <section className="studio-details-box" aria-labelledby="studio-details-heading">
-            <h3 id="studio-details-heading">{studioDesignCopy(lang).details}</h3>
-            <div className="studio-choices">
-            <div className="studio-choice" role="group" aria-label={lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}>
-              <span className="studio-choice-label">{lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}</span>
-              <div className="studio-actions langs">
-                {([['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español']] as const).map(([code, label]) => {
-                  const selected = selectedBookLanguages.includes(code);
-                  return (
-                    <button
-                      key={code}
-                      type="button"
-                      className={selected ? "studio-pick is-on" : "studio-pick"}
-                      aria-pressed={selected}
-                      disabled={fieldsLocked || (selected && selectedBookLanguages.length === 1)}
-                      onClick={() => toggleBookLanguage(code)}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="studio-choice" role="group" aria-label={t.artStyle}>
-              <span className="studio-choice-label">{t.artStyle}</span>
-              <div className="studio-actions">
-                {(["realista", "cartoon"] as const).map((choice) => (
-                  <button
-                    key={choice}
-                    type="button"
-                    className={artMode === choice ? "studio-pick is-on" : "studio-pick"}
-                    aria-pressed={artMode === choice}
-                    disabled={fieldsLocked || Boolean(selectedCatalogId)}
-                    onClick={() => { if (!selectedCatalogId) setArtMode(choice); }}
-                  >
-                    {choice === "cartoon" ? t.artCartoon : t.artRealistic}
-                  </button>
-                ))}
-                <a className="studio-pick studio-pick-link" href="/catalogo#educativo" data-testid="studio-educativo">
-                  {FLOW[lang].educativo}
-                </a>
-              </div>
-            </div>
-
-            <div className="studio-choice studio-format" role="group" aria-label={FLOW[lang].size}>
-              <span className="studio-choice-label">{FLOW[lang].size}</span>
-              <p className="studio-format-fixed" data-testid="studio-format">{FLOW[lang].format}</p>
-            </div>
-            {/* O preço continua no pedido, que já abre com a capa escolhida aqui. */}
-            <div className="studio-choice studio-cover" role="group" aria-label={FLOW[lang].cover} data-testid="studio-cover">
-              <span className="studio-choice-label">{FLOW[lang].cover}</span>
-              <div className="studio-actions">
-                {(["hard", "soft"] as const).map((choice) => (
-                  <button
-                    key={choice}
-                    type="button"
-                    className={coverType === choice ? "studio-pick is-on" : "studio-pick"}
-                    aria-pressed={coverType === choice}
-                    disabled={fieldsLocked}
-                    onClick={() => setCoverType(choice)}
-                  >
-                    {choice === "hard" ? t.coverHard : t.coverSoft}
-                  </button>
-                ))}
-              </div>
-              <p className="studio-cover-hint">{FLOW[lang].coverHint}</p>
-            </div>
-            </div>
-          </section>
-
           {selectedCatalogId && catalogModel(selectedCatalogId) && <section className="studio-chosen" data-testid="studio-selected-catalog-model">
             <p>{lang === "pt" ? "Modelo do Catálogo" : lang === "en" ? "Catalog Model" : "Modelo del Catálogo"}: <strong>{catalogModel(selectedCatalogId)!.titles[lang]}</strong></p>
             <p className="muted">{lang === "pt" ? "O modelo define o visual. Você pode mudar o título inteiro e o tema." : lang === "en" ? "The model defines the visual style. You can change the full title and theme." : "El modelo define el estilo visual. Puedes cambiar el título completo y el tema."}</p>
@@ -1889,80 +1818,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
 
             </div>
           </div>
-          </div>
-            {!fieldsLocked && (
-              <div className="studio-step" id="studio-step-photos">
-              <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[1]}</h3>
-              <p className="studio-people-lead">{PEOPLE[lang].lead}</p>
-              <CastCards
-                lang={lang}
-                members={cast}
-                photos={photos}
-                photoCount={photosOf}
-                disabled={isDemo}
-                heroPhotoLabel={t.ariaSelectPhoto}
-                heroInvalid={Boolean(missing.photo)}
-                heroError={fieldAlert("photo", t.errPhotoRequired)}
-                nameError={missing.extraName ? extraNameError() : null}
-                onName={renameExtra}
-                onAdd={addExtra}
-                onRemove={removeExtra}
-                onPhotos={(id, files) => addPhotos(files, id)}
-                onRemovePhoto={removePhoto}
-              />
-              {photoLimitHit && (
-                <p className="field-error" role="alert" data-testid="studio-photo-limit">{PEOPLE[lang].limit(PHOTO_LIMIT)}</p>
-              )}
-              <div className="studio-block-photo">
-              {(otherPeople.length > 0 || groupPhotos.length > 0) && (
-                <div className="studio-group-photo" data-testid="studio-group-photo">
-                  <p className="studio-group-title">{PEOPLE[lang].group}</p>
-                  <p className="muted field-hint">{PEOPLE[lang].groupHint}</p>
-                  <label className="kbtn kbtn-soft studio-group-add">
-                    {PEOPLE[lang].groupDrop}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      disabled={isDemo}
-                      data-testid="studio-group-photo-input"
-                      onChange={(e) => {
-                        addPhotos(e.target.files ?? [], GROUP_PHOTO);
-                        e.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {groupPhotos.length > 0 && (
-                    <ul className="studio-photo-list">
-                      {groupPhotos.map((item) => (
-                        <li key={item.key} className="is-group">
-                          <PhotoTagger
-                            url={item.url}
-                            names={[childName.trim(), ...otherPeople].filter(Boolean)}
-                            tags={photoTags[item.key] ?? []}
-                            onChange={(tags) => setPhotoTags((cur) => ({ ...cur, [item.key]: tags }))}
-                            lang={lang}
-                          />
-                          <button type="button" onClick={() => removePhoto(item.key)}>{t.photoRemove}</button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-              <details className="studio-privacy-notice">
-                <summary>🔒 {PRIVACY_NOTICE[lang].link}</summary>
-                <h4>{PRIVACY_NOTICE[lang].title}</h4>
-                <p>{PRIVACY_NOTICE[lang].text}</p>
-                <p>{PRIVACY_NOTICE[lang].rights}</p>
-                <a href={lang === "en" ? "/privacy" : "/privacidade"} target="_blank" rel="noreferrer">{t.privacyPolicy}</a>
-              </details>
-              </div>
-              </div>
-            )}
-
-          <div className="studio-step" id="studio-step-theme">
-          <h3 className="studio-section-title"><span>{stepNo.theme}</span>{FLOW[lang].step[2]}</h3>
+          <div className="studio-story-part">
           {onlyName ? (
             <p className="studio-chosen" role="status" data-testid="studio-locked-theme">
               <span>{t.themeLocked}</span>
@@ -1996,8 +1852,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
 
           </div>
 
-          <div className="studio-step" id="studio-step-title">
-          <h3 className="studio-section-title"><span>{stepNo.title}</span>{FLOW[lang].step[3]}</h3>
+          <div className="studio-story-part">
           <label className="studio-field">
             {t.bookTitle}
             <input
@@ -2076,10 +1931,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           )}
 
           </div>
+          </div>
 
           {!onlyName && (
             <div className="studio-step" id="studio-step-dedication">
-            <h3 className="studio-section-title"><span>{stepNo.dedication}</span>{FLOW[lang].step[4]}</h3>
+            <h3 className="studio-section-title"><span>{stepNo.dedication}</span>{FLOW[lang].step[1]}</h3>
             <div className="studio-dedication-field">
               <label className="studio-field">
                 {t.dedication}
@@ -2168,10 +2024,154 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             </div>
           )}
 
+            {!fieldsLocked && (
+              <div className="studio-step" id="studio-step-photos">
+              <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[2]}</h3>
+              <p className="studio-people-lead">{PEOPLE[lang].lead}</p>
+              <CastCards
+                lang={lang}
+                members={cast}
+                photos={photos}
+                photoCount={photosOf}
+                disabled={isDemo}
+                heroPhotoLabel={t.ariaSelectPhoto}
+                heroInvalid={Boolean(missing.photo)}
+                heroError={fieldAlert("photo", t.errPhotoRequired)}
+                nameError={missing.extraName ? extraNameError() : null}
+                onName={renameExtra}
+                onAdd={addExtra}
+                onRemove={removeExtra}
+                onPhotos={(id, files) => addPhotos(files, id)}
+                onRemovePhoto={removePhoto}
+              />
+              {photoLimitHit && (
+                <p className="field-error" role="alert" data-testid="studio-photo-limit">{PEOPLE[lang].limit(PHOTO_LIMIT)}</p>
+              )}
+              <div className="studio-block-photo">
+              {(otherPeople.length > 0 || groupPhotos.length > 0) && (
+                <div className="studio-group-photo" data-testid="studio-group-photo">
+                  <p className="studio-group-title">{PEOPLE[lang].group}</p>
+                  <p className="muted field-hint">{PEOPLE[lang].groupHint}</p>
+                  <label className="kbtn kbtn-soft studio-group-add">
+                    {PEOPLE[lang].groupDrop}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      disabled={isDemo}
+                      data-testid="studio-group-photo-input"
+                      onChange={(e) => {
+                        addPhotos(e.target.files ?? [], GROUP_PHOTO);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {groupPhotos.length > 0 && (
+                    <ul className="studio-photo-list">
+                      {groupPhotos.map((item) => (
+                        <li key={item.key} className="is-group">
+                          <PhotoTagger
+                            url={item.url}
+                            names={[childName.trim(), ...otherPeople].filter(Boolean)}
+                            tags={photoTags[item.key] ?? []}
+                            onChange={(tags) => setPhotoTags((cur) => ({ ...cur, [item.key]: tags }))}
+                            lang={lang}
+                          />
+                          <button type="button" onClick={() => removePhoto(item.key)}>{t.photoRemove}</button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              <details className="studio-privacy-notice">
+                <summary>🔒 {PRIVACY_NOTICE[lang].link}</summary>
+                <h4>{PRIVACY_NOTICE[lang].title}</h4>
+                <p>{PRIVACY_NOTICE[lang].text}</p>
+                <p>{PRIVACY_NOTICE[lang].rights}</p>
+                <a href={lang === "en" ? "/privacy" : "/privacidade"} target="_blank" rel="noreferrer">{t.privacyPolicy}</a>
+              </details>
+              </div>
+              </div>
+            )}
+
+          <section className="studio-step studio-specs" id="studio-step-specs" aria-labelledby="studio-details-heading">
+            <h3 className="studio-section-title" id="studio-details-heading"><span>{stepNo.specs}</span>{FLOW[lang].step[3]}</h3>
+            <div className="studio-choices">
+            <div className="studio-choice" role="group" aria-label={lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}>
+              <span className="studio-choice-label">{lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}</span>
+              <div className="studio-actions langs">
+                {([['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español']] as const).map(([code, label]) => {
+                  const selected = selectedBookLanguages.includes(code);
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      className={selected ? "studio-pick is-on" : "studio-pick"}
+                      aria-pressed={selected}
+                      disabled={fieldsLocked || (selected && selectedBookLanguages.length === 1)}
+                      onClick={() => toggleBookLanguage(code)}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="studio-choice" role="group" aria-label={t.artStyle}>
+              <span className="studio-choice-label">{t.artStyle}</span>
+              <div className="studio-actions">
+                {(["realista", "cartoon"] as const).map((choice) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    className={artMode === choice ? "studio-pick is-on" : "studio-pick"}
+                    aria-pressed={artMode === choice}
+                    disabled={fieldsLocked || Boolean(selectedCatalogId)}
+                    onClick={() => { if (!selectedCatalogId) setArtMode(choice); }}
+                  >
+                    {choice === "cartoon" ? t.artCartoon : t.artRealistic}
+                  </button>
+                ))}
+                <a className="studio-pick studio-pick-link" href="/catalogo#educativo" target="_blank" rel="noreferrer" data-testid="studio-educativo">
+                  {FLOW[lang].educativo}
+                </a>
+              </div>
+            </div>
+
+            {/* O preço continua no pedido, que já abre com a capa escolhida aqui. */}
+            <div className="studio-choice studio-cover" role="group" aria-label={FLOW[lang].cover} data-testid="studio-cover">
+              <span className="studio-choice-label">{FLOW[lang].cover}</span>
+              <div className="studio-actions">
+                {(["hard", "soft"] as const).map((choice) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    className={coverType === choice ? "studio-pick is-on" : "studio-pick"}
+                    aria-pressed={coverType === choice}
+                    disabled={fieldsLocked}
+                    onClick={() => setCoverType(choice)}
+                  >
+                    {choice === "hard" ? t.coverHard : t.coverSoft}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="studio-choice studio-format" role="group" aria-label={FLOW[lang].size}>
+              <span className="studio-choice-label">{FLOW[lang].size}</span>
+              <div className="studio-actions" data-testid="studio-format">
+                <span className="studio-pick is-on is-fixed">20 × 20 cm</span>
+                <span className="studio-pick is-on is-fixed">{FLOW[lang].pages}</span>
+              </div>
+            </div>
+            </div>
+            <p className="studio-cover-hint">{FLOW[lang].coverHint}</p>
+          </section>
+
           {!fieldsLocked && (
             <>
               <div className="studio-step studio-step-final" id="studio-step-create">
-              <h3 className="studio-section-title"><span>{stepNo.create}</span>{FLOW[lang].step[5]}</h3>
+              <h3 className="studio-section-title"><span>{stepNo.create}</span>{FLOW[lang].step[4]}</h3>
               <dl className="studio-summary" data-testid="studio-summary">
                 <div><dt>{FLOW[lang].sumHero}</dt><dd>{childName.trim() ? `${childName.trim()}${childAge !== "" ? `, ${childAge}` : ""}` : "—"}</dd></div>
                 <div><dt>{FLOW[lang].tema}</dt><dd>{themeText.trim() || bookTitle.trim() || "—"}</dd></div>
