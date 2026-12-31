@@ -4,6 +4,8 @@
 .kid .st-section .ktitle { max-width: 14em; min-height: 0; margin-bottom: 12px; }
 .kid .st-lead { max-width: 38em; margin: 0 0 12px; color: #b9c3e2; font-size: 1.12rem; font-weight: 500; line-height: 1.55; }
 .kid .st-tap { margin: 0 0 20px; color: var(--yellow); font-size: 1rem; font-weight: 600; }
+/* No Estúdio, a mesma linha amarela fina dos passos em volta do quadro (André, 31/12/2026). */
+.studio-app #estilos .como-panel { border: 1.5px solid #f5c84b; }
 /* As imagens têm o mesmo tamanho e ficam na mesma coluna das de Como Funciona e Passo a Passo (André, 29/12/2026):
    53px e 1.5px descontam as setas e as bordas de lá e a moldura daqui. */
 .st-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 53px; margin: 0 1.5px; }
