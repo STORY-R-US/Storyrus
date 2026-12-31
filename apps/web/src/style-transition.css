@@ -9,7 +9,7 @@
 .st-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 53px; margin: 0 1.5px; }
 .kid .st-frame {
   position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 1; margin: 0; padding: 0; overflow: hidden; cursor: zoom-in;
-  box-sizing: border-box; border: 1.5px solid rgba(244, 183, 64, .45); border-radius: 20px; background: #0b1226; font: inherit;
+  box-sizing: border-box; border: 1.5px solid #f5c84b; border-radius: 20px; background: #0b1226; font: inherit;
   /* moldura fina, no padrão dos outros quadros do site (André, 31/12/2026) */
   box-shadow: none;
   transition: box-shadow .2s ease, transform .2s ease;
@@ -25,7 +25,7 @@
 
 /* Imagem de perto */
 .st-zoom { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; overflow: auto; background: rgba(5, 9, 24, .84); }
-.st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 1.5px solid rgba(244, 183, 64, .45); border-radius: 24px; background: #172140; text-align: center; }
+.st-zoom-box { position: relative; width: min(100%, 560px, calc(100vh - 190px)); min-width: 260px; overflow: hidden; border: 1.5px solid #f5c84b; border-radius: 24px; background: #172140; text-align: center; }
 .kid .st-zoom-box h3 { margin: 0; padding: 14px 16px 2px; color: #fff; font-size: 1.3rem; }
 .kid .st-zoom-box p { margin: 0; padding: 0 18px 18px; color: #b9c2dc; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
 .kid .st-books { margin: 0 16px 20px; padding: 12px 22px; font-size: 1rem; justify-content: center; }
