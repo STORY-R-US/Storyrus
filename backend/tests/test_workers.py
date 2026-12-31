@@ -1976,7 +1976,7 @@ async def test_story_video_animates_every_page_in_order_without_holding_the_queu
 
     joined: list[list[bytes]] = []
     monkeypatch.setattr(video_mod, "_download", fake_download)
-    monkeypatch.setattr(video_mod, "concat_clips", lambda clips: joined.append(clips) or b"MOVIE")
+    monkeypatch.setattr(video_mod, "concat_clips", lambda clips, **_: joined.append(clips) or b"MOVIE")
     monkeypatch.setattr(handlers.settings, "story_video_concurrency", 3)
     _, p = _seed(db)
     _story_book(db, mem_storage, p)

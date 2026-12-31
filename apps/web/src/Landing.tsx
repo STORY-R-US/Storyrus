@@ -2395,7 +2395,7 @@ function coverPill(copy: (typeof FORMAT_COPY)[Lang], choice: "hard" | "soft", te
 }
 // Seção "Valores" da landing: os mesmos preços de FORMAT_COPY e de PRICE_EXTRA_* / PRICE_DIGITAL_* (config.py / Render).
 // Três formatos: P-Book (impresso), E-Book (PDF) e V-Book (vídeo).
-type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec?: string; book?: boolean; note: string; cta: string };
+type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec?: [string, string]; book?: boolean; note: string; cta: string };
 type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string; cta: string } };
 const PRICES_COPY: Record<Lang, PricesCopy> = {
   pt: {
@@ -2415,7 +2415,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "O livro em PDF, com o mesmo visual em qualquer tela: celular, tablet ou computador. Bom para compartilhar e usar em lembranças de aniversário, chá de bebê, noivado e casamento.",
-        spec: "PDF 20 Páginas",
+        spec: ["PDF", "20 Páginas"],
         rows: [["Junto com o Livro Impresso", "+ R$ 29"], ["Só o E-Book, sem Impressão", "R$ 177"]],
         note: "Disponível diretamente na plataforma, sem custo de frete.",
         cta: "Criar PDF",
@@ -2424,7 +2424,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Vídeo Book",
         lead: "O livro em vídeo: a história animada, página por página, para assistir e compartilhar.",
-        spec: "Vídeo 2 min",
+        spec: ["Vídeo", "2 min"],
         rows: [["Junto com o Livro Impresso", "+ R$ 109"], ["Só o V-Book, sem Impressão", "R$ 289"]],
         note: "Disponível diretamente na plataforma, sem custo de frete.",
         cta: "Criar Livro em Vídeo",
@@ -2454,7 +2454,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "The book as a PDF, with the same look on any screen: phone, tablet or computer. Good to share and to use in birthday, baby shower, engagement and wedding keepsakes.",
-        spec: "PDF. 20 Pages.",
+        spec: ["PDF", "20 Pages"],
         rows: [["With the Printed Book", "+ R$ 29"], ["E-Book Only, No Printing", "R$ 177"]],
         note: "Available directly on the platform, with no shipping cost.",
         cta: "Create PDF",
@@ -2463,7 +2463,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Video Book",
         lead: "The book as a video: the animated story, page by page, to watch and share.",
-        spec: "Video. 2 min.",
+        spec: ["Video", "2 min"],
         rows: [["With the Printed Book", "+ R$ 109"], ["V-Book Only, No Printing", "R$ 289"]],
         note: "Available directly on the platform, with no shipping cost.",
         cta: "Create Video Book",
@@ -2493,7 +2493,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "El libro en PDF, con el mismo aspecto en cualquier pantalla: móvil, tableta u ordenador. Bueno para compartir y usar en recuerdos de cumpleaños, baby shower, compromiso y boda.",
-        spec: "PDF. 20 Páginas.",
+        spec: ["PDF", "20 Páginas"],
         rows: [["Junto con el Libro Impreso", "+ $5.990"], ["Solo el E-Book, sin Impresión", "$41.990"]],
         note: "Disponible directamente en la plataforma, sin costo de envío.",
         cta: "Crear PDF",
@@ -2502,7 +2502,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Video Book",
         lead: "El libro en video: la historia animada, página a página, para ver y compartir.",
-        spec: "Video. 2 min.",
+        spec: ["Video", "2 min"],
         rows: [["Junto con el Libro Impreso", "+ $25.990"], ["Solo el V-Book, sin Impresión", "$66.990"]],
         note: "Disponible directamente en la plataforma, sin costo de envío.",
         cta: "Crear Libro en Video",
@@ -3789,8 +3789,8 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                 <div className="cat-notes price-book price-spec" data-testid="landing-price-spec">
                   <div className="cat-notes-sizes">
                     <p className="cat-note-line cat-notes-format">
-                      <span className="cat-notes-lead">{group.spec ?? FORMAT_COPY[lang].pages}</span>
-                      {group.book && <span>{FORMAT_COPY[lang].sizeM}</span>}
+                      <span className="cat-notes-lead">{group.spec?.[0] ?? FORMAT_COPY[lang].pages}</span>
+                      <span>{group.spec?.[1] ?? FORMAT_COPY[lang].sizeM}</span>
                     </p>
                   </div>
                 </div>
