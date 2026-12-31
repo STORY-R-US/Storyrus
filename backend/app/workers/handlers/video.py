@@ -156,20 +156,22 @@ async def _download(url: str) -> bytes:
         return resp.content
 
 
-# Mais lento que isto a cena perde o movimento natural: melhor sair mais curto.
+# Fora disto a cena perde o movimento natural: melhor manter o tempo original.
 STORY_MAX_SLOWDOWN = 1.2
+STORY_MIN_KEPT = 0.75
 
 
 def story_clip_length(count: int, seconds: float, total: float) -> float | None:
     """Duração de cada clipe para o vídeo fechar em `total` segundos.
 
-    None mantém o tempo original: total desligado, vídeo que já passa do total ou que
-    ficaria lento demais (livros antigos de 16 páginas).
+    Menor que `seconds`, o fim do clipe é cortado; maior, ele roda mais devagar. None
+    mantém o tempo original: total desligado, tempo já certo ou mudança grande demais.
     """
     if not count or total <= 0:
         return None
     length = total / count
-    return length if seconds < length <= seconds * STORY_MAX_SLOWDOWN else None
+    natural = seconds * STORY_MIN_KEPT <= length <= seconds * STORY_MAX_SLOWDOWN
+    return length if natural and length != seconds else None
 
 
 def concat_clips(
@@ -182,8 +184,8 @@ def concat_clips(
 ) -> bytes:
     """Junta os clipes em sequência, com corte seco, num MP4 quadrado e sem áudio.
 
-    Com `seconds` (duração comprada) e `length` (duração final), cada clipe roda mais
-    devagar e ocupa exatamente `length`.
+    Com `seconds` (duração comprada) e `length` (duração final), cada clipe ocupa
+    exatamente `length`: cortado no fim, no ritmo normal, ou rodando mais devagar.
     """
     import subprocess
     import tempfile
@@ -201,7 +203,7 @@ def concat_clips(
             cmd += ["-i", str(path)]
         slow, fit = "", ""
         if seconds and length:
-            slow = f"setpts=(PTS-STARTPTS)*{length / seconds:.6f},"
+            slow = f"setpts=(PTS-STARTPTS)*{max(1.0, length / seconds):.6f},"
             fit = f",tpad=stop_mode=clone:stop_duration=1,trim=duration={length:.6f},setpts=PTS-STARTPTS"
         norm = "".join(
             f"[{i}:v]{slow}scale={size}:{size}:force_original_aspect_ratio=decrease,"
