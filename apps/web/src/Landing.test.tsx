@@ -354,10 +354,9 @@ describe("Landing — catálogo", () => {
     expect(prices.textContent).toContain("P-Book");
     expect(prices.textContent).toContain("E-Book");
     expect(prices.textContent).toContain("V-Book");
-    expect(within(prices).getByTestId("landing-price-hard")).toHaveTextContent("HARDR$ 259");
-    expect(within(prices).getByTestId("landing-price-soft")).toHaveTextContent("SOFTR$ 229");
+    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Capa DuraR$ 259Capa FlexívelR$ 229");
     expect(within(prices).getAllByTestId("landing-price-spec").map((box) => box.textContent)).toEqual([
-      "Livro 20 Páginas20 × 20 cm", "PDF20 Páginas", "Vídeo1 min e meio",
+      "Livro20 Páginas · 20 × 20 cm", "PDF20 Páginas", "Vídeo1 min e meio",
     ]);
     expect(prices.textContent).toContain("Frete não incluído.");
     expect(prices.textContent).not.toContain("mesmo valor");

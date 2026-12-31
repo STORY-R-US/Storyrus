@@ -2395,7 +2395,7 @@ function coverPill(copy: (typeof FORMAT_COPY)[Lang], choice: "hard" | "soft", te
 }
 // Seção "Valores" da landing: os mesmos preços de FORMAT_COPY e de PRICE_EXTRA_* / PRICE_DIGITAL_* (config.py / Render).
 // Três formatos: P-Book (impresso), E-Book (PDF) e V-Book (vídeo).
-type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec?: [string, string]; book?: boolean; note: string; cta: string };
+type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec: [string, string]; book?: boolean; note: string; cta: string };
 type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string; cta: string } };
 const PRICES_COPY: Record<Lang, PricesCopy> = {
   pt: {
@@ -2406,6 +2406,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "P-Book",
         title: "Livro Impresso",
         lead: "O livro físico, com 20 páginas de papel encadernadas e capa. Feito para presentear ou colecionar.",
+        spec: ["Livro", "20 Páginas · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Frete não incluído.",
@@ -2445,6 +2446,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "P-Book",
         title: "Printed Book",
         lead: "The physical book, with 20 bound paper pages and a cover. Made to gift or collect.",
+        spec: ["Book", "20 Pages · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Prices in Brazilian reais (BRL). Shipping not included.",
@@ -2484,6 +2486,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "P-Book",
         title: "Libro Impreso",
         lead: "El libro físico, con 20 páginas de papel encuadernadas y tapa. Hecho para regalar o coleccionar.",
+        spec: ["Libro", "20 Páginas · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
@@ -2516,6 +2519,13 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
     },
   },
 };
+const COVER_NAMES: Record<Lang, [string, string]> = {
+  pt: ["Capa Dura", "Capa Flexível"], en: ["Hardcover", "Softcover"], es: ["Tapa Dura", "Tapa Flexible"],
+};
+function bookPriceRows(lang: Lang): [string, string][] {
+  const [hard, soft] = COVER_NAMES[lang];
+  return [[hard, FORMAT_COPY[lang].priceHard], [soft, FORMAT_COPY[lang].priceSoft]];
+}
 export type CatalogCardBook = {
   t: string;
   img: string;
@@ -3789,42 +3799,20 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                 <div className="cat-notes price-book price-spec" data-testid="landing-price-spec">
                   <div className="cat-notes-sizes">
                     <p className="cat-note-line cat-notes-format">
-                      <span className="cat-notes-lead">{group.spec?.[0] ?? FORMAT_COPY[lang].pages}</span>
-                      <span>{group.spec?.[1] ?? FORMAT_COPY[lang].sizeM}</span>
+                      <span className="cat-notes-lead">{group.spec[0]}</span>
+                      <span>{group.spec[1]}</span>
                     </p>
                   </div>
                 </div>
-                {group.book ? (
-                  // Mesmo visual do card do catálogo: as capas com o valor no botão amarelo.
-                  <div className="cat-notes price-book" data-testid="landing-prices-book">
-                    <div className="cat-note-grid">
-                      {(["hard", "soft"] as const).map((choice) => (
-                        <div key={choice} className="cat-note-line">
-                          <span className="cat-opt">
-                            <span className="cover-pill is-on" data-testid={`landing-price-${choice}`}>{coverPill(FORMAT_COPY[lang], choice)}</span>
-                          </span>
-                          {/* Reserva a altura do idioma mais longo, como no card do catálogo. */}
-                          <p
-                            className="locale-copy"
-                            data-copy-a={FORMAT_COPY[lang === "pt" ? "en" : "pt"][choice === "hard" ? "hardText" : "softText"]}
-                            data-copy-b={FORMAT_COPY[lang === "es" ? "en" : "es"][choice === "hard" ? "hardText" : "softText"]}
-                          >
-                            <span>{choice === "hard" ? FORMAT_COPY[lang].hardText : FORMAT_COPY[lang].softText}</span>
-                          </p>
-                        </div>
-                      ))}
+                {/* Todos os valores no mesmo formato, sem o botão amarelo das capas (André, 31/12/2026). */}
+                <dl className="price-box" data-testid={group.book ? "landing-prices-book" : undefined}>
+                  {(group.book ? bookPriceRows(lang) : group.rows).map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
                     </div>
-                  </div>
-                ) : (
-                  <dl className="price-box">
-                    {group.rows.map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
+                  ))}
+                </dl>
                 <p className="price-note">{group.note}</p>
                 {/* Um botão em cada formato (André, 29/12/2026). O formato é escolhido no pedido, depois da prévia. */}
                 <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{group.cta}</Link>
