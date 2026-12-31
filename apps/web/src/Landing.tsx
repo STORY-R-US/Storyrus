@@ -779,6 +779,10 @@ function belongsToCatalogTheme(index: number, theme: string): boolean {
   if (index === 1 || index === 53) return theme === "sport";
   return CATALOG_THEMES[index] === theme || Boolean(RELATED_CATALOG_THEMES[index]?.includes(theme));
 }
+/** Bolinhas do menu do topo (André e Ana, 31/12/2026): azul e amarelo do logo; no Educativo, branco fosco, sem brilho. */
+export const MENU_DOT = { blue: "var(--logo-us)", yellow: "var(--yellow)", white: "#cfd4df" } as const;
+export const dotStyle = (color: string): CSSProperties =>
+  ({ background: color, boxShadow: color === MENU_DOT.white ? "none" : `0 0 10px ${color}` });
 const NAV_CAT_META = [
   {
     id: "aventuras",
@@ -800,7 +804,7 @@ const NAV_CAT_META = [
   },
   {
     id: "voce-e-eu",
-    color: "#ffffff", // branco no lugar do roxo (André, 29/12/2026)
+    color: MENU_DOT.white, // branco no lugar do roxo (André, 29/12/2026); fosco em 31/12
     subs: [
       { href: "/app?tema=mothers_day" },
       { href: "/app?tema=fathers_day" },
@@ -851,7 +855,7 @@ const NAV_CAT_META = [
   },
   {
     id: "educativo",
-    color: "#5ec4a8",
+    color: MENU_DOT.white,
     subs: [
       { href: "/app?tema=biblico" },
       { href: "/app?tema=cores" },
@@ -3013,7 +3017,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
     onNavigate?.();
   };
   const menus = [
-    { key: "livros", label: t.cats_label, color: "#9b8cff", href: base, cats: cats.filter((cat) => cat.id !== "educativo"), panelId: "cat-panel", featsId: "landing-cat-feats" },
+    { key: "livros", label: t.cats_label, color: MENU_DOT.blue, href: base, cats: cats.filter((cat) => cat.id !== "educativo"), panelId: "cat-panel", featsId: "landing-cat-feats" },
     ...cats.filter((cat) => cat.id === "educativo").map((cat) => (
       { key: cat.id, label: cat.name, color: cat.color, href: cat.href, cats: [cat], panelId: "cat-panel-educativo", featsId: "landing-cat-feats-educativo" }
     )),
@@ -3035,7 +3039,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
             onMouseLeave={leave}
           >
             <Link to={menu.href} className="kcat-btn" style={{ "--cat": menu.color } as CSSProperties} onClick={go}>
-              <span className="kcat-dot" style={{ background: menu.color, boxShadow: `0 0 10px ${menu.color}` }} />
+              <span className="kcat-dot" style={dotStyle(menu.color)} />
               {menu.label}
             </Link>
             <div className="kcat-panel kcat-panel-all" id={menu.panelId}>
@@ -3049,7 +3053,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
                   >
                     {single ? null : (
                       <Link to={cat.href} className="kcat-group-name is-chip" onClick={go}>
-                        <span className="kcat-dot" style={{ background: cat.color, boxShadow: `0 0 8px ${cat.color}` }} />
+                        <span className="kcat-dot" style={dotStyle(cat.color)} />
                         {cat.name}
                       </Link>
                     )}
@@ -3376,25 +3380,25 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
             <div className="khead-bar-inner">
               <nav className="kcats" aria-label={t.cats_label}>
                 <CatalogMenus lang={lang} variant={variant} only="livros" onNavigate={closeNav} />
-                <Link to="/#catalogo" className="kcat-btn" style={{ "--cat": "#7aa2ff" } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#7aa2ff", boxShadow: "0 0 10px rgba(122,162,255,.95)" }} />
+                <Link to="/#catalogo" className="kcat-btn" style={{ "--cat": MENU_DOT.blue } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.blue)} />
                   {t.realistic_link}
                 </Link>
-                <Link to="/cartoon#catalogo" className="kcat-btn" style={{ "--cat": "#3ecf8e" } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#3ecf8e", boxShadow: "0 0 10px rgba(62,207,142,.95)" }} />
+                <Link to="/cartoon#catalogo" className="kcat-btn" style={{ "--cat": MENU_DOT.blue } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.blue)} />
                   {t.cartoon_link}
                 </Link>
                 <CatalogMenus lang={lang} variant={variant} only="educativo" onNavigate={closeNav} />
-                <a href="#como" className="kcat-btn" style={{ "--cat": "#f08a4b" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#f08a4b", boxShadow: "0 0 10px rgba(240,138,75,.9)" }} />
+                <a href="#como" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.passo_title}
                 </a>
-                <a href="#videos" className="kcat-btn" style={{ "--cat": "#e07a9a" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#e07a9a", boxShadow: "0 0 10px rgba(224,122,154,.9)" }} />
+                <a href="#videos" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.videos_link}
                 </a>
-                <a href="#reviews" className="kcat-btn" style={{ "--cat": "#f4b740" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#f4b740", boxShadow: "0 0 10px rgba(244,183,64,.95)" }} />
+                <a href="#reviews" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.reviews_link}
                 </a>
               </nav>
@@ -3515,7 +3519,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
               <div key={cat.id} className={`kmobile-cat${mobileCat === i ? " open" : ""}`} style={{ "--group": cat.color } as CSSProperties}>
                 <div className="kmobile-cat-btn">
                   <Link to={cat.href} onClick={closeNav}>
-                    <span className="kcat-dot" style={{ background: cat.color }} />
+                    <span className="kcat-dot" style={dotStyle(cat.color)} />
                     {cat.name}
                   </Link>
                   <button

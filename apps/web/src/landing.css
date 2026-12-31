@@ -3859,10 +3859,15 @@ img.ex-tab-cover {
 [data-theme="light"] .kid .kcat-panel-all .kcat-subs li.on a,
 [data-theme="light"] .kid .kmobile-sub-row > a:hover, [data-theme="light"] .kid .kmobile-sub-row > a:focus-visible,
 [data-theme="light"] .kid .catalog-bar:has(a:hover), [data-theme="light"] .kid .catalog-bar:has(a:focus-visible) { background: #fff8eb; color: #1f3568; }
-/* Você e Eu tem o pontinho branco: no tema claro ele ganha contorno para aparecer. */
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-dot,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .theme-btn::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-subs a::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kmobile-sub-row > a::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .catalog-bar-name::before { box-shadow: 0 0 0 1.5px #1f3568 !important; }
-[data-theme="light"] .kid [style*="--group: #ffffff"] a.kcat-group-name.is-chip { border-color: rgba(31,53,104,.35); }
+/* Branco fosco (Educativo e Você e Eu): sem brilho em volta. */
+.kid [style*="--group: #cfd4df"] :is(.theme-btn, .kcat-subs a, .kmobile-sub-row > a, .catalog-bar-name)::before { box-shadow: none; }
+.kid .catalog-bar[style*="--group: #cfd4df"] .catalog-bar-name::before { box-shadow: none; }
+/* No tema claro, o pontinho branco ganha contorno para aparecer. */
+[data-theme="light"] .kid [style*="--cat: #cfd4df"].kcat-btn { border-color: rgba(31,53,104,.35); }
+[data-theme="light"] .kid [style*="--cat: #cfd4df"] > .kcat-dot { box-shadow: 0 0 0 1.5px #1f3568 !important; }
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kcat-dot,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .theme-btn::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kcat-subs a::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kmobile-sub-row > a::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .catalog-bar-name::before { box-shadow: 0 0 0 1.5px #1f3568 !important; }
+[data-theme="light"] .kid [style*="--group: #cfd4df"] a.kcat-group-name.is-chip { border-color: rgba(31,53,104,.35); }
