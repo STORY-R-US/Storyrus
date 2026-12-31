@@ -21,7 +21,7 @@ for (const index of [0, 1, 4, 6]) {
     await expect(page).toHaveURL(new RegExp(`/app\\?.*modelo=catalog-realistic-${index}`));
     await expect(page.getByTestId('studio-selected-catalog-model')).toBeVisible();
     await page.getByLabel(/nome do protagonista/i).fill('Lia');
-    const title=page.getByLabel(/título do livro/i);
+    const title=page.getByLabel(/título para a história desejada/i);
     await expect(title).toBeEditable();
     if(index===0) await expect(title).toHaveValue('Lia, O Grande Goleiro Do Chile');
     if(index===1) await expect(title).toHaveValue('Lia E Os Primeiros Passos Da Bailarina');
@@ -29,7 +29,7 @@ for (const index of [0, 1, 4, 6]) {
     await title.fill('Lia, goleira do Palmeiras');
     await page.getByLabel(/nome do protagonista/i).fill('Maria');
     await expect(title).toHaveValue('Lia, goleira do Palmeiras');
-    const theme=page.getByLabel(/insira o tema desejado/i);
+    const theme=page.getByLabel(/insira o tema da sua história/i);
     await theme.fill('Aventura no espaço');
     await expect(theme).toHaveValue('Aventura no espaço');
     await page.getByTestId('studio-leave-catalog').click();
