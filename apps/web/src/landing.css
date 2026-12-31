@@ -471,7 +471,13 @@ a.kcat-group-name.is-chip:focus-visible {
 .kbtn-primary { background: linear-gradient(135deg, var(--coral), var(--yellow)); }
 .kbtn-soft { background: linear-gradient(135deg, var(--blue), var(--mint)); }
 .kbtn-go { background: linear-gradient(135deg, var(--purple), var(--blue)); padding: 10px 18px; font-size: .95rem; box-shadow: 0 6px 16px rgba(58,95,174,.25); }
-.kbtn-blue { color: var(--logo-us-ink); background: var(--logo-us); }
+/* Azul do logo com volume e brilho (opção A, André, 31/12/2026): Valores, "Criar" dos cards e imagem ampliada. */
+.kbtn-blue {
+  color: var(--logo-us-ink); border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--logo-us) 65%, #fff) 0%, var(--logo-us) 48%, color-mix(in srgb, var(--logo-us) 82%, #2f6fc0) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(31,72,130,.25), 0 6px 18px color-mix(in srgb, var(--logo-us) 32%, transparent);
+}
+.kbtn-blue:is(:hover, :focus-visible) { filter: brightness(1.05); }
 .kbtn.big { font-size: 1.25rem; padding: 18px 34px; }
 
 /* ---------- hero ---------- */
@@ -1358,7 +1364,9 @@ a.kcat-group-name.is-chip:focus-visible {
 .howex > .howex-card:nth-child(5) { grid-column: 5; }
 .howex > .howex-arrow:nth-child(2) { grid-column: 2; grid-row: 2; }
 .howex > .howex-arrow:nth-child(4) { grid-column: 4; grid-row: 2; }
-.howex-card:hover { transform: translateY(-6px); border-color: var(--yellow); }
+.howex-card:hover { transform: translateY(-6px); }
+/* Linha amarela fina em volta de cada passo, sem mudar o tamanho das imagens (André e Ana, 31/12/2026). */
+.howex-card { outline: 1.5px solid #f5c84b; outline-offset: -1.5px; }
 .howex-media {
   position: relative;
   width: 100%;
@@ -3786,13 +3794,8 @@ img.ex-tab-cover {
 .price-combo .price-go { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
 [data-theme="light"] .kid .price-book .cat-notes-format { color: #6b6890; } /* "20 × 20 cm" ficava quase invisível no tema claro */
 @media (max-width: 360px) { .kid .price-go { padding-inline: 14px; font-size: 1rem; } }
-/* Botões de Valores iguais ao botão escolhido do Estúdio, todos do mesmo tamanho (card da Ana, 31/12/2026). */
-.kid .kbtn.price-go {
-  width: 100%; max-width: 240px; min-height: 46px; padding: 10px 14px; border: 1px solid var(--logo-us); border-radius: 11px;
-  background: color-mix(in srgb, var(--logo-us) 26%, transparent); color: #fff; box-shadow: inset 0 0 0 1px var(--logo-us); font-size: 1rem;
-}
-.kid .kbtn.price-go:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--logo-us) 40%, transparent); }
-[data-theme="light"] .kid .kbtn.price-go { color: #1f3568; }
+/* Botões de Valores: todos do mesmo tamanho (card da Ana, 31/12/2026). */
+.kid .kbtn.price-go { width: 100%; max-width: 240px; min-height: 48px; padding: 10px 14px; font-size: 1.05rem; }
 
 /* ---------- Temas e subtemas como botões, iguais aos do menu superior (André, 29/12/2026) ---------- */
 /* Fundo azul igual em todos, luz dourada e só o pontinho com a cor do tema. */

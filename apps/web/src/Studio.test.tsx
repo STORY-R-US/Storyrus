@@ -226,7 +226,7 @@ describe("Studio — ordem dos campos", () => {
     expect(screen.getByTestId("studio-generate-book")).toHaveTextContent("Gerar Prévia");
   });
 
-  it("mostra protagonista, tema e título num bloco só; depois dedicatória, fotos, especificações, resumo e gerar", async () => {
+  it("mostra 3 passos: protagonista, tema, título e dedicatória; fotos; especificações com resumo e gerar", async () => {
 
     const user = userEvent.setup();
     render(<Studio />);
@@ -250,6 +250,9 @@ describe("Studio — ordem dos campos", () => {
     expect(earlier(theme, title)).toBe(true);
     expect(title.closest(".studio-step")).toBe(name.closest(".studio-step"));
     expect(theme.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(dedication.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(generate.closest(".studio-step")).toBe(artStyle.closest(".studio-step"));
+    expect(document.querySelectorAll(".studio-step")).toHaveLength(3);
     expect(earlier(title, dedication)).toBe(true);
     expect(earlier(dedication, photos)).toBe(true);
     expect(earlier(photos, extras)).toBe(true);

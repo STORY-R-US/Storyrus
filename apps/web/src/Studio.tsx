@@ -255,9 +255,9 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "A capa vale para o livro impresso. O preço de cada uma aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Protagonista, Tema e Título", "Quer Escrever uma Dedicatória?", "Quem São os Personagens?", "Especificações do Livro", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "The cover is for the printed book. The price of each one is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", pages: "20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Main Character, Theme and Title", "Would You Like to Write a Dedication?", "Who Are the Characters?", "Book Specifications", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "La tapa es para el libro impreso. El precio de cada una aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["Protagonista, Tema y Título", "¿Quieres Escribir una Dedicatoria?", "¿Quiénes Son los Personajes?", "Especificaciones del Libro", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "A capa vale para o livro impresso. O preço de cada uma aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Protagonista, Tema e Título", "Quem São os Personagens?", "Especificações do Livro", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "The cover is for the printed book. The price of each one is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", pages: "20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Main Character, Theme and Title", "Who Are the Characters?", "Book Specifications", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "La tapa es para el libro impreso. El precio de cada una aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["Protagonista, Tema y Título", "¿Quiénes Son los Personajes?", "Especificaciones del Libro", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
 } as const;
 
 /** Passo das fotos: os personagens do livro, um cartão para cada um (30/12/2026). */
@@ -1268,13 +1268,10 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
     );
   }
 
-  // Número de cada passo do formulário (fotos e dedicatória podem não aparecer).
+  // O Estúdio tem 3 passos (André e Ana, 31/12/2026); com os campos travados, o das fotos não aparece.
   const stepNo = (() => {
-    const hero = 1;
-    const dedication = onlyName ? 0 : hero + 1;
-    const photos = fieldsLocked ? 0 : (dedication || hero) + 1;
-    const specs = (photos || dedication || hero) + 1;
-    return { hero, dedication, photos, specs, create: specs + 1 };
+    const photos = fieldsLocked ? 0 : 2;
+    return { hero: 1, photos, specs: (photos || 1) + 1 };
   })();
 
   return (
@@ -1931,11 +1928,9 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           )}
 
           </div>
-          </div>
 
           {!onlyName && (
-            <div className="studio-step" id="studio-step-dedication">
-            <h3 className="studio-section-title"><span>{stepNo.dedication}</span>{FLOW[lang].step[1]}</h3>
+            <div className="studio-story-part">
             <div className="studio-dedication-field">
               <label className="studio-field">
                 {t.dedication}
@@ -2023,10 +2018,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             </div>
             </div>
           )}
+          </div>
 
             {!fieldsLocked && (
               <div className="studio-step" id="studio-step-photos">
-              <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[2]}</h3>
+              <h3 className="studio-section-title"><span>{stepNo.photos}</span>{FLOW[lang].step[1]}</h3>
               <p className="studio-people-lead">{PEOPLE[lang].lead}</p>
               <CastCards
                 lang={lang}
@@ -2096,7 +2092,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             )}
 
           <section className="studio-step studio-specs" id="studio-step-specs" aria-labelledby="studio-details-heading">
-            <h3 className="studio-section-title" id="studio-details-heading"><span>{stepNo.specs}</span>{FLOW[lang].step[3]}</h3>
+            <h3 className="studio-section-title" id="studio-details-heading"><span>{stepNo.specs}</span>{FLOW[lang].step[2]}</h3>
             <div className="studio-choices">
             <div className="studio-choice" role="group" aria-label={lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}>
               <span className="studio-choice-label">{lang === "pt" ? "Idiomas do Livro" : lang === "en" ? "Book Languages" : "Idiomas del Libro"}</span>
@@ -2166,12 +2162,11 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             </div>
             </div>
             <p className="studio-cover-hint">{FLOW[lang].coverHint}</p>
-          </section>
 
           {!fieldsLocked && (
             <>
-              <div className="studio-step studio-step-final" id="studio-step-create">
-              <h3 className="studio-section-title"><span>{stepNo.create}</span>{FLOW[lang].step[4]}</h3>
+              <div className="studio-story-part studio-step-final" id="studio-step-create">
+              <h4 className="studio-part-title">{FLOW[lang].step[3]}</h4>
               <dl className="studio-summary" data-testid="studio-summary">
                 <div><dt>{FLOW[lang].sumHero}</dt><dd>{childName.trim() ? `${childName.trim()}${childAge !== "" ? `, ${childAge}` : ""}` : "—"}</dd></div>
                 <div><dt>{FLOW[lang].tema}</dt><dd>{themeText.trim() || bookTitle.trim() || "—"}</dd></div>
@@ -2224,6 +2219,7 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
               </div>
             </>
           )}
+          </section>
           </>
           )}
         </section>
