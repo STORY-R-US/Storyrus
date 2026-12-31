@@ -3770,7 +3770,24 @@ img.ex-tab-cover {
 
 /* Valores: os quadros têm o mesmo visual do card do catálogo. */
 .price-card .price-book { margin: 0 0 4px; }
-.price-card .price-book .cat-note-grid { margin-top: 12px; }
+.price-card .price-book .cat-note-grid { margin-top: 0; padding: 4px 12px; gap: 0; }
+.price-card .price-book .cat-note-grid > .cat-note-line { margin: 0; padding: 10px 0; align-items: center; }
+.price-card .price-book .cat-note-grid > .cat-note-line + .cat-note-line { border-top: 1px solid #26315a; }
+[data-theme="light"] .kid .price-card .price-book .cat-note-grid > .cat-note-line + .cat-note-line { border-top-color: #e6ebf5; }
+/* Caixinhas alinhadas: no computador, cada linha do bloco tem a mesma altura nos três formatos. */
+.price-card .price-spec { margin-bottom: 12px; }
+@media (min-width: 901px) {
+  .price-grid { grid-template-rows: repeat(7, auto); row-gap: 0; }
+  .price-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .price-card .price-tag { align-self: start; justify-self: start; }
+  .price-card .price-note { align-self: start; margin-top: 0; }
+  /* As três caixas de valores: mesma altura, duas linhas iguais e o mesmo divisor. */
+  .price-card .price-book:not(.price-spec) { display: grid; margin-bottom: 0; }
+  .price-card dl.price-box { margin-bottom: 0; }
+  .price-card .price-book .cat-note-grid, .price-card dl.price-box { height: 100%; box-sizing: border-box; grid-template-rows: 1fr 1fr; }
+  .price-card dl.price-box > div { align-items: center; }
+  .price-card .price-go { justify-self: center; align-self: end; }
+}
 .price-card dl.price-box {
   margin: 0 0 4px; padding: 4px 12px; border: 1px solid #31406e; border-radius: 16px; background: #10182f;
 }

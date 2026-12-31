@@ -356,7 +356,9 @@ describe("Landing — catálogo", () => {
     expect(prices.textContent).toContain("V-Book");
     expect(within(prices).getByTestId("landing-price-hard")).toHaveTextContent("HARDR$ 259");
     expect(within(prices).getByTestId("landing-price-soft")).toHaveTextContent("SOFTR$ 229");
-    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Livro 20 Páginas");
+    expect(within(prices).getAllByTestId("landing-price-spec").map((box) => box.textContent)).toEqual([
+      "Livro 20 Páginas20 × 20 cm", "PDF 20 Páginas", "Vídeo 2 min",
+    ]);
     expect(prices.textContent).toContain("Frete não incluído.");
     expect(prices.textContent).not.toContain("mesmo valor");
     // Um botão em cada bloco e o texto do frete dos digitais (André, 29/12/2026).
