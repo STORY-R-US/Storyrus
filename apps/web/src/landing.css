@@ -471,7 +471,13 @@ a.kcat-group-name.is-chip:focus-visible {
 .kbtn-primary { background: linear-gradient(135deg, var(--coral), var(--yellow)); }
 .kbtn-soft { background: linear-gradient(135deg, var(--blue), var(--mint)); }
 .kbtn-go { background: linear-gradient(135deg, var(--purple), var(--blue)); padding: 10px 18px; font-size: .95rem; box-shadow: 0 6px 16px rgba(58,95,174,.25); }
-.kbtn-blue { color: var(--logo-us-ink); background: var(--logo-us); }
+/* Azul do logo com volume e brilho (opção A, André, 31/12/2026): Valores, "Criar" dos cards e imagem ampliada. */
+.kbtn-blue {
+  color: var(--logo-us-ink); border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--logo-us) 65%, #fff) 0%, var(--logo-us) 48%, color-mix(in srgb, var(--logo-us) 82%, #2f6fc0) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(31,72,130,.25), 0 6px 18px color-mix(in srgb, var(--logo-us) 32%, transparent);
+}
+.kbtn-blue:is(:hover, :focus-visible) { filter: brightness(1.05); }
 .kbtn.big { font-size: 1.25rem; padding: 18px 34px; }
 
 /* ---------- hero ---------- */
@@ -1358,7 +1364,9 @@ a.kcat-group-name.is-chip:focus-visible {
 .howex > .howex-card:nth-child(5) { grid-column: 5; }
 .howex > .howex-arrow:nth-child(2) { grid-column: 2; grid-row: 2; }
 .howex > .howex-arrow:nth-child(4) { grid-column: 4; grid-row: 2; }
-.howex-card:hover { transform: translateY(-6px); border-color: var(--yellow); }
+.howex-card:hover { transform: translateY(-6px); }
+/* Linha amarela fina só ao passar o mouse, sem mudar o tamanho das imagens (31/12/2026). */
+.howex-card:hover { outline: 1.5px solid #f5c84b; outline-offset: -1.5px; }
 .howex-media {
   position: relative;
   width: 100%;
@@ -3562,31 +3570,20 @@ img.ex-tab-cover {
 .price-covers strong { color: #e9eefb; font-size: .98rem; }
 .price-covers span { color: #9fabce; font-size: .88rem; line-height: 1.45; }
 .price-card .price-note { margin-top: auto; }
-.price-combo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 24px; margin-top: 18px; padding: 16px 20px; background: #172140; border: 2px solid #26315a; border-radius: 20px; text-align: left; }
-.price-combo > strong { color: #e9eefb; font-family: 'Baloo 2', cursive; font-size: 1.2rem; }
-.price-combo dl { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; }
-.price-combo dl > div { display: flex; align-items: baseline; gap: 10px; }
-.price-combo dt { color: #c5d0ea; font-size: .98rem; }
-.price-combo dd { margin: 0; color: var(--yellow); font-weight: 800; font-size: 1.12rem; white-space: nowrap; }
-.price-combo p { grid-column: 1 / -1; margin: 0; color: #9fabce; font-size: .88rem; line-height: 1.45; }
 [data-theme="light"] .kid .price-covers li { border-color: #e6ebf5; }
-[data-theme="light"] .kid .price-covers strong, [data-theme="light"] .kid .price-combo > strong { color: var(--ink); }
-[data-theme="light"] .kid .price-covers span, [data-theme="light"] .kid .price-combo p { color: #6b6890; }
-[data-theme="light"] .kid .price-combo { background: #fff; border-color: #e6ebf5; }
-[data-theme="light"] .kid .price-combo dt { color: #3d3a5c; }
-[data-theme="light"] .kid .price-combo dd { color: #0D2D6E; }
+[data-theme="light"] .kid .price-covers strong { color: var(--ink); }
+[data-theme="light"] .kid .price-covers span { color: #6b6890; }
 /* Dentro do quadro iluminado, os cards usam toda a largura do celular. */
 @media (max-width: 760px) { #valores .como-panel { padding-inline: 10px; } }
 @media (max-width: 360px) {
   #valores .price-card { padding-inline: 12px; }
-  #valores .price-book :is(.cat-notes-sizes, .cat-note-grid) { padding-inline: 8px; }
+  #valores .price-book .cat-notes-sizes { padding-inline: 8px; }
 }
 /* Em espanhol a linha é mais comprida: menor nos três idiomas para caber sem quebrar. */
 @media (max-width: 360px), (min-width: 901px) and (max-width: 1100px) {
   #valores .price-book .cat-notes-format { column-gap: 8px; }
   #valores .price-book .cat-notes-format span { font-size: .84rem; }
 }
-@media (max-width: 900px) { .price-combo { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; box-sizing: border-box; } }
 
 /* Capas sem o título embaixo: o título fica só para leitores de tela (menu de livros e cards do catálogo). */
 .kid .kcat-feat > span:last-child,
@@ -3762,11 +3759,34 @@ img.ex-tab-cover {
 
 /* Valores: os quadros têm o mesmo visual do card do catálogo. */
 .price-card .price-book { margin: 0 0 4px; }
-.price-card .price-book .cat-note-grid { margin-top: 12px; }
+/* Caixinhas alinhadas: no computador, cada linha do bloco tem a mesma altura nos três formatos. */
+.price-card .price-spec { margin-bottom: 12px; }
+@media (min-width: 901px) {
+  .price-grid { grid-template-rows: repeat(7, auto); row-gap: 0; }
+  .price-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .price-card .price-tag { align-self: start; justify-self: start; }
+  .price-card .price-note { align-self: start; margin-top: 0; }
+  /* As três caixas de valores: mesma altura, duas linhas iguais e o mesmo divisor. */
+  .price-card dl.price-box { margin-bottom: 0; }
+  .price-card dl.price-box { height: 100%; box-sizing: border-box; grid-template-rows: 1fr 1fr; }
+  .price-card dl.price-box > div { align-items: center; }
+  .price-card .price-go { justify-self: center; align-self: end; }
+}
 .price-card dl.price-box {
   margin: 0 0 4px; padding: 4px 12px; border: 1px solid #31406e; border-radius: 16px; background: #10182f;
 }
 .price-card dl.price-box > div:first-child { border-top: none; }
+/* E-Book + V-Book: as mesmas peças dos três formatos. No computador, as três partes seguem as colunas de cima
+   (o vão soma o espaço entre os blocos, as margens internas e as bordas). */
+.price-card.price-combo { margin-top: 18px; text-align: left; }
+.price-combo > div { display: flex; flex-direction: column; min-width: 0; }
+@media (min-width: 901px) {
+  .price-card.price-combo { grid-template: auto / repeat(3, minmax(0, 1fr)); align-items: start; column-gap: 62px; }
+  .price-combo .price-lead { margin-bottom: 0; }
+  .price-combo > div:last-child { align-self: center; }
+  .price-card.price-combo dl.price-box { height: auto; }
+}
+@media (max-width: 900px) { .price-card.price-combo { max-width: 520px; margin-inline: auto; box-sizing: border-box; } }
 .price-card dl.price-box > div { border-top-color: #26315a; }
 [data-theme="light"] .kid .price-card dl.price-box { background: #f6f8fd; border-color: #e6ebf5; }
 .price-card .price-note { border-top: none; padding-top: 10px; }
@@ -3783,9 +3803,10 @@ img.ex-tab-cover {
 
 /* ---------- Valores: um botão em cada bloco (André, 29/12/2026) ---------- */
 .kid .price-go { align-self: center; justify-content: center; margin-top: 14px; max-width: 100%; box-sizing: border-box; text-align: center; }
-.price-combo .price-go { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
 [data-theme="light"] .kid .price-book .cat-notes-format { color: #6b6890; } /* "20 × 20 cm" ficava quase invisível no tema claro */
 @media (max-width: 360px) { .kid .price-go { padding-inline: 14px; font-size: 1rem; } }
+/* Botões de Valores: todos do mesmo tamanho (card da Ana, 31/12/2026). */
+.kid .kbtn.price-go { width: 100%; max-width: 240px; min-height: 48px; padding: 10px 14px; font-size: 1.05rem; }
 
 /* ---------- Temas e subtemas como botões, iguais aos do menu superior (André, 29/12/2026) ---------- */
 /* Fundo azul igual em todos, luz dourada e só o pontinho com a cor do tema. */
@@ -3859,10 +3880,15 @@ img.ex-tab-cover {
 [data-theme="light"] .kid .kcat-panel-all .kcat-subs li.on a,
 [data-theme="light"] .kid .kmobile-sub-row > a:hover, [data-theme="light"] .kid .kmobile-sub-row > a:focus-visible,
 [data-theme="light"] .kid .catalog-bar:has(a:hover), [data-theme="light"] .kid .catalog-bar:has(a:focus-visible) { background: #fff8eb; color: #1f3568; }
-/* Você e Eu tem o pontinho branco: no tema claro ele ganha contorno para aparecer. */
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-dot,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .theme-btn::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kcat-subs a::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .kmobile-sub-row > a::before,
-[data-theme="light"] .kid [style*="--group: #ffffff"] .catalog-bar-name::before { box-shadow: 0 0 0 1.5px #1f3568 !important; }
-[data-theme="light"] .kid [style*="--group: #ffffff"] a.kcat-group-name.is-chip { border-color: rgba(31,53,104,.35); }
+/* Branco fosco (Educativo e Você e Eu): sem brilho em volta. */
+.kid [style*="--group: #cfd4df"] :is(.theme-btn, .kcat-subs a, .kmobile-sub-row > a, .catalog-bar-name)::before { box-shadow: none; }
+.kid .catalog-bar[style*="--group: #cfd4df"] .catalog-bar-name::before { box-shadow: none; }
+/* No tema claro, o pontinho branco ganha contorno para aparecer. */
+[data-theme="light"] .kid [style*="--cat: #cfd4df"].kcat-btn { border-color: rgba(31,53,104,.35); }
+[data-theme="light"] .kid [style*="--cat: #cfd4df"] > .kcat-dot { box-shadow: 0 0 0 1.5px #1f3568 !important; }
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kcat-dot,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .theme-btn::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kcat-subs a::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .kmobile-sub-row > a::before,
+[data-theme="light"] .kid [style*="--group: #cfd4df"] .catalog-bar-name::before { box-shadow: 0 0 0 1.5px #1f3568 !important; }
+[data-theme="light"] .kid [style*="--group: #cfd4df"] a.kcat-group-name.is-chip { border-color: rgba(31,53,104,.35); }

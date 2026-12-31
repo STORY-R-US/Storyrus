@@ -779,6 +779,10 @@ function belongsToCatalogTheme(index: number, theme: string): boolean {
   if (index === 1 || index === 53) return theme === "sport";
   return CATALOG_THEMES[index] === theme || Boolean(RELATED_CATALOG_THEMES[index]?.includes(theme));
 }
+/** Bolinhas do menu do topo (André e Ana, 31/12/2026): azul e amarelo do logo; no Educativo, branco fosco, sem brilho. */
+export const MENU_DOT = { blue: "var(--logo-us)", yellow: "var(--yellow)", white: "#cfd4df" } as const;
+export const dotStyle = (color: string): CSSProperties =>
+  ({ background: color, boxShadow: color === MENU_DOT.white ? "none" : `0 0 10px ${color}` });
 const NAV_CAT_META = [
   {
     id: "aventuras",
@@ -800,7 +804,7 @@ const NAV_CAT_META = [
   },
   {
     id: "voce-e-eu",
-    color: "#ffffff", // branco no lugar do roxo (André, 29/12/2026)
+    color: MENU_DOT.white, // branco no lugar do roxo (André, 29/12/2026); fosco em 31/12
     subs: [
       { href: "/app?tema=mothers_day" },
       { href: "/app?tema=fathers_day" },
@@ -851,7 +855,7 @@ const NAV_CAT_META = [
   },
   {
     id: "educativo",
-    color: "#5ec4a8",
+    color: MENU_DOT.white,
     subs: [
       { href: "/app?tema=biblico" },
       { href: "/app?tema=cores" },
@@ -2391,17 +2395,18 @@ function coverPill(copy: (typeof FORMAT_COPY)[Lang], choice: "hard" | "soft", te
 }
 // Seção "Valores" da landing: os mesmos preços de FORMAT_COPY e de PRICE_EXTRA_* / PRICE_DIGITAL_* (config.py / Render).
 // Três formatos: P-Book (impresso), E-Book (PDF) e V-Book (vídeo).
-type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; book?: boolean; note: string; cta: string };
-type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string; cta: string } };
+type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec: [string, string]; book?: boolean; note: string; cta: string };
+type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { tag: string; title: string; lead: string; spec: [string, string]; rows: [string, string][]; note: string; cta: string } };
 const PRICES_COPY: Record<Lang, PricesCopy> = {
   pt: {
     title: "Valores",
-    sub: "Você vê a prévia e a história antes de pagar. Escolha o melhor formato para presentear ou guardar a sua história.",
+    sub: "Veja a prévia da sua história antes de pagar. Depois, escolha o formato ideal para guardar ou presentear.",
     groups: [
       {
         tag: "P-Book",
         title: "Livro Impresso",
         lead: "O livro físico, com 20 páginas de papel encadernadas e capa. Feito para presentear ou colecionar.",
+        spec: ["Livro", "20 Páginas · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Frete não incluído.",
@@ -2411,6 +2416,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "O livro em PDF, com o mesmo visual em qualquer tela: celular, tablet ou computador. Bom para compartilhar e usar em lembranças de aniversário, chá de bebê, noivado e casamento.",
+        spec: ["PDF", "20 Páginas"],
         rows: [["Junto com o Livro Impresso", "+ R$ 29"], ["Só o E-Book, sem Impressão", "R$ 177"]],
         note: "Disponível diretamente na plataforma, sem custo de frete.",
         cta: "Criar PDF",
@@ -2419,26 +2425,31 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Vídeo Book",
         lead: "O livro em vídeo: a história animada, página por página, para assistir e compartilhar.",
+        spec: ["Vídeo", "1 min e meio"],
         rows: [["Junto com o Livro Impresso", "+ R$ 109"], ["Só o V-Book, sem Impressão", "R$ 289"]],
         note: "Disponível diretamente na plataforma, sem custo de frete.",
         cta: "Criar Livro em Vídeo",
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF e Vídeo Book",
+      lead: "O livro em PDF e em vídeo, juntos. Sem o livro impresso, o valor já inclui a criação do livro.",
+      spec: ["Digital", "20 Páginas · 1 min e meio"],
       rows: [["Junto com o Livro Impresso", "+ R$ 119"], ["Só Digital, sem Impressão", "R$ 299"]],
-      note: "Sem o livro impresso, o valor já inclui a criação do livro.",
+      note: "Disponível diretamente na plataforma, sem custo de frete.",
       cta: "Criar os Dois",
     },
   },
   en: {
     title: "Prices",
-    sub: "You see the preview and the story before paying. Choose the best format to gift or keep your story.",
+    sub: "See the preview of your story before paying. Then choose the ideal format to keep or give as a gift.",
     groups: [
       {
         tag: "P-Book",
         title: "Printed Book",
         lead: "The physical book, with 20 bound paper pages and a cover. Made to gift or collect.",
+        spec: ["Book", "20 Pages · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Prices in Brazilian reais (BRL). Shipping not included.",
@@ -2448,6 +2459,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "The book as a PDF, with the same look on any screen: phone, tablet or computer. Good to share and to use in birthday, baby shower, engagement and wedding keepsakes.",
+        spec: ["PDF", "20 Pages"],
         rows: [["With the Printed Book", "+ R$ 29"], ["E-Book Only, No Printing", "R$ 177"]],
         note: "Available directly on the platform, with no shipping cost.",
         cta: "Create PDF",
@@ -2456,26 +2468,31 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Video Book",
         lead: "The book as a video: the animated story, page by page, to watch and share.",
+        spec: ["Video", "1.5 min"],
         rows: [["With the Printed Book", "+ R$ 109"], ["V-Book Only, No Printing", "R$ 289"]],
         note: "Available directly on the platform, with no shipping cost.",
         cta: "Create Video Book",
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF and Video Book",
+      lead: "The book as a PDF and as a video, together. Without the printed book, the price already includes creating the book.",
+      spec: ["Digital", "20 Pages · 1.5 min"],
       rows: [["With the Printed Book", "+ R$ 119"], ["Digital Only, No Printing", "R$ 299"]],
-      note: "Without the printed book, the price already includes creating the book.",
+      note: "Available directly on the platform, with no shipping cost.",
       cta: "Create Both",
     },
   },
   es: {
     title: "Precios",
-    sub: "Ves la vista previa y la historia antes de pagar. Elige el mejor formato para regalar o guardar tu historia.",
+    sub: "Mira la vista previa de tu historia antes de pagar. Después, elige el formato ideal para guardar o regalar.",
     groups: [
       {
         tag: "P-Book",
         title: "Libro Impreso",
         lead: "El libro físico, con 20 páginas de papel encuadernadas y tapa. Hecho para regalar o coleccionar.",
+        spec: ["Libro", "20 Páginas · 20 × 20 cm"],
         rows: [],
         book: true,
         note: "Precios en pesos chilenos (CLP). Envío gratis en Chile.",
@@ -2485,6 +2502,7 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "E-Book",
         title: "PDF",
         lead: "El libro en PDF, con el mismo aspecto en cualquier pantalla: móvil, tableta u ordenador. Bueno para compartir y usar en recuerdos de cumpleaños, baby shower, compromiso y boda.",
+        spec: ["PDF", "20 Páginas"],
         rows: [["Junto con el Libro Impreso", "+ $5.990"], ["Solo el E-Book, sin Impresión", "$41.990"]],
         note: "Disponible directamente en la plataforma, sin costo de envío.",
         cta: "Crear PDF",
@@ -2493,19 +2511,30 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
         tag: "V-Book",
         title: "Video Book",
         lead: "El libro en video: la historia animada, página a página, para ver y compartir.",
+        spec: ["Video", "1 min y medio"],
         rows: [["Junto con el Libro Impreso", "+ $25.990"], ["Solo el V-Book, sin Impresión", "$66.990"]],
         note: "Disponible directamente en la plataforma, sin costo de envío.",
         cta: "Crear Libro en Video",
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF y Video Book",
+      lead: "El libro en PDF y en video, juntos. Sin el libro impreso, el precio ya incluye la creación del libro.",
+      spec: ["Digital", "20 Páginas · 1 min y medio"],
       rows: [["Junto con el Libro Impreso", "+ $27.990"], ["Solo Digital, sin Impresión", "$68.990"]],
-      note: "Sin el libro impreso, el precio ya incluye la creación del libro.",
+      note: "Disponible directamente en la plataforma, sin costo de envío.",
       cta: "Crear los Dos",
     },
   },
 };
+const COVER_NAMES: Record<Lang, [string, string]> = {
+  pt: ["Capa Dura", "Capa Flexível"], en: ["Hardcover", "Softcover"], es: ["Tapa Dura", "Tapa Flexible"],
+};
+function bookPriceRows(lang: Lang): [string, string][] {
+  const [hard, soft] = COVER_NAMES[lang];
+  return [[hard, FORMAT_COPY[lang].priceHard], [soft, FORMAT_COPY[lang].priceSoft]];
+}
 export type CatalogCardBook = {
   t: string;
   img: string;
@@ -3013,7 +3042,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
     onNavigate?.();
   };
   const menus = [
-    { key: "livros", label: t.cats_label, color: "#9b8cff", href: base, cats: cats.filter((cat) => cat.id !== "educativo"), panelId: "cat-panel", featsId: "landing-cat-feats" },
+    { key: "livros", label: t.cats_label, color: MENU_DOT.blue, href: base, cats: cats.filter((cat) => cat.id !== "educativo"), panelId: "cat-panel", featsId: "landing-cat-feats" },
     ...cats.filter((cat) => cat.id === "educativo").map((cat) => (
       { key: cat.id, label: cat.name, color: cat.color, href: cat.href, cats: [cat], panelId: "cat-panel-educativo", featsId: "landing-cat-feats-educativo" }
     )),
@@ -3035,7 +3064,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
             onMouseLeave={leave}
           >
             <Link to={menu.href} className="kcat-btn" style={{ "--cat": menu.color } as CSSProperties} onClick={go}>
-              <span className="kcat-dot" style={{ background: menu.color, boxShadow: `0 0 10px ${menu.color}` }} />
+              <span className="kcat-dot" style={dotStyle(menu.color)} />
               {menu.label}
             </Link>
             <div className="kcat-panel kcat-panel-all" id={menu.panelId}>
@@ -3049,7 +3078,7 @@ export function CatalogMenus({ lang, variant = "photo", only, onNavigate }: {
                   >
                     {single ? null : (
                       <Link to={cat.href} className="kcat-group-name is-chip" onClick={go}>
-                        <span className="kcat-dot" style={{ background: cat.color, boxShadow: `0 0 8px ${cat.color}` }} />
+                        <span className="kcat-dot" style={dotStyle(cat.color)} />
                         {cat.name}
                       </Link>
                     )}
@@ -3376,25 +3405,25 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
             <div className="khead-bar-inner">
               <nav className="kcats" aria-label={t.cats_label}>
                 <CatalogMenus lang={lang} variant={variant} only="livros" onNavigate={closeNav} />
-                <Link to="/#catalogo" className="kcat-btn" style={{ "--cat": "#7aa2ff" } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#7aa2ff", boxShadow: "0 0 10px rgba(122,162,255,.95)" }} />
+                <Link to="/#catalogo" className="kcat-btn" style={{ "--cat": MENU_DOT.blue } as CSSProperties} aria-current={variant === "cartoon" ? undefined : "page"} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.blue)} />
                   {t.realistic_link}
                 </Link>
-                <Link to="/cartoon#catalogo" className="kcat-btn" style={{ "--cat": "#3ecf8e" } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#3ecf8e", boxShadow: "0 0 10px rgba(62,207,142,.95)" }} />
+                <Link to="/cartoon#catalogo" className="kcat-btn" style={{ "--cat": MENU_DOT.blue } as CSSProperties} aria-current={variant === "cartoon" ? "page" : undefined} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.blue)} />
                   {t.cartoon_link}
                 </Link>
                 <CatalogMenus lang={lang} variant={variant} only="educativo" onNavigate={closeNav} />
-                <a href="#como" className="kcat-btn" style={{ "--cat": "#f08a4b" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#f08a4b", boxShadow: "0 0 10px rgba(240,138,75,.9)" }} />
+                <a href="#como" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.passo_title}
                 </a>
-                <a href="#videos" className="kcat-btn" style={{ "--cat": "#e07a9a" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#e07a9a", boxShadow: "0 0 10px rgba(224,122,154,.9)" }} />
+                <a href="#videos" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.videos_link}
                 </a>
-                <a href="#reviews" className="kcat-btn" style={{ "--cat": "#f4b740" } as CSSProperties} onClick={closeNav}>
-                  <span className="kcat-dot" style={{ background: "#f4b740", boxShadow: "0 0 10px rgba(244,183,64,.95)" }} />
+                <a href="#reviews" className="kcat-btn" style={{ "--cat": MENU_DOT.yellow } as CSSProperties} onClick={closeNav}>
+                  <span className="kcat-dot" style={dotStyle(MENU_DOT.yellow)} />
                   {t.reviews_link}
                 </a>
               </nav>
@@ -3515,7 +3544,7 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
               <div key={cat.id} className={`kmobile-cat${mobileCat === i ? " open" : ""}`} style={{ "--group": cat.color } as CSSProperties}>
                 <div className="kmobile-cat-btn">
                   <Link to={cat.href} onClick={closeNav}>
-                    <span className="kcat-dot" style={{ background: cat.color }} />
+                    <span className="kcat-dot" style={dotStyle(cat.color)} />
                     {cat.name}
                   </Link>
                   <button
@@ -3775,61 +3804,59 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
                 <span className="price-tag">{group.tag}</span>
                 <h3>{group.title}</h3>
                 <p className="price-lead">{group.lead}</p>
-                {group.book ? (
-                  // Mesmo visual do card do catálogo: tamanho num quadro e as capas com o valor no botão amarelo.
-                  <div className="cat-notes price-book" data-testid="landing-prices-book">
-                    <div className="cat-notes-sizes">
-                      <p className="cat-note-line cat-notes-format">
-                        <span className="cat-notes-lead">{FORMAT_COPY[lang].pages}</span>
-                        <span>{FORMAT_COPY[lang].sizeM}</span>
-                      </p>
-                    </div>
-                    <div className="cat-note-grid">
-                      {(["hard", "soft"] as const).map((choice) => (
-                        <div key={choice} className="cat-note-line">
-                          <span className="cat-opt">
-                            <span className="cover-pill is-on" data-testid={`landing-price-${choice}`}>{coverPill(FORMAT_COPY[lang], choice)}</span>
-                          </span>
-                          {/* Reserva a altura do idioma mais longo, como no card do catálogo. */}
-                          <p
-                            className="locale-copy"
-                            data-copy-a={FORMAT_COPY[lang === "pt" ? "en" : "pt"][choice === "hard" ? "hardText" : "softText"]}
-                            data-copy-b={FORMAT_COPY[lang === "es" ? "en" : "es"][choice === "hard" ? "hardText" : "softText"]}
-                          >
-                            <span>{choice === "hard" ? FORMAT_COPY[lang].hardText : FORMAT_COPY[lang].softText}</span>
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                {/* A mesma caixinha nos três formatos, na mesma linha (André, 31/12/2026). */}
+                <div className="cat-notes price-book price-spec" data-testid="landing-price-spec">
+                  <div className="cat-notes-sizes">
+                    <p className="cat-note-line cat-notes-format">
+                      <span className="cat-notes-lead">{group.spec[0]}</span>
+                      <span>{group.spec[1]}</span>
+                    </p>
                   </div>
-                ) : (
-                  <dl className="price-box">
-                    {group.rows.map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
+                </div>
+                {/* Todos os valores no mesmo formato, sem o botão amarelo das capas (André, 31/12/2026). */}
+                <dl className="price-box" data-testid={group.book ? "landing-prices-book" : undefined}>
+                  {(group.book ? bookPriceRows(lang) : group.rows).map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <p className="price-note">{group.note}</p>
                 {/* Um botão em cada formato (André, 29/12/2026). O formato é escolhido no pedido, depois da prévia. */}
                 <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{group.cta}</Link>
               </div>
             ))}
           </div>
-          <div className="price-combo reveal" data-testid="landing-prices-combo">
-            <strong>{PRICES_COPY[lang].combo.title}</strong>
-            <dl>
-              {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+          {/* Os dois digitais no mesmo padrão dos três formatos, alinhado às colunas de cima (André, 31/12/2026). */}
+          <div className="price-card price-combo reveal" data-testid="landing-prices-combo">
+            <div>
+              <span className="price-tag">{PRICES_COPY[lang].combo.tag}</span>
+              <h3>{PRICES_COPY[lang].combo.title}</h3>
+              <p className="price-lead">{PRICES_COPY[lang].combo.lead}</p>
+            </div>
+            <div>
+              <div className="cat-notes price-book price-spec" data-testid="landing-price-spec">
+                <div className="cat-notes-sizes">
+                  <p className="cat-note-line cat-notes-format">
+                    <span className="cat-notes-lead">{PRICES_COPY[lang].combo.spec[0]}</span>
+                    <span>{PRICES_COPY[lang].combo.spec[1]}</span>
+                  </p>
                 </div>
-              ))}
-            </dl>
-            <p>{PRICES_COPY[lang].combo.note}</p>
-            <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
+              </div>
+              <dl className="price-box">
+                {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <p className="price-note">{PRICES_COPY[lang].combo.note}</p>
+              <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
+            </div>
           </div>
         </div>
       </section>

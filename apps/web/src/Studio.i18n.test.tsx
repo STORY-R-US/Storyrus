@@ -36,9 +36,9 @@ function ebookJob(): Job {
 
 describe("Studio i18n", () => {
   for (const [lang, nameLabel, titleLabel, suffix] of [
-    ["pt", /nome do protagonista/i, /título do livro/i, "Nosso Sim para Sempre"],
-    ["en", /protagonist's name/i, /book title/i, "Our Forever Yes"],
-    ["es", /nombre del protagonista/i, /título del libro/i, "Nuestro Sí para Siempre"],
+    ["pt", /nome do protagonista/i, /título para a história desejada/i, "Nosso Sim para Sempre"],
+    ["en", /protagonist's name/i, /title for the story you want/i, "Our Forever Yes"],
+    ["es", /nombre del protagonista/i, /título para la historia deseada/i, "Nuestro Sí para Siempre"],
   ] as const) {
     it(`substitui os dois nomes do casamento em ${lang} e preserva o título editado`, async () => {
       localStorage.setItem(LANG_STORAGE_KEY, lang);

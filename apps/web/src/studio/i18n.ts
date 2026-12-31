@@ -419,7 +419,7 @@ const pt: StudioCopy = {
   themeFree: "Insira o Tema Desejado",
   themeFreePh: "Ex.: Matteo e seu Herói Favorito",
   themeHint:
-    "Quer incluir mais alguém, como a mãe ou o irmão? Conte aqui e envie a foto dessa pessoa no passo 2.",
+    "Quer incluir mais alguém, como a mãe ou o irmão? Conte aqui e envie a foto dessa pessoa em Quem São os Personagens.",
   photoField: "Foto do Protagonista",
   photoFieldHint: "Envie mais de uma foto.",
   photoCharacters: "Foto de um ou Mais Personagens",
@@ -715,7 +715,7 @@ const en: StudioCopy = {
   themeFree: "Enter the Desired Theme",
   themeFreePh: "e.g. Matteo and his Favorite Hero",
   themeHint:
-    "Want to include someone else, like mom or a brother? Tell us here and add their photo in step 2.",
+    "Want to include someone else, like mom or a brother? Tell us here and add their photo under Who Are the Characters.",
   photoField: "Hero Photo",
   photoFieldHint: "Send more than one photo.",
   photoCharacters: "Photo of One or More Characters",
@@ -1011,7 +1011,7 @@ const es: StudioCopy = {
   themeFree: "Ingresa el Tema Deseado",
   themeFreePh: "Ej.: Matteo y su Héroe Favorito",
   themeHint:
-    "¿Quieres incluir a alguien más, como mamá o un hermano? Cuéntalo aquí y sube su foto en el paso 2.",
+    "¿Quieres incluir a alguien más, como mamá o un hermano? Cuéntalo aquí y sube su foto en Quiénes Son los Personajes.",
   photoField: "Foto del Protagonista",
   photoFieldHint: "Envía más de una foto.",
   photoCharacters: "Foto de Uno o Más Personajes",

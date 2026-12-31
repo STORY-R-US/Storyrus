@@ -110,8 +110,8 @@ describe("Studio — foto HEIC", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["heic"], "foto.heic", { type: "image/heic" }),
@@ -200,7 +200,7 @@ describe("Studio — ordem dos campos", () => {
     render(<Studio />);
     await openBook(user);
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Lila viaja pelas estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Lila viaja pelas estrelas");
     await user.click(screen.getByRole("button", { name: "Sugerir Dedicatória com IA" }));
     const dedication = screen.getByLabelText(/dedicatória/i);
     await waitFor(() => expect(dedication).toHaveValue("Para Lila, que voa entre as estrelas."));
@@ -217,16 +217,16 @@ describe("Studio — ordem dos campos", () => {
     await openBook(user);
     const button = screen.getByTestId("studio-suggest-title");
     expect(button).toBeDisabled();
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Lila viaja pelas estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Lila viaja pelas estrelas");
     await user.click(button);
     const options = await screen.findByTestId("studio-title-options");
     expect(suggest).toHaveBeenCalledWith(expect.objectContaining({ theme: "Lila viaja pelas estrelas" }));
     await user.click(within(options).getByRole("button", { name: /A Viagem De Lila|A viagem de Lila/i }));
-    expect((screen.getByLabelText(/título do livro/i) as HTMLInputElement).value).toMatch(/viagem de lila/i);
+    expect((screen.getByLabelText(/título para a história desejada/i) as HTMLInputElement).value).toMatch(/viagem de lila/i);
     expect(screen.getByTestId("studio-generate-book")).toHaveTextContent("Gerar Prévia");
   });
 
-  it("mostra detalhes, dados com foto, tema, título, dedicatória, resumo e gerar nessa ordem", async () => {
+  it("mostra 3 passos: protagonista, tema, título e dedicatória; fotos; especificações com resumo e gerar", async () => {
 
     const user = userEvent.setup();
     render(<Studio />);
@@ -235,8 +235,8 @@ describe("Studio — ordem dos campos", () => {
     const name = screen.getByLabelText(/nome do protagonista/i);
     const extras = screen.getByTestId("studio-cast-add");
     const dedication = screen.getByLabelText(/dedicatória/i);
-    const title = screen.getByLabelText(/título do livro/i);
-    const theme = screen.getByLabelText(/insira o tema desejado/i);
+    const title = screen.getByLabelText(/título para a história desejada/i);
+    const theme = screen.getByLabelText(/insira o tema da sua história/i);
     const artStyle = screen.getByRole("group", { name: /estilo do livro/i });
     const photos = screen.getByTestId("studio-photo-drop");
     const generate = screen.getByTestId("studio-generate-book");
@@ -246,13 +246,18 @@ describe("Studio — ordem dos campos", () => {
 
     const summary = screen.getByTestId("studio-summary");
 
-    expect(earlier(artStyle, name)).toBe(true);
-    expect(earlier(name, photos)).toBe(true);
-    expect(earlier(photos, extras)).toBe(true);
-    expect(earlier(extras, theme)).toBe(true);
+    expect(earlier(name, theme)).toBe(true);
     expect(earlier(theme, title)).toBe(true);
+    expect(title.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(theme.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(dedication.closest(".studio-step")).toBe(name.closest(".studio-step"));
+    expect(generate.closest(".studio-step")).toBe(artStyle.closest(".studio-step"));
+    expect(document.querySelectorAll(".studio-step")).toHaveLength(3);
     expect(earlier(title, dedication)).toBe(true);
-    expect(earlier(dedication, summary)).toBe(true);
+    expect(earlier(dedication, photos)).toBe(true);
+    expect(earlier(photos, extras)).toBe(true);
+    expect(earlier(extras, artStyle)).toBe(true);
+    expect(earlier(artStyle, summary)).toBe(true);
     expect(earlier(summary, generate)).toBe(true);
     expect(screen.getByRole("link", { name: /^educativo$/i })).toHaveAttribute("href", "/catalogo#educativo");
   });
@@ -262,8 +267,8 @@ describe("Studio — avisos nos campos", () => {
   async function fillStory(user: ReturnType<typeof userEvent.setup>) {
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["x"], "foto.jpg", { type: "image/jpeg" }),
@@ -288,7 +293,7 @@ describe("Studio — avisos nos campos", () => {
     expect(screen.getByTestId("studio-error-photo")).toHaveTextContent(/selecione a foto/i);
     expect(screen.getByTestId("studio-error-consent")).toHaveTextContent(/consentimento/i);
     expect(screen.getByLabelText(/nome do protagonista/i)).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByLabelText(/título do livro/i)).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/título para a história desejada/i)).not.toHaveAttribute("aria-invalid", "true");
     expect(screen.queryByTestId("studio-order-sent")).not.toBeInTheDocument();
   });
 
@@ -369,13 +374,13 @@ describe("Studio — tema do banner", () => {
     render(<Studio />);
     await openBook(user);
 
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("Emilia e os Primeiros Passos");
-    expect(screen.getByLabelText(/insira o tema desejado/i)).toHaveValue("Primeiros passos no ballet");
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("Emilia e os Primeiros Passos");
+    expect(screen.getByLabelText(/insira o tema da sua história/i)).toHaveValue("Primeiros passos no ballet");
     expect(screen.getByLabelText(/nome do protagonista/i)).toHaveValue("");
     expect(screen.getByLabelText(/^idade$/i)).toHaveValue(null);
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lia");
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("Lia e os Primeiros Passos");
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("Lia e os Primeiros Passos");
     expect(screen.getByLabelText(/^idade$/i)).toHaveValue(null);
   });
 
@@ -386,8 +391,8 @@ describe("Studio — tema do banner", () => {
     await openBook(user);
 
     expect(screen.getByLabelText(/nome do protagonista/i)).toHaveValue("");
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("");
-    expect(screen.getByLabelText(/insira o tema desejado/i)).toHaveValue("Amor de mãe");
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("");
+    expect(screen.getByLabelText(/insira o tema da sua história/i)).toHaveValue("Amor de mãe");
   });
 
   it("abre o livro escolhido e pede só nome e idade", async () => {
@@ -402,13 +407,13 @@ describe("Studio — tema do banner", () => {
 
     expect(screen.getByTestId("studio-locked-theme")).toHaveTextContent(/tema/i);
     expect(screen.getByTestId("studio-locked-theme")).toHaveTextContent(/papai herói/i);
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("Papai herói");
-    expect(screen.queryByLabelText(/insira o tema desejado/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("Papai herói");
+    expect(screen.queryByLabelText(/insira o tema da sua história/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/nome do pai/i)).toHaveValue("");
     expect(screen.getByLabelText(/idade do pai/i)).toHaveValue(null);
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /15 × 15 cm/i })).not.toBeInTheDocument();
-    expect(screen.getByTestId("studio-format")).toHaveTextContent("20 × 20 cm · 20 Páginas");
+    expect(screen.getByTestId("studio-format")).toHaveTextContent("20 × 20 cm20 Páginas");
     // A capa é escolhida aqui (30/12); o preço continua no pedido.
     expect(screen.getByRole("button", { name: /^capa flexível$/i, pressed: true })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^capa dura$/i, pressed: false })).toBeInTheDocument();
@@ -477,8 +482,8 @@ describe("Studio — tema do banner", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(screen.getByTestId("studio-photo-input"), [
       new File(["a"], "frente.jpg", { type: "image/jpeg" }),
       new File(["b"], "sorriso.jpg", { type: "image/jpeg" }),
@@ -518,9 +523,9 @@ describe("Studio — tema do banner", () => {
     render(<Studio />);
     await openBook(user);
 
-    const title = screen.getByLabelText(/título do livro/i);
+    const title = screen.getByLabelText(/título para a história desejada/i);
     expect(title).toHaveValue("Uma História de Esporte");
-    expect(screen.getByLabelText(/insira o tema desejado/i)).toHaveValue(
+    expect(screen.getByLabelText(/insira o tema da sua história/i)).toHaveValue(
       "Esporte: treino, coragem e superação, com a criança no centro da própria história.",
     );
     await user.clear(title);
@@ -547,7 +552,7 @@ describe("Studio — tema do banner", () => {
     await user.click(screen.getByRole("button", { name: /^masculino$/i }));
     expect(screen.getByRole("button", { name: /^masculino$/i, pressed: true })).toBeInTheDocument();
     await user.type(screen.getByLabelText(/nome do pet/i), "Thor");
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("Thor, Minha Cachorra");
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("Thor, Minha Cachorra");
     expect(screen.getByTestId("studio-locked-theme")).toHaveTextContent("Amizade");
   });
 
@@ -593,14 +598,14 @@ describe("Studio a11y", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "studio-main");
     expect(screen.getByRole("heading", { name: /crie a sua história/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/nome do protagonista/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/título do livro/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/insira o tema desejado/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/título para a história desejada/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/insira o tema da sua história/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/selecionar foto do protagonista/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     const fileInput = screen.getByTestId("studio-photo-input");
     await user.upload(fileInput, new File(["x"], "foto.jpg", { type: "image/jpeg" }));
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
@@ -625,8 +630,8 @@ describe("Polling do estúdio", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(screen.getByTestId("studio-photo-input"), new File(["x"], "foto.jpg", { type: "image/jpeg" }));
     await user.click(screen.getByRole("button", { name: /^feminino$/i }));
     await user.click(screen.getByRole("checkbox", { name: /responsável legal/i }));
@@ -673,8 +678,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["x"], "foto.jpg", { type: "image/jpeg" }),
@@ -719,8 +724,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await addCharacter(user, "Tata");
     await addCharacter(user, "Meme");
     await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
@@ -752,8 +757,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     expect(screen.queryByTestId("studio-group-photo")).not.toBeInTheDocument();
     await addCharacter(user, "Tata");
     await user.upload(screen.getByTestId("studio-group-photo-input"), new File(["g"], "grupo.jpg", { type: "image/jpeg" }));
@@ -789,8 +794,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await addCharacter(user, "Tata");
     await user.upload(
       screen.getByTestId("studio-cast-photo-input"),
@@ -811,7 +816,7 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
     await user.click(screen.getByTestId("studio-cast-add"));
     await user.upload(screen.getByTestId("studio-cast-photo-input"), new File(["b"], "tata.jpg", { type: "image/jpeg" }));
@@ -854,10 +859,10 @@ describe("Prévia automática", () => {
     const user = userEvent.setup();
     render(<Studio />);
     await openBook(user);
-    expect(screen.getByRole("heading", { name: /^especificações do livro$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /especificações do livro$/i })).toBeInTheDocument();
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(screen.getByTestId("studio-photo-input"), new File(["a"], "lila.jpg", { type: "image/jpeg" }));
     await user.click(screen.getByRole("button", { name: /^capa flexível$/i }));
     expect(screen.getByTestId("studio-summary")).toHaveTextContent(/capa flexível/i);
@@ -876,8 +881,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["x"], "foto.jpg", { type: "image/jpeg" }),
@@ -948,8 +953,8 @@ describe("Prévia automática", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     await user.upload(
       screen.getByTestId("studio-photo-input"),
       new File(["x"], "foto.jpg", { type: "image/jpeg" }),
@@ -1020,10 +1025,10 @@ describe("Studio — perfil específico do Catálogo", () => {
     render(<Studio />);
     await openBook(user);
     await user.type(screen.getByLabelText(/nome do protagonista/i), "João");
-    expect(screen.getByLabelText(/título do livro/i)).toHaveValue("João, O Grande Goleiro Do Chile");
-    await user.clear(screen.getByLabelText(/título do livro/i));
-    await user.type(screen.getByLabelText(/título do livro/i), "João, goleiro do Palmeiras");
-    const theme = screen.getByLabelText(/insira o tema desejado/i);
+    expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("João, O Grande Goleiro Do Chile");
+    await user.clear(screen.getByLabelText(/título para a história desejada/i));
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "João, goleiro do Palmeiras");
+    const theme = screen.getByLabelText(/insira o tema da sua história/i);
     await user.clear(theme);
     await user.type(theme, "Aventura no espaço");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
@@ -1050,7 +1055,7 @@ it("sai do modelo sem apagar os dados ainda não enviados", async () => {
   render(<Studio />);
   await openBook(user);
   await user.type(screen.getByLabelText(/nome do protagonista/i), "Lia");
-  const title = screen.getByLabelText(/título do livro/i);
+  const title = screen.getByLabelText(/título para a história desejada/i);
   await user.clear(title);
   await user.type(title, "Lia, goleira do Palmeiras");
   await user.click(screen.getByTestId("studio-leave-catalog"));
@@ -1075,9 +1080,9 @@ it("desiste de um rascunho salvo sem carregar o modelo no próximo livro", async
   await screen.findByDisplayValue("João, goleiro do Palmeiras");
   await user.click(screen.getByTestId("studio-leave-catalog"));
   expect(screen.queryByTestId("studio-selected-catalog-model")).not.toBeInTheDocument();
-  expect(screen.getByLabelText(/título do livro/i)).toHaveValue("");
+  expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("");
   await user.type(screen.getByLabelText(/nome do protagonista/i),"Ana");
-  expect(screen.getByLabelText(/título do livro/i)).toHaveValue("");
+  expect(screen.getByLabelText(/título para a história desejada/i)).toHaveValue("");
   expect(window.location.search).toBe("");
   expect(preview).not.toHaveBeenCalled();
 });

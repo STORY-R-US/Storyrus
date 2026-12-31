@@ -156,8 +156,37 @@ async def _download(url: str) -> bytes:
         return resp.content
 
 
-def concat_clips(clips: list[bytes], *, size: int = 720, fps: int = 24) -> bytes:
-    """Junta os clipes em sequência, com corte seco, num MP4 quadrado e sem áudio."""
+# Fora disto a cena perde o movimento natural: melhor manter o tempo original.
+STORY_MAX_SLOWDOWN = 1.2
+STORY_MIN_KEPT = 0.75
+
+
+def story_clip_length(count: int, seconds: float, total: float) -> float | None:
+    """Duração de cada clipe para o vídeo fechar em `total` segundos.
+
+    Menor que `seconds`, o fim do clipe é cortado; maior, ele roda mais devagar. None
+    mantém o tempo original: total desligado, tempo já certo ou mudança grande demais.
+    """
+    if not count or total <= 0:
+        return None
+    length = total / count
+    natural = seconds * STORY_MIN_KEPT <= length <= seconds * STORY_MAX_SLOWDOWN
+    return length if natural and length != seconds else None
+
+
+def concat_clips(
+    clips: list[bytes],
+    *,
+    size: int = 720,
+    fps: int = 24,
+    seconds: float | None = None,
+    length: float | None = None,
+) -> bytes:
+    """Junta os clipes em sequência, com corte seco, num MP4 quadrado e sem áudio.
+
+    Com `seconds` (duração comprada) e `length` (duração final), cada clipe ocupa
+    exatamente `length`: cortado no fim, no ritmo normal, ou rodando mais devagar.
+    """
     import subprocess
     import tempfile
     from pathlib import Path
@@ -172,9 +201,13 @@ def concat_clips(clips: list[bytes], *, size: int = 720, fps: int = 24) -> bytes
             path = Path(tmp) / f"c{i:02d}.mp4"
             path.write_bytes(blob)
             cmd += ["-i", str(path)]
+        slow, fit = "", ""
+        if seconds and length:
+            slow = f"setpts=(PTS-STARTPTS)*{max(1.0, length / seconds):.6f},"
+            fit = f",tpad=stop_mode=clone:stop_duration=1,trim=duration={length:.6f},setpts=PTS-STARTPTS"
         norm = "".join(
-            f"[{i}:v]scale={size}:{size}:force_original_aspect_ratio=decrease,"
-            f"pad={size}:{size}:(ow-iw)/2:(oh-ih)/2,fps={fps},setsar=1,format=yuv420p[v{i}];"
+            f"[{i}:v]{slow}scale={size}:{size}:force_original_aspect_ratio=decrease,"
+            f"pad={size}:{size}:(ow-iw)/2:(oh-ih)/2,fps={fps},setsar=1,format=yuv420p{fit}[v{i}];"
             for i in range(len(clips))
         )
         joined = "".join(f"[v{i}]" for i in range(len(clips)))
@@ -305,7 +338,10 @@ async def _handle_story_video(db: Session, job: Job, project: Project) -> None:
         save()
         raise JobDeferred(settings.story_video_poll_s)
 
-    movie = concat_clips([storage.get_bytes(done[key]) for _, key in frames])
+    length = story_clip_length(len(frames), seconds, settings.story_video_total_s)
+    movie = concat_clips(
+        [storage.get_bytes(done[key]) for _, key in frames], seconds=seconds, length=length
+    )
     video_key = storage.new_key(project.id, AssetKind.VIDEO.value, "mp4")
     storage.put_bytes(video_key, movie, "video/mp4")
     db.add(
@@ -313,7 +349,12 @@ async def _handle_story_video(db: Session, job: Job, project: Project) -> None:
             project_id=project.id,
             kind=AssetKind.VIDEO.value,
             storage_key=video_key,
-            meta={"kind": "story_video", "clips": len(frames), "seconds": seconds},
+            meta={
+                "kind": "story_video",
+                "clips": len(frames),
+                "seconds": seconds,
+                "total_s": round((length or seconds) * len(frames)),
+            },
         )
     )
     project.video_url = video_key

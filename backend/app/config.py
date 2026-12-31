@@ -201,6 +201,9 @@ class Settings(BaseSettings):
     # História animada vendida: capa, páginas (20 nos livros novos) e contracapa,
     # um clipe Kling por página.
     story_video_clip_s: int = 5
+    # O V-Book é vendido com 1 minuto e meio (André, 31/12/2026): cada clipe é cortado no
+    # fim (ou roda um pouco mais devagar) até fechar este total. 0 desliga.
+    story_video_total_s: int = 90
     story_video_concurrency: int = 3
     story_video_poll_s: float = 30.0
     print_gateway: str = ""

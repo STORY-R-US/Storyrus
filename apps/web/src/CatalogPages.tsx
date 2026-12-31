@@ -19,6 +19,8 @@ import {
   catalogMenuSections,
   catalogPageCopy,
   catalogSections,
+  MENU_DOT,
+  dotStyle,
 } from "./Landing";
 
 function useSiteLang() {
@@ -67,11 +69,11 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
   const variant = cartoon ? "cartoon" : "photo";
   const catalogHref = cartoon ? "/catalogo?modo=cartoon" : "/catalogo";
   const links = [
-    { href: "/#catalogo", label: copy.realistic, color: "#7aa2ff" },
-    { href: "/cartoon#catalogo", label: copy.cartoon, color: "#3ecf8e" },
-    { href: "/#como", label: copy.passo, color: "#f08a4b" },
-    { href: "/#videos", label: copy.videos, color: "#e07a9a" },
-    { href: "/#reviews", label: copy.reviews, color: "#f4b740" },
+    { href: "/#catalogo", label: copy.realistic, color: MENU_DOT.blue },
+    { href: "/cartoon#catalogo", label: copy.cartoon, color: MENU_DOT.blue },
+    { href: "/#como", label: copy.passo, color: MENU_DOT.yellow },
+    { href: "/#videos", label: copy.videos, color: MENU_DOT.yellow },
+    { href: "/#reviews", label: copy.reviews, color: MENU_DOT.yellow },
   ];
   return (
     <header className="khead">
@@ -85,7 +87,7 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
                 {links.map((item) => (
                   <Fragment key={item.href}>
                     <Link to={item.href} className="kcat-btn" style={{ "--cat": item.color } as CSSProperties} onClick={closeMenu}>
-                      <span className="kcat-dot" style={{ background: item.color, boxShadow: `0 0 10px ${item.color}` }} />
+                      <span className="kcat-dot" style={dotStyle(item.color)} />
                       {item.label}
                     </Link>
                     {/* Educativo logo depois de Cartoon, como na home. */}
@@ -117,7 +119,7 @@ function CatalogSiteHeader({ lang, setLang }: { lang: Lang; setLang: (lang: Lang
           <Link to={catalogHref} className="kmobile-link" onClick={closeMenu}>{copy.cats}</Link>
           {catalogMenuCats(lang, variant).map((cat) => (
             <Link key={cat.id} to={cat.href} className="kmobile-link kmobile-link-cat" onClick={closeMenu}>
-              <span className="kcat-dot" style={{ background: cat.color }} />
+              <span className="kcat-dot" style={dotStyle(cat.color)} />
               {cat.name}
             </Link>
           ))}

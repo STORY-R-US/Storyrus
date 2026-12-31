@@ -349,14 +349,15 @@ describe("Landing — catálogo", () => {
     expect(within(prices).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
       "Livro Impresso",
       "PDF",
-      "Vídeo Book",
+      "Vídeo Book", "PDF e Vídeo Book",
     ]);
     expect(prices.textContent).toContain("P-Book");
     expect(prices.textContent).toContain("E-Book");
     expect(prices.textContent).toContain("V-Book");
-    expect(within(prices).getByTestId("landing-price-hard")).toHaveTextContent("HARDR$ 259");
-    expect(within(prices).getByTestId("landing-price-soft")).toHaveTextContent("SOFTR$ 229");
-    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Livro 20 Páginas");
+    expect(within(prices).getByTestId("landing-prices-book")).toHaveTextContent("Capa DuraR$ 259Capa FlexívelR$ 229");
+    expect(within(prices).getAllByTestId("landing-price-spec").map((box) => box.textContent)).toEqual([
+      "Livro20 Páginas · 20 × 20 cm", "PDF20 Páginas", "Vídeo1 min e meio", "Digital20 Páginas · 1 min e meio",
+    ]);
     expect(prices.textContent).toContain("Frete não incluído.");
     expect(prices.textContent).not.toContain("mesmo valor");
     // Um botão em cada bloco e o texto do frete dos digitais (André, 29/12/2026).
@@ -364,7 +365,7 @@ describe("Landing — catálogo", () => {
     expect(within(prices).getAllByTestId("landing-price-create").map((link) => link.textContent)).toEqual([
       "Criar Livro Impresso", "Criar PDF", "Criar Livro em Vídeo", "Criar os Dois",
     ]);
-    expect(within(prices).getAllByText("Disponível diretamente na plataforma, sem custo de frete.")).toHaveLength(2);
+    expect(within(prices).getAllByText("Disponível diretamente na plataforma, sem custo de frete.")).toHaveLength(3);
     for (const value of ["+ R$ 29", "R$ 177", "+ R$ 109", "R$ 289", "+ R$ 119", "R$ 299"]) {
       expect(within(prices).getByText(value)).toBeInTheDocument();
     }

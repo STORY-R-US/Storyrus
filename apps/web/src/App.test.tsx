@@ -71,8 +71,8 @@ describe("Fluxo E2E (com conta)", () => {
 
     await user.type(screen.getByLabelText(/nome do protagonista/i), "Lila");
     await user.type(screen.getByLabelText(/^idade$/i), "5");
-    await user.type(screen.getByLabelText(/título do livro/i), "Lila e as estrelas");
-    await user.type(screen.getByLabelText(/insira o tema desejado/i), "Aventura no espaço");
+    await user.type(screen.getByLabelText(/título para a história desejada/i), "Lila e as estrelas");
+    await user.type(screen.getByLabelText(/insira o tema da sua história/i), "Aventura no espaço");
     const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
     const file = new File(["x"], "foto.jpg", { type: "image/jpeg" });
     await user.upload(fileInput, file);
