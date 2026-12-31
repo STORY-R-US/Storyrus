@@ -2396,11 +2396,11 @@ function coverPill(copy: (typeof FORMAT_COPY)[Lang], choice: "hard" | "soft", te
 // Seção "Valores" da landing: os mesmos preços de FORMAT_COPY e de PRICE_EXTRA_* / PRICE_DIGITAL_* (config.py / Render).
 // Três formatos: P-Book (impresso), E-Book (PDF) e V-Book (vídeo).
 type PriceGroup = { tag: string; title: string; lead: string; rows: [string, string][]; spec: [string, string]; book?: boolean; note: string; cta: string };
-type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { title: string; rows: [string, string][]; note: string; cta: string } };
+type PricesCopy = { title: string; sub: string; groups: PriceGroup[]; combo: { tag: string; title: string; lead: string; spec: [string, string]; rows: [string, string][]; note: string; cta: string } };
 const PRICES_COPY: Record<Lang, PricesCopy> = {
   pt: {
     title: "Valores",
-    sub: "Você vê a prévia e a história antes de pagar. Escolha o melhor formato para presentear ou guardar a sua história.",
+    sub: "Veja a prévia da sua história antes de pagar. Depois, escolha o formato ideal para guardar ou presentear.",
     groups: [
       {
         tag: "P-Book",
@@ -2432,15 +2432,18 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF e Vídeo Book",
+      lead: "O livro em PDF e em vídeo, juntos. Sem o livro impresso, o valor já inclui a criação do livro.",
+      spec: ["Digital", "20 Páginas · 1 min e meio"],
       rows: [["Junto com o Livro Impresso", "+ R$ 119"], ["Só Digital, sem Impressão", "R$ 299"]],
-      note: "Sem o livro impresso, o valor já inclui a criação do livro.",
+      note: "Disponível diretamente na plataforma, sem custo de frete.",
       cta: "Criar os Dois",
     },
   },
   en: {
     title: "Prices",
-    sub: "You see the preview and the story before paying. Choose the best format to gift or keep your story.",
+    sub: "See the preview of your story before paying. Then choose the ideal format to keep or give as a gift.",
     groups: [
       {
         tag: "P-Book",
@@ -2472,15 +2475,18 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF and Video Book",
+      lead: "The book as a PDF and as a video, together. Without the printed book, the price already includes creating the book.",
+      spec: ["Digital", "20 Pages · 1.5 min"],
       rows: [["With the Printed Book", "+ R$ 119"], ["Digital Only, No Printing", "R$ 299"]],
-      note: "Without the printed book, the price already includes creating the book.",
+      note: "Available directly on the platform, with no shipping cost.",
       cta: "Create Both",
     },
   },
   es: {
     title: "Precios",
-    sub: "Ves la vista previa y la historia antes de pagar. Elige el mejor formato para regalar o guardar tu historia.",
+    sub: "Mira la vista previa de tu historia antes de pagar. Después, elige el formato ideal para guardar o regalar.",
     groups: [
       {
         tag: "P-Book",
@@ -2512,9 +2518,12 @@ const PRICES_COPY: Record<Lang, PricesCopy> = {
       },
     ],
     combo: {
-      title: "E-Book + V-Book",
+      tag: "E-Book + V-Book",
+      title: "PDF y Video Book",
+      lead: "El libro en PDF y en video, juntos. Sin el libro impreso, el precio ya incluye la creación del libro.",
+      spec: ["Digital", "20 Páginas · 1 min y medio"],
       rows: [["Junto con el Libro Impreso", "+ $27.990"], ["Solo Digital, sin Impresión", "$68.990"]],
-      note: "Sin el libro impreso, el precio ya incluye la creación del libro.",
+      note: "Disponible directamente en la plataforma, sin costo de envío.",
       cta: "Crear los Dos",
     },
   },
@@ -3819,18 +3828,35 @@ export function Landing({ variant = "photo" }: { variant?: "photo" | "cartoon" }
               </div>
             ))}
           </div>
-          <div className="price-combo reveal" data-testid="landing-prices-combo">
-            <strong>{PRICES_COPY[lang].combo.title}</strong>
-            <dl>
-              {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+          {/* Os dois digitais no mesmo padrão dos três formatos, alinhado às colunas de cima (André, 31/12/2026). */}
+          <div className="price-card price-combo reveal" data-testid="landing-prices-combo">
+            <div>
+              <span className="price-tag">{PRICES_COPY[lang].combo.tag}</span>
+              <h3>{PRICES_COPY[lang].combo.title}</h3>
+              <p className="price-lead">{PRICES_COPY[lang].combo.lead}</p>
+            </div>
+            <div>
+              <div className="cat-notes price-book price-spec" data-testid="landing-price-spec">
+                <div className="cat-notes-sizes">
+                  <p className="cat-note-line cat-notes-format">
+                    <span className="cat-notes-lead">{PRICES_COPY[lang].combo.spec[0]}</span>
+                    <span>{PRICES_COPY[lang].combo.spec[1]}</span>
+                  </p>
                 </div>
-              ))}
-            </dl>
-            <p>{PRICES_COPY[lang].combo.note}</p>
-            <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
+              </div>
+              <dl className="price-box">
+                {PRICES_COPY[lang].combo.rows.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <p className="price-note">{PRICES_COPY[lang].combo.note}</p>
+              <Link to={createHref} className="kbtn kbtn-blue price-go" data-testid="landing-price-create">{PRICES_COPY[lang].combo.cta}</Link>
+            </div>
           </div>
         </div>
       </section>

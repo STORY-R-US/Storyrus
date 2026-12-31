@@ -255,9 +255,9 @@ const IcMoon = ({ className }: IconProps) => (
 
 
 const FLOW = {
-  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "A capa vale para o livro impresso. O preço de cada uma aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", step: ["Protagonista, Tema e Título", "Quem São os Personagens?", "Especificações do Livro", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
-  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "The cover is for the printed book. The price of each one is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", pages: "20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", step: ["Main Character, Theme and Title", "Who Are the Characters?", "Book Specifications", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
-  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "La tapa es para el libro impreso. El precio de cada una aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", step: ["Protagonista, Tema y Título", "¿Quiénes Son los Personajes?", "Especificaciones del Libro", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
+  pt: { educativo: "Educativo", size: "Tamanho Único", cover: "Capa", coverHint: "A capa vale para o livro impresso. O preço de cada uma aparece no pedido, e lá você ainda pode trocar.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Dados do Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatória", resumo: "Resumo do Pedido", themeAsk: "Insira o tema da sua história para gerar o conteúdo:", titleAsk: "Título para a história desejada:", step: ["Quem Receberá o Protagonismo nesta História?", "Quem São os Personagens?", "Especificações do Livro", "Confira e Gere a Prévia"], sumHero: "Protagonista", sumSuggest: "Vamos Sugerir", sumPhotos: "Fotos" },
+  en: { educativo: "Educational", size: "One Size", cover: "Cover", coverHint: "The cover is for the printed book. The price of each one is shown in the order, where you can still change it.", format: "20 × 20 cm · 20 Pages", pages: "20 Pages", dados: "Main Character", tema: "Theme", titulo: "Title", dedicatoria: "Dedication", resumo: "Order Summary", themeAsk: "Enter the theme of your story to generate the content:", titleAsk: "Title for the story you want:", step: ["Who Will Take the Lead in This Story?", "Who Are the Characters?", "Book Specifications", "Check and Generate the Preview"], sumHero: "Main Character", sumSuggest: "We Will Suggest One", sumPhotos: "Photos" },
+  es: { educativo: "Educativo", size: "Tamaño Único", cover: "Tapa", coverHint: "La tapa es para el libro impreso. El precio de cada una aparece en el pedido, y allí todavía puedes cambiarla.", format: "20 × 20 cm · 20 Páginas", pages: "20 Páginas", dados: "Datos del Protagonista", tema: "Tema", titulo: "Título", dedicatoria: "Dedicatoria", resumo: "Resumen del Pedido", themeAsk: "Ingresa el tema de tu historia para generar el contenido:", titleAsk: "Título para la historia deseada:", step: ["¿Quién Tendrá el Protagonismo en Esta Historia?", "¿Quiénes Son los Personajes?", "Especificaciones del Libro", "Revisa y Genera la Vista Previa"], sumHero: "Protagonista", sumSuggest: "Te Sugerimos Uno", sumPhotos: "Fotos" },
 } as const;
 
 /** Passo das fotos: os personagens do livro, um cartão para cada um (30/12/2026). */
@@ -1823,11 +1823,12 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
             </p>
           ) : (
             <>
+              <h4 className="studio-part-title">{FLOW[lang].tema}</h4>
               <label className="studio-field">
-                {t.themeFree}
+                {FLOW[lang].themeAsk}
                 <textarea
                   id="studio-field-theme"
-                  aria-label={t.themeFree}
+                  aria-label={FLOW[lang].themeAsk}
                   disabled={fieldsLocked}
                   value={themeText}
                   onChange={(e) => {
@@ -1850,11 +1851,12 @@ function StudioInner({ onLogout }: { onLogout?: () => void }) {
           </div>
 
           <div className="studio-story-part">
+          <h4 className="studio-part-title">{FLOW[lang].cover}</h4>
           <label className="studio-field">
-            {t.bookTitle}
+            {FLOW[lang].titleAsk}
             <input
               id="studio-field-title"
-              aria-label={t.bookTitle}
+              aria-label={FLOW[lang].titleAsk}
               disabled={fieldsLocked}
               value={bookTitle}
               onChange={(e) => {
